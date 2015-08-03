@@ -1,0 +1,90 @@
+PODS:
+  - AFNetworking (2.5.4):
+    - AFNetworking/NSURLConnection (= 2.5.4)
+    - AFNetworking/NSURLSession (= 2.5.4)
+    - AFNetworking/Reachability (= 2.5.4)
+    - AFNetworking/Security (= 2.5.4)
+    - AFNetworking/Serialization (= 2.5.4)
+    - AFNetworking/UIKit (= 2.5.4)
+  - AFNetworking/NSURLConnection (2.5.4):
+    - AFNetworking/Reachability
+    - AFNetworking/Security
+    - AFNetworking/Serialization
+  - AFNetworking/NSURLSession (2.5.4):
+    - AFNetworking/Reachability
+    - AFNetworking/Security
+    - AFNetworking/Serialization
+  - AFNetworking/Reachability (2.5.4)
+  - AFNetworking/Security (2.5.4)
+  - AFNetworking/Serialization (2.5.4)
+  - AFNetworking/UIKit (2.5.4):
+    - AFNetworking/NSURLConnection
+    - AFNetworking/NSURLSession
+  - AppbotX (1.0.6)
+  - ARCollectionViewMasonryLayout (2.1.2)
+  - BlocksKit (2.2.5):
+    - BlocksKit/All (= 2.2.5)
+  - BlocksKit/All (2.2.5):
+    - BlocksKit/Core
+    - BlocksKit/DynamicDelegate
+    - BlocksKit/MessageUI
+    - BlocksKit/UIKit
+  - BlocksKit/Core (2.2.5)
+  - BlocksKit/DynamicDelegate (2.2.5)
+  - BlocksKit/MessageUI (2.2.5):
+    - BlocksKit/Core
+    - BlocksKit/DynamicDelegate
+  - BlocksKit/UIKit (2.2.5):
+    - BlocksKit/Core
+    - BlocksKit/DynamicDelegate
+  - DateTools (1.6.1)
+  - ECSlidingViewController (2.0.3)
+  - Kiwi (2.3.1)
+  - Mantle (2.0.2):
+    - Mantle/extobjc (= 2.0.2)
+  - Mantle/extobjc (2.0.2)
+  - MBProgressHUD (0.9.1)
+  - NSDate+TimeAgo (1.0.3)
+  - SDWebImage (3.7.2):
+    - SDWebImage/Core (= 3.7.2)
+  - SDWebImage/Core (3.7.2)
+  - TTTAttributedLabel (1.13.4)
+
+DEPENDENCIES:
+  - AFNetworking (~> 2.5.4)
+  - AppbotX (from `https://github.com/appbotx/appbotx.git`)
+  - ARCollectionViewMasonryLayout (~> 2.1.2)
+  - BlocksKit (~> 2.2.5)
+  - DateTools
+  - ECSlidingViewController (~> 2.0.3)
+  - Kiwi
+  - Mantle (~> 2.0.2)
+  - MBProgressHUD (~> 0.9)
+  - NSDate+TimeAgo
+  - SDWebImage (~> 3.7.2)
+  - TTTAttributedLabel
+
+EXTERNAL SOURCES:
+  AppbotX:
+    :git: https://github.com/appbotx/appbotx.git
+
+CHECKOUT OPTIONS:
+  AppbotX:
+    :commit: 30a5eff623ceb68020f52c76eed3cefed20cc6c4
+    :git: https://github.com/appbotx/appbotx.git
+
+SPEC CHECKSUMS:
+  AFNetworking: 05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
+  AppbotX: 57bbefff2b359c9d0407a0d90588fd91cff45027
+  ARCollectionViewMasonryLayout: 776730bdedd0c7570a5e904c370e4e120f98ea62
+  BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
+  DateTools: 9bcc89e4f2f9004d8a7a2bd1b49269cf78968e65
+  ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
+  Kiwi: f038a6c61f7a9e4d7766bff5717aa3b3fdb75f55
+  Mantle: 967fd31ea0220890b2e76589198996b534bb3fb1
+  MBProgressHUD: c47f2c166c126cf2ce36498d80f33e754d4e93ad
+  NSDate+TimeAgo: 416f55d2696d3744c313091c5a9280d47f8238fe
+  SDWebImage: 71b7cdc1d1721d6a82ed62889030225f2c249e29
+  TTTAttributedLabel: 0a2ac7b2dd726d32a070dafb01446026b11e624f
+
+COCOAPODS: 0.37.2

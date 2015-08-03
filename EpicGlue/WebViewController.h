@@ -1,0 +1,18 @@
+//
+//  WebViewController.h
+//  EpicGlue
+//
+//  Created by Infoenum02 on 16/07/15.
+//  Copyright (c) 2015 Only Epic Apps. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import "OTMWebView.h"
+@interface WebViewController : UIViewController <UIWebViewDelegate>
+
+@property(strong, nonatomic) OTMWebView *webView;
+@property (strong, nonatomic) NSString *strTitle;
+@property(strong, nonatomic) NSURL *webUrl;
+
+
+@end

@@ -1,0 +1,27 @@
+//
+//  ItemCollectionViewController.h
+//  EpicGlue
+//
+//  Created by Marek on 14/03/2015.
+//  Copyright (c) 2015 Only Epic Apps. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+
+@class ItemListManager;
+
+@interface ItemCollectionViewController : UICollectionViewController <UICollectionViewDataSource, UICollectionViewDelegateFlowLayout>
+
+@property(strong, nonatomic) IBOutlet UICollectionView *collectionView;
+@property(nonatomic) ItemListManager *itemListManager;
+@property(nonatomic) NSTimer *timer;
+
+- (void)onTimer;
+
+- (void)setNotifications;
+
+@property(strong, nonatomic) IBOutlet UISegmentedControl *segmentTitle;
+@property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMagnifying;
+@property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMenu;
+
+@end
