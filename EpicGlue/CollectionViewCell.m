@@ -18,10 +18,10 @@
 #import "UIImageView+XLProgressIndicator.h"
 #import "XLCircleProgressIndicator.h"
 
-@interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate,MHFacebookImageViewerDatasource> {
+@interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate,MHFacebookImageViewerDatasource,UIGestureRecognizerDelegate> {
     NSURL *_url;
     int countNumber;
-    NSString *strtitle;
+    NSString *strtitle, *strServiceName, *strAvatarName;
 
 }
 @property (strong, nonatomic) IBOutlet UIImageView *imageAvatar;
@@ -30,7 +30,7 @@
 @property(strong, nonatomic) IBOutlet UIView *viewImageContentView;
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UIButton *buttonAuthorImage;
-@property(strong, nonatomic) IBOutlet UIButton *buttonServiceImage;
+@property (strong, nonatomic) IBOutlet TTTAttributedLabel *labelUrl;
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelDescription;
 @property(strong, nonatomic) IBOutlet UILabel *labelDate;
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelTitle;
@@ -45,12 +45,15 @@
     IBOutlet NSLayoutConstraint *constraintAspectRatio;
     NSLayoutConstraint *constraintImageContainerZeroHeight;
     
+    
+    NSString *strdescription;
     IBOutlet NSLayoutConstraint *constraintTitleTop;
     IBOutlet NSLayoutConstraint *constraintDescriptionTop;
 }
 
 - (void)awakeFromNib {
     [super awakeFromNib];
+    
     
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
     
@@ -89,20 +92,53 @@
     self.labelTitle.linkAttributes = linkattributedTitle;
     self.labelTitle.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelTitle.delegate = self;
+    
+    // For LabelUrl
+
+    // For LabelTitle
+    NSMutableDictionary *linkattributedUrl = [NSMutableDictionary dictionary];
+    [linkattributedUrl setObject:[UIColor colorWithRed:0.0 green:122.0 / 255.0 blue:1.0 alpha:1] forKey:(NSString *) kCTForegroundColorAttributeName];
+    [linkattributedUrl setObject:[NSNumber numberWithBool:YES] forKey:(NSString *) kCTUnderlineStyleAttributeName];
+    [linkattributedUrl setObject:[UIFont boldSystemFontOfSize:15] forKey:(NSString *) kCTFontAttributeName];
+    
+    self.labelUrl.linkAttributes = linkattributedUrl;
+    self.labelUrl.enabledTextCheckingTypes = NSTextCheckingTypeLink;
+    self.labelUrl.delegate = self;
+
 }
 
-- (void)setItem:(Item *)item {
+- (void)setItem:(Item *)item
+{
     _item = item;
     
-    NSLog(@"Item URL- %@",item.url);
-    [self.labelUsername setText:item.author];
+//    NSLog(@"Item URL- %@",item.url);
+    [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
     [self.labelDescription setText:item.description];
     [self.labelTitle setText:item.title];
+    [self.labelUrl setText:item.url];
     strtitle= item.title;
     _url = [NSURL URLWithString:item.url];
-    [self.labelLikeCount setText:[NSString stringWithFormat:@"%ld", (long) item.points]];
-    [self.labelCommentCount setText:[NSString stringWithFormat:@"%ld", (long) item.comments]];
+   // [self.labelLikeCount setText:[NSString stringWithFormat:@"%ld", (long) item.points]];
+   //[self.labelCommentCount setText:[NSString stringWithFormat:@"%ld", (long) item.comments]];
     [self.labelDate setText:[item.createdAt dateTimeAgo]];
+    strAvatarName = item.author;
+    strServiceName = item.service;
+    
+    NSString *strTitle = item.title;
+    NSLog(@"Description- %@ ",strdescription);
+    NSError *error = nil;
+   
+    NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:&error];
+    NSArray *matches = [mentionExpression matchesInString:strTitle options:0 range:NSMakeRange(0,[strTitle length])];
+    NSLog(@"ARRAY- %@",matches);
+    
+    for (NSTextCheckingResult *match in matches)
+    {
+        NSArray *keys = [[NSArray alloc] initWithObjects:(id)kCTForegroundColorAttributeName, (id)kCTUnderlineStyleAttributeName, nil];
+        NSArray *objects = [[NSArray alloc] initWithObjects:[UIColor redColor],[NSNumber numberWithInt:kCTUnderlineStyleNone], nil];
+        NSDictionary *linkAttributes = [[NSDictionary alloc] initWithObjects:objects forKeys:keys];
+        [self.labelTitle addLinkWithTextCheckingResult:match attributes:linkAttributes];
+    }
     
     // Author Image
     if (item.authorImage == nil)
@@ -135,7 +171,12 @@
     {
         [self.buttonServiceImage setImage:[UIImage imageNamed:@"hacker_news"] forState:UIControlStateNormal];
     }
-    
+//    product_hunt
+    else if ([item.service isEqualToString:@"product_hunt"])
+    {
+        
+    [self.buttonServiceImage setImage:[UIImage imageNamed:@"product_hunt"] forState:UIControlStateNormal];
+    }
     
     // for Imageurl and Videourl
     if ([item.mediaType isEqualToString:@"video"])
@@ -221,11 +262,22 @@
     }
 }
 
+
+- (void)attributedLabel:(TTTAttributedLabel *)label
+didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
+{
+    NSRange range  = [result rangeAtIndex:0];
+    NSLog(@"hashtag - %@",[strtitle substringWithRange:range]);
+    if (self.delegate != nil &&[self.delegate respondsToSelector:@selector(clickedHashtagandMention:)])
+    {
+        [self.delegate clickedHashtagandMention:[strtitle substringWithRange:range]];
+    }
+}
+
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (buttonIndex != [actionSheet cancelButtonIndex]) {
         [[UIApplication sharedApplication] openURL:_url];
     }
-    
 }
 
 - (IBAction)btnarrowDown:(UIButton *)sender
@@ -235,4 +287,22 @@
         [self.delegate clickedArrowDown:self url:_url];
     }
 }
+- (IBAction)buttonAvatarName:(UIButton *)sender
+{
+    NSString *avatarNamestr = [NSString stringWithFormat:@"@%@",strAvatarName];
+    if (self.delegate !=nil &&[self.delegate respondsToSelector:@selector(clickAvatarname:)])
+    {
+        [self.delegate clickAvatarname:avatarNamestr];
+    }
+}
+- (IBAction)buttonServiceName:(UIButton *)sender
+{
+    if (self.delegate !=nil &&[self.delegate respondsToSelector:@selector(clickedServiceName:)])
+    {
+        [self.delegate clickedServiceName:strServiceName];
+    }
+}
+
+
+
 @end

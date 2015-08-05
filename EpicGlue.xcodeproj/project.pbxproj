@@ -28,6 +28,7 @@
 		1CBA217F1B678694004BB32B /* Done.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CBA217A1B678694004BB32B /* Done.png */; };
 		1CBA21801B678694004BB32B /* Done@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CBA217B1B678694004BB32B /* Done@2x.png */; };
 		1CBA21811B678694004BB32B /* UIImageView+MHFacebookImageViewer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CBA217D1B678694004BB32B /* UIImageView+MHFacebookImageViewer.m */; };
+		1CBBCEBA1B70B399006AD790 /* SearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CBBCEB91B70B399006AD790 /* SearchViewController.m */; };
 		1CBD54CE1B6B51AB008B95EB /* PopViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CBD54CD1B6B51AB008B95EB /* PopViewController.m */; };
 		1CC000061B6A156000EADF09 /* UIImageView+XLNetworking.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CC000011B6A156000EADF09 /* UIImageView+XLNetworking.m */; };
 		1CC000071B6A156000EADF09 /* UIImageView+XLProgressIndicator.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CC000031B6A156000EADF09 /* UIImageView+XLProgressIndicator.m */; };
@@ -145,6 +146,8 @@
 		1CBA217B1B678694004BB32B /* Done@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Done@2x.png"; sourceTree = "<group>"; };
 		1CBA217C1B678694004BB32B /* UIImageView+MHFacebookImageViewer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIImageView+MHFacebookImageViewer.h"; sourceTree = "<group>"; };
 		1CBA217D1B678694004BB32B /* UIImageView+MHFacebookImageViewer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIImageView+MHFacebookImageViewer.m"; sourceTree = "<group>"; };
+		1CBBCEB81B70B399006AD790 /* SearchViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SearchViewController.h; sourceTree = "<group>"; };
+		1CBBCEB91B70B399006AD790 /* SearchViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SearchViewController.m; sourceTree = "<group>"; };
 		1CBD54CC1B6B51AB008B95EB /* PopViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopViewController.h; sourceTree = "<group>"; };
 		1CBD54CD1B6B51AB008B95EB /* PopViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PopViewController.m; sourceTree = "<group>"; };
 		1CC000001B6A156000EADF09 /* UIImageView+XLNetworking.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIImageView+XLNetworking.h"; sourceTree = "<group>"; };
@@ -550,6 +553,8 @@
 				1CBD54CD1B6B51AB008B95EB /* PopViewController.m */,
 				1CAF2AF61B6F9FB5009A3622 /* ArrowPopViewController.h */,
 				1CAF2AF71B6F9FB5009A3622 /* ArrowPopViewController.m */,
+				1CBBCEB81B70B399006AD790 /* SearchViewController.h */,
+				1CBBCEB91B70B399006AD790 /* SearchViewController.m */,
 			);
 			name = Items;
 			sourceTree = "<group>";
@@ -761,6 +766,7 @@
 				1CBA21811B678694004BB32B /* UIImageView+MHFacebookImageViewer.m in Sources */,
 				62DD2FB932EAF2566B0E8A76 /* RequestTask.m in Sources */,
 				62DD296EF49D877694070286 /* APIRequestTask.m in Sources */,
+				1CBBCEBA1B70B399006AD790 /* SearchViewController.m in Sources */,
 				1CC000061B6A156000EADF09 /* UIImageView+XLNetworking.m in Sources */,
 				62DD25BF5F9C72F320933558 /* ItemListManager.m in Sources */,
 				62DD292C85E67B9236F1870E /* Source.m in Sources */,

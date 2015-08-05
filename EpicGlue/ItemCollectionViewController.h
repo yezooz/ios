@@ -10,7 +10,7 @@
 
 @class ItemListManager;
 
-@interface ItemCollectionViewController : UICollectionViewController <UICollectionViewDataSource, UICollectionViewDelegateFlowLayout>
+@interface ItemCollectionViewController : UICollectionViewController <UICollectionViewDataSource, UICollectionViewDelegateFlowLayout,UISearchBarDelegate>
 
 @property(strong, nonatomic) IBOutlet UICollectionView *collectionView;
 @property(nonatomic) ItemListManager *itemListManager;

@@ -31,6 +31,11 @@
     ItemCollectionViewController *itemCollectionView;
     MBProgressHUD *hud;
     WYPopoverController *popOver;
+    
+    UISearchBar *searchbar;
+    UIView *viewSearch;
+    UIRefreshControl *refreshControl;
+    CGRect rect;
     NSURL *_url;
 }
 @end
@@ -49,10 +54,27 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-
+    
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
     splitViewController = appdelegate.splitController;
-
+    
+    // SearchBar..
+    {
+       viewSearch = [[UIView alloc]initWithFrame:CGRectMake(0, -20, self.navigationController.view.frame.size.width, self.navigationController.navigationBar.frame.size.height+20)];
+        viewSearch.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
+        
+        searchbar = [[UISearchBar alloc] initWithFrame:CGRectMake(10, 20, self.view.frame.size.width-10, 44)];
+        [viewSearch addSubview:searchbar];
+        [searchbar setPlaceholder:@"Enter text here"];
+        searchbar.barTintColor = viewSearch.backgroundColor;
+        searchbar.layer.borderColor = viewSearch.backgroundColor.CGColor;
+        searchbar.layer.borderWidth = 1;
+//        searchbar.layer.backgroundColor = [UIColor whiteColor].CGColor;
+        [searchbar setTintColor:[UIColor colorWithRed:0.216 green:0.506 blue:0.690 alpha:1.000]];
+        searchbar.delegate = self;
+    }
+    
+    
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
@@ -69,21 +91,29 @@
         }
         self.navigationItem.rightBarButtonItem = nil;
     }
-        [self.collectionView reloadData];
-
+    [self.collectionView reloadData];
+    
     {
         self.collectionView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
     }
-
-    [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
-
+    
     self.itemListManager = [ItemListManager initWithDataSource:[DataSource instance]];
-    [self.itemListManager.dataSource fetch];
 
+    // Refresh Control
+    {
+        refreshControl  =[[UIRefreshControl alloc]init];
+        [self.collectionView addSubview:refreshControl];
+        [refreshControl addTarget:self action:@selector(refreshData) forControlEvents:UIControlEventValueChanged];
+        [self refreshData];
+    }
+    
+    
+    [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
+    
     [self setNotifications];
     [MBProgressHUD showHUDAddedTo:self.collectionView animated:YES];
     hud.delegate = self;
-
+    
     
     // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refreshtime) name:UIApplicationWillEnterForegroundNotification object:Nil];
@@ -114,6 +144,11 @@
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
+-(void)refreshData
+{
+    [refreshControl beginRefreshing];
+    [self.itemListManager.dataSource fetch];
+}
 #pragma mark - EnterForeground
 
 -(void)refreshtime
@@ -139,16 +174,19 @@
     if ([self.itemListManager.dataSource itemsCount] - 20 == indexPath.item) {
         [self.itemListManager loadEarlier];
     }
+    
     // Cell
     CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
-
+    
     cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
     cell.delegate = self;
     cell.tag = indexPath.item;
     cell.buttonPlayVideo.tag = indexPath.item;
     cell.buttonArrow.tag = indexPath.item;
+    cell.buttonAvatarName.tag = indexPath.item;
+    cell.buttonServiceImage.tag = indexPath.row;
     cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
-
+    
     return cell;
 }
 
@@ -163,7 +201,7 @@
 - (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath
 {
     static CollectionViewCell *cell = nil;
-
+    
     if (cell == nil) {
         cell = [[[NSBundle mainBundle] loadNibNamed:NSStringFromClass([CollectionViewCell class]) owner:nil options:nil] firstObject];
     }
@@ -186,20 +224,20 @@
         }
     }
     cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
-
+    
     [cell.viewInternalContentView setNeedsLayout];
     [cell setNeedsLayout];
     [cell layoutIfNeeded];
-
+    
     return cell.viewInternalContentView.frame.size;
 }
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
-
-//    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
-
+    
+    //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
+    
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-
+        
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation))
         {
             splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
@@ -211,7 +249,7 @@
             splitViewController.maximumPrimaryColumnWidth = splitViewController.view.frame.size.width;
         }
     }
-
+    
     [self.collectionViewLayout invalidateLayout];
 }
 
@@ -225,25 +263,43 @@
 - (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item {
     item = [self.itemListManager.dataSource itemAtIndex:cell.tag];
     NSURL *urlVideo = [NSURL URLWithString:item.video];
-
+    
     UINavigationController *navcontroller = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
     NSArray *viewController = navcontroller.viewControllers;
-
+    
     WebViewController *webController = [viewController firstObject];
     webController.webUrl = urlVideo;
-
+    
     [self.navigationController presentViewController:navcontroller animated:YES completion:nil];
 }
 
 - (void)clickedURLLink:(NSURL *)url title:(NSString *)title {
-
+    
     UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
     NSArray *viewController = navController.viewControllers;
-
+    
     WebViewController *webController = [viewController firstObject];
     webController.webUrl = url;
     webController.strTitle = title;
     [self.navigationController presentViewController:navController animated:YES completion:nil];
+}
+
+- (void)clickedHashtagandMention:(NSString *)tagString
+{
+    [self setShowSearchBar];
+    searchbar.text = tagString;
+}
+
+-(void)clickAvatarname:(NSString *)name
+{
+    [self setShowSearchBar];
+    searchbar.text = name;
+}
+-(void)clickedServiceName:(NSString *)service
+{
+    [self setShowSearchBar];
+    searchbar.text = service;
+    
 }
 
 
@@ -251,10 +307,10 @@
 {
     
     _url = urlcell;
-ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+    ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowpopView.delegate = self;
     
-    arrowpopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 130);
+    arrowpopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 155);
     WYPopoverTheme *theme = [WYPopoverTheme theme];
     [theme setArrowHeight:10];
     [theme setArrowBase:20];
@@ -268,13 +324,15 @@ ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControll
     popOver.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
     popOver.wantsDefaultContentAppearance = NO;
     
-    CGRect rect = [cell convertRect:cell.buttonArrow.frame toView:self.view];
+    rect = [cell convertRect:cell.buttonArrow.frame toView:self.view];
     [popOver presentPopoverFromRect:rect
                              inView:self.view
            permittedArrowDirections:WYPopoverArrowDirectionUp|WYPopoverArrowDirectionDown
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
 }
+
+#pragma mark -  ArrowPopViewController Delegate method
 
 - (void)clickedSelectedIndex:(NSInteger)index
 {
@@ -297,52 +355,80 @@ ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControll
             [[UIApplication sharedApplication] openURL:_url];
         }
             break;
+        case 3:
+        {
+            NSArray * activityItems = @[_url];
+            NSArray * excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage,UIActivityTypePostToFacebook,UIActivityTypePostToFlickr];
+            
+            UIActivityViewController * activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];
+            activityController.excludedActivityTypes = excludeActivities;
+            
+            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
+            {
+                [self presentViewController:activityController animated:YES completion:nil];
+            }
+            else
+            {
+                UIPopoverController *popUp = [[UIPopoverController alloc]initWithContentViewController:activityController];
+               [popUp presentPopoverFromRect:rect inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+                
+            
+            }
+            
+            
+            
+        }
         default:
             break;
     }
-
+    
     [popOver dismissPopoverAnimated:YES];
 }
+
+
 #pragma mark - Notifications
 
-- (void)setNotifications {
+- (void)setNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserverForName:NewItemsNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       ItemList *itemList = notification.object;
-
+                                                      
                                                       [MBProgressHUD hideHUDForView:self.collectionView animated:YES];
-
+                                                      
                                                       [self.itemListManager.dataSource replaceItems:itemList];
-
+                                                      [refreshControl endRefreshing];
+                                                      
                                                       [self.collectionView reloadData];
                                                   }];
-
+    
     [[NSNotificationCenter defaultCenter] addObserverForName:NewerItemsAvailableNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       ItemList *itemList = notification.object;
-
+                                                      
                                                       [MBProgressHUD hideHUDForView:self.collectionView animated:YES];
-
+                                                      
                                                       [self.itemListManager.dataSource prependItems:itemList];
-
+                                                      [refreshControl endRefreshing];
                                                       [self.collectionView reloadData];
                                                   }];
-
+    
     [[NSNotificationCenter defaultCenter] addObserverForName:OlderItemsAvailableNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       ItemList *itemList = notification.object;
                                                       [self.itemListManager.dataSource appendItems:itemList];
-
+                                                      
                                                       [MBProgressHUD hideHUDForView:self.collectionView animated:YES];
-
+                                                      [refreshControl endRefreshing];
                                                       [self.collectionView reloadData];
                                                   }];
+    [self.collectionView reloadData];
 }
 
 #pragma mark - Menu Button Actions
@@ -360,14 +446,76 @@ ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControll
 
 #pragma mark - Actions
 
-- (IBAction)segmentTitle:(UISegmentedControl *)sender {
-
+- (IBAction)segmentTitle:(UISegmentedControl *)sender
+{
+    if (self.segmentTitle.selectedSegmentIndex == 2)
+    {
+        [self setShowSearchBar];
+    }
+    else
+    {
+        [self hideSearchBar];
+    }
+    
 }
 
-- (IBAction)Buttonmagnifying:(UIBarButtonItem *)sender {
+- (IBAction)Buttonmagnifying:(UIBarButtonItem *)sender
+{
+    [self hideSearchBar];
+    [self.collectionView reloadData];
+    
+    
 }
 
+- (void)setShowSearchBar
+{
+    
+    [UIView animateWithDuration:0.3 animations:^{
+        
+        self.segmentTitle.hidden= YES;
+        viewSearch.hidden  = NO;
+        [searchbar  becomeFirstResponder];
+        [ [self navigationController] setNavigationBarHidden:NO animated:YES];
+        [self.navigationController.navigationBar addSubview:viewSearch];
+    }];
+    
+}
 
+- (void)hideSearchBar
+{
+    [UIView animateWithDuration:0.3 animations:^{
+        viewSearch.hidden = YES;
+        self.segmentTitle.hidden = NO;
+        [self.segmentTitle setSelectedSegmentIndex:UISegmentedControlNoSegment];
+    }];
+    
+}
+
+#pragma mark - SearchBarDelegate Method
+
+- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText
+{
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"Any data CONTAINS[c] %@",searchText];
+    NSLog(@"STRING - %@",predicate);
+    [self.collectionView reloadData];
+}
+- (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar
+{
+    
+    [searchBar setShowsCancelButton:YES animated:YES];
+    
+}
+- (void)searchBarTextDidEndEditing:(UISearchBar *)searchBar
+{
+    [searchBar setShowsCancelButton:NO animated:YES];
+    
+}
+
+-(void)searchBarCancelButtonClicked:(UISearchBar *)searchBar
+{
+    [self hideSearchBar];
+    [searchbar resignFirstResponder];
+}
 
 
 @end

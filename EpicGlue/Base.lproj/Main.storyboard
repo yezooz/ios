@@ -138,12 +138,12 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="bgX-ex-prq" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1902" y="847"/>
+            <point key="canvasLocation" x="1159" y="927"/>
         </scene>
         <!--Right Menu View Controller-->
         <scene sceneID="QDO-43-L5a">
             <objects>
-                <viewController storyboardIdentifier="RightMenuViewController" id="DTH-qu-Pp3" customClass="RightMenuViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="RightMenuViewController" automaticallyAdjustsScrollViewInsets="NO" id="DTH-qu-Pp3" customClass="RightMenuViewController" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="goq-Rw-FKL"/>
                         <viewControllerLayoutGuide type="bottom" id="sYt-aA-QWn"/>
@@ -239,9 +239,73 @@
                                     <constraint firstAttribute="height" constant="1" id="f99-Hw-Dts"/>
                                 </constraints>
                             </view>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" allowsSelection="NO" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="tac-KO-mb7">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" showsSelectionImmediatelyOnTouchBegin="NO" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="tac-KO-mb7">
                                 <rect key="frame" x="0.0" y="272" width="250" height="328"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <view key="tableHeaderView" contentMode="scaleToFill" id="ZHj-hG-LDS">
+                                    <rect key="frame" x="0.0" y="0.0" width="250" height="35"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <subviews>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="b5W-gA-P4D">
+                                            <rect key="frame" x="5" y="5" width="40" height="30"/>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="40" id="PE5-b1-0wZ"/>
+                                                <constraint firstAttribute="height" constant="30" id="hCT-i4-cEM"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
+                                            <state key="normal" image="add">
+                                                <color key="titleColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
+                                                <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                            </state>
+                                            <variation key="widthClass=compact" fixedFrame="YES">
+                                                <rect key="frame" x="10" y="5" width="30" height="30"/>
+                                            </variation>
+                                            <connections>
+                                                <action selector="SubscribeButton:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="QH1-Zw-f2R"/>
+                                            </connections>
+                                        </button>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text=" Subscribe" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sBo-2g-G5Z">
+                                            <rect key="frame" x="55" y="10" width="190" height="20"/>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                            <color key="tintColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            <color key="textColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
+                                            <nil key="highlightedColor"/>
+                                            <variation key="widthClass=compact" fixedFrame="YES">
+                                                <rect key="frame" x="41" y="5" width="270" height="30"/>
+                                            </variation>
+                                        </label>
+                                    </subviews>
+                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <constraints>
+                                        <constraint firstItem="sBo-2g-G5Z" firstAttribute="centerY" secondItem="b5W-gA-P4D" secondAttribute="centerY" id="5M8-vc-JD8"/>
+                                        <constraint firstAttribute="trailing" secondItem="sBo-2g-G5Z" secondAttribute="trailing" constant="5" id="5Nr-77-3NO"/>
+                                        <constraint firstAttribute="bottom" secondItem="b5W-gA-P4D" secondAttribute="bottom" constant="5" id="8SP-kP-mXY"/>
+                                        <constraint firstItem="sBo-2g-G5Z" firstAttribute="leading" secondItem="b5W-gA-P4D" secondAttribute="trailing" constant="10" id="SQI-vw-vSc"/>
+                                        <constraint firstItem="b5W-gA-P4D" firstAttribute="top" secondItem="ZHj-hG-LDS" secondAttribute="top" constant="5" id="fBk-mO-PsP"/>
+                                        <constraint firstItem="b5W-gA-P4D" firstAttribute="leading" secondItem="ZHj-hG-LDS" secondAttribute="leading" constant="5" id="sZC-lA-EXl"/>
+                                    </constraints>
+                                    <variation key="default">
+                                        <mask key="constraints">
+                                            <exclude reference="8SP-kP-mXY"/>
+                                        </mask>
+                                    </variation>
+                                </view>
+                                <view key="tableFooterView" contentMode="scaleToFill" id="egW-Qu-zhr">
+                                    <rect key="frame" x="0.0" y="101" width="250" height="35"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Suggested" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="duX-wV-pY7">
+                                            <rect key="frame" x="15" y="6" width="190" height="21"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <color key="textColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </view>
                                 <prototypes>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RightMenuViewCell" id="EWU-va-rZI" customClass="RightMenuViewCell">
                                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -285,42 +349,8 @@
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="mMW-rm-4D8" userLabel="First Responder" sceneMemberID="firstResponder"/>
-                <view contentMode="scaleToFill" id="ZHj-hG-LDS">
-                    <rect key="frame" x="0.0" y="0.0" width="250" height="568"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="b5W-gA-P4D">
-                            <rect key="frame" x="0.0" y="0.0" width="46" height="30"/>
-                            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                            <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
-                            <state key="normal" image="add">
-                                <color key="titleColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
-                                <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                            </state>
-                            <variation key="widthClass=compact" fixedFrame="YES">
-                                <rect key="frame" x="10" y="5" width="30" height="30"/>
-                            </variation>
-                            <connections>
-                                <action selector="SubscribeButton:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="QH1-Zw-f2R"/>
-                            </connections>
-                        </button>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" fixedFrame="YES" text=" Subscribe" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sBo-2g-G5Z">
-                            <rect key="frame" x="46" y="0.0" width="138" height="21"/>
-                            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                            <color key="tintColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                            <color key="textColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
-                            <nil key="highlightedColor"/>
-                            <variation key="widthClass=compact" fixedFrame="YES">
-                                <rect key="frame" x="41" y="5" width="270" height="30"/>
-                            </variation>
-                        </label>
-                    </subviews>
-                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                </view>
             </objects>
-            <point key="canvasLocation" x="4358" y="69.5"/>
+            <point key="canvasLocation" x="4358" y="69"/>
         </scene>
         <!--Web View Controller-->
         <scene sceneID="d27-gD-f1w">
@@ -462,14 +492,14 @@
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" alpha="0.69999999999999973" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="z2f-AF-Mjm">
-                                            <rect key="frame" x="10" y="4" width="30" height="30"/>
+                                            <rect key="frame" x="10" y="8" width="22" height="22"/>
                                             <color key="tintColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                             <constraints>
                                                 <constraint firstAttribute="width" secondItem="z2f-AF-Mjm" secondAttribute="height" multiplier="1:1" id="VTV-WT-cke"/>
                                             </constraints>
                                         </imageView>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WSH-M2-2gX">
-                                            <rect key="frame" x="50" y="10" width="540" height="18"/>
+                                            <rect key="frame" x="42" y="10" width="548" height="18"/>
                                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                                             <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                             <nil key="highlightedColor"/>
@@ -478,8 +508,8 @@
                                     <constraints>
                                         <constraint firstItem="z2f-AF-Mjm" firstAttribute="top" secondItem="Znu-l2-tPP" secondAttribute="top" constant="5" id="2Nw-9l-qGf"/>
                                         <constraint firstItem="z2f-AF-Mjm" firstAttribute="top" secondItem="Znu-l2-tPP" secondAttribute="top" constant="4" id="2Wc-BA-meS"/>
-                                        <constraint firstItem="z2f-AF-Mjm" firstAttribute="top" secondItem="Znu-l2-tPP" secondAttribute="top" constant="4" id="9cc-h8-zIs"/>
-                                        <constraint firstAttribute="bottom" secondItem="z2f-AF-Mjm" secondAttribute="bottom" constant="4" id="Pfu-3p-okQ"/>
+                                        <constraint firstItem="z2f-AF-Mjm" firstAttribute="top" secondItem="Znu-l2-tPP" secondAttribute="top" constant="8" id="9cc-h8-zIs"/>
+                                        <constraint firstAttribute="bottom" secondItem="z2f-AF-Mjm" secondAttribute="bottom" constant="8" id="Pfu-3p-okQ"/>
                                         <constraint firstAttribute="bottom" secondItem="z2f-AF-Mjm" secondAttribute="bottom" constant="4" id="RTZ-gQ-OPk"/>
                                         <constraint firstItem="z2f-AF-Mjm" firstAttribute="leading" secondItem="Znu-l2-tPP" secondAttribute="leading" constant="10" id="ahS-LE-ngX"/>
                                         <constraint firstAttribute="trailing" secondItem="WSH-M2-2gX" secondAttribute="trailing" constant="10" id="nln-HU-Mho"/>
@@ -511,7 +541,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Dv1-LF-tCS" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2616" y="836"/>
+            <point key="canvasLocation" x="1902" y="927"/>
         </scene>
     </scenes>
     <resources>
