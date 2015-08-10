@@ -12,17 +12,16 @@
 #import "WYPopoverController.h"
 #import "PopViewController.h"
 #import "MBProgressHUD.h"
+#import "ArrowPopViewController.h"
 
-@interface WebViewController ()<OTMWebViewDelegate,WYPopoverControllerDelegate,PopViewControllerDelegate,MBProgressHUDDelegate>
+@interface WebViewController ()<OTMWebViewDelegate,WYPopoverControllerDelegate,PopViewControllerDelegate,MBProgressHUDDelegate,ArrowPopViewDelegate>
 
 {
-    IBOutlet UIActivityIndicatorView *activityIndicator;
     NSString *urlStr;
     IBOutlet UIView *viewTitle;
     IBOutlet UILabel *labelTitle;
     IBOutlet UILabel *labelTitleUrl;
     WYPopoverController *popover;
-    IBOutlet UIView *viewCopy;
     MBProgressHUD *hud;
     PopViewController *popOverView;
     
@@ -32,9 +31,11 @@
 
 @implementation WebViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
-    viewCopy.hidden = YES;
+    
+    self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
     
     // Tap Gesture Method
     {
@@ -44,23 +45,23 @@
     }
     // WebView
     {
-    self.webView.delegate = self;
-    urlStr = [_webUrl absoluteString];
-    NSLog(@"Title- %@",_strTitle);
-    labelTitleUrl.text = urlStr;
-    [self.webView sizeToFit];
-    self.navigationItem.titleView =viewTitle;
-    [self.webView loadRequest:[NSURLRequest requestWithURL:_webUrl]];
-    
+        self.webView.delegate = self;
+        urlStr = [_webUrl absoluteString];
+        NSLog(@"Title- %@",_strTitle);
+        labelTitleUrl.text = urlStr;
+        [self.webView sizeToFit];
+        self.navigationItem.titleView =viewTitle;
+        [self.webView loadRequest:[NSURLRequest requestWithURL:_webUrl]];
+        
     }
     // ProgressBar
     {
-    UINavigationBar *navBar = self.navigationController.navigationBar;
-    self.progressBar = [[OTMWebViewProgressBar alloc]init];
-    CGFloat progressBarHeight = 3.0;
-    self.progressBar.frame = CGRectMake(0.0, CGRectGetMaxY(navBar.bounds) - progressBarHeight, CGRectGetWidth(navBar.bounds), progressBarHeight);
-    self.progressBar.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
-    [navBar addSubview:self.progressBar];
+        UINavigationBar *navBar = self.navigationController.navigationBar;
+        self.progressBar = [[OTMWebViewProgressBar alloc]init];
+        CGFloat progressBarHeight = 3.0;
+        self.progressBar.frame = CGRectMake(0.0, CGRectGetMaxY(navBar.bounds) - progressBarHeight, CGRectGetWidth(navBar.bounds), progressBarHeight);
+        self.progressBar.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
+        [navBar addSubview:self.progressBar];
     }
 }
 
@@ -91,66 +92,130 @@
     hud = [[MBProgressHUD alloc] initWithView:self.navigationController.view];
     [self.navigationController.view addSubview:hud];
     hud.customView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"37x-Checkmark.png"]];
-
+    
     // Custom Mode
     hud.mode = MBProgressHUDModeCustomView;
     hud.delegate = self;
     hud.labelText = @"Copied";
     [hud show:YES];
     [hud hide:YES afterDelay:3];
-
+    
 }
 
-#pragma mark - Web View Delegate Method
+#pragma mark - Orientaions Method
 
-- (void)webViewDidStartLoad:(UIWebView *)webView
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {
-    [activityIndicator startAnimating];
+    self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
 }
 
-- (void)webViewDidFinishLoad:(UIWebView *)webView
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
 {
-    [activityIndicator stopAnimating];
+    self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
 }
 
 #pragma mark - Done Actions
 
 - (IBAction)buttonDone:(UIBarButtonItem *)sender
 {
+    ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+    arrowpopView.delegate = self;
+    
+    arrowpopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 117);
+    WYPopoverTheme *theme = [WYPopoverTheme theme];
+    [theme setArrowHeight:10];
+    [theme setArrowBase:20];
+    [theme setFillTopColor:[UIColor whiteColor]];
+    [theme setFillBottomColor:[UIColor whiteColor]];
+    [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
+    
+    popover = [[WYPopoverController alloc] initWithContentViewController:arrowpopView];
+    popover.delegate = self;
+    popover.theme = theme;
+    popover.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
+    popover.wantsDefaultContentAppearance = NO;
+    
+    [popover presentPopoverFromBarButtonItem:self.buttonSave permittedArrowDirections:WYPopoverArrowDirectionDown animated:YES];
     
 }
+
 - (IBAction)buttonCancel:(UIBarButtonItem *)sender
 {
     [self dismissViewControllerAnimated:YES completion:nil];
-
 }
 
+#pragma mark - Label Action
 
 -(void)labelAction
 {
-        popOverView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([PopViewController class])];
+    popOverView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([PopViewController class])];
+    
     popOverView.delegate = self;
     popOverView.tableData = [urlStr componentsSeparatedByString:@""];
-    popOverView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 40);
-        WYPopoverTheme *theme = [WYPopoverTheme theme];
-        [theme setArrowHeight:10];
-        [theme setArrowBase:20];
-        [theme setFillTopColor:[UIColor whiteColor]];
-        [theme setFillBottomColor:[UIColor whiteColor]];
-        [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
-        
-        popover = [[WYPopoverController alloc] initWithContentViewController:popOverView];
-        popover.delegate = self;
-        popover.theme = theme;
-        popover.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
-        popover.wantsDefaultContentAppearance = NO;
-        
-        [popover presentPopoverFromRect:labelTitleUrl.bounds
-                                 inView:viewTitle
-               permittedArrowDirections:WYPopoverArrowDirectionUp|WYPopoverArrowDirectionDown
-                               animated:YES
-                                options:WYPopoverAnimationOptionFadeWithScale];
+    popOverView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 44);
+    WYPopoverTheme *theme = [WYPopoverTheme theme];
+    [theme setArrowHeight:10];
+    [theme setArrowBase:20];
+    [theme setFillTopColor:[UIColor whiteColor]];
+    [theme setFillBottomColor:[UIColor whiteColor]];
+    [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
+    
+    popover = [[WYPopoverController alloc] initWithContentViewController:popOverView];
+    popover.delegate = self;
+    popover.theme = theme;
+    popover.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
+    popover.wantsDefaultContentAppearance = NO;
+    
+    [popover presentPopoverFromRect:labelTitleUrl.bounds
+                             inView:viewTitle
+           permittedArrowDirections:WYPopoverArrowDirectionUp|WYPopoverArrowDirectionDown
+                           animated:YES
+                            options:WYPopoverAnimationOptionFadeWithScale];
+    
+}
 
+#pragma mark -  ArrowPopViewController Delegate method
+
+- (void)clickedSelectedIndex:(NSInteger)index
+{
+    switch (index) {
+        case 0:
+            NSLog(@"PIN");
+            break;
+
+        case 1:
+        {
+            [[UIApplication sharedApplication] openURL:[NSURL URLWithString:urlStr]];
+        }
+            break;
+        case 2:
+        {
+            NSArray * activityItems = @[urlStr];
+            NSArray * excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage,UIActivityTypePostToFacebook,UIActivityTypePostToFlickr];
+            
+            UIActivityViewController * activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];
+            activityController.excludedActivityTypes = excludeActivities;
+            
+            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
+            {
+                [self presentViewController:activityController animated:YES completion:nil];
+            }
+            else
+            {
+                UIPopoverController *popUp = [[UIPopoverController alloc]initWithContentViewController:activityController];
+                [popUp presentPopoverFromBarButtonItem:self.buttonSave permittedArrowDirections:UIPopoverArrowDirectionDown animated:YES];
+                
+                
+            }
+            
+            
+            
+        }
+        default:
+            break;
+    }
+    
+    [popover dismissPopoverAnimated:YES];
 }
 
 

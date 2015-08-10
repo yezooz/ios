@@ -10,10 +10,12 @@
 #import "RightMenuViewCell.h"
 #import "ECSlidingViewController.h"
 #import "UIViewController+ECSlidingViewController.h"
-@interface RightMenuViewController ()
+#import "HeaderView.h"
+#import "UIImageView+AFNetworking.h"
+@interface RightMenuViewController ()<HeaderViewDelegate>
 {
-    NSArray *arrayList;
-    IBOutlet UIView *headerView;
+    NSArray *arrayData;
+    NSMutableDictionary *dictExpand;
 }
 
 @property(strong, nonatomic) IBOutlet UIImageView *imageAvatar;
@@ -32,51 +34,117 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    
+    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
+    self.tableView.rowHeight = UITableViewAutomaticDimension;
+    // Request
+    {
+        NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"https://trello-attachments.s3.amazonaws.com/55b777905607ef0dbe26649f/55c056e52f22eb801730a3ba/18b7622d03d0f3b7867928425b50a5dc/data.json"]];
+        request.HTTPMethod = @"GET";
+        
+        [NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *connectionError)
+         {
+             arrayData = [NSJSONSerialization JSONObjectWithData:data options:0 error:&connectionError];
+             dictExpand = [[NSMutableDictionary alloc] init];
+             int i;
+             
+             for (i=0; i<[arrayData count]; i++)
+             {
+                 NSString *strSection = [NSString stringWithFormat:@"%d",i];
+                 [dictExpand setObject:[NSNumber numberWithBool:NO]  forKey:strSection];
+                 
+             }
+             
+             [self loadData];
+         }];
+    }
+    
     // Do any additional setup after loading the view.
-    arrayList = @[@"Twitter", @"Twitter nick 1", @"Twitter nick 2 ", @"Instagram nick "];
+    
 }
-
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-
 }
 
-- (void)viewDidAppear:(BOOL)animated {
+- (void)viewDidAppear:(BOOL)animated
+{
     [super viewDidAppear:animated];
 }
 
 #pragma mark - UITableView Data Source
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 1;
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
+{
+    return arrayData.count;
 }
 
 //// HeaderViw
-//- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-//    switch (section) {
-//        case 0:
-//            return headerView;
-//            break;
-//
-//        default:
-//            return nil;
-//            break;
-//    }
-//}
-
-//- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-//    return 40;
-//}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return arrayList.count;
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
+{
+    HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
+    headerView.delegate =self;
+    headerView.buttonExpand.tag = section;
+    headerView.labelName.text = [[arrayData objectAtIndex:section] valueForKey:@"name"];
+    [headerView.imageViewIcon setImageWithURL:[NSURL URLWithString:[[arrayData objectAtIndex:section]valueForKey:@"icon"]]];
+    headerView.labelCount.text = [[arrayData objectAtIndex:section] valueForKey:@"count"];
+    NSString *strSectionTag = [NSString stringWithFormat:@"%ld",(long)section];
+    NSNumber *dictNumber  =  [dictExpand objectForKey:strSectionTag];
+    bool selected = [dictNumber boolValue];
+        if(selected)
+        {
+            [headerView.buttonExpand setImage:[UIImage imageNamed:@"ArrowUp"] forState:UIControlStateNormal ];
+        }
+        else
+        {
+            [headerView.buttonExpand setImage:[UIImage imageNamed:@"arrow_down"] forState:UIControlStateNormal ];
+        }
+    
+    if (section == 0)
+    {
+        headerView.buttonExpand.enabled = NO;
+        [headerView.buttonExpand setImage:[UIImage imageNamed:@"arrow_down"] forState:UIControlStateNormal ];
+    }
+    return headerView;
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
+    return 40;
+}
 
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+    NSString *strSection = [NSString stringWithFormat:@"%ld",(long)section];
+    NSNumber *dictNumber  =  [dictExpand objectForKey:strSection];
+    bool selected = [dictNumber boolValue];
+    
+    if (selected == NO)
+    {
+        return 0;
+    }
+    else
+    {
+        NSDictionary *dictSection = [arrayData objectAtIndex:section];
+        NSArray *arraySources = [dictSection valueForKey:@"sources"];
+        return arraySources.count;
+    }
+    
+    return 0;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"RightMenuViewCell"];
-    cell.textLabel.text = [arrayList objectAtIndex:indexPath.row];
+
+    NSDictionary *dictSection = [arrayData objectAtIndex:indexPath.section];
+    
+    NSArray *arraySources = [dictSection valueForKey:@"sources"];
+    NSDictionary *dictSources = [arraySources objectAtIndex:indexPath.row];
+    
+    cell.labelName.text = [dictSources valueForKey:@"name"];
+    cell.labelCount.text = [dictSources valueForKey:@"count"];
+    cell.labelDescription.text = [dictSources valueForKey:@"description"];
+    
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     return cell;
 }
@@ -86,35 +154,46 @@
     [self.slidingViewController resetTopViewAnimated:YES];
 }
 
-//FooterView
-//- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
-//
-//    UIView *footerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.frame.size.width, 40)];
-//    {
-//        UILabel *footerLabel = [[UILabel alloc] init];
-//        footerLabel.frame = CGRectMake(20, 5, tableView.frame.size.width - 10, 40);
-//        footerLabel.text = @"Suggested";
-//        footerLabel.textColor = [UIColor colorWithRed:0.090 green:0.227 blue:0.337 alpha:1.000];
-//        [footerView addSubview:footerLabel];
-//    }
-//
-//    return footerView;
-//}
-//
-//- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
-//    return 40;
-//}
 
 #pragma mark - Actions
 
 - (IBAction)buttonUpgrade:(UIButton *)sender
 {
     [self.slidingViewController resetTopViewAnimated:YES];
-
+    
 }
 
-- (IBAction)SubscribeButton:(UIButton *)sender {
-
+- (IBAction)SubscribeButton:(UIButton *)sender
+{
+    
 }
 
+- (void)loadData
+{
+    //    NSArray *twitterArray = [arrayData objectAtIndex:1];
+    //    arrayTwitter = [twitterArray valueForKey:@"sources"];
+    //
+    //    NSArray *instagramArray = [arrayData lastObject];
+    //    arrayInstagram = [instagramArray valueForKey:@"sources"];
+}
+
+#pragma mark - HeaderView Delegate
+
+- (void)clickedCollapsedButton:(UIButton *)abutton
+{
+    NSString *strSectionTag = [NSString stringWithFormat:@"%ld",(long)abutton.tag];
+    NSNumber *dictNumber  =  [dictExpand objectForKey:strSectionTag];
+    bool selected = [dictNumber boolValue];
+    
+    if (selected)
+    {
+        [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strSectionTag];
+    }
+    else
+    {
+        [dictExpand setObject:[NSNumber numberWithBool:YES] forKey:strSectionTag];
+    }
+    
+    [self.tableView reloadSections:[NSIndexSet indexSetWithIndex:abutton.tag] withRowAnimation:UITableViewRowAnimationAutomatic];
+}
 @end

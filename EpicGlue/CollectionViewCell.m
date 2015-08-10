@@ -125,12 +125,10 @@
     strServiceName = item.service;
     
     NSString *strTitle = item.title;
-    NSLog(@"Description- %@ ",strdescription);
     NSError *error = nil;
    
     NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:&error];
     NSArray *matches = [mentionExpression matchesInString:strTitle options:0 range:NSMakeRange(0,[strTitle length])];
-    NSLog(@"ARRAY- %@",matches);
     
     for (NSTextCheckingResult *match in matches)
     {
@@ -150,14 +148,13 @@
         NSURL *urlImage = [NSURL URLWithString:item.authorImage];
         
         [self.imageAvatar setImageWithURL:urlImage completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageURL) {
-            NSLog(@"Image ACTIVITY");
         } usingActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
     }
     
     // For service icon
     if ([item.service isEqualToString:@"instagram"])
     {
-        [self.buttonServiceImage setImage:[UIImage imageNamed:@"InstagramImages"] forState:UIControlStateNormal];
+        [self.buttonServiceImage setImage:[UIImage imageNamed:@"Instagram"] forState:UIControlStateNormal];
     }
     else if ([item.service isEqualToString:@"twitter"])
     {
@@ -267,7 +264,6 @@
 didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
 {
     NSRange range  = [result rangeAtIndex:0];
-    NSLog(@"hashtag - %@",[strtitle substringWithRange:range]);
     if (self.delegate != nil &&[self.delegate respondsToSelector:@selector(clickedHashtagandMention:)])
     {
         [self.delegate clickedHashtagandMention:[strtitle substringWithRange:range]];
@@ -280,13 +276,13 @@ didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
     }
 }
 
-- (IBAction)btnarrowDown:(UIButton *)sender
-{
-    if (self.delegate != Nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:url:)])
-    {
-        [self.delegate clickedArrowDown:self url:_url];
-    }
-}
+//- (IBAction)btnarrowDown:(UIButton *)sender
+//{
+//    if (self.delegate != Nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:url:)])
+//    {
+//        [self.delegate clickedArrowDown:self url:_url];
+//    }
+//}
 - (IBAction)buttonAvatarName:(UIButton *)sender
 {
     NSString *avatarNamestr = [NSString stringWithFormat:@"@%@",strAvatarName];

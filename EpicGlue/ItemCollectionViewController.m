@@ -22,7 +22,7 @@
 #import "WYPopoverController.h"
 #import "ArrowPopViewController.h"
 
-@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate,MBProgressHUDDelegate,WYPopoverControllerDelegate,ArrowPopViewDelegate>
+@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate,MBProgressHUDDelegate,WYPopoverControllerDelegate,ArrowPopViewDelegate >
 {
     UISplitViewController *splitViewController;
     ItemCollectionViewController *itemCollectionviewController;
@@ -32,11 +32,16 @@
     MBProgressHUD *hud;
     WYPopoverController *popOver;
     
+    UISwipeGestureRecognizer *swipeGestureRight;
+    UISwipeGestureRecognizer *swipeGestureLeft;
     UISearchBar *searchbar;
     UIView *viewSearch;
     UIRefreshControl *refreshControl;
-    CGRect rect;
+    CGRect rectButton;
     NSURL *_url;
+    
+    UIView *viewCell;
+    
 }
 @end
 
@@ -58,9 +63,26 @@
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
     splitViewController = appdelegate.splitController;
     
+    viewCell = [[UIView alloc]initWithFrame:CGRectMake(0, 0, 100, 50)];
+    viewCell.hidden= YES;
+    
+    // UISwipeGestureRecogniser
+    {
+        swipeGestureRight = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(handleSwipeCellRight:)];
+        swipeGestureRight.delegate = self;
+        swipeGestureRight.direction = UISwipeGestureRecognizerDirectionRight;
+        [self.collectionView addGestureRecognizer:swipeGestureRight];
+        
+        swipeGestureLeft = [[UISwipeGestureRecognizer alloc]initWithTarget:self action:@selector(handleSwipeCellLeft:)];
+        swipeGestureLeft.delegate =self;
+        swipeGestureLeft.direction = UISwipeGestureRecognizerDirectionLeft;
+        [self.collectionView addGestureRecognizer:swipeGestureLeft];
+        
+    }
+    
     // SearchBar..
     {
-       viewSearch = [[UIView alloc]initWithFrame:CGRectMake(0, -20, self.navigationController.view.frame.size.width, self.navigationController.navigationBar.frame.size.height+20)];
+        viewSearch = [[UIView alloc]initWithFrame:CGRectMake(0, -20, self.navigationController.view.frame.size.width, self.navigationController.navigationBar.frame.size.height+20)];
         viewSearch.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
         
         searchbar = [[UISearchBar alloc] initWithFrame:CGRectMake(10, 20, self.view.frame.size.width-10, 44)];
@@ -69,7 +91,7 @@
         searchbar.barTintColor = viewSearch.backgroundColor;
         searchbar.layer.borderColor = viewSearch.backgroundColor.CGColor;
         searchbar.layer.borderWidth = 1;
-//        searchbar.layer.backgroundColor = [UIColor whiteColor].CGColor;
+        //        searchbar.layer.backgroundColor = [UIColor whiteColor].CGColor;
         [searchbar setTintColor:[UIColor colorWithRed:0.216 green:0.506 blue:0.690 alpha:1.000]];
         searchbar.delegate = self;
     }
@@ -98,7 +120,7 @@
     }
     
     self.itemListManager = [ItemListManager initWithDataSource:[DataSource instance]];
-
+    
     // Refresh Control
     {
         refreshControl  =[[UIRefreshControl alloc]init];
@@ -113,6 +135,8 @@
     [self setNotifications];
     [MBProgressHUD showHUDAddedTo:self.collectionView animated:YES];
     hud.delegate = self;
+    
+    
     
     
     // Enter Foreground Method
@@ -179,6 +203,8 @@
     CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
     
     cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
+    [cell setUserInteractionEnabled:YES];
+//    [cell addGestureRecognizer:swipeGesture];
     cell.delegate = self;
     cell.tag = indexPath.item;
     cell.buttonPlayVideo.tag = indexPath.item;
@@ -186,7 +212,6 @@
     cell.buttonAvatarName.tag = indexPath.item;
     cell.buttonServiceImage.tag = indexPath.row;
     cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
-    
     return cell;
 }
 
@@ -195,6 +220,97 @@
     Item *item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
     item.isRead = YES;
 }
+
+
+#pragma mark - UISWipeGestureRecognizer Method
+
+-(void)handleSwipeCellRight:(UISwipeGestureRecognizer *)gesture
+{
+    NSLog(@"Swipe Gesture");
+    CGPoint p = [gesture locationInView: self.collectionView];
+    NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:p];
+    
+    CollectionViewCell *cell = (CollectionViewCell *)[self.collectionView cellForItemAtIndexPath:indexPath];
+
+        CGPoint startlocation;
+        if (gesture.state == UIGestureRecognizerStateBegan)
+        {
+            viewCell.hidden = YES;
+            viewCell.backgroundColor = [UIColor redColor];
+            startlocation = [gesture locationInView:self.view];
+        }
+    
+        else if (gesture.state == UIGestureRecognizerStateEnded)
+        {
+            CGPoint stopLocation = [gesture locationInView:self.view];
+            CGFloat dx = stopLocation.x - startlocation.x;
+            CGFloat dy = stopLocation.y - startlocation.y;
+            CGFloat distance = (dx*dx + dy*dy );
+            NSLog(@"Distance: %f", distance);
+//            [self.collectionView setContentOffset:CGPointMake(cell.frame.size.width-distance, 0)
+//                                         animated:YES];
+            
+            viewCell.frame = CGRectMake(0, 0, 100, cell.frame.size.height);
+                CGRect cellRect = cell.frame;
+            cellRect.origin.x = 100;
+//                cellRect.size.width = (self.view.frame.size.width - distance);
+                cell.frame = cellRect;
+        }
+    
+//    CGPoint translation = [collectionView.panGestureRecognizer translationInView:collectionView.superview];
+//    if (translation.x > 0) {
+//        cell.frame = CGRectMake(finalCellFrame.origin.x - 1000, - 500.0f, 0, 0);
+//    } else {
+//        cell.frame = CGRectMake(finalCellFrame.origin.x + 1000, - 500.0f, 0, 0);
+//    }
+//    
+//    [UIView animateWithDuration:0.5f animations:^(void){
+//        cell.frame = finalCellFrame;
+//    }];
+
+//        NSInteger indexOfItem = cell.tag;
+//        NSLog(@"Selected item = %ld", (long)indexOfItem);
+//        [self.collectionView performBatchUpdates:^{
+//            NSLog(@"Delete");
+//        } completion:^(BOOL finished) {
+//            [self.collectionView reloadData];
+//        }];
+    
+}
+
+- (void)handleSwipeCellLeft:(UISwipeGestureRecognizer *)gesture
+{
+    CGPoint p = [gesture locationInView: self.collectionView];
+    NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:p];
+    
+    CollectionViewCell *cell = (CollectionViewCell *)[self.collectionView cellForItemAtIndexPath:indexPath];
+    
+    CGPoint startlocation;
+    if (gesture.state == UIGestureRecognizerStateBegan) {
+        startlocation = [gesture locationInView:self.view];
+    }
+    else if (gesture.state == UIGestureRecognizerStateEnded) {
+        CGPoint stopLocation = [gesture locationInView:self.view];
+        CGFloat dx = stopLocation.x - startlocation.x;
+        CGFloat dy = stopLocation.y - startlocation.y;
+        CGFloat distance = (dx*dx + dy*dy );
+        NSLog(@"Distance: %f", distance);
+        //            [self.collectionView setContentOffset:CGPointMake(cell.frame.size.width-distance, 0)
+        //                                         animated:YES];
+        CGRect cellRect = cell.frame;
+        cellRect.origin.x = (cell.frame.origin.x);
+        //                cellRect.size.width = (self.view.frame.size.width - distance);
+        cell.frame = cellRect;
+    }
+
+}
+
+
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer {
+    return YES;
+}
+
+
 
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout
 
@@ -303,87 +419,87 @@
 }
 
 
--(void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell
-{
-    
-    _url = urlcell;
-    ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
-    arrowpopView.delegate = self;
-    
-    arrowpopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 155);
-    WYPopoverTheme *theme = [WYPopoverTheme theme];
-    [theme setArrowHeight:10];
-    [theme setArrowBase:20];
-    [theme setFillTopColor:[UIColor whiteColor]];
-    [theme setFillBottomColor:[UIColor whiteColor]];
-    [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
-    
-    popOver = [[WYPopoverController alloc] initWithContentViewController:arrowpopView];
-    popOver.delegate = self;
-    popOver.theme = theme;
-    popOver.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
-    popOver.wantsDefaultContentAppearance = NO;
-    
-    rect = [cell convertRect:cell.buttonArrow.frame toView:self.view];
-    [popOver presentPopoverFromRect:rect
-                             inView:self.view
-           permittedArrowDirections:WYPopoverArrowDirectionUp|WYPopoverArrowDirectionDown
-                           animated:YES
-                            options:WYPopoverAnimationOptionFadeWithScale];
-}
+//-(void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell
+//{
+//    
+//    _url = urlcell;
+//    ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+//    arrowpopView.delegate = self;
+//    
+//    arrowpopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 155);
+//    WYPopoverTheme *theme = [WYPopoverTheme theme];
+//    [theme setArrowHeight:10];
+//    [theme setArrowBase:20];
+//    [theme setFillTopColor:[UIColor whiteColor]];
+//    [theme setFillBottomColor:[UIColor whiteColor]];
+//    [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
+//    
+//    popOver = [[WYPopoverController alloc] initWithContentViewController:arrowpopView];
+//    popOver.delegate = self;
+//    popOver.theme = theme;
+//    popOver.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
+//    popOver.wantsDefaultContentAppearance = NO;
+//    
+//    rectButton = [cell convertRect:cell.buttonArrow.frame toView:self.view];
+//    [popOver presentPopoverFromRect:rectButton
+//                             inView:self.view
+//           permittedArrowDirections:WYPopoverArrowDirectionUp|WYPopoverArrowDirectionDown
+//                           animated:YES
+//                            options:WYPopoverAnimationOptionFadeWithScale];
+//}
 
-#pragma mark -  ArrowPopViewController Delegate method
-
-- (void)clickedSelectedIndex:(NSInteger)index
-{
-    switch (index) {
-        case 0:
-            NSLog(@"PIN");
-            break;
-        case 1:
-        {
-            UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
-            NSArray *viewController = navController.viewControllers;
-            
-            WebViewController *webController = [viewController firstObject];
-            webController.webUrl = _url;
-            [self.navigationController presentViewController:navController animated:YES completion:nil];
-        }
-            break;
-        case 2:
-        {
-            [[UIApplication sharedApplication] openURL:_url];
-        }
-            break;
-        case 3:
-        {
-            NSArray * activityItems = @[_url];
-            NSArray * excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage,UIActivityTypePostToFacebook,UIActivityTypePostToFlickr];
-            
-            UIActivityViewController * activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];
-            activityController.excludedActivityTypes = excludeActivities;
-            
-            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
-            {
-                [self presentViewController:activityController animated:YES completion:nil];
-            }
-            else
-            {
-                UIPopoverController *popUp = [[UIPopoverController alloc]initWithContentViewController:activityController];
-               [popUp presentPopoverFromRect:rect inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
-                
-            
-            }
-            
-            
-            
-        }
-        default:
-            break;
-    }
-    
-    [popOver dismissPopoverAnimated:YES];
-}
+//#pragma mark -  ArrowPopViewController Delegate method
+//
+//- (void)clickedSelectedIndex:(NSInteger)index
+//{
+//    switch (index) {
+//        case 0:
+//            NSLog(@"PIN");
+//            break;
+//        case 1:
+//        {
+//            UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
+//            NSArray *viewController = navController.viewControllers;
+//            
+//            WebViewController *webController = [viewController firstObject];
+//            webController.webUrl = _url;
+//            [self.navigationController presentViewController:navController animated:YES completion:nil];
+//        }
+//            break;
+//        case 2:
+//        {
+//            [[UIApplication sharedApplication] openURL:_url];
+//        }
+//            break;
+//        case 3:
+//        {
+//            NSArray * activityItems = @[_url];
+//            NSArray * excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage,UIActivityTypePostToFacebook,UIActivityTypePostToFlickr];
+//            
+//            UIActivityViewController * activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];
+//            activityController.excludedActivityTypes = excludeActivities;
+//            
+//            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
+//            {
+//                [self presentViewController:activityController animated:YES completion:nil];
+//            }
+//            else
+//            {
+//                UIPopoverController *popUp = [[UIPopoverController alloc]initWithContentViewController:activityController];
+//                [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+//                
+//                
+//            }
+//            
+//            
+//            
+//        }
+//        default:
+//            break;
+//    }
+//    
+//    [popOver dismissPopoverAnimated:YES];
+//}
 
 
 #pragma mark - Notifications
@@ -455,6 +571,7 @@
     else
     {
         [self hideSearchBar];
+        
     }
     
 }
@@ -486,7 +603,8 @@
     [UIView animateWithDuration:0.3 animations:^{
         viewSearch.hidden = YES;
         self.segmentTitle.hidden = NO;
-        [self.segmentTitle setSelectedSegmentIndex:UISegmentedControlNoSegment];
+        
+        
     }];
     
 }

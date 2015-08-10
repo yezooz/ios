@@ -20,8 +20,8 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    self.arrayData = @[@"Pin",@"Open in App Browser",@"Open in Safari",@"Share"];
-    arrayImage = @[@"Pin",@"earthmap",@"Safari",@"share1"];
+    self.arrayData = @[@"Pin",@"Open in Safari",@"Share"];
+    arrayImage = @[@"Pin",@"Safari",@"share1"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
 }
 
@@ -39,6 +39,7 @@
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Cell" forIndexPath:indexPath];
     cell.labelArrowData.text = self.arrayData[indexPath.row];
     cell.imageview.image = [UIImage imageNamed:[arrayImage objectAtIndex:indexPath.row]] ;
+    [cell setSelectionStyle:UITableViewCellSelectionStyleNone];
     
     return cell;
 }

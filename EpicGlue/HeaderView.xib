@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="6751" systemVersion="13F34" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="6736"/>
+        <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HeaderView"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="HeaderView">
+            <rect key="frame" x="0.0" y="0.0" width="400" height="40"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ukP-da-D0w">
+                    <rect key="frame" x="0.0" y="0.0" width="400" height="40"/>
+                    <subviews>
+                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Zi2-xe-6iz">
+                            <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="Zi2-xe-6iz" secondAttribute="height" multiplier="1:1" id="ayz-up-fYu"/>
+                                <constraint firstAttribute="width" constant="40" id="snN-Cv-XyV"/>
+                            </constraints>
+                        </imageView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Everything " lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1hS-cs-dyU">
+                            <rect key="frame" x="45" y="11" width="268" height="18"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="252" verticalHuggingPriority="252" horizontalCompressionResistancePriority="752" verticalCompressionResistancePriority="752" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zev-tf-WHQ">
+                            <rect key="frame" x="360" y="0.0" width="40" height="40"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="zev-tf-WHQ" secondAttribute="height" multiplier="1:1" id="MYD-E4-fa1"/>
+                                <constraint firstAttribute="height" constant="40" id="MfY-yI-N97"/>
+                            </constraints>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                            <state key="normal" image="ArrowUp">
+                                <color key="titleColor" red="0.85062579719999998" green="0.15241677610000001" blue="0.15674362359999999" alpha="1" colorSpace="calibratedRGB"/>
+                                <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                            </state>
+                            <connections>
+                                <action selector="buttonArrowCollapse:" destination="iN0-l3-epB" eventType="touchUpInside" id="t2c-ys-jph"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Count" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c1G-Gk-Huu">
+                            <rect key="frame" x="318" y="11" width="42" height="18"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <color key="textColor" red="0.85062579719999998" green="0.15241677610000001" blue="0.15674362359999999" alpha="1" colorSpace="calibratedRGB"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" red="0.96950733418367352" green="0.96950733418367352" blue="0.96950733418367352" alpha="1" colorSpace="calibratedRGB"/>
+                    <constraints>
+                        <constraint firstItem="c1G-Gk-Huu" firstAttribute="leading" secondItem="1hS-cs-dyU" secondAttribute="trailing" constant="5" id="9WO-Xe-yJX"/>
+                        <constraint firstItem="1hS-cs-dyU" firstAttribute="centerY" secondItem="c1G-Gk-Huu" secondAttribute="centerY" id="9Wr-TW-a6M"/>
+                        <constraint firstAttribute="trailing" secondItem="zev-tf-WHQ" secondAttribute="trailing" id="CrG-1k-xuj"/>
+                        <constraint firstItem="1hS-cs-dyU" firstAttribute="leading" secondItem="Zi2-xe-6iz" secondAttribute="trailing" constant="5" id="IOc-YK-hdW"/>
+                        <constraint firstItem="zev-tf-WHQ" firstAttribute="leading" secondItem="c1G-Gk-Huu" secondAttribute="trailing" id="KSY-aG-PSg"/>
+                        <constraint firstAttribute="centerY" secondItem="Zi2-xe-6iz" secondAttribute="centerY" id="Vs5-1z-Fb0"/>
+                        <constraint firstAttribute="centerY" secondItem="zev-tf-WHQ" secondAttribute="centerY" id="dia-U2-k4M"/>
+                        <constraint firstItem="Zi2-xe-6iz" firstAttribute="leading" secondItem="ukP-da-D0w" secondAttribute="leading" id="x8p-df-pmB"/>
+                        <constraint firstAttribute="centerY" secondItem="1hS-cs-dyU" secondAttribute="centerY" id="y9I-zc-wrM"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="ukP-da-D0w" secondAttribute="trailing" id="8DV-tD-efs"/>
+                <constraint firstItem="ukP-da-D0w" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="iUq-fo-EXS"/>
+                <constraint firstItem="ukP-da-D0w" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="uBx-IQ-baO"/>
+                <constraint firstAttribute="bottom" secondItem="ukP-da-D0w" secondAttribute="bottom" id="ySm-sG-3cn"/>
+            </constraints>
+            <nil key="simulatedStatusBarMetrics"/>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <connections>
+                <outlet property="buttonExpand" destination="zev-tf-WHQ" id="KOk-zS-vGY"/>
+                <outlet property="imageViewIcon" destination="Zi2-xe-6iz" id="uhr-NI-hly"/>
+                <outlet property="innerHeaderView" destination="ukP-da-D0w" id="wV3-Vp-J3y"/>
+                <outlet property="labelCount" destination="c1G-Gk-Huu" id="a7k-OZ-Yhb"/>
+                <outlet property="labelName" destination="1hS-cs-dyU" id="9HI-js-aHU"/>
+            </connections>
+            <point key="canvasLocation" x="249" y="186"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="ArrowUp" width="16" height="16"/>
+    </resources>
+</document>
