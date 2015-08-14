@@ -17,7 +17,7 @@
     // Drawing code
 }
 */
-- (IBAction)buttonArrowCollapse:(UIButton *)sender
+- (IBAction)buttonArrowcollapse:(UIButton *)sender
 {
     if (self.delegate != nil &&[self.delegate respondsToSelector:@selector(clickedCollapsedButton:)])
     {

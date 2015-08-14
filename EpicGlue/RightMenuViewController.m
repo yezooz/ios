@@ -44,14 +44,18 @@
         
         [NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *connectionError)
          {
+             
+             //             NSString* responseString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+             //             NSLog(@"dic- %@",responseString);
+             
              arrayData = [NSJSONSerialization JSONObjectWithData:data options:0 error:&connectionError];
              dictExpand = [[NSMutableDictionary alloc] init];
              int i;
              
              for (i=0; i<[arrayData count]; i++)
              {
-                 NSString *strSection = [NSString stringWithFormat:@"%d",i];
-                 [dictExpand setObject:[NSNumber numberWithBool:NO]  forKey:strSection];
+                 NSString *strName = [NSString stringWithFormat:@"%d",i];
+                 [dictExpand setObject:[NSNumber numberWithBool:NO]  forKey:strName];
                  
              }
              
@@ -86,10 +90,10 @@
     headerView.delegate =self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = [[arrayData objectAtIndex:section] valueForKey:@"name"];
-    [headerView.imageViewIcon setImageWithURL:[NSURL URLWithString:[[arrayData objectAtIndex:section]valueForKey:@"icon"]]];
+    [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:[[arrayData objectAtIndex:section]valueForKey:@"icon"]]];
     headerView.labelCount.text = [[arrayData objectAtIndex:section] valueForKey:@"count"];
-    NSString *strSectionTag = [NSString stringWithFormat:@"%ld",(long)section];
-    NSNumber *dictNumber  =  [dictExpand objectForKey:strSectionTag];
+    NSString *strsectionTag = [NSString stringWithFormat:@"%ld",(long)section];
+    NSNumber *dictNumber  =  [dictExpand objectForKey:strsectionTag];
     bool selected = [dictNumber boolValue];
         if(selected)
         {
@@ -181,17 +185,17 @@
 
 - (void)clickedCollapsedButton:(UIButton *)abutton
 {
-    NSString *strSectionTag = [NSString stringWithFormat:@"%ld",(long)abutton.tag];
-    NSNumber *dictNumber  =  [dictExpand objectForKey:strSectionTag];
+    NSString *strsectionTag = [NSString stringWithFormat:@"%ld",(long)abutton.tag];
+    NSNumber *dictNumber  =  [dictExpand objectForKey:strsectionTag];
     bool selected = [dictNumber boolValue];
     
     if (selected)
     {
-        [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strSectionTag];
+        [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strsectionTag];
     }
     else
     {
-        [dictExpand setObject:[NSNumber numberWithBool:YES] forKey:strSectionTag];
+        [dictExpand setObject:[NSNumber numberWithBool:YES] forKey:strsectionTag];
     }
     
     [self.tableView reloadSections:[NSIndexSet indexSetWithIndex:abutton.tag] withRowAnimation:UITableViewRowAnimationAutomatic];

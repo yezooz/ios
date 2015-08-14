@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="6751" systemVersion="13F34" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="6736"/>
         <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
     </dependencies>
@@ -39,7 +40,7 @@
                                 <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                             </state>
                             <connections>
-                                <action selector="buttonArrowCollapse:" destination="iN0-l3-epB" eventType="touchUpInside" id="t2c-ys-jph"/>
+                                <action selector="buttonArrowcollapse:" destination="iN0-l3-epB" eventType="touchUpInside" id="OSm-Dj-krG"/>
                             </connections>
                         </button>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Count" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c1G-Gk-Huu">
@@ -72,8 +73,8 @@
             <nil key="simulatedStatusBarMetrics"/>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
+                <outlet property="ImageViewIcon" destination="Zi2-xe-6iz" id="m93-Jp-b6a"/>
                 <outlet property="buttonExpand" destination="zev-tf-WHQ" id="KOk-zS-vGY"/>
-                <outlet property="imageViewIcon" destination="Zi2-xe-6iz" id="uhr-NI-hly"/>
                 <outlet property="innerHeaderView" destination="ukP-da-D0w" id="wV3-Vp-J3y"/>
                 <outlet property="labelCount" destination="c1G-Gk-Huu" id="a7k-OZ-Yhb"/>
                 <outlet property="labelName" destination="1hS-cs-dyU" id="9HI-js-aHU"/>
