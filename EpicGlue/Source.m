@@ -16,10 +16,8 @@
     BOOL _allowFilter;
     BOOL _allowValue;
     BOOL _isPerUser;
-    int _minRefresh;
     BOOL _isActive;
-    NSDate *_createdAt;
-    NSDate *_updatedAt;
+    NSString *_sourceId;
 }
 @synthesize service = _service;
 @synthesize name = _name;
@@ -27,8 +25,22 @@
 @synthesize allowFilter = _allowFilter;
 @synthesize allowValue = _allowValue;
 @synthesize isPerUser = _isPerUser;
-@synthesize minRefresh = _minRefresh;
 @synthesize isActive = _isActive;
-@synthesize createdAt = _createdAt;
-@synthesize updatedAt = _updatedAt;
+
+@synthesize sourceId = _sourceId;
+
++ (Source *)fromJSON:(NSDictionary *)json {
+    Source *s = [[Source alloc] init];
+    s.sourceId = [json objectForKey:@"id"];
+    s.service = [Service fromJSON:[json objectForKey:@"service"]];
+    s.name = [json objectForKey:@"name"];
+    s.description = [json objectForKey:@"description"];
+    s.allowFilter = [json objectForKey:@"allow_filter"];
+    s.allowValue = [json objectForKey:@"allow_filter"];
+    s.isPerUser = [json objectForKey:@"is_per_user"];
+    s.isActive = [json objectForKey:@"is_active"];
+
+    return s;
+}
+
 @end

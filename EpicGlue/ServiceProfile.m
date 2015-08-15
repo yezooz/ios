@@ -15,13 +15,18 @@
     Service *_service;
     NSString *_identifier;
     NSString *_friendlyName;
-    NSDate *_createdAt;
-    NSDate *_updatedAt;
 }
 @synthesize user = _user;
 @synthesize service = _service;
 @synthesize identifier = _identifier;
 @synthesize friendlyName = _friendlyName;
-@synthesize createdAt = _createdAt;
-@synthesize updatedAt = _updatedAt;
+
++ (ServiceProfile *)fromJSON:(NSDictionary *)json {
+    ServiceProfile *sp = [[ServiceProfile alloc] init];
+    sp.identifier = [json objectForKey:@"identifier"];
+    sp.friendlyName = [json objectForKey:@"friendly_name"];
+
+    return sp;
+}
+
 @end

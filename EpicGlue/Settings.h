@@ -12,6 +12,9 @@ extern NSString *const NewerItemsAvailableNotification;
 extern NSString *const OlderItemsAvailableNotification;
 extern NSString *const ShredItemNotification;
 extern NSString *const PinItemNotification;
+extern NSString *const SubscriptionsProcessedNotification;
+extern NSString *const ServicesProcessedNotification;
+
 
 @interface Settings : NSObject
 @end

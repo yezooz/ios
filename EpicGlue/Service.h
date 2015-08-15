@@ -4,16 +4,15 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "ServiceCategory.h"
 
 @interface Service : NSObject
 
-@property(readonly) int serviceId;
-//@property(readonly) Category *category;
-@property(readonly) int categoryId;
-@property(readonly) NSString *shortName;
-@property(readonly) NSString *description;
-@property(readonly) BOOL isVisible;
-@property(readonly) NSDate *createdAt;
-@property(readonly) NSDate *updatedAt;
+@property(nonatomic) NSString *serviceId;
+@property(nonatomic) ServiceCategory *category;
+@property(nonatomic) NSString *shortName;
+@property(nonatomic) NSString *description;
+
++ (Service *)fromJSON:(NSDictionary *)json;
 
 @end

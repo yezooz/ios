@@ -92,6 +92,7 @@
 		62DD2F899BD1FB6548614533 /* Settings.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD29DFFD5D62AE7CDEAD9E /* Settings.m */; };
 		62DD2F932D1D60FAA225BE02 /* RequestTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD24BFC344AE3E7DA1BE76 /* RequestTask.m */; };
 		62DD2FB932EAF2566B0E8A76 /* RequestTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD24BFC344AE3E7DA1BE76 /* RequestTask.m */; };
+		62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2890D451889A18F92AA5 /* ServiceCategory.m */; };
 		68013BD160712CB514C3FD56 /* libPods-EpicGlue.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A1F33AE1A9BCDAED3D98DC7C /* libPods-EpicGlue.a */; };
 		C0E0B8581B4CCD2F00279581 /* CollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */; };
 		C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = C0E0B8571B4CCD2F00279581 /* CollectionViewCell.xib */; };
@@ -101,6 +102,7 @@
 		EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */; };
 		EA320A7F1AA8D5C7008A3F02 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA320A7E1AA8D5C7008A3F02 /* StoreKit.framework */; };
 		EA544EE01AB45F0600B22EF6 /* ItemCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */; };
+		EAD3ACE21B7EFB95007AF0AD /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -199,9 +201,11 @@
 		62DD26E909FCD22D0A64EE4F /* Task.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Task.m; sourceTree = "<group>"; };
 		62DD2791B6AA95C902EA740B /* UserSocialProfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserSocialProfile.h; sourceTree = "<group>"; };
 		62DD2826B0898CE6981C6E82 /* Plan.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Plan.m; sourceTree = "<group>"; };
+		62DD2890D451889A18F92AA5 /* ServiceCategory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceCategory.m; sourceTree = "<group>"; };
 		62DD28F47A9A6BA282A9CC6B /* TaskQueue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TaskQueue.m; sourceTree = "<group>"; };
 		62DD28FCB80C31FAA1E6450F /* UserStat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserStat.h; sourceTree = "<group>"; };
 		62DD291B51271B323D108703 /* Subscription.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Subscription.h; sourceTree = "<group>"; };
+		62DD291F44CEE426944C013A /* ServiceCategory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceCategory.h; sourceTree = "<group>"; };
 		62DD29DFFD5D62AE7CDEAD9E /* Settings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Settings.m; sourceTree = "<group>"; };
 		62DD2A69658B3BE8F63000C8 /* DataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DataSource.h; sourceTree = "<group>"; };
 		62DD2A941123347616850412 /* Item.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Item.h; sourceTree = "<group>"; };
@@ -242,6 +246,7 @@
 		EA320A7E1AA8D5C7008A3F02 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemCollectionViewController.h; sourceTree = "<group>"; };
 		EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemCollectionViewController.m; sourceTree = "<group>"; };
+		EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -253,6 +258,7 @@
 				1C1674211B6A52E900C56305 /* UIKit.framework in Frameworks */,
 				1CB75AC51B57B8E80064A651 /* CoreGraphics.framework in Frameworks */,
 				68013BD160712CB514C3FD56 /* libPods-EpicGlue.a in Frameworks */,
+				EAD3ACE21B7EFB95007AF0AD /* MapKit.framework in Frameworks */,
 				EA320A7F1AA8D5C7008A3F02 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -420,6 +426,7 @@
 		DFC933D6E95B4C148B30D5A6 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */,
 				1C1674221B6A52F000C56305 /* Foundation.framework */,
 				1C1674201B6A52E900C56305 /* UIKit.framework */,
 				1CB75AC41B57B8E80064A651 /* CoreGraphics.framework */,
@@ -540,6 +547,8 @@
 				62DD2791B6AA95C902EA740B /* UserSocialProfile.h */,
 				62DD2CD1E5D3E8286B7CD19B /* UserStat.m */,
 				62DD28FCB80C31FAA1E6450F /* UserStat.h */,
+				62DD2890D451889A18F92AA5 /* ServiceCategory.m */,
+				62DD291F44CEE426944C013A /* ServiceCategory.h */,
 			);
 			name = Model;
 			sourceTree = "<group>";
@@ -637,6 +646,9 @@
 							com.apple.InAppPurchase = {
 								enabled = 1;
 							};
+							com.apple.Maps.iOS = {
+								enabled = 1;
+							};
 							com.apple.iCloud = {
 								enabled = 1;
 							};
@@ -644,6 +656,7 @@
 					};
 					EA320A6C1AA8CB7C008A3F02 = {
 						CreatedOnToolsVersion = 6.1.1;
+						DevelopmentTeam = J7L8NRR4XP;
 						TestTargetID = EA320A501AA8CB7C008A3F02;
 					};
 				};
@@ -814,6 +827,7 @@
 				62DD242C50C1F831FB422A52 /* ShredItemTask.m in Sources */,
 				62DD22DD1F03FA5E5DE3F437 /* Settings.m in Sources */,
 				1C1674421B6A6BFE00C56305 /* OTMWebView.m in Sources */,
+				62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -967,9 +981,9 @@
 			baseConfigurationReference = D8E90E7D6185131E2C221DF0 /* Pods-EpicGlue.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = "";
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Iftekhar Qurashi";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Iftekhar Qurashi";
+				CODE_SIGN_ENTITLEMENTS = EpicGlue/EpicGlue.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				INFOPLIST_FILE = EpicGlue/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -984,9 +998,9 @@
 			baseConfigurationReference = 75EC175EA5891DC88C5DCF95 /* Pods-EpicGlue.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = "";
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Iftekhar Qurashi";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Iftekhar Qurashi";
+				CODE_SIGN_ENTITLEMENTS = EpicGlue/EpicGlue.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				INFOPLIST_FILE = EpicGlue/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -1001,6 +1015,8 @@
 			baseConfigurationReference = 301FE20E2352B033DE801C81 /* Pods-EpicGlueTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/EpicGlue.app/EpicGlue";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
 					"$(inherited)",
@@ -1019,6 +1035,7 @@
 					"\"SenTestingKit\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				TEST_HOST = "$(BUNDLE_LOADER)";
 			};
 			name = Debug;
@@ -1028,6 +1045,8 @@
 			baseConfigurationReference = 84ECA1531B709D414BD98F67 /* Pods-EpicGlueTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/EpicGlue.app/Contents/MacOS/EpicGlue";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
 					"$(inherited)",
@@ -1042,6 +1061,7 @@
 					"\"SenTestingKit\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				TEST_HOST = "$(BUNDLE_LOADER)";
 			};
 			name = Release;

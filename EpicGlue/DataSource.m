@@ -13,6 +13,7 @@
 #import "Service.h"
 #import "NSString+ABXURLEncoding.h"
 #import "Settings.h"
+#import "Source.h"
 
 @implementation DataSource {
 
@@ -87,13 +88,14 @@
         url = [NSString stringWithFormat:@"%@", [self getAllPath]];
     }
     else if (self.mainFilter.subscription != nil) {
-        url = [NSString stringWithFormat:@"/sub/%d", self.mainFilter.subscription.subscriptionId];
+        url = [NSString stringWithFormat:@"/items/service/%@/%@", self.mainFilter.subscription.source.service.shortName, self.mainFilter.subscription.subscriptionId];
     }
     else if (self.mainFilter.service != nil) {
         url = [NSString stringWithFormat:@"/service/%@", self.mainFilter.service.shortName];
     }
     else {
         url = [NSString stringWithFormat:@"%@", [self getAllPath]];
+        NSLog(@"notification posted");
     }
 
     if ([self.additionalFilters count] > 0) {

@@ -12,6 +12,8 @@ NSString *const NewerItemsAvailableNotification = @"NewerItemsAvailableNotificat
 NSString *const OlderItemsAvailableNotification = @"OlderItemsAvailableNotification";
 NSString *const ShredItemNotification = @"ShredItemNotification";
 NSString *const PinItemNotification = @"PinItemNotification";
+NSString *const SubscriptionsProcessedNotification = @"SubscriptionsProcessedNotification";
+NSString *const ServicesProcessedNotification = @"ServicesProcessedNotification";
 
 @implementation Settings {
 
