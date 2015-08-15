@@ -34,4 +34,6 @@
 
 - (void)addReadItem:(NSString *)hash;
 
+- (void)syncReadItems;
+
 @end

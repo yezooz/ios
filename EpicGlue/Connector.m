@@ -91,10 +91,14 @@
     manager.requestSerializer = [AFJSONRequestSerializer serializer];
     [manager POST:url parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
         NSLog(@"JSON: %@", json);
-        success(json);
+        if (success != nil) {
+            success(json);
+        }
     }     failure:^(AFHTTPRequestOperation *operation, NSError *error) {
         NSLog(@"Error: %@", error);
-        failure(error);
+        if (failure != nil) {
+            failure(error);
+        }
     }];
 
     return [NSDictionary dictionary];

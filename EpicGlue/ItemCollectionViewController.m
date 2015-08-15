@@ -123,9 +123,9 @@
     
     // Refresh Control
     {
-        refreshControl  =[[UIRefreshControl alloc]init];
+        refreshControl = [[UIRefreshControl alloc]init];
         [self.collectionView addSubview:refreshControl];
-        [refreshControl addTarget:self action:@selector(refreshData) forControlEvents:UIControlEventValueChanged];
+        [refreshControl addTarget:self action:@selector(loadLatest) forControlEvents:UIControlEventValueChanged];
         [self refreshData];
     }
     
@@ -158,6 +158,10 @@
     [self.collectionView reloadData];
 }
 
+- (void)viewWillDisappear:(BOOL)animated {
+    [self.itemListManager syncReadItems];
+}
+
 - (void)onTimer
 {
     [self.itemListManager loadLater];
@@ -173,11 +177,18 @@
     [refreshControl beginRefreshing];
     [self.itemListManager.dataSource fetch];
 }
+
+-(void)loadLatest
+{
+    [refreshControl beginRefreshing];
+    [self.itemListManager loadEarlier];
+}
+
 #pragma mark - EnterForeground
 
 -(void)refreshtime
 {
-    [self.collectionView reloadData];
+    [self loadLatest];
     [self.collectionViewLayout invalidateLayout];
 }
 
@@ -233,9 +244,9 @@
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
 {
     Item *item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
-    item.isRead = YES;
+    [self.itemListManager addReadItem:item.itemId];
 
-    NSLog(@"Read %@", item.hash);
+    NSLog(@"Read %@", item.itemId);
 }
 
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout
@@ -343,7 +354,6 @@
     searchbar.text = service;
     
 }
-
 
 -(void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell
 {

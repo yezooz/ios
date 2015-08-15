@@ -10,6 +10,7 @@
 #import "Filter.h"
 #import "Item.h"
 #import "FilterList.h"
+#import "Settings.h"
 
 @implementation ItemListManager {
 
@@ -35,6 +36,7 @@
         if (_instance == nil) {
             _instance = [[self alloc] init];
             _instance.conn = [Connector instance];
+            _instance.readItems = [NSArray array];
         }
     }
 
@@ -79,7 +81,18 @@
 }
 
 - (void)addReadItem:(NSString *)hash {
+    self.readItems = [self.readItems arrayByAddingObject:hash];
 
+    if ([self.readItems count] >= 10) {
+        [self syncReadItems];
+    }
+}
+
+- (void)syncReadItems {
+    NSString *url = [NSString stringWithFormat:@"%@/item/read", ApiServer];
+    [_conn sendPOST:url withPayload:@{@"items": [self.readItems componentsJoinedByString:@","]} success:nil failure:nil];
+
+    self.readItems = [NSArray array];
 }
 
 
