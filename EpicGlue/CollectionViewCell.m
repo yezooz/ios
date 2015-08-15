@@ -123,21 +123,23 @@
     [self.labelDate setText:[item.createdAt dateTimeAgo]];
     strAvatarName = item.author;
     strServiceName = item.service;
-    
-    NSString *strTitle = item.title;
-    NSError *error = nil;
-   
-    NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:&error];
-    NSArray *matches = [mentionExpression matchesInString:strTitle options:0 range:NSMakeRange(0,[strTitle length])];
-    
-    for (NSTextCheckingResult *match in matches)
-    {
-        NSArray *keys = [[NSArray alloc] initWithObjects:(id)kCTForegroundColorAttributeName, (id)kCTUnderlineStyleAttributeName, nil];
-        NSArray *objects = [[NSArray alloc] initWithObjects:[UIColor redColor],[NSNumber numberWithInt:kCTUnderlineStyleNone], nil];
-        NSDictionary *linkAttributes = [[NSDictionary alloc] initWithObjects:objects forKeys:keys];
-        [self.labelTitle addLinkWithTextCheckingResult:match attributes:linkAttributes];
+
+    if (item.title != nil) {
+        NSString *strTitle = item.title;
+        NSError *error = nil;
+
+        NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:&error];
+        NSArray *matches = [mentionExpression matchesInString:strTitle options:0 range:NSMakeRange(0,[strTitle length])];
+
+        for (NSTextCheckingResult *match in matches)
+        {
+            NSArray *keys = [[NSArray alloc] initWithObjects:(id)kCTForegroundColorAttributeName, (id)kCTUnderlineStyleAttributeName, nil];
+            NSArray *objects = [[NSArray alloc] initWithObjects:[UIColor redColor],[NSNumber numberWithInt:kCTUnderlineStyleNone], nil];
+            NSDictionary *linkAttributes = [[NSDictionary alloc] initWithObjects:objects forKeys:keys];
+            [self.labelTitle addLinkWithTextCheckingResult:match attributes:linkAttributes];
+        }
     }
-    
+
     // Author Image
     if (item.authorImage == nil)
     {
