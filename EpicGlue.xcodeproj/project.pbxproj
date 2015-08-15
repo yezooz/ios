@@ -656,6 +656,7 @@
 					};
 					EA320A6C1AA8CB7C008A3F02 = {
 						CreatedOnToolsVersion = 6.1.1;
+						DevelopmentTeam = J7L8NRR4XP;
 						TestTargetID = EA320A501AA8CB7C008A3F02;
 					};
 				};
@@ -1014,6 +1015,8 @@
 			baseConfigurationReference = 301FE20E2352B033DE801C81 /* Pods-EpicGlueTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/EpicGlue.app/EpicGlue";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
 					"$(inherited)",
@@ -1032,6 +1035,7 @@
 					"\"SenTestingKit\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				TEST_HOST = "$(BUNDLE_LOADER)";
 			};
 			name = Debug;
@@ -1041,6 +1045,8 @@
 			baseConfigurationReference = 84ECA1531B709D414BD98F67 /* Pods-EpicGlueTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/EpicGlue.app/Contents/MacOS/EpicGlue";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
 					"$(inherited)",
@@ -1055,6 +1061,7 @@
 					"\"SenTestingKit\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				TEST_HOST = "$(BUNDLE_LOADER)";
 			};
 			name = Release;
