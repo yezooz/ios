@@ -204,7 +204,6 @@
     
     cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
     [cell setUserInteractionEnabled:YES];
-//    [cell addGestureRecognizer:swipeGesture];
     cell.delegate = self;
     cell.tag = indexPath.item;
     cell.buttonPlayVideo.tag = indexPath.item;
@@ -235,71 +234,9 @@
 {
     Item *item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
     item.isRead = YES;
+
+    NSLog(@"Read %@", item.hash);
 }
-
-
-//#pragma mark - UISWipeGestureRecognizer Method
-//
-//-(void)handleSwipeCellRight:(UISwipeGestureRecognizer *)gesture
-//{
-//    NSLog(@"Swipe Gesture");
-//    CGPoint p = [gesture locationInView: self.collectionView];
-//    NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:p];
-//
-//    CollectionViewCell *cell = (CollectionViewCell *)[self.collectionView cellForItemAtIndexPath:indexPath];
-//
-//        CGPoint startlocation;
-//        if (gesture.state == UIGestureRecognizerStateBegan)
-//        {
-//            viewCell.hidden = YES;
-//            viewCell.backgroundColor = [UIColor redColor];
-//            startlocation = [gesture locationInView:self.view];
-//        }
-//
-//        else if (gesture.state == UIGestureRecognizerStateEnded)
-//        {
-//            CGPoint stopLocation = [gesture locationInView:self.view];
-//            CGFloat dx = stopLocation.x - startlocation.x;
-//            CGFloat dy = stopLocation.y - startlocation.y;
-//            CGFloat distance = (dx*dx + dy*dy );
-//            NSLog(@"Distance: %f", distance);
-//
-//            viewCell.frame = CGRectMake(0, 0, 100, cell.frame.size.height);
-//                CGRect cellRect = cell.frame;
-//            cellRect.origin.x = 100;
-//                cell.frame = cellRect;
-//        }
-//}
-//
-//- (void)handleSwipeCellLeft:(UISwipeGestureRecognizer *)gesture
-//{
-//    CGPoint p = [gesture locationInView: self.collectionView];
-//    NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:p];
-//
-//    CollectionViewCell *cell = (CollectionViewCell *)[self.collectionView cellForItemAtIndexPath:indexPath];
-//
-//    CGPoint startlocation;
-//    if (gesture.state == UIGestureRecognizerStateBegan) {
-//        startlocation = [gesture locationInView:self.view];
-//    }
-//    else if (gesture.state == UIGestureRecognizerStateEnded) {
-//        CGPoint stopLocation = [gesture locationInView:self.view];
-//        CGFloat dx = stopLocation.x - startlocation.x;
-//        CGFloat dy = stopLocation.y - startlocation.y;
-//        CGFloat distance = (dx*dx + dy*dy );
-//        NSLog(@"Distance: %f", distance);
-//        CGRect cellRect = cell.frame;
-//        cellRect.origin.x = (cell.frame.origin.x);
-//        cell.frame = cellRect;
-//    }
-//
-//}
-//
-//- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer {
-//    return YES;
-//}
-
-
 
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout
 
