@@ -18,12 +18,15 @@
     ItemList *_currentItemList;
     BOOL _inProgress;
     Connector *_conn;
+    NSArray *_readItems;
 }
 
 @synthesize dataSource = _dataSource;
 @synthesize currentItemList = _currentItemList;
 @synthesize inProgress = _inProgress;
 @synthesize conn = _conn;
+
+@synthesize readItems = _readItems;
 
 + (ItemListManager *)instance {
     static ItemListManager *_instance = nil;
@@ -73,6 +76,10 @@
 
 - (void)newDataSource:(DataSource *)data {
     self.dataSource = data;
+}
+
+- (void)addReadItem:(NSString *)hash {
+
 }
 
 

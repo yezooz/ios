@@ -20,6 +20,7 @@
 @property ItemList *currentItemList;
 @property DataSource *dataSource;
 @property(nonatomic) BOOL inProgress;
+@property (nonatomic) NSArray *readItems;
 
 + (ItemListManager *)instance;
 
@@ -30,5 +31,7 @@
 - (void)loadLater;
 
 - (void)newDataSource:(DataSource *)data;
+
+- (void)addReadItem:(NSString *)hash;
 
 @end
