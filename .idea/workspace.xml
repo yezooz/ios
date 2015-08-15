@@ -1,47 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="">
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/ServiceCategory.h" />
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/ServiceCategory.m" />
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/.idea/misc.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/UserInterfaceState.xcuserstate" afterPath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/UserInterfaceState.xcuserstate" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/AppDelegate.m" afterPath="$PROJECT_DIR$/EpicGlue/AppDelegate.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.xib" afterPath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.xib" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Connector.h" afterPath="$PROJECT_DIR$/EpicGlue/Connector.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Connector.m" afterPath="$PROJECT_DIR$/EpicGlue/Connector.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/DataSource.m" afterPath="$PROJECT_DIR$/EpicGlue/DataSource.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Item.h" afterPath="$PROJECT_DIR$/EpicGlue/Item.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Item.m" afterPath="$PROJECT_DIR$/EpicGlue/Item.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemListManager.h" afterPath="$PROJECT_DIR$/EpicGlue/ItemListManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemListManager.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemListManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Plan.h" afterPath="$PROJECT_DIR$/EpicGlue/Plan.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Plan.m" afterPath="$PROJECT_DIR$/EpicGlue/Plan.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Service.h" afterPath="$PROJECT_DIR$/EpicGlue/Service.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Service.m" afterPath="$PROJECT_DIR$/EpicGlue/Service.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceProfile.h" afterPath="$PROJECT_DIR$/EpicGlue/ServiceProfile.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceProfile.m" afterPath="$PROJECT_DIR$/EpicGlue/ServiceProfile.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Settings.h" afterPath="$PROJECT_DIR$/EpicGlue/Settings.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Settings.m" afterPath="$PROJECT_DIR$/EpicGlue/Settings.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Source.h" afterPath="$PROJECT_DIR$/EpicGlue/Source.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Source.m" afterPath="$PROJECT_DIR$/EpicGlue/Source.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Subscription.h" afterPath="$PROJECT_DIR$/EpicGlue/Subscription.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Subscription.m" afterPath="$PROJECT_DIR$/EpicGlue/Subscription.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Token.h" afterPath="$PROJECT_DIR$/EpicGlue/Token.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Token.m" afterPath="$PROJECT_DIR$/EpicGlue/Token.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/User.h" afterPath="$PROJECT_DIR$/EpicGlue/User.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/User.m" afterPath="$PROJECT_DIR$/EpicGlue/User.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserSocialProfile.h" afterPath="$PROJECT_DIR$/EpicGlue/UserSocialProfile.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserSocialProfile.m" afterPath="$PROJECT_DIR$/EpicGlue/UserSocialProfile.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserStat.h" afterPath="$PROJECT_DIR$/EpicGlue/UserStat.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserStat.m" afterPath="$PROJECT_DIR$/EpicGlue/UserStat.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-    </list>
+    <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="" />
     <ignored path="private-ios.iws" />
     <ignored path=".idea/workspace.xml" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -129,7 +89,7 @@
       <file leaf-file-name="ServiceCategory.m" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/EpicGlue/ServiceCategory.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.5322581" vertical-offset="0" max-vertical-offset="620">
+            <state vertical-scroll-proportion="0.3514377" vertical-offset="0" max-vertical-offset="939">
               <caret line="22" column="4" selection-start-line="22" selection-start-column="4" selection-end-line="22" selection-end-column="4" />
               <folding />
             </state>
@@ -488,7 +448,7 @@
       <window_info id="Designer" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
-      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" weight="0.32988626" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.32988626" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" weight="0.24960506" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
@@ -687,7 +647,7 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/ServiceCategory.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.5322581" vertical-offset="0" max-vertical-offset="620">
+        <state vertical-scroll-proportion="0.3514377" vertical-offset="0" max-vertical-offset="939">
           <caret line="22" column="4" selection-start-line="22" selection-start-column="4" selection-end-line="22" selection-end-column="4" />
           <folding />
         </state>
