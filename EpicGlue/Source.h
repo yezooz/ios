@@ -4,21 +4,19 @@
 //
 
 #import <Foundation/Foundation.h>
-
-@class Service;
-
+#import "Service.h"
 
 @interface Source : NSObject
 
-@property(readonly) Service *service;
-@property(readonly) NSString *name;
-@property(readonly) NSString *description;
-@property(readonly) BOOL allowFilter;
-@property(readonly) BOOL allowValue;
-@property(readonly) BOOL isPerUser;
-@property(readonly) int minRefresh;
-@property(readonly) BOOL isActive;
-@property(readonly) NSDate *createdAt;
-@property(readonly) NSDate *updatedAt;
+@property (nonatomic) NSString *sourceId;
+@property(nonatomic) Service *service;
+@property(nonatomic) NSString *name;
+@property(nonatomic) NSString *description;
+@property(nonatomic) BOOL allowFilter;
+@property(nonatomic) BOOL allowValue;
+@property(nonatomic) BOOL isPerUser;
+@property(nonatomic) BOOL isActive;
+
++ (Source *)fromJSON:(NSDictionary *)json;
 
 @end

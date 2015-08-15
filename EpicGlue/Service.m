@@ -10,20 +10,25 @@
 @implementation Service {
 
 @private
-    int _serviceId;
-    int _categoryId;
+    NSString *_serviceId;
     NSString *_shortName;
     NSString *_description;
-    BOOL _isVisible;
-    NSDate *_createdAt;
-    NSDate *_updatedAt;
+    ServiceCategory *_category;
 }
 
 @synthesize serviceId = _serviceId;
-@synthesize categoryId = _categoryId;
 @synthesize shortName = _shortName;
 @synthesize description = _description;
-@synthesize isVisible = _isVisible;
-@synthesize createdAt = _createdAt;
-@synthesize updatedAt = _updatedAt;
+@synthesize category = _category;
+
++ (Service *)fromJSON:(NSDictionary *)json {
+    Service *s = [[Service alloc] init];
+    s.category = [ServiceCategory fromJSON:[json objectForKey:@"category"]];
+    s.serviceId = [json objectForKey:@"id"];
+    s.shortName = [json objectForKey:@"short_name"];
+    s.description = [json objectForKey:@"description"];
+
+    return s;
+}
+
 @end

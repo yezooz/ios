@@ -12,6 +12,8 @@
 #import "UIViewController+ECSlidingViewController.h"
 #import "HeaderView.h"
 #import "UIImageView+AFNetworking.h"
+#import "Settings.h"
+
 @interface RightMenuViewController ()<HeaderViewDelegate>
 {
     NSArray *arrayData;
@@ -28,9 +30,14 @@
 
 @end
 
-@implementation RightMenuViewController
+@implementation RightMenuViewController {
+@private
+    NSArray *_subscriptions;
+}
 
 #pragma mark - ViewLifeCycle
+
+@synthesize subscriptions = _subscriptions;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -64,7 +71,7 @@
     }
     
     // Do any additional setup after loading the view.
-    
+    [self setNotifications];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -74,6 +81,20 @@
 - (void)viewDidAppear:(BOOL)animated
 {
     [super viewDidAppear:animated];
+}
+
+#pragma mark - Source
+
+- (void)setNotifications {
+    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      self.subscriptions = notification.object;
+
+                                                      [self.tableView reloadData];
+                                                      NSLog(@"data reloaded");
+                                                  }];
 }
 
 #pragma mark - UITableView Data Source

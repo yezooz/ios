@@ -278,13 +278,14 @@ didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
     }
 }
 
-//- (IBAction)btnarrowDown:(UIButton *)sender
-//{
-//    if (self.delegate != Nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:url:)])
-//    {
-//        [self.delegate clickedArrowDown:self url:_url];
-//    }
-//}
+- (IBAction)btnarrowDown:(UIButton *)sender
+{
+    if (self.delegate != Nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:url:)])
+    {
+        [self.delegate clickedArrowDown:self url:_url];
+    }
+}
+
 - (IBAction)buttonAvatarName:(UIButton *)sender
 {
     NSString *avatarNamestr = [NSString stringWithFormat:@"@%@",strAvatarName];

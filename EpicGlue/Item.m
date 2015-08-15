@@ -101,7 +101,7 @@
 
 + (Item *)fromJSON:(NSDictionary *)j {
 
-    Item *i = [Item instance];
+    Item *i = [[Item alloc] init];
 
     i.itemId = [j objectForKey:@"id"];
     i.author = [j objectForKey:@"author"];

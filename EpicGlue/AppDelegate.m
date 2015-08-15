@@ -8,6 +8,7 @@
 
 #import "AppDelegate.h"
 #import "RightMenuViewController.h"
+#import "Connector.h"
 #import <ECSlidingViewController/ECSlidingViewController.h>
 
 @interface AppDelegate ()
@@ -42,6 +43,8 @@
 
         self.window.rootViewController = slidingController;
     }
+
+    [[Connector instance] getUserSubscriptions];
 
     return YES;
 }

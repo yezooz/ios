@@ -11,19 +11,16 @@
 
 @interface Subscription : NSObject
 
-@property(readonly) int subscriptionId;
-@property(readonly) Source *source;
-@property(readonly) ServiceProfile *serviceProfile;
-@property(readonly) NSString *filter;
-@property(readonly) NSString *value;
-@property(readonly) NSDate *lastRefreshAt;
-@property(readonly) BOOL dueRefresh;
-@property(readonly) NSString *status;
-@property(readonly) int tokensUsed;
-@property(readonly) int tokensLeft;
-@property(readonly) NSDate *tokensResetAt;
-@property(readonly) BOOL isActive;
-@property(readonly) NSDate *createdAt;
-@property(readonly) NSDate *updatedAt;
+@property(nonatomic) NSString *subscriptionId;
+@property(nonatomic) Source *source;
+@property(nonatomic) ServiceProfile *serviceProfile;
+@property(nonatomic) NSString *filter;
+@property(nonatomic) NSString *value;
+@property (nonatomic) BOOL filterAllowed;
+@property (nonatomic) BOOL valueAllowed;
+@property(nonatomic) NSDate *lastRefreshAt;
+@property(nonatomic) NSString *status;
+
++ (Subscription *)fromJSON:(NSDictionary *)json;
 
 @end

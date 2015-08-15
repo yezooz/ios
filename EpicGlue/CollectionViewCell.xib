@@ -216,6 +216,9 @@
                                 <fontDescription key="fontDescription" name="Verdana" family="Verdana" pointSize="15"/>
                                 <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                 <state key="normal" image="arrow_down"/>
+                                <connections>
+                                    <action selector="btnarrowDown:" destination="gTV-IL-0wX" eventType="touchUpInside" id="wv0-D9-gE6"/>
+                                </connections>
                             </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>

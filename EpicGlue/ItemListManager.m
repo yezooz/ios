@@ -50,9 +50,9 @@
 }
 
 - (void)loadEarlier {
-    Filter *filter = [Filter instance];
-    filter.key = @"after";
-    filter.value = [[self.dataSource.itemList lastItem] itemId];
+    Filter *filter = [[Filter alloc] init];
+    filter.key = @"before";
+    filter.value = [[self.dataSource.itemList firstItem] itemId];
 
     [[self.dataSource additionalFilters] purgeBeforeAfterFilters];
     [[self.dataSource additionalFilters] addFilter:filter];
@@ -61,9 +61,9 @@
 }
 
 - (void)loadLater {
-    Filter *filter = [Filter instance];
-    filter.key = @"before";
-    filter.value = [[self.dataSource.itemList firstItem] itemId];
+    Filter *filter = [[Filter alloc] init];
+    filter.key = @"after";
+    filter.value = [[self.dataSource.itemList lastItem] itemId];
 
     [[self.dataSource additionalFilters] purgeBeforeAfterFilters];
     [[self.dataSource additionalFilters] addFilter:filter];
