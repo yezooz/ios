@@ -17,10 +17,10 @@
 @property(nonatomic) Connector *conn;
 @property(nonatomic) URL *url;
 @property(nonatomic) FilterList *filterList;
-@property ItemList *currentItemList;
-@property DataSource *dataSource;
+@property(nonatomic) ItemList *currentItemList;
+@property(nonatomic) DataSource *dataSource;
 @property(nonatomic) BOOL inProgress;
-@property (nonatomic) NSArray *readItems;
+@property(atomic) NSArray *readItems;
 
 + (ItemListManager *)instance;
 

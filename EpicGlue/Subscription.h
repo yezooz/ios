@@ -11,16 +11,17 @@
 
 @interface Subscription : NSObject
 
-@property(nonatomic) NSString *subscriptionId;
-@property(nonatomic) Source *source;
-@property(nonatomic) ServiceProfile *serviceProfile;
-@property(nonatomic) NSString *filter;
-@property(nonatomic) NSString *value;
-@property (nonatomic) BOOL filterAllowed;
-@property (nonatomic) BOOL valueAllowed;
-@property(nonatomic) NSDate *lastRefreshAt;
-@property(nonatomic) NSString *status;
+@property(readonly) NSString *subscriptionId;
+@property(readonly) Source *source;
+@property(readonly) ServiceProfile *serviceProfile;
+@property(readonly) NSString *filter;
+@property(readonly) NSString *value;
+@property(readonly) BOOL filterAllowed;
+@property(readonly) BOOL valueAllowed;
+@property(readonly) NSDate *lastRefreshAt;
+@property(readonly) NSString *status;
 
+- (id)initWithJSON:(NSDictionary *)json;
 + (Subscription *)fromJSON:(NSDictionary *)json;
 
 @end

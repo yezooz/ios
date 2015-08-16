@@ -16,8 +16,8 @@
 - (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item;
 - (void)clickedURLLink:(NSURL *)url title:(NSString *)title;
 - (void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell;
--(void)clickedHashtagandMention:(NSString *)tagString;
--(void)clickAvatarname:(NSString *)name;
+-(void)clickedHashtagAndMention:(NSString *)tagString;
+-(void)clickAuthor:(NSString *)name;
 -(void)clickedServiceName:(NSString *)service;
 
 @end

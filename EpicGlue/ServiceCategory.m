@@ -10,14 +10,22 @@
 
 @private
     NSString *_name;
+    NSString *_categoryId;
 }
 @synthesize name = _name;
 
-+ (ServiceCategory *)fromJSON:(NSDictionary *)json {
-    ServiceCategory *cat = [[ServiceCategory alloc] init];
-    cat.name = [json objectForKey:@"name"];
+@synthesize categoryId = _categoryId;
 
-    return cat;
+- (id)initWithJSON:(NSDictionary *)json {
+    self = [super init];
+    _categoryId = [json objectForKey:@"id"];
+    _name = [json objectForKey:@"name"];
+
+    return self;
+}
+
++ (ServiceCategory *)fromJSON:(NSDictionary *)json {
+    return [[ServiceCategory alloc] initWithJSON:json];
 }
 
 @end

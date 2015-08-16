@@ -5,47 +5,52 @@
 
 #import <Foundation/Foundation.h>
 
+@class UIColor;
+
 @interface Item : NSObject
 
-@property(nonatomic) NSString *itemId;
-@property(nonatomic) NSString *author;
-@property(nonatomic) NSString *authorImage;
-@property(nonatomic) NSString *authorImageLarge;
-@property(nonatomic) NSString *image;
-@property(nonatomic) NSInteger imageWidth;
-@property(nonatomic) NSInteger imageHeight;
-@property(nonatomic) NSString *imageSmall;
-@property(nonatomic) NSInteger imageSmallWidth;
-@property(nonatomic) NSInteger imageSmallHeight;
-@property(nonatomic) NSString *imageLarge;
-@property(nonatomic) NSInteger imageLargeWidth;
-@property(nonatomic) NSInteger imageLargeHeight;
-@property(nonatomic) NSString *video;
-@property(nonatomic) NSInteger videoWidth;
-@property(nonatomic) NSInteger videoHeight;
-@property(nonatomic) NSString *videoLarge;
-@property(nonatomic) NSInteger videoLargeWidth;
-@property(nonatomic) NSInteger videoLargeHeight;
-@property(nonatomic) NSString *itemType;
-@property(nonatomic) NSString *mediaType;
-@property(nonatomic) NSString *service;
-@property(nonatomic) NSString *title;
-@property(nonatomic) NSString *description;
-@property(nonatomic) NSString *url;
-@property(nonatomic) NSArray *tags;
-@property(nonatomic) BOOL isRead;
-@property(nonatomic) BOOL hasPin;
-@property(nonatomic) float lat;
-@property(nonatomic) float lon;
-@property(nonatomic) NSString *locationName;
-@property(nonatomic) NSInteger points;
-@property(nonatomic) NSInteger comments;
-@property(nonatomic) NSDate *contentCreatedAt;
-@property(nonatomic) NSDate *createdAt;
-@property(nonatomic) NSDate *updatedAt;
+@property(readonly) NSString *itemId;
+@property(readonly) NSString *author;
+@property(readonly) NSString *authorImage;
+@property(readonly) NSString *authorImageLarge;
+@property(readonly) NSString *image;
+@property(readonly) NSInteger imageWidth;
+@property(readonly) NSInteger imageHeight;
+@property(readonly) NSString *imageSmall;
+@property(readonly) NSInteger imageSmallWidth;
+@property(readonly) NSInteger imageSmallHeight;
+@property(readonly) NSString *imageLarge;
+@property(readonly) NSInteger imageLargeWidth;
+@property(readonly) NSInteger imageLargeHeight;
+@property(readonly) NSString *video;
+@property(readonly) NSInteger videoWidth;
+@property(readonly) NSInteger videoHeight;
+@property(readonly) NSString *videoLarge;
+@property(readonly) NSInteger videoLargeWidth;
+@property(readonly) NSInteger videoLargeHeight;
+@property(readonly) NSString *itemType;
+@property(readonly) NSString *mediaType;
+@property(readonly) NSString *service;
+@property(readonly) NSString *title;
+@property(readonly) NSString *description;
+@property(readonly) NSString *url;
+@property(readonly) NSString *urlIn;
+@property(readonly) NSString *urlExt;
+@property(readonly) NSArray *tags;
+@property(readonly) BOOL isRead;
+@property(readonly) BOOL hasPin;
+@property(readonly) float lat;
+@property(readonly) float lon;
+@property(readonly) NSString *locationName;
+@property(readonly) NSInteger points;
+@property(readonly) NSInteger comments;
+@property(readonly) NSDate *contentCreatedAt;
+@property(readonly) NSDate *createdAt;
+@property(readonly) NSDate *updatedAt;
 
+- (id)initWithJSON:(NSDictionary *)json;
 + (Item *)fromJSON:(NSDictionary *)json;
 
-+ (Item *)instance;
+- (UIColor *)colorForItem;
 
 @end

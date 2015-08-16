@@ -21,14 +21,18 @@
 @synthesize description = _description;
 @synthesize category = _category;
 
-+ (Service *)fromJSON:(NSDictionary *)json {
-    Service *s = [[Service alloc] init];
-    s.category = [ServiceCategory fromJSON:[json objectForKey:@"category"]];
-    s.serviceId = [json objectForKey:@"id"];
-    s.shortName = [json objectForKey:@"short_name"];
-    s.description = [json objectForKey:@"description"];
+- (id)initWithJSON:(NSDictionary *)json {
+    self = [super init];
+    _category = [ServiceCategory fromJSON:[json objectForKey:@"category"]];
+    _serviceId = [json objectForKey:@"id"];
+    _shortName = [json objectForKey:@"short_name"];
+    _description = [json objectForKey:@"description"];
+    
+    return self;
+}
 
-    return s;
++ (Service *)fromJSON:(NSDictionary *)json {
+    return [[Service alloc] initWithJSON:json];
 }
 
 @end

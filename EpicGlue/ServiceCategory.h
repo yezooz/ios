@@ -8,8 +8,10 @@
 
 @interface ServiceCategory : NSObject
 
-@property (nonatomic) NSString *name;
+@property(readonly) NSString *categoryId;
+@property(readonly) NSString *name;
 
+- (id)initWithJSON:(NSDictionary *)json;
 + (ServiceCategory *)fromJSON:(NSDictionary *)json;
 
 @end

@@ -33,20 +33,24 @@
 @synthesize filterAllowed = _filterAllowed;
 @synthesize valueAllowed = _valueAllowed;
 
-+ (Subscription *)fromJSON:(NSDictionary *)json {
-    Subscription *sub = [[Subscription alloc] init];
-    sub.source = [Source fromJSON:[json objectForKey:@"source"]];
+- (id)initWithJSON:(NSDictionary *)json {
+    self = [super self];
+    _source = [Source fromJSON:[json objectForKey:@"source"]];
     if ([json objectForKey:@"profile"] != nil) {
-        sub.serviceProfile = [ServiceProfile fromJSON:[json objectForKey:@"profile"]];
+        _serviceProfile = [ServiceProfile fromJSON:[json objectForKey:@"profile"]];
     }
-    sub.subscriptionId = [json objectForKey:@"id"];
-//    sub.filter = [json objectForKey:@"filter"];
-//    sub.value = [json objectForKey:@"value"];
-//    sub.filterAllowed = (BOOL) [json objectForKey:@"filter_allowed"];
-//    sub.valueAllowed = (BOOL) [json objectForKey:@"value_allowed"];
-//    sub.lastRefreshAt = [DateParser dateFromString:[json objectForKey:@"last_refresh_at"]];
+    _subscriptionId = [json objectForKey:@"id"];
+    _filter = [json objectForKey:@"filter"];
+    _value = [json objectForKey:@"value"];
+    _filterAllowed = (BOOL) [json objectForKey:@"filter_allowed"];
+    _valueAllowed = (BOOL) [json objectForKey:@"value_allowed"];
+    _lastRefreshAt = [DateParser dateFromString:[json objectForKey:@"last_refresh_at"]];
 
-    return sub;
+    return self;
+}
+
++ (Subscription *)fromJSON:(NSDictionary *)json {
+    return [[Subscription alloc] initWithJSON:json];
 }
 
 

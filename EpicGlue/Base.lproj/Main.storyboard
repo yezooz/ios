@@ -31,7 +31,7 @@
                         <barButtonItem key="leftBarButtonItem" systemItem="refresh" id="SLI-c4-R0t">
                             <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
-                                <action selector="Buttonmagnifying:" destination="oZD-CW-XSU" id="TNK-iq-SM0"/>
+                                <action selector="ButtonSearch:" destination="oZD-CW-XSU" id="TNK-iq-SM0"/>
                             </connections>
                         </barButtonItem>
                         <segmentedControl key="titleView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="iwo-pD-ASp">

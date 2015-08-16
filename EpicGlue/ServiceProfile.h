@@ -11,11 +11,12 @@
 
 @interface ServiceProfile : NSObject
 
-@property(nonatomic) User *user;
-@property(nonatomic) Service *service;
-@property(nonatomic) NSString *identifier;
-@property(nonatomic) NSString *friendlyName;
+@property(readonly) User *user;
+@property(readonly) Service *service;
+@property(readonly) NSString *identifier;
+@property(readonly) NSString *friendlyName;
 
+- (id)initWithJSON:(NSDictionary *)json;
 + (ServiceProfile *)fromJSON:(NSDictionary *)json;
 
 @end

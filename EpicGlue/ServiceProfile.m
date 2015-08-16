@@ -21,12 +21,16 @@
 @synthesize identifier = _identifier;
 @synthesize friendlyName = _friendlyName;
 
-+ (ServiceProfile *)fromJSON:(NSDictionary *)json {
-    ServiceProfile *sp = [[ServiceProfile alloc] init];
-    sp.identifier = [json objectForKey:@"identifier"];
-    sp.friendlyName = [json objectForKey:@"friendly_name"];
+- (id)initWithJSON:(NSDictionary *)json {
+    self = [super init];
+    _identifier = [json objectForKey:@"identifier"];
+    _friendlyName = [json objectForKey:@"friendly_name"];
 
-    return sp;
+    return self;
+}
+
++ (ServiceProfile *)fromJSON:(NSDictionary *)json {
+    return [[ServiceProfile alloc] initWithJSON:json];
 }
 
 @end

@@ -13,34 +13,48 @@
     Service *_service;
     NSString *_name;
     NSString *_description;
-    BOOL _allowFilter;
-    BOOL _allowValue;
     BOOL _isPerUser;
     BOOL _isActive;
     NSString *_sourceId;
+    NSString *_valueFieldName;
+    NSString *_filter;
+    NSString *_filterFieldName;
+    NSString *_value;
+    BOOL _isPublic;
 }
 @synthesize service = _service;
 @synthesize name = _name;
 @synthesize description = _description;
-@synthesize allowFilter = _allowFilter;
-@synthesize allowValue = _allowValue;
 @synthesize isPerUser = _isPerUser;
 @synthesize isActive = _isActive;
 
 @synthesize sourceId = _sourceId;
 
-+ (Source *)fromJSON:(NSDictionary *)json {
-    Source *s = [[Source alloc] init];
-    s.sourceId = [json objectForKey:@"id"];
-    s.service = [Service fromJSON:[json objectForKey:@"service"]];
-    s.name = [json objectForKey:@"name"];
-    s.description = [json objectForKey:@"description"];
-    s.allowFilter = [json objectForKey:@"allow_filter"];
-    s.allowValue = [json objectForKey:@"allow_filter"];
-    s.isPerUser = [json objectForKey:@"is_per_user"];
-    s.isActive = [json objectForKey:@"is_active"];
+@synthesize valueFieldName = _valueFieldName;
+@synthesize filter = _filter;
+@synthesize filterFieldName = _filterFieldName;
+@synthesize value = _value;
+@synthesize isPublic = _isPublic;
 
-    return s;
+- (id)initWithJSON:(NSDictionary *)json {
+    self = [super init];
+    _sourceId = [json objectForKey:@"id"];
+    _service = [Service fromJSON:[json objectForKey:@"service"]];
+    _name = [json objectForKey:@"name"];
+    _description = [json objectForKey:@"description"];
+    _filter = [json objectForKey:@"filter"];
+    _filterFieldName = [json objectForKey:@"filter_field_name"];
+    _value = [json objectForKey:@"value"];
+    _valueFieldName = [json objectForKey:@"value_field_name"];
+    _isPerUser = (BOOL) [json objectForKey:@"is_per_user"];
+    _isActive = (BOOL) [json objectForKey:@"is_active"];
+    _isPublic = (BOOL) [json objectForKey:@"is_public"];
+
+    return self;
+}
+
++ (Source *)fromJSON:(NSDictionary *)json {
+    return [[Source alloc] initWithJSON:json];
 }
 
 @end

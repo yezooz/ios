@@ -266,9 +266,9 @@
 didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
 {
     NSRange range  = [result rangeAtIndex:0];
-    if (self.delegate != nil &&[self.delegate respondsToSelector:@selector(clickedHashtagandMention:)])
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedHashtagAndMention:)])
     {
-        [self.delegate clickedHashtagandMention:[strtitle substringWithRange:range]];
+        [self.delegate clickedHashtagAndMention:[strtitle substringWithRange:range]];
     }
 }
 
@@ -289,9 +289,9 @@ didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
 - (IBAction)buttonAvatarName:(UIButton *)sender
 {
     NSString *avatarNamestr = [NSString stringWithFormat:@"@%@",strAvatarName];
-    if (self.delegate !=nil &&[self.delegate respondsToSelector:@selector(clickAvatarname:)])
+    if (self.delegate !=nil && [self.delegate respondsToSelector:@selector(clickAuthor:)])
     {
-        [self.delegate clickAvatarname:avatarNamestr];
+        [self.delegate clickAuthor:avatarNamestr];
     }
 }
 - (IBAction)buttonServiceName:(UIButton *)sender

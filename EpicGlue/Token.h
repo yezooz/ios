@@ -19,4 +19,6 @@
 @property(readonly) NSDate *createdAt;
 @property(readonly) NSDate *updatedAt;
 
+- (id)initWithJSON:(NSDictionary *)json;
+
 @end

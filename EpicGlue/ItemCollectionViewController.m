@@ -34,7 +34,7 @@
     
     UISwipeGestureRecognizer *swipeGestureRight;
     UISwipeGestureRecognizer *swipeGestureLeft;
-    UISearchBar *searchbar;
+    UISearchBar *searchBar;
     UIView *viewSearch;
     UIRefreshControl *refreshControl;
     CGRect rectButton;
@@ -85,15 +85,15 @@
         viewSearch = [[UIView alloc]initWithFrame:CGRectMake(0, -20, self.navigationController.view.frame.size.width, self.navigationController.navigationBar.frame.size.height+20)];
         viewSearch.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
         
-        searchbar = [[UISearchBar alloc] initWithFrame:CGRectMake(10, 20, self.view.frame.size.width-10, 44)];
-        [viewSearch addSubview:searchbar];
-        [searchbar setPlaceholder:@"Enter text here"];
-        searchbar.barTintColor = viewSearch.backgroundColor;
-        searchbar.layer.borderColor = viewSearch.backgroundColor.CGColor;
-        searchbar.layer.borderWidth = 1;
-        //        searchbar.layer.backgroundColor = [UIColor whiteColor].CGColor;
-        [searchbar setTintColor:[UIColor colorWithRed:0.216 green:0.506 blue:0.690 alpha:1.000]];
-        searchbar.delegate = self;
+        searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(10, 20, self.view.frame.size.width-10, 44)];
+        [viewSearch addSubview:searchBar];
+        [searchBar setPlaceholder:@"Enter text here"];
+        searchBar.barTintColor = viewSearch.backgroundColor;
+        searchBar.layer.borderColor = viewSearch.backgroundColor.CGColor;
+        searchBar.layer.borderWidth = 1;
+        //        searchBar.layer.backgroundColor = [UIColor whiteColor].CGColor;
+        [searchBar setTintColor:[UIColor colorWithRed:0.216 green:0.506 blue:0.690 alpha:1.000]];
+        searchBar.delegate = self;
     }
     
     
@@ -140,7 +140,7 @@
     
     
     // Enter Foreground Method
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refreshtime) name:UIApplicationWillEnterForegroundNotification object:Nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refreshTime) name:UIApplicationWillEnterForegroundNotification object:Nil];
     // CRON
     //    self.timer = [NSTimer scheduledTimerWithTimeInterval:5
     //                                                      target:self
@@ -186,7 +186,7 @@
 
 #pragma mark - EnterForeground
 
--(void)refreshtime
+-(void)refreshTime
 {
     [self loadLatest];
     [self.collectionViewLayout invalidateLayout];
@@ -206,9 +206,9 @@
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
     // Load more if less then 20 items left
-    if ([self.itemListManager.dataSource itemsCount] - 20 == indexPath.item) {
-        [self.itemListManager loadEarlier];
-    }
+//    if ([self.itemListManager.dataSource itemsCount] - 20 == indexPath.item) {
+//        [self.itemListManager loadEarlier];
+//    }
     
     // Cell
     CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
@@ -221,22 +221,7 @@
     cell.buttonArrow.tag = indexPath.item;
     cell.buttonAvatarName.tag = indexPath.item;
     cell.buttonServiceImage.tag = indexPath.row;
-
-    if ([cell.item.service isEqualToString:@"hacker_news"]) {
-        cell.viewInternalContentView.backgroundColor = [UIColor colorWithRed:(234.0/255.0) green:(95.0/255.0) blue:(37.0/255.0) alpha:1.0];
-    }
-    else if ([cell.item.service isEqualToString:@"twitter"]) {
-        cell.viewInternalContentView.backgroundColor = [UIColor colorWithRed:(119.0/255.0) green:(226.0/255.0) blue:(251.0/255.0) alpha:1.0];
-    }
-    else if ([cell.item.service isEqualToString:@"instagram"]) {
-        cell.viewInternalContentView.backgroundColor = [UIColor colorWithRed:(216.0/255.0) green:(199.0/255.0) blue:(181.0/255.0) alpha:1.0];
-    }
-    else if ([cell.item.service isEqualToString:@"product_hunt"]) {
-        cell.viewInternalContentView.backgroundColor = [UIColor colorWithRed:(119.0/255.0) green:(70.0/255.0) blue:(43.0/255.0) alpha:1.0];
-    }
-    else if ([cell.item.service isEqualToString:@"kickstarter"]) {
-        cell.viewInternalContentView.backgroundColor = [UIColor colorWithRed:(144.0/255.0) green:(194.0/255.0) blue:(43.0/255.0) alpha:1.0];
-    }
+    cell.viewInternalContentView.backgroundColor = [cell.item colorForItem];
 
     return cell;
 }
@@ -337,31 +322,31 @@
     [self.navigationController presentViewController:navController animated:YES completion:nil];
 }
 
-- (void)clickedHashtagandMention:(NSString *)tagString
+- (void)clickedHashtagAndMention:(NSString *)tagString
 {
     [self setShowSearchBar];
-    searchbar.text = tagString;
+    searchBar.text = tagString;
 }
 
--(void)clickAvatarname:(NSString *)name
+-(void)clickAuthor:(NSString *)name
 {
     [self setShowSearchBar];
-    searchbar.text = name;
+    searchBar.text = name;
 }
 -(void)clickedServiceName:(NSString *)service
 {
     [self setShowSearchBar];
-    searchbar.text = service;
+    searchBar.text = service;
     
 }
 
 -(void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell
 {
     _url = urlcell;
-    ArrowPopViewController* arrowpopView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
-    arrowpopView.delegate = self;
-    
-    arrowpopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 155);
+    ArrowPopViewController* arrowPopView = [[self storyboard]instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+    arrowPopView.delegate = self;
+
+    arrowPopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 155);
     WYPopoverTheme *theme = [WYPopoverTheme theme];
     [theme setArrowHeight:10];
     [theme setArrowBase:20];
@@ -369,7 +354,7 @@
     [theme setFillBottomColor:[UIColor whiteColor]];
     [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
     
-    popOver = [[WYPopoverController alloc] initWithContentViewController:arrowpopView];
+    popOver = [[WYPopoverController alloc] initWithContentViewController:arrowPopView];
     popOver.delegate = self;
     popOver.theme = theme;
     popOver.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
@@ -422,12 +407,7 @@
             {
                 UIPopoverController *popUp = [[UIPopoverController alloc]initWithContentViewController:activityController];
                 [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
-                
-                
             }
-            
-            
-            
         }
         default:
             break;
@@ -508,29 +488,24 @@
         [self hideSearchBar];
         
     }
-    
 }
 
-- (IBAction)Buttonmagnifying:(UIBarButtonItem *)sender
+- (IBAction)ButtonSearch:(UIBarButtonItem *)sender
 {
     [self hideSearchBar];
     [self.collectionView reloadData];
-    
-    
 }
 
 - (void)setShowSearchBar
 {
-    
     [UIView animateWithDuration:0.3 animations:^{
         
         self.segmentTitle.hidden= YES;
         viewSearch.hidden  = NO;
-        [searchbar  becomeFirstResponder];
+        [searchBar becomeFirstResponder];
         [ [self navigationController] setNavigationBarHidden:NO animated:YES];
         [self.navigationController.navigationBar addSubview:viewSearch];
     }];
-    
 }
 
 - (void)hideSearchBar
@@ -541,7 +516,6 @@
         
         
     }];
-    
 }
 
 #pragma mark - SearchBarDelegate Method
@@ -554,20 +528,18 @@
 }
 - (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar
 {
-    
     [searchBar setShowsCancelButton:YES animated:YES];
     
 }
 - (void)searchBarTextDidEndEditing:(UISearchBar *)searchBar
 {
     [searchBar setShowsCancelButton:NO animated:YES];
-    
 }
 
 -(void)searchBarCancelButtonClicked:(UISearchBar *)searchBar
 {
     [self hideSearchBar];
-    [searchbar resignFirstResponder];
+    [searchBar resignFirstResponder];
 }
 
 

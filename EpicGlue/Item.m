@@ -3,6 +3,7 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <UIKit/UIKit.h>
 #import "Item.h"
 #import "DateParser.h"
 
@@ -45,8 +46,9 @@
     NSInteger _imageSmallWidth;
     NSInteger _imageHeight;
     NSInteger _imageWidth;
+    NSString *_urlExt;
+    NSString *_urlIn;
 }
-
 
 @synthesize itemId = _itemId;
 @synthesize author = _author;
@@ -87,62 +89,77 @@
 @synthesize imageHeight = _imageHeight;
 @synthesize imageWidth = _imageWidth;
 
-+ (Item *)instance {
-    static Item *_instance = nil;
+@synthesize urlExt = _urlExt;
+@synthesize urlIn = _urlIn;
 
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
-        }
+- (id)initWithJSON:(NSDictionary *)json {
+    self = [super init];
+    _itemId = [json objectForKey:@"id"];
+    _author = [json objectForKey:@"author"];
+    _authorImage = [json objectForKey:@"author_image"];
+    _authorImageLarge = [json objectForKey:@"author_image_large"];
+    _image = [json objectForKey:@"image"];
+    _imageWidth = [[json objectForKey:@"image_width"] integerValue];
+    _imageHeight = [[json objectForKey:@"image_height"] integerValue];
+    _imageSmall = [json objectForKey:@"image_small"];
+    _imageSmallWidth = [[json objectForKey:@"image_small_width"] integerValue];
+    _imageSmallHeight = [[json objectForKey:@"image_small_height"] integerValue];
+    _imageLarge = [json objectForKey:@"image_large"];
+    _imageLargeWidth = [[json objectForKey:@"image_large_width"] integerValue];
+    _imageLargeHeight = [[json objectForKey:@"image_large_height"] integerValue];
+    _video = [json objectForKey:@"video"];
+    _videoWidth = [[json objectForKey:@"video_width"] integerValue];
+    _videoHeight = [[json objectForKey:@"video_height"] integerValue];
+    _videoLarge = [json objectForKey:@"video_large"];
+    _videoLargeWidth = [[json objectForKey:@"video_large_width"] integerValue];
+    _videoLargeHeight = [[json objectForKey:@"video_large_height"] integerValue];
+    _itemType = [json objectForKey:@"item_type"];
+    _mediaType = [json objectForKey:@"media_type"];
+    _service = [json objectForKey:@"service"];
+    _title = [json objectForKey:@"title"];
+    _description = [json objectForKey:@"description"];
+    _url = [json objectForKey:@"url"];
+    _urlIn = [json objectForKey:@"url_in"];
+    _urlExt = [json objectForKey:@"url_ext"];
+    _points = [[json objectForKey:@"points"] integerValue];
+    _comments = [[json objectForKey:@"comments"] integerValue];
+    _tags = [json objectForKey:@"tags"];
+    _locationName = [json objectForKey:@"location_name"];
+    _createdAt = [DateParser dateFromString:[json objectForKey:@"created_at"]];
+    _updatedAt = [DateParser dateFromString:[json objectForKey:@"updated_at"]];
+
+    if ([json objectForKey:@"lat"] != nil) {
+        _lat = [[json objectForKey:@"lat"] floatValue];
     }
-
-    return _instance;
+    if ([json objectForKey:@"lon"] != nil) {
+        _lat = [[json objectForKey:@"lon"] floatValue];
+    }
+    
+    return self;
 }
 
 + (Item *)fromJSON:(NSDictionary *)j {
+    return [[Item alloc] initWithJSON:j];
+}
 
-    Item *i = [[Item alloc] init];
-
-    i.itemId = [j objectForKey:@"id"];
-    i.author = [j objectForKey:@"author"];
-    i.authorImage = [j objectForKey:@"author_image"];
-    i.authorImageLarge = [j objectForKey:@"author_image_large"];
-    i.image = [j objectForKey:@"image"];
-    i.imageWidth = [[j objectForKey:@"image_width"] integerValue];
-    i.imageHeight = [[j objectForKey:@"image_height"] integerValue];
-    i.imageSmall = [j objectForKey:@"image_small"];
-    i.imageSmallWidth = [[j objectForKey:@"image_small_width"] integerValue];
-    i.imageSmallHeight = [[j objectForKey:@"image_small_height"] integerValue];
-    i.imageLarge = [j objectForKey:@"image_large"];
-    i.imageLargeWidth = [[j objectForKey:@"image_large_width"] integerValue];
-    i.imageLargeHeight = [[j objectForKey:@"image_large_height"] integerValue];
-    i.video = [j objectForKey:@"video"];
-    i.videoWidth = [[j objectForKey:@"video_width"] integerValue];
-    i.videoHeight = [[j objectForKey:@"video_height"] integerValue];
-    i.videoLarge = [j objectForKey:@"video_large"];
-    i.videoLargeWidth = [[j objectForKey:@"video_large_width"] integerValue];
-    i.videoLargeHeight = [[j objectForKey:@"video_large_height"] integerValue];
-    i.itemType = [j objectForKey:@"item_type"];
-    i.mediaType = [j objectForKey:@"media_type"];
-    i.service = [j objectForKey:@"service"];
-    i.title = [j objectForKey:@"title"];
-    i.description = [j objectForKey:@"description"];
-    i.url = [j objectForKey:@"url"];
-    i.points = [[j objectForKey:@"points"] integerValue];
-    i.comments = [[j objectForKey:@"comments"] integerValue];
-    i.tags = [j objectForKey:@"tags"];
-    i.locationName = [j objectForKey:@"location_name"];
-    i.createdAt = [DateParser dateFromString:[j objectForKey:@"created_at"]];
-    i.updatedAt = [DateParser dateFromString:[j objectForKey:@"updated_at"]];
-
-    if ([j objectForKey:@"lat"] != nil) {
-        i.lat = [[j objectForKey:@"lat"] floatValue];
+- (UIColor *)colorForItem {
+    if ([self.service isEqualToString:@"hacker_news"]) {
+        return [UIColor colorWithRed:(234.0/255.0) green:(95.0/255.0) blue:(37.0/255.0) alpha:1.0];
     }
-    if ([j objectForKey:@"lon"] != nil) {
-        i.lat = [[j objectForKey:@"lon"] floatValue];
+    else if ([self.service isEqualToString:@"twitter"]) {
+        return [UIColor colorWithRed:(119.0/255.0) green:(226.0/255.0) blue:(251.0/255.0) alpha:1.0];
+    }
+    else if ([self.service isEqualToString:@"instagram"]) {
+        return [UIColor colorWithRed:(216.0/255.0) green:(199.0/255.0) blue:(181.0/255.0) alpha:1.0];
+    }
+    else if ([self.service isEqualToString:@"product_hunt"]) {
+        return [UIColor colorWithRed:(119.0/255.0) green:(70.0/255.0) blue:(43.0/255.0) alpha:1.0];
+    }
+    else if ([self.service isEqualToString:@"kickstarter"]) {
+        return [UIColor colorWithRed:(144.0/255.0) green:(194.0/255.0) blue:(43.0/255.0) alpha:1.0];
     }
 
-    return i;
+    return [UIColor whiteColor];
 }
 
 @end

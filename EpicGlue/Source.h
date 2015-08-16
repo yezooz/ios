@@ -8,15 +8,19 @@
 
 @interface Source : NSObject
 
-@property (nonatomic) NSString *sourceId;
-@property(nonatomic) Service *service;
-@property(nonatomic) NSString *name;
-@property(nonatomic) NSString *description;
-@property(nonatomic) BOOL allowFilter;
-@property(nonatomic) BOOL allowValue;
-@property(nonatomic) BOOL isPerUser;
-@property(nonatomic) BOOL isActive;
+@property(readonly) NSString *sourceId;
+@property(readonly) Service *service;
+@property(readonly) NSString *name;
+@property(readonly) NSString *description;
+@property(readonly) NSString *filter;
+@property(readonly) NSString *filterFieldName;
+@property(readonly) NSString *value;
+@property(readonly) NSString *valueFieldName;
+@property(readonly) BOOL isPerUser;
+@property(readonly) BOOL isActive;
+@property(readonly) BOOL isPublic;
 
+- (id)initWithJSON:(NSDictionary *)json;
 + (Source *)fromJSON:(NSDictionary *)json;
 
 @end
