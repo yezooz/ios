@@ -13,17 +13,10 @@
 }
 @synthesize list = _list;
 
-+ (ItemList *)instance {
-    static ItemList *_instance = nil;
-
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
-            _instance.list = [NSMutableArray array];
-        }
-    }
-
-    return _instance;
+- (ItemList *)init {
+    self = [super init];
+    self.list = [NSMutableArray array];
+    return self;
 }
 
 - (void)addItem:(NSDictionary *)item {

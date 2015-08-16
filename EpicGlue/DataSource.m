@@ -50,7 +50,7 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
-            _instance.itemList = [ItemList instance];
+            _instance.itemList = [[ItemList alloc] init];
             _instance.additionalFilters = [FilterList instance];
         }
     }

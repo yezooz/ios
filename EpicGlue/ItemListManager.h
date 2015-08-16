@@ -14,13 +14,13 @@
 
 @interface ItemListManager : NSObject
 
-@property(nonatomic) Connector *conn;
-@property(nonatomic) URL *url;
-@property(nonatomic) FilterList *filterList;
-@property(nonatomic) ItemList *currentItemList;
-@property(nonatomic) DataSource *dataSource;
-@property(nonatomic) BOOL inProgress;
-@property(atomic) NSMutableSet *readItems;
+@property (nonatomic) Connector *conn;
+@property (nonatomic) URL *url;
+@property (nonatomic) FilterList *filterList;
+@property (nonatomic) ItemList *currentItemList;
+@property (nonatomic) DataSource *dataSource;
+@property (nonatomic) BOOL inProgress;
+@property (atomic) NSMutableSet *readItems;
 
 + (ItemListManager *)instance;
 
