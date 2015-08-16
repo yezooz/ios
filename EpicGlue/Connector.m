@@ -40,7 +40,6 @@
     manager.requestSerializer = [AFJSONRequestSerializer serializer];
     manager.requestSerializer.timeoutInterval = 5;
     [manager GET:url parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
-//        NSLog(@"JSON: %@", json);
         success(json);
 
         [MBProgressHUD hideHUDForView:[UIApplication sharedApplication].keyWindow.rootViewController.view animated:YES];
@@ -85,7 +84,7 @@
 
 - (NSDictionary *)sendPOST:(NSString *)url
                withPayload:(NSDictionary *)payload
-                   success:(void (^)(NSDictionary *json))success
+                   success:(void (^)(id json))success
                    failure:(void (^)(NSError *error))failure {
     AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
     manager.requestSerializer = [AFJSONRequestSerializer serializer];
@@ -108,8 +107,6 @@
     NSString *url = [NSString stringWithFormat:@"%@/%@", ApiServer, @"subscriptions"];
 
     [self sendGET:url success:^(NSArray *data) {
-//        NSLog(@"%@", data);
-
         NSMutableArray *arr = [NSMutableArray array];
         for (NSDictionary *json in data) {
             [arr addObject:[Subscription fromJSON:[json objectForKey:@"subscription"]]];

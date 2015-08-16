@@ -20,7 +20,7 @@
 @property(nonatomic) ItemList *currentItemList;
 @property(nonatomic) DataSource *dataSource;
 @property(nonatomic) BOOL inProgress;
-@property(atomic) NSArray *readItems;
+@property(atomic) NSMutableSet *readItems;
 
 + (ItemListManager *)instance;
 

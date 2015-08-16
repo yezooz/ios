@@ -18,7 +18,7 @@
 
 - (NSDictionary *)sendPOST:(NSString *)url
                withPayload:(NSDictionary *)payload
-                   success:(void (^)(NSDictionary *json))success
+                   success:(void (^)(id json))success
                    failure:(void (^)(NSError *error))failure;
 
 - (void)getUserSubscriptions;

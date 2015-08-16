@@ -140,19 +140,11 @@
         return;
     }
     
-    ItemList *newList = [ItemList instance];
-
-    for (NSDictionary *json in [data objectForKey:@"data"]) {
-        Item *item = [Item fromJSON:json];
-
-        if (item == nil) {
-            NSLog(@"item failed from url %@", json);
-            continue;
-        }
-        [newList addItem:json];
-    }
+    ItemList *newList = [[ItemList alloc] init];
+    [newList setItems:[data objectForKey:@"data"]];
 
     if ([newList count] == 0) {
+        NSLog(@"Nothing to add");
         return;
     }
 

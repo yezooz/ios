@@ -10,14 +10,15 @@
 
 @class ItemListManager;
 
-@interface ItemCollectionViewController : UICollectionViewController <UICollectionViewDataSource, UICollectionViewDelegateFlowLayout,UISearchBarDelegate,UIGestureRecognizerDelegate>
+@interface ItemCollectionViewController : UICollectionViewController <UICollectionViewDataSource, UICollectionViewDelegateFlowLayout,UISearchBarDelegate>
 
 @property(strong, nonatomic) IBOutlet UICollectionView *collectionView;
 @property(nonatomic) ItemListManager *itemListManager;
 @property(nonatomic) NSTimer *timer;
 
+- (void)scrollToTop;
 - (void)onTimer;
-
+- (void)syncReadItems;
 - (void)setNotifications;
 - (void)loadLatest;
 

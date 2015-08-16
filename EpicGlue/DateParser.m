@@ -10,12 +10,12 @@
 
 }
 
+// Converting "2013-04-18T08:49:58.157+0000" to NSDate
 + (NSDate *)dateFromString:(NSString *)dateString {
     if ([dateString isKindOfClass:[NSNull class]]) {
         return nil;
     }
 
-//    NSString *dateString = @"2013-04-18T08:49:58.157+0000";
     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
     [formatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ss.SSSZ"];
     // Always use this locale when parsing fixed format date strings

@@ -30,6 +30,10 @@
     [self.list addObject:item];
 }
 
+- (void)setItems:(NSArray *)items {
+    self.list = [NSMutableArray arrayWithArray:items];
+}
+
 - (Item *)getItemAtIndex:(NSInteger)index {
     return [Item fromJSON:[self.list objectAtIndex:index]];
 }

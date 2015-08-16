@@ -3,6 +3,7 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <UIKit/UIKit.h>
 #import "ItemListManager.h"
 #import "ItemList.h"
 #import "DataSource.h"
@@ -19,14 +20,13 @@
     ItemList *_currentItemList;
     BOOL _inProgress;
     Connector *_conn;
-    NSArray *_readItems;
+    NSMutableSet *_readItems;
 }
 
 @synthesize dataSource = _dataSource;
 @synthesize currentItemList = _currentItemList;
 @synthesize inProgress = _inProgress;
 @synthesize conn = _conn;
-
 @synthesize readItems = _readItems;
 
 + (ItemListManager *)instance {
@@ -36,7 +36,7 @@
         if (_instance == nil) {
             _instance = [[self alloc] init];
             _instance.conn = [Connector instance];
-            _instance.readItems = [NSArray array];
+            _instance.readItems = [NSMutableSet set];
         }
     }
 
@@ -81,18 +81,25 @@
 }
 
 - (void)addReadItem:(NSString *)hash {
-    self.readItems = [self.readItems arrayByAddingObject:hash];
+    [self.readItems addObject:hash];
 
     if ([self.readItems count] >= 10) {
         [self syncReadItems];
+        self.readItems = [NSMutableSet set];
     }
 }
 
 - (void)syncReadItems {
-    NSString *url = [NSString stringWithFormat:@"%@/item/read", ApiServer];
-    [_conn sendPOST:url withPayload:@{@"items": [self.readItems componentsJoinedByString:@","]} success:nil failure:nil];
+    NSArray *toSync = [[self.readItems copy] allObjects];
 
-    self.readItems = [NSArray array];
+    NSString *url = [NSString stringWithFormat:@"%@/item/read", ApiServer];
+    [_conn sendPOST:url withPayload:@{@"items": [toSync componentsJoinedByString:@","]} success:^(NSDictionary *json) {
+        NSLog(@"synced read items");
+    } failure:^(NSError *error) {
+        NSLog(@"failed to sync items");
+
+        [self.readItems addObjectsFromArray:toSync];
+    }];
 }
 
 

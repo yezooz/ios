@@ -66,20 +66,6 @@
     viewCell = [[UIView alloc]initWithFrame:CGRectMake(0, 0, 100, 50)];
     viewCell.hidden= YES;
     
-    // UISwipeGestureRecogniser
-    {
-        swipeGestureRight = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(handleSwipeCellRight:)];
-        swipeGestureRight.delegate = self;
-        swipeGestureRight.direction = UISwipeGestureRecognizerDirectionRight;
-        [self.collectionView addGestureRecognizer:swipeGestureRight];
-        
-        swipeGestureLeft = [[UISwipeGestureRecognizer alloc]initWithTarget:self action:@selector(handleSwipeCellLeft:)];
-        swipeGestureLeft.delegate =self;
-        swipeGestureLeft.direction = UISwipeGestureRecognizerDirectionLeft;
-        [self.collectionView addGestureRecognizer:swipeGestureLeft];
-        
-    }
-    
     // SearchBar..
     {
         viewSearch = [[UIView alloc]initWithFrame:CGRectMake(0, -20, self.navigationController.view.frame.size.width, self.navigationController.navigationBar.frame.size.height+20)];
@@ -120,34 +106,33 @@
     }
     
     self.itemListManager = [ItemListManager initWithDataSource:[DataSource instance]];
+    [self.itemListManager.dataSource fetch];
     
     // Refresh Control
     {
-        refreshControl = [[UIRefreshControl alloc]init];
+        refreshControl = [[UIRefreshControl alloc] init];
         [self.collectionView addSubview:refreshControl];
         [refreshControl addTarget:self action:@selector(loadLatest) forControlEvents:UIControlEventValueChanged];
-        [self refreshData];
     }
-    
-    
+
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
     
     [self setNotifications];
     [MBProgressHUD showHUDAddedTo:self.collectionView animated:YES];
     hud.delegate = self;
     
-    
-    
-    
     // Enter Foreground Method
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refreshTime) name:UIApplicationWillEnterForegroundNotification object:Nil];
-    // CRON
-    //    self.timer = [NSTimer scheduledTimerWithTimeInterval:5
-    //                                                      target:self
-    //                                                selector:@selector(onTimer)
-    //                                                    userInfo:nil
-    //                                                     repeats:YES
-    //    ];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:UIApplicationWillEnterForegroundNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
+
+//    CRON
+    self.timer = [NSTimer scheduledTimerWithTimeInterval:5
+                                                      target:self
+                                                selector:@selector(onTimer)
+                                                    userInfo:nil
+                                                     repeats:YES
+    ];
 }
 
 - (void)viewDidAppear:(BOOL)animated
@@ -158,40 +143,43 @@
     [self.collectionView reloadData];
 }
 
-- (void)viewWillDisappear:(BOOL)animated {
-    [self.itemListManager syncReadItems];
-}
-
 - (void)onTimer
 {
-    [self.itemListManager loadLater];
+//    [self loadLatest];
 }
 
--(void)dealloc
+- (void)dealloc
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
--(void)refreshData
+- (void)scrollToTop
 {
-    [refreshControl beginRefreshing];
-    [self.itemListManager.dataSource fetch];
+    [self.collectionView scrollToItemAtIndexPath:[NSIndexPath indexPathForItem:0 inSection:0] atScrollPosition:UICollectionViewScrollPositionTop animated:YES];
 }
 
--(void)loadLatest
+- (void)refresh
+{
+    [self.itemListManager.dataSource fetch];
+    // TODO: add below as callback after fetch
+//    [self scrollToTop];
+    [self.collectionView reloadData];
+}
+
+- (void)loadLatest
 {
     [refreshControl beginRefreshing];
     [self.itemListManager loadEarlier];
-}
 
-#pragma mark - EnterForeground
-
--(void)refreshTime
-{
-    [self loadLatest];
+    [refreshControl endRefreshing];
+    [self.collectionView reloadData];
     [self.collectionViewLayout invalidateLayout];
 }
 
+- (void)syncReadItems
+{
+    [self.itemListManager syncReadItems];
+}
 
 #pragma mark <UICollectionViewDataSource>
 
@@ -205,11 +193,6 @@
 
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
-    // Load more if less then 20 items left
-//    if ([self.itemListManager.dataSource itemsCount] - 20 == indexPath.item) {
-//        [self.itemListManager loadEarlier];
-//    }
-    
     // Cell
     CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
     
@@ -229,9 +212,13 @@
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
 {
     Item *item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
+    NSLog(@"Read %@", item.itemId);
     [self.itemListManager addReadItem:item.itemId];
 
-    NSLog(@"Read %@", item.itemId);
+    // Load more if less then 20 items left
+    if ([self.itemListManager.dataSource itemsCount] - 20 == indexPath.item) {
+        [self.itemListManager loadEarlier];
+    }
 }
 
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout

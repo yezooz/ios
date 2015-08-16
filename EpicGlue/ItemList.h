@@ -18,6 +18,8 @@
 
 - (void)addItem:(NSDictionary *)item;
 
+- (void)setItems:(NSArray *)items;
+
 - (Item *)getItemAtIndex:(NSInteger)index;
 
 - (NSArray *)getList;
