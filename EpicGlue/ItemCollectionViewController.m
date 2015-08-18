@@ -233,8 +233,9 @@
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
 //    if ([self.itemListManager.dataSource itemsCount] > 0) {
-//        return 5;
+//        return 10;
 //    }
+
     return [self.itemListManager.dataSource itemsCount];
 }
 
@@ -266,10 +267,10 @@
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
 {
-    // Load more if less then 20 items left
-//    if ([self.itemListManager.dataSource itemsCount] - 20 <= (int)indexPath.row) {
-//        [self.itemListManager loadEarlier];
-//    }
+    // Load more if less then 30 items left
+    if ([self.itemListManager.dataSource itemsCount] - 30 == (int)indexPath.row) {
+        [self.itemListManager loadLater];
+    }
     
     // Shredding
     if (self.viewInTransition) {
