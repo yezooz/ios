@@ -67,8 +67,11 @@
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
     splitViewController = appdelegate.splitController;
     
-    viewCell = [[UIView alloc]initWithFrame:CGRectMake(0, 0, 100, 50)];
+    viewCell = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 100, 50)];
     viewCell.hidden= YES;
+
+//    self.collectionView.contentInset = UIEdgeInsetsEqualToEdgeInsets(self.collectionView.contentInset., <#UIEdgeInsets insets2#>)
+//    self.collectionView.contentInset = UIEdgeInsetsMake(self.collectionView.contentInset.top, self.collectionView.contentInset.left, 300.0, self.collectionView.contentInset.right);
     
     // SearchBar..
     {
@@ -229,7 +232,14 @@
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
+//    if ([self.itemListManager.dataSource itemsCount] > 0) {
+//        return 5;
+//    }
     return [self.itemListManager.dataSource itemsCount];
+}
+
+- (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout*)collectionViewLayout insetForSectionAtIndex:(NSInteger)section{
+    return UIEdgeInsetsMake(0.0, 0.0, self.view.frame.size.height, 0.0);
 }
 
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
