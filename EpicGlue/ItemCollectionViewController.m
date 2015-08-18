@@ -257,9 +257,9 @@
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
 {
     // Load more if less then 20 items left
-    if ([self.itemListManager.dataSource itemsCount] - 20 >= (int)indexPath.row) {
-        [self.itemListManager loadEarlier];
-    }
+//    if ([self.itemListManager.dataSource itemsCount] - 20 <= (int)indexPath.row) {
+//        [self.itemListManager loadEarlier];
+//    }
     
     // Shredding
     if (self.viewInTransition) {
