@@ -115,7 +115,6 @@
 #pragma mark Fetch
 
 - (void)fetch {
-    // uncomment to use real server
     Connector *conn = [Connector instance];
 
     NSLog(@"%@", [self getURL]);
@@ -126,12 +125,6 @@
     }     failure:^(NSError *error) {
         NSLog(@"fail");
     }];
-
-    // load mock file
-//    NSString *filePath = [[NSBundle mainBundle] pathForResource:@"items" ofType:@"json"];
-//    NSData *JSONData = [NSData dataWithContentsOfFile:filePath options:NSDataReadingMappedIfSafe error:nil];
-//    NSDictionary *jsonObject = [NSJSONSerialization JSONObjectWithData:JSONData options:NSJSONReadingMutableContainers error:nil];
-//    [self processData:jsonObject];
 }
 
 - (void)processData:(NSDictionary *)data {

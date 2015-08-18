@@ -48,12 +48,16 @@
 @implementation ItemCollectionViewController {
 @private
     NSTimer *_timer;
+    BOOL _viewInTransition;
+    CGFloat _lastContentOffset;
 }
 
 @synthesize itemListManager;
 
 @synthesize timer = _timer;
 
+@synthesize viewInTransition = _viewInTransition;
+@synthesize lastContentOffset = _lastContentOffset;
 #pragma mark ItemListManager
 
 - (void)viewDidLoad
@@ -124,15 +128,40 @@
     // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:UIApplicationWillEnterForegroundNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
+//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
 
 //    CRON
-    self.timer = [NSTimer scheduledTimerWithTimeInterval:5
-                                                      target:self
-                                                selector:@selector(onTimer)
-                                                    userInfo:nil
-                                                     repeats:YES
-    ];
+//    self.timer = [NSTimer scheduledTimerWithTimeInterval:5
+//                                                      target:self
+//                                                selector:@selector(onTimer)
+//                                                    userInfo:nil
+//                                                     repeats:YES
+//    ];
+    
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        NSLog(@"DidBecomeActiveNotification");
+        self.viewInTransition = FALSE;
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        NSLog(@"DidEnterBackgroundNotification");
+        self.viewInTransition = TRUE;
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        NSLog(@"DidFinishLaunchingNotification");
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationSignificantTimeChangeNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        NSLog(@"SignificantTimeChangeNotification");
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        NSLog(@"WillEnterForegroundNotification");
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        NSLog(@"WillResignActiveNotification");
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillTerminateNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        NSLog(@"WillTerminateNotification");
+    }];
+
 }
 
 - (void)viewDidAppear:(BOOL)animated
@@ -141,6 +170,17 @@
     
     [self.collectionViewLayout invalidateLayout];
     [self.collectionView reloadData];
+
+    self.viewInTransition = FALSE;
+    
+//    NSLog(@"viewDidAppear");
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+    self.viewInTransition = TRUE;
+
+//    NSLog(@"viewWillDisappear");
 }
 
 - (void)onTimer
@@ -161,8 +201,9 @@
 - (void)refresh
 {
     [self.itemListManager.dataSource fetch];
+    self.lastContentOffset = 0;
     // TODO: add below as callback after fetch
-//    [self scrollToTop];
+    [self scrollToTop];
     [self.collectionView reloadData];
 }
 
@@ -197,7 +238,6 @@
     CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
     
     cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
-    [cell setUserInteractionEnabled:YES];
     cell.delegate = self;
     cell.tag = indexPath.item;
     cell.buttonPlayVideo.tag = indexPath.item;
@@ -209,16 +249,34 @@
     return cell;
 }
 
+- (void)collectionView:(UICollectionView *)collectionView willDisplayCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
+{
+//    NSLog(@"willDisplayCell %ld", (long)indexPath.row);
+}
+
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
 {
-    Item *item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
-    NSLog(@"Read %@", item.itemId);
-    [self.itemListManager addReadItem:item.itemId];
-
     // Load more if less then 20 items left
-    if ([self.itemListManager.dataSource itemsCount] - 20 == indexPath.item) {
+    if ([self.itemListManager.dataSource itemsCount] - 20 >= (int)indexPath.row) {
         [self.itemListManager loadEarlier];
     }
+    
+    // Shredding
+    if (self.viewInTransition) {
+        NSLog(@"IGNORED [T]");
+        return;
+    }
+    
+    if (self.lastContentOffset > self.collectionView.contentOffset.y) {
+        NSLog(@"IGNORED [OFFSET]");
+        return;
+    }
+    
+    NSLog(@"didEndDisplayingCell %ld", (long)indexPath.row);
+    
+    Item *item = [self.itemListManager.dataSource itemAtIndex:(int)indexPath.row];
+    NSLog(@"Read %@", item.itemId);
+    [self.itemListManager addReadItem:item.itemId];
 }
 
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout
@@ -324,7 +382,6 @@
 {
     [self setShowSearchBar];
     searchBar.text = service;
-    
 }
 
 -(void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell
@@ -353,6 +410,24 @@
            permittedArrowDirections:WYPopoverArrowDirectionUp|WYPopoverArrowDirectionDown
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
+}
+
+#pragma mark - UIScrollViewDelegate
+
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView
+{
+//    if (self.lastContentOffset > scrollView.contentOffset.y)
+//    {
+//        NSLog(@"Scrolling Up");
+//    }
+//    else if (self.lastContentOffset < scrollView.contentOffset.y)
+//    {
+//        NSLog(@"Scrolling Down");
+//    }
+
+    if (self.lastContentOffset < scrollView.contentOffset.y) {
+        self.lastContentOffset = scrollView.contentOffset.y;
+    }
 }
 
 #pragma mark -  ArrowPopViewController Delegate method
@@ -472,6 +547,7 @@
     }
     else
     {
+        [self scrollToTop];
         [self hideSearchBar];
         
     }

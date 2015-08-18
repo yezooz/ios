@@ -90,6 +90,10 @@
 }
 
 - (void)syncReadItems {
+    if ([self.readItems count] == 0) {
+        return;
+    }
+
     NSArray *toSync = [[self.readItems copy] allObjects];
 
     NSString *url = [NSString stringWithFormat:@"%@/item/read", ApiServer];

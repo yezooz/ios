@@ -615,7 +615,11 @@
 		EA544EC11AB453A400B22EF6 /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				62DD2F870EAB667B17D182F2 /* Common */,
+				62DD200280B9FBEEBB2252A2 /* Client */,
+				62DD2869D6D3270AC0234B76 /* Items */,
 				EA544EC21AB453C800B22EF6 /* Model */,
+				62DD2255754EFF6E4AD9812D /* Session */,
 				62DD2A69658B3BE8F63000C8 /* DataSource.h */,
 				62DD26640BDA5009B7A90066 /* DataSource.m */,
 				62DD2E7276A0E529F3FA288F /* Filter.h */,
@@ -624,10 +628,6 @@
 				62DD2056DD4EB59F5C91DED6 /* FilterList.m */,
 				62DD2E42D2759115D76A998E /* Location.h */,
 				62DD26C05174E64DA47C31AC /* Location.m */,
-				62DD2F870EAB667B17D182F2 /* Common */,
-				62DD200280B9FBEEBB2252A2 /* Client */,
-				62DD2869D6D3270AC0234B76 /* Items */,
-				62DD2255754EFF6E4AD9812D /* Session */,
 			);
 			name = Data;
 			sourceTree = "<group>";
