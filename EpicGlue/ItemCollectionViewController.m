@@ -413,15 +413,6 @@
 #pragma mark - UIScrollViewDelegate
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
-//    if (self.lastContentOffset > scrollView.contentOffset.y)
-//    {
-//        NSLog(@"Scrolling Up");
-//    }
-//    else if (self.lastContentOffset < scrollView.contentOffset.y)
-//    {
-//        NSLog(@"Scrolling Down");
-//    }
-
     if (self.lastContentOffset < scrollView.contentOffset.y) {
         self.lastContentOffset = scrollView.contentOffset.y;
     }

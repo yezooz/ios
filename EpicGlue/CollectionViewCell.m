@@ -13,6 +13,7 @@
 #import "UIImageView+MHFacebookImageViewer.h"
 #import "UIImageView+UIActivityIndicatorForSDWebImage.h"
 #import "UIImageView+XLProgressIndicator.h"
+#import "Settings.h"
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate> {
     NSURL *_url;
@@ -157,8 +158,8 @@
 //    [self.buttonServiceImage setTitle:item.service forState:UIControlStateNormal];
     [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
 
-    self.viewInternalContentView.layer.shadowColor = [[item colorForItem] CGColor];
-    self.viewInternalContentView.layer.borderColor = [[item colorForItem] CGColor];
+    self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service] CGColor];
+    self.viewInternalContentView.layer.borderColor = [[Settings colorForServiceName:item.service] CGColor];
 
     // for Image URL and Video URL
     if ([item.mediaType isEqualToString:@"video"]) {
