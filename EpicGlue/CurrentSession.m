@@ -7,11 +7,7 @@
 #import "State.h"
 #import "CurrentSubscriptionState.h"
 #import "CurrentServiceState.h"
-
-NSString *const CurrentSessionKey = @"CurrentSessionKey";
-NSString *const CurrentSubscriptionStateKey = @"CurrentSubscriptionStateKey";
-NSString *const CurrentServiceStateKey = @"CurrentServiceState";
-NSString *const PreviousFeedStateKey = @"PreviousFeedStateKey";
+#import "Settings.h"
 
 @implementation CurrentSession {
 
@@ -27,37 +23,22 @@ NSString *const PreviousFeedStateKey = @"PreviousFeedStateKey";
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
-            [_instance restore];
+            _instance.states = @{
+                    CurrentSubscriptionStateKey: [CurrentSubscriptionState stateWithKey:CurrentSubscriptionStateKey],
+                    CurrentServiceStateKey: [CurrentServiceState stateWithKey:CurrentServiceStateKey],
+            };
         }
     }
 
     return _instance;
 }
 
-- (void)store {
-    for (NSString *key in self.states) {
-        id <State> state = [self.states objectForKey:key];
-        [state store];
-    }
-
-    NSUserDefaults *def = [NSUserDefaults standardUserDefaults];
-    [def setValue:[self.states allKeys] forKey:CurrentSessionKey];
+- (CurrentSubscriptionState *)getSubscriptionState {
+    return [self.states objectForKey:CurrentSubscriptionStateKey];
 }
 
-- (void)restore {
-    NSUserDefaults *def = [NSUserDefaults standardUserDefaults];
-
-    if (self.states == nil) {
-        self.states = [NSDictionary dictionary];
-    }
-
-    [self.states setValue:[[CurrentServiceState alloc] init] forKey:CurrentServiceStateKey];
-    [self.states setValue:[[CurrentSubscriptionState alloc] init] forKey:CurrentSubscriptionStateKey];
-//    [self.states setValue:[[PreviousFeedState alloc] init]; forKey:PreviousFeedStateKey];
-
-//    for (NSString *key in self) {
-//
-//    }
+- (CurrentServiceState *)getServiceState {
+    return [self.states objectForKey:CurrentServiceStateKey];
 }
 
 @end

@@ -10,6 +10,5 @@
 
 @optional
 - (NSDictionary *)getObject;
-
 - (NSArray *)getArray;
 @end

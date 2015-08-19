@@ -8,6 +8,12 @@
 
 NSString *const ApiServer = @"http://46.4.68.112:7000";
 
+NSString *const Instagram = @"instagram";
+NSString *const Twitter = @"twitter";
+NSString *const ProductHunt = @"product_hunt";
+NSString *const Kickstarter = @"kickstarter";
+NSString *const HackerNews = @"hacker_news";
+
 NSString *const NewItemsNotification = @"NewItemsNotification";
 NSString *const NewerItemsAvailableNotification = @"NewerItemsAvailableNotification";
 NSString *const OlderItemsAvailableNotification = @"OlderItemsAvailableNotification";
@@ -16,11 +22,9 @@ NSString *const PinItemNotification = @"PinItemNotification";
 NSString *const SubscriptionsProcessedNotification = @"SubscriptionsProcessedNotification";
 NSString *const ServicesProcessedNotification = @"ServicesProcessedNotification";
 
-NSString *const Instagram = @"instagram";
-NSString *const Twitter = @"twitter";
-NSString *const ProductHunt = @"product_hunt";
-NSString *const Kickstarter = @"kickstarter";
-NSString *const HackerNews = @"hacker_news";
+NSString *const CurrentSubscriptionStateKey = @"CurrentSubscriptionStateKey";
+NSString *const CurrentServiceStateKey = @"CurrentServiceState";
+NSString *const PreviousFeedStateKey = @"PreviousFeedStateKey";
 
 @implementation Settings {
 

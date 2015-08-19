@@ -4,25 +4,15 @@
 //
 
 #import "CurrentSubscriptionState.h"
+#import "Settings.h"
 
 
 @implementation CurrentSubscriptionState {
 
 }
-- (id <State>)get {
-    return nil;
-}
 
-- (void)set:(id <State>)obj {
-
-}
-
-- (void)store {
-
-}
-
-- (void)restore {
-
+- (void)setSubscriptionId:(NSString *)subscriptionId {
+    [self setObject:subscriptionId forKey:@"subscriptionId"];
 }
 
 @end

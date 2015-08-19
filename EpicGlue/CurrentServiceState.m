@@ -4,25 +4,15 @@
 //
 
 #import "CurrentServiceState.h"
+#import "Settings.h"
 
 
 @implementation CurrentServiceState {
 
 }
-- (id <State>)get {
-    return nil;
-}
 
-- (void)set:(id <State>)obj {
-
-}
-
-- (void)store {
-
-}
-
-- (void)restore {
-
+- (void)setServiceId:(NSString *)serviceId {
+    [self setObject:serviceId forKey:@"serviceId"];
 }
 
 @end

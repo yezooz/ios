@@ -52,6 +52,4 @@
 
 + (Item *)fromJSON:(NSDictionary *)json;
 
-- (UIColor *)colorForItem;
-
 @end

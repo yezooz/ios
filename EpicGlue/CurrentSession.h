@@ -5,17 +5,18 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "Session.h"
 
-FOUNDATION_EXPORT NSString *const CurrentSessionKey;
-FOUNDATION_EXPORT NSString *const CurrentSubscriptionStateKey;
-FOUNDATION_EXPORT NSString *const CurrentServiceStateKey;
-FOUNDATION_EXPORT NSString *const PreviousFeedStateKey;
+@class CurrentSubscriptionState;
+@class CurrentServiceState;
 
-@interface CurrentSession : NSObject <Session>
+@interface CurrentSession : NSObject
 
 @property(nonatomic) NSDictionary *states;
 
 + (CurrentSession *)instance;
+
+- (CurrentSubscriptionState *)getSubscriptionState;
+
+- (CurrentServiceState *)getServiceState;
 
 @end

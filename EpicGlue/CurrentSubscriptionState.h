@@ -8,5 +8,8 @@
 #import "State.h"
 
 
-@interface CurrentSubscriptionState : NSObject <State>
+@interface CurrentSubscriptionState : State
+
+- (void)setSubscriptionId:(NSString *)subscriptionId;
+
 @end

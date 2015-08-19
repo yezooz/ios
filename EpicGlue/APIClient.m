@@ -77,7 +77,7 @@
 
 - (void)POST:(NSURL *)url
  withPayload:(Payload *)payload
-   onSuccess:(void (^)(id <Response> json))success
+   onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
 {
     [self POST:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
@@ -85,7 +85,7 @@
 
 - (void)POST:(NSURL *)url
  withPayload:(Payload *)payload
-   onSuccess:(void (^)(id <Response> json))success
+   onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
       notify:(id<Notification>)notification
 {
@@ -115,6 +115,5 @@
         }
     }];
 }
-
 
 @end

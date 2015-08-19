@@ -7,5 +7,8 @@
 #import "State.h"
 
 
-@interface CurrentServiceState : NSObject <State>
+@interface CurrentServiceState : State
+
+- (void)setServiceId:(NSString *)serviceId;
+
 @end
