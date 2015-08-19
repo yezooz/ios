@@ -45,7 +45,6 @@
     IBOutlet NSLayoutConstraint *constraintAspectRatio;
     NSLayoutConstraint *constraintImageContainerZeroHeight;
     
-    
     NSString *strdescription;
     IBOutlet NSLayoutConstraint *constraintTitleTop;
     IBOutlet NSLayoutConstraint *constraintDescriptionTop;
@@ -54,24 +53,35 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
     
-    
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
     
-    self.viewInternalContentView.layer.shadowOffset = CGSizeMake(0, 1);
-    self.viewInternalContentView.layer.shadowOpacity = 0.4;
-    self.viewInternalContentView.layer.shadowRadius = 2;
-    self.viewInternalContentView.layer.shadowColor = [[UIColor blackColor] CGColor];
-    //
+    CALayer *layer = [self.viewInternalContentView layer];
+    layer.shadowColor = [[UIColor blackColor] CGColor];
+    layer.shadowOffset = CGSizeMake(0, 10);
+    layer.shadowOpacity = 1.0;
+    layer.masksToBounds = NO;
+//    layer.shouldRasterize = YES;
+    layer.shadowRadius = 2.0f;
+    
+//    CGSize size = self.viewInternalContentView.frame.size;
+//    UIBezierPath* path = [UIBezierPath bezierPath];
+//    [path addCurveToPoint:CGPointMake(0.0, size.height + 15.0f)
+//            controlPoint1:CGPointMake(size.width - 15.0f, size.height)
+//            controlPoint2:CGPointMake(15.0f, size.height)];
+//    [path closePath];
+    
+//    layer.shadowOffset = CGSizeZero;
+//    layer.shadowPath = path.CGPath;
+    
+    [layer setCornerRadius:10.0f];
+    
+    [layer setBorderWidth:1.0f];
+    
     //    self.buttonAuthorImage.clipsToBounds = YES;
     //    self.buttonAuthorImage.layer.cornerRadius = self.buttonAuthorImage.frame.size.width / 2;
     
     self.imageAvatar.clipsToBounds = YES;
     self.imageAvatar.layer.cornerRadius = self.imageAvatar.frame.size.width / 2;
-    
-    self.viewImageContentView.layer.shadowOffset = CGSizeMake(0, 0.75);
-    self.viewImageContentView.layer.shadowOpacity = 0.5;
-    self.viewImageContentView.layer.shadowRadius = 1.5;
-    self.viewImageContentView.layer.shadowColor = [[UIColor blackColor] CGColor];
     
     // For LabeDescription
     NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
@@ -143,7 +153,7 @@
     // Author Image
     if (item.authorImage == nil)
     {
-        [self.imageAvatar setImage:[UIImage imageNamed:@"AuthorImage"] ];
+        [self.imageAvatar setImage:[UIImage imageNamed:@"AuthorImage"]];
     }
     else
     {
@@ -170,12 +180,13 @@
     {
         [self.buttonServiceImage setImage:[UIImage imageNamed:@"hacker_news"] forState:UIControlStateNormal];
     }
-//    product_hunt
     else if ([item.service isEqualToString:@"product_hunt"])
     {
-        
-    [self.buttonServiceImage setImage:[UIImage imageNamed:@"product_hunt"] forState:UIControlStateNormal];
+        [self.buttonServiceImage setImage:[UIImage imageNamed:@"product_hunt"] forState:UIControlStateNormal];
     }
+
+    self.viewInternalContentView.layer.shadowColor = [[item colorForItem] CGColor];
+    self.viewInternalContentView.layer.borderColor = [[item colorForItem] CGColor];
     
     // for Imageurl and Videourl
     if ([item.mediaType isEqualToString:@"video"])

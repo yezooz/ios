@@ -69,9 +69,6 @@
     
     viewCell = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 100, 50)];
     viewCell.hidden= YES;
-
-//    self.collectionView.contentInset = UIEdgeInsetsEqualToEdgeInsets(self.collectionView.contentInset., <#UIEdgeInsets insets2#>)
-//    self.collectionView.contentInset = UIEdgeInsetsMake(self.collectionView.contentInset.top, self.collectionView.contentInset.left, 300.0, self.collectionView.contentInset.right);
     
     // SearchBar..
     {
@@ -239,8 +236,8 @@
     return [self.itemListManager.dataSource itemsCount];
 }
 
-- (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout*)collectionViewLayout insetForSectionAtIndex:(NSInteger)section{
-    return UIEdgeInsetsMake(0.0, 0.0, self.view.frame.size.height, 0.0);
+- (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout*)collectionViewLayout insetForSectionAtIndex:(NSInteger)section {
+    return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
 }
 
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
@@ -255,7 +252,6 @@
     cell.buttonArrow.tag = indexPath.item;
     cell.buttonAvatarName.tag = indexPath.item;
     cell.buttonServiceImage.tag = indexPath.row;
-    cell.viewInternalContentView.backgroundColor = [cell.item colorForItem];
 
     return cell;
 }
@@ -290,6 +286,11 @@
     [self.itemListManager addReadItem:item.itemId];
 }
 
+- (CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout*)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section
+{
+    return 17;
+}
+
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout
 
 - (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath
@@ -299,7 +300,8 @@
     if (cell == nil) {
         cell = [[[NSBundle mainBundle] loadNibNamed:NSStringFromClass([CollectionViewCell class]) owner:nil options:nil] firstObject];
     }
-    //Readjusting the cell according to orientation before calculating it's size;
+    
+    // Readjusting the cell according to orientation before calculating it's size;
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         CGRect rect = cell.frame;
         rect.size.width = (self.view.frame.size.width - 40);
@@ -308,7 +310,7 @@
     else {
         if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
             CGRect rect = cell.frame;
-            rect.size.width = (self.view.frame.size.width - 40) ;
+            rect.size.width = (self.view.frame.size.width - 40);
             cell.frame = rect;
         }
         else {
@@ -317,6 +319,7 @@
             cell.frame = rect;
         }
     }
+    
     cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
     
     [cell.viewInternalContentView setNeedsLayout];
