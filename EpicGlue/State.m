@@ -28,7 +28,13 @@
 }
 
 - (id)getForKey:(NSString *)key {
-    return [self.userDefaults objectForKey:[self getKey:key]];
+    NSString *value = [self.userDefaults objectForKey:[self getKey:key]];
+
+    if ([value isKindOfClass:[NSString class]] && [value isEqualToString:@""]) {
+        return nil;
+    }
+
+    return value;
 }
 
 - (void)setObject:(id)obj forKey:(NSString *)key {

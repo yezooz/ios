@@ -6,9 +6,14 @@
 #import "CurrentSubscriptionState.h"
 #import "Settings.h"
 
+static NSString *SubscriptionIdKey = @"subscriptionId";
 
 @implementation CurrentSubscriptionState {
 
+}
+
+- (NSString *)getSubscriptionId {
+    return [self getForKey:SubscriptionIdKey];
 }
 
 - (void)setSubscriptionId:(NSString *)subscriptionId {

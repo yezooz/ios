@@ -6,13 +6,18 @@
 #import "CurrentServiceState.h"
 #import "Settings.h"
 
+static NSString *ServiceIdKey = @"serviceId";
 
 @implementation CurrentServiceState {
 
 }
 
+- (NSString *)getServiceId {
+    return [self getForKey:ServiceIdKey];
+}
+
 - (void)setServiceId:(NSString *)serviceId {
-    [self setObject:serviceId forKey:@"serviceId"];
+    [self setObject:serviceId forKey:ServiceIdKey];
 }
 
 @end

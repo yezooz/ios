@@ -25,7 +25,7 @@
             _instance = [[self alloc] init];
             _instance.states = @{
                     CurrentSubscriptionStateKey: [CurrentSubscriptionState stateWithKey:CurrentSubscriptionStateKey],
-                    CurrentServiceStateKey: [CurrentServiceState stateWithKey:CurrentServiceStateKey],
+                    CurrentServiceStateKey:      [CurrentServiceState stateWithKey:CurrentServiceStateKey],
             };
         }
     }

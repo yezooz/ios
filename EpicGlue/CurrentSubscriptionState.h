@@ -10,6 +10,7 @@
 
 @interface CurrentSubscriptionState : State
 
+- (NSString *)getSubscriptionId;
 - (void)setSubscriptionId:(NSString *)subscriptionId;
 
 @end

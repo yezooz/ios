@@ -9,6 +9,7 @@
 
 @interface CurrentServiceState : State
 
+- (NSString *)getServiceId;
 - (void)setServiceId:(NSString *)serviceId;
 
 @end
