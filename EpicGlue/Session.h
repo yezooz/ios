@@ -8,7 +8,8 @@
 
 @protocol Session <NSObject>
 
-- (void) store;
-- (void) restore;
+- (void)store;
+
+- (void)restore;
 
 @end

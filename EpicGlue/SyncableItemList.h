@@ -9,7 +9,7 @@
 @class ItemHashList;
 
 @protocol SyncableItemList <NSObject>
-- (void) sync:(ItemHashList*)items
-      success:(void (^)(id json))success
-      failure:(void (^)(APIError *error))failure;
+- (void)sync:(ItemHashList *)items
+     success:(void (^)(id json))success
+     failure:(void (^)(APIError *error))failure;
 @end

@@ -7,17 +7,20 @@
 //
 
 #import <UIKit/UIKit.h>
+
 @class PopViewController;
+
 @protocol PopViewControllerDelegate <NSObject>
 
--(void)popviewController;
+- (void)popviewController;
 
 @end
+
 @interface PopViewController : UITableViewController
 
-@property (strong, nonatomic) IBOutlet UITableView *tablePop;
-@property (strong,nonatomic) NSString *popOverUrl;
-@property (strong, nonatomic) UILabel *labelUrl;
-@property (unsafe_unretained) id<PopViewControllerDelegate>delegate;
-@property (strong,nonatomic) NSArray *tableData;
+@property(strong, nonatomic) IBOutlet UITableView *tablePop;
+@property(strong, nonatomic) NSString *popOverUrl;
+@property(strong, nonatomic) UILabel *labelUrl;
+@property(unsafe_unretained) id <PopViewControllerDelegate> delegate;
+@property(strong, nonatomic) NSArray *tableData;
 @end

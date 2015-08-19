@@ -17,6 +17,7 @@
 @property(readonly) NSString *friendlyName;
 
 - (id)initWithJSON:(NSDictionary *)json;
+
 + (ServiceProfile *)fromJSON:(NSDictionary *)json;
 
 @end

@@ -10,14 +10,13 @@
 
 @implementation RightMenuViewCell
 
-- (void)awakeFromNib
-{
+- (void)awakeFromNib {
     // Initialization code
 //    if (self.imageView.image.renderingMode != UIImageRenderingModeAlwaysTemplate)
 //    {
 //    self.imageView.image = [self.imageView.image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
 //    }
-    
+
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

@@ -12,9 +12,9 @@ FOUNDATION_EXPORT NSString *const CurrentSubscriptionStateKey;
 FOUNDATION_EXPORT NSString *const CurrentServiceStateKey;
 FOUNDATION_EXPORT NSString *const PreviousFeedStateKey;
 
-@interface CurrentSession : NSObject<Session>
+@interface CurrentSession : NSObject <Session>
 
-@property (nonatomic) NSDictionary *states;
+@property(nonatomic) NSDictionary *states;
 
 + (CurrentSession *)instance;
 

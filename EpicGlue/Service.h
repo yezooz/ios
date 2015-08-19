@@ -14,6 +14,7 @@
 @property(readonly) NSString *description;
 
 - (id)initWithJSON:(NSDictionary *)json;
+
 + (Service *)fromJSON:(NSDictionary *)json;
 
 @end

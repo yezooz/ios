@@ -12,6 +12,7 @@
 @property(readonly) NSString *name;
 
 - (id)initWithJSON:(NSDictionary *)json;
+
 + (ServiceCategory *)fromJSON:(NSDictionary *)json;
 
 @end

@@ -99,9 +99,9 @@
     NSLog(@"syncing %@", toSync);
 
     NSString *url = [NSString stringWithFormat:@"%@/item/read", ApiServer];
-    [_conn sendPOST:url withPayload:@{@"items": [toSync componentsJoinedByString:@","]} success:^(NSDictionary *json) {
+    [_conn sendPOST:url withPayload:@{@"items" : [toSync componentsJoinedByString:@","]} success:^(NSDictionary *json) {
         NSLog(@"synced read items");
-    } failure:^(NSError *error) {
+    }       failure:^(NSError *error) {
         NSLog(@"failed to sync items");
 
         [self.readItems addObjectsFromArray:toSync];

@@ -11,17 +11,21 @@
 
 @interface ItemList : NSObject
 
-@property (nonatomic) NSMutableArray *list;
-@property (nonatomic) FilterList *filters;
+@property(nonatomic) NSMutableArray *list;
+@property(nonatomic) FilterList *filters;
 
 - (void)addItem:(NSDictionary *)item;
+
 - (void)setItems:(NSArray *)items;
+
 - (NSArray *)getList;
 
 - (int)count;
 
 - (Item *)getItemAtIndex:(NSInteger)index;
+
 - (Item *)firstItem;
+
 - (Item *)lastItem;
 
 @end

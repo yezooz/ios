@@ -14,17 +14,19 @@
 
 @interface APIClient : Connector
 
-- (void) GET:(void (^)(id json))success
-     onFailure:(void (^)(APIError *error))failure;
-- (void) GET:(void (^)(id<Response> json))success
-     onFailure:(void (^)(APIError *error))failure
-withNotification:(Notification*)notification;
+- (void)GET:(void (^)(id json))success
+  onFailure:(void (^)(APIError *error))failure;
 
-- (void) POST:(Payload *)payload
-       onSuccess:(void (^)(id<Response> json))success
-       onFailure:(void (^)(APIError *error))failure;
-- (void) POST:(Payload *)payload
-        onSuccess:(void (^)(id<Response> json))success
-        onFailure:(void (^)(APIError *error))failure
-withNotification:(Notification*)notification;
+- (void)GET:(void (^)(id <Response> json))success
+       onFailure:(void (^)(APIError *error))failure
+withNotification:(Notification *)notification;
+
+- (void)POST:(Payload *)payload
+   onSuccess:(void (^)(id <Response> json))success
+   onFailure:(void (^)(APIError *error))failure;
+
+- (void)POST:(Payload *)payload
+       onSuccess:(void (^)(id <Response> json))success
+       onFailure:(void (^)(APIError *error))failure
+withNotification:(Notification *)notification;
 @end

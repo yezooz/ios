@@ -8,5 +8,5 @@
 #import "State.h"
 
 
-@interface CurrentSubscriptionState : NSObject<State>
+@interface CurrentSubscriptionState : NSObject <State>
 @end

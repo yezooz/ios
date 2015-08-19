@@ -27,7 +27,7 @@
     _serviceId = [json objectForKey:@"id"];
     _shortName = [json objectForKey:@"short_name"];
     _description = [json objectForKey:@"description"];
-    
+
     return self;
 }
 

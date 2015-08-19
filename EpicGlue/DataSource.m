@@ -132,7 +132,7 @@
         NSLog(@"%@", data);
         return;
     }
-    
+
     ItemList *newList = [[ItemList alloc] init];
     [newList setItems:[data objectForKey:@"data"]];
 

@@ -7,5 +7,5 @@
 #import "State.h"
 
 
-@interface CurrentServiceState : NSObject<State>
+@interface CurrentServiceState : NSObject <State>
 @end

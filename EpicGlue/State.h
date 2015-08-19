@@ -9,7 +9,8 @@
 
 @protocol State <Session>
 
-- (id<State>) get;
-- (void) set:(id<State>)obj;
+- (id <State>)get;
+
+- (void)set:(id <State>)obj;
 
 @end

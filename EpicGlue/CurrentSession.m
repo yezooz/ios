@@ -36,7 +36,7 @@ NSString *const PreviousFeedStateKey = @"PreviousFeedStateKey";
 
 - (void)store {
     for (NSString *key in self.states) {
-        id<State> state = [self.states objectForKey:key];
+        id <State> state = [self.states objectForKey:key];
         [state store];
     }
 

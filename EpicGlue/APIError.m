@@ -4,7 +4,6 @@
 //
 
 #import "APIError.h"
-#import "ItemHashList.h"
 
 
 @implementation APIError {

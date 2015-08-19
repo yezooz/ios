@@ -10,7 +10,7 @@
 
 @interface RightMenuViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
-@property (nonatomic) NSArray *subscriptions;
+@property(nonatomic) NSArray *subscriptions;
 
 - (void)setNotifications;
 

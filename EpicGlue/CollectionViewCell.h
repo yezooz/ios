@@ -14,11 +14,16 @@
 @protocol CollectionViewCellDelegate <NSObject>
 
 - (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item;
+
 - (void)clickedURLLink:(NSURL *)url title:(NSString *)title;
+
 - (void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell;
--(void)clickedHashtagAndMention:(NSString *)tagString;
--(void)clickAuthor:(NSString *)name;
--(void)clickedServiceName:(NSString *)service;
+
+- (void)clickedHashtagAndMention:(NSString *)tagString;
+
+- (void)clickAuthor:(NSString *)name;
+
+- (void)clickedServiceName:(NSString *)service;
 
 @end
 
@@ -28,7 +33,7 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonPlayVideo;
 @property(strong, nonatomic) IBOutlet UIButton *buttonArrow;
 
-@property (strong, nonatomic) IBOutlet UIButton *buttonAvatarName;
+@property(strong, nonatomic) IBOutlet UIButton *buttonAvatarName;
 @property(strong, nonatomic) IBOutlet UIButton *buttonServiceImage;
 @property(strong, nonatomic) IBOutlet UIImageView *imageView;
 

@@ -13,18 +13,15 @@
 }
 @synthesize array = _array;
 
-- (void)addHash:(NSString *)hash
-{
+- (void)addHash:(NSString *)hash {
     [self.array addObject:hash];
 }
 
-- (void)addHashList:(NSArray *)list
-{
+- (void)addHashList:(NSArray *)list {
     [self.array addObjectsFromArray:list];
 }
 
-- (NSArray *)getList
-{
+- (NSArray *)getList {
     return self.array;
 }
 

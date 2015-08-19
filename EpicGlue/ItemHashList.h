@@ -9,10 +9,12 @@
 
 @interface ItemHashList : NSObject
 
-@property (nonatomic) NSMutableArray *array;
+@property(nonatomic) NSMutableArray *array;
 
 - (void)addHash:(NSString *)hash;
+
 - (void)addHashList:(NSArray *)list;
+
 - (NSArray *)getList;
 
 @end

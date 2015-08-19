@@ -9,13 +9,13 @@
 #import <UIKit/UIKit.h>
 
 @interface RightMenuViewCell : UITableViewCell
-@property (strong, nonatomic) IBOutlet UILabel *labelArrowData;
-@property (strong, nonatomic) IBOutlet UIImageView *imageview;
+@property(strong, nonatomic) IBOutlet UILabel *labelArrowData;
+@property(strong, nonatomic) IBOutlet UIImageView *imageview;
 
-@property (strong, nonatomic) IBOutlet UILabel *labelName;
-@property (strong, nonatomic) IBOutlet UILabel *labelCount;
+@property(strong, nonatomic) IBOutlet UILabel *labelName;
+@property(strong, nonatomic) IBOutlet UILabel *labelCount;
 
-@property (strong, nonatomic) IBOutlet UILabel *labelDescription;
-@property (strong, nonatomic) IBOutlet UIImageView *imageIcon;
+@property(strong, nonatomic) IBOutlet UILabel *labelDescription;
+@property(strong, nonatomic) IBOutlet UIImageView *imageIcon;
 
 @end

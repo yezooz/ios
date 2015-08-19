@@ -22,6 +22,7 @@
                    failure:(void (^)(NSError *error))failure;
 
 - (void)getUserSubscriptions;
+
 - (void)getServices;
 
 @end

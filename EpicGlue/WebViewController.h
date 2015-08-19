@@ -8,13 +8,14 @@
 
 #import <UIKit/UIKit.h>
 #import "OTMWebView.h"
+
 @interface WebViewController : UIViewController <UIWebViewDelegate>
 
 @property(strong, nonatomic) OTMWebView *webView;
-@property (strong, nonatomic) NSString *strTitle;
+@property(strong, nonatomic) NSString *strTitle;
 @property(strong, nonatomic) NSURL *webUrl;
-@property (strong, nonatomic) IBOutlet UIView *navView;
+@property(strong, nonatomic) IBOutlet UIView *navView;
 
-@property (strong, nonatomic) IBOutlet UIBarButtonItem *buttonSave;
+@property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonSave;
 
 @end
