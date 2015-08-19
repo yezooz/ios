@@ -47,4 +47,15 @@
     return (int) [self.list count];
 }
 
+- (void)prependItems:(ItemList *)items {
+    NSMutableArray *newList = items.list;
+    [newList addObjectsFromArray:self.list];
+    self.list = newList;
+}
+
+- (void)appendItems:(ItemList *)items {
+    [self.list addObjectsFromArray:items.list];
+}
+
+
 @end

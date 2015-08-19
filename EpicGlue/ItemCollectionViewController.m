@@ -20,6 +20,9 @@
 #import "MBProgressHUD.h"
 #import "WYPopoverController.h"
 #import "ArrowPopViewController.h"
+#import "ItemClient.h"
+#import "HUDNotification.h"
+#import "APIError.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, MBProgressHUDDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     UISplitViewController *splitViewController;
@@ -105,7 +108,9 @@
     }
 
     self.itemListManager = [ItemListManager initWithDataSource:[DataSource instance]];
-    [self.itemListManager.dataSource fetch];
+//    [self.itemListManager.dataSource fetch];
+
+    [[ItemClient instance] getAll:nil onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
 
     // Refresh Control
     {
@@ -157,7 +162,7 @@
         NSLog(@"WillTerminateNotification");
     }];
 
-}
+};
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
@@ -189,11 +194,15 @@
 }
 
 - (void)refresh {
-    [self.itemListManager.dataSource fetch];
-    self.lastContentOffset = 0;
-    // TODO: add below as callback after fetch
-    [self scrollToTop];
-    [self.collectionView reloadData];
+    [[ItemClient instance] getAll:^(ItemList *items) {
+        if ([items count] == 0) {
+            return;
+        }
+
+        self.lastContentOffset = 0;
+        [self scrollToTop];
+        [self.collectionView reloadData];
+    } onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
 }
 
 - (void)loadLatest {
@@ -473,7 +482,7 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       ItemList *itemList = notification.object;
 
-                                                      [MBProgressHUD hideHUDForView:self.collectionView animated:YES];
+//                                                      [MBProgressHUD hideHUDForView:self.collectionView animated:YES];
 
                                                       [self.itemListManager.dataSource replaceItems:itemList];
                                                       [refreshControl endRefreshing];

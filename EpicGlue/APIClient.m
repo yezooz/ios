@@ -5,28 +5,115 @@
 
 #import "APIClient.h"
 #import "APIError.h"
-#import "Notification.h"
 #import "Payload.h"
 #import "Response.h"
+#import "AFHTTPRequestOperation.h"
+#import "AFHTTPRequestOperationManager.h"
+#import "Notification.h"
+#import "JSONResponse.h"
 
 
 @implementation APIClient {
 
 }
-- (void)GET:(void (^)(id json))success onFailure:(void (^)(APIError *error))failure {
-    [self GET:success onFailure:failure withNotification:nil];
++ (APIClient *)instance {
+    static APIClient *_instance = nil;
+
+    @synchronized (self) {
+        if (_instance == nil) {
+            _instance = [[self alloc] init];
+        }
+    }
+
+    return _instance;
 }
 
-- (void)GET:(void (^)(id <Response> json))success onFailure:(void (^)(APIError *error))failure withNotification:(Notification *)notification {
-
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure
+{
+    [self GET:url onSuccess:success onFailure:failure notify:nil];
 }
 
-- (void)POST:(Payload *)payload onSuccess:(void (^)(id <Response> json))success onFailure:(void (^)(APIError *error))failure {
-    [self POST:payload onSuccess:success onFailure:failure withNotification:nil];
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure
+     notify:(id<Notification>)notification
+{
+    if (notification != nil) {
+        [notification display];
+    }
+
+    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+    manager.requestSerializer = [AFJSONRequestSerializer serializer];
+    manager.requestSerializer.timeoutInterval = 5;
+    [manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
+        if (success != nil) {
+            JSONResponse *response = nil;
+            if ([json isKindOfClass:[NSDictionary class]]) {
+                response = [[JSONResponse alloc] initWithDict:json];
+            } else {
+                response = [[JSONResponse alloc] initWithArray:json];
+            }
+
+            success(response);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        NSLog(@"Error: %@", error);
+
+        if (failure != nil) {
+            failure((APIError *) error);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    }];
 }
 
-- (void)POST:(Payload *)payload onSuccess:(void (^)(id <Response> json))success onFailure:(void (^)(APIError *error))failure withNotification:(Notification *)notification {
+- (void)POST:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(id <Response> json))success
+   onFailure:(void (^)(APIError *error))failure
+{
+    [self POST:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
+}
 
+- (void)POST:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(id <Response> json))success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id<Notification>)notification
+{
+    if (notification != nil) {
+        [notification display];
+    }
+
+    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+    manager.requestSerializer = [AFJSONRequestSerializer serializer];
+    [manager POST:url parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
+        if (success != nil) {
+            success(json);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        NSLog(@"Error: %@", error);
+
+        if (failure != nil) {
+            failure(error);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    }];
 }
 
 

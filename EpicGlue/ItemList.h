@@ -28,4 +28,8 @@
 
 - (Item *)lastItem;
 
+- (void)prependItems:(ItemList *)items;
+
+- (void)appendItems:(ItemList *)items;
+
 @end

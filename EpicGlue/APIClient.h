@@ -7,26 +7,33 @@
 #import "Connector.h"
 
 @class APIError;
-@class Notification;
 @class Payload;
 @protocol Response;
+@protocol Notification;
+@class JSONResponse;
 
 
-@interface APIClient : Connector
+@interface APIClient : NSObject
++ (APIClient *)instance;
 
-- (void)GET:(void (^)(id json))success
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
   onFailure:(void (^)(APIError *error))failure;
 
-- (void)GET:(void (^)(id <Response> json))success
-       onFailure:(void (^)(APIError *error))failure
-withNotification:(Notification *)notification;
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure
+     notify:(id<Notification>)notification;
 
-- (void)POST:(Payload *)payload
-   onSuccess:(void (^)(id <Response> json))success
+- (void)POST:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure;
 
-- (void)POST:(Payload *)payload
-       onSuccess:(void (^)(id <Response> json))success
-       onFailure:(void (^)(APIError *error))failure
-withNotification:(Notification *)notification;
+- (void)POST:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id <Notification>)notification;
+
 @end
