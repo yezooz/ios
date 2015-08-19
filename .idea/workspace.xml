@@ -2,9 +2,426 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="">
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/instagram.imageset/50396d1385186440t-947316_143336859186012_2088783896_n.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/product_hunt.imageset/Product-Hunt-Logo-1.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/product_hunt.imageset/Product-Hunt-Logo-2.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/product_hunt.imageset/Product-Hunt-Logo.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/twitter.imageset/Twitter_logo_blue-1.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/twitter.imageset/Twitter_logo_blue-2.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/twitter.imageset/Twitter_logo_blue.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/hacker_news.imageset/hacker_news-512-1.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/hacker_news.imageset/hacker_news-512-2.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/hacker_news.imageset/hacker_news-512.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/instagram.imageset/instagram@1-1.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/instagram.imageset/instagram@1.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/kickstarter.imageset/kickstarter-logo-whitebg-1.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/kickstarter.imageset/kickstarter-logo-whitebg-2.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/kickstarter.imageset/kickstarter-logo-whitebg.png" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/twitter.imageset/Contents.json" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/hacker_news.imageset/hacker_news.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/instagram.imageset/Instagram.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/kickstarter.imageset/kickstarter.jpeg" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/product_hunt.imageset/product_hunt.png" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/twitterImage.imageset/twitterImage.png" afterPath="" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/twitterImage.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/hacker_news.imageset/Contents.json" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/UserInterfaceState.xcuserstate" afterPath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/UserInterfaceState.xcuserstate" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/ABX.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/ABX.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXApiClient.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXApiClient.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXApiClient.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXApiClient.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXAppStore.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXAppStore.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXAppStore.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXAppStore.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXAttachment.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXAttachment.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXAttachment.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXAttachment.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXBaseListViewController.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXBaseListViewController.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXBaseListViewController.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXBaseListViewController.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXFAQTableViewCell.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXFAQTableViewCell.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXFAQTableViewCell.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXFAQTableViewCell.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQViewController.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQViewController.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQViewController.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQViewController.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQsViewController.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQsViewController.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQsViewController.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQsViewController.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXFaq.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXFaq.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXFaq.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXFaq.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFeedbackViewController.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFeedbackViewController.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFeedbackViewController.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXFeedbackViewController.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXIssue.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXIssue.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXIssue.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXIssue.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXKeychain.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXKeychain.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXKeychain.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/ABXKeychain.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXModel.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXModel.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXModel.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXModel.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXNavigationController.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXNavigationController.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXNavigationController.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXNavigationController.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXNotification.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXNotification.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXNotification.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXNotification.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXNotificationTableViewCell.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXNotificationTableViewCell.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXNotificationTableViewCell.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXNotificationTableViewCell.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXNotificationView.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXNotificationView.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXNotificationView.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXNotificationView.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXNotificationsViewController.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXNotificationsViewController.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXNotificationsViewController.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXNotificationsViewController.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXPromptView.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXPromptView.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXPromptView.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXPromptView.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXTextView.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXTextView.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXTextView.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXTextView.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXVersion.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXVersion.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXVersion.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Models/ABXVersion.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXVersionNotificationView.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXVersionNotificationView.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXVersionNotificationView.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXVersionNotificationView.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXVersionTableViewCell.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXVersionTableViewCell.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXVersionTableViewCell.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Views/ABXVersionTableViewCell.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXVersionsViewController.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXVersionsViewController.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXVersionsViewController.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Controllers/ABXVersionsViewController.m" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.xib" afterPath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.xib" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/instagram.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/instagram.imageset/Contents.json" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/kickstarter.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/kickstarter.imageset/Contents.json" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/product_hunt.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/product_hunt.imageset/Contents.json" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTKeyPathCoding.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTKeyPathCoding.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTRuntimeExtensions.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTRuntimeExtensions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTRuntimeExtensions.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTRuntimeExtensions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTScope.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTScope.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTScope.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/EXTScope.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWAfterAllNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWAfterAllNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWAfterAllNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWAfterAllNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWAfterEachNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWAfterEachNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWAfterEachNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWAfterEachNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Config/KWAllTestsSuite.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Config/KWAllTestsSuite.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWAny.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWAny.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWAny.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWAny.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWAsyncVerifier.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWAsyncVerifier.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWAsyncVerifier.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWAsyncVerifier.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeBetweenMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeBetweenMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeBetweenMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeBetweenMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeEmptyMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeEmptyMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeEmptyMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeEmptyMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeIdenticalToMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeIdenticalToMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeIdenticalToMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeIdenticalToMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeKindOfClassMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeKindOfClassMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeKindOfClassMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeKindOfClassMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeMemberOfClassMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeMemberOfClassMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeMemberOfClassMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeMemberOfClassMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeSubclassOfClassMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeSubclassOfClassMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeSubclassOfClassMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeSubclassOfClassMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeTrueMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeTrueMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeTrueMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeTrueMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeWithinMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeWithinMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeWithinMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeWithinMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeZeroMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeZeroMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeZeroMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBeZeroMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBeforeAllNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBeforeAllNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBeforeAllNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBeforeAllNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBeforeEachNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBeforeEachNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBeforeEachNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBeforeEachNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWBlock.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWBlock.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWBlock.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWBlock.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBlockNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBlockNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBlockNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWBlockNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBlockRaiseMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBlockRaiseMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBlockRaiseMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWBlockRaiseMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCallSite.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCallSite.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCallSite.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCallSite.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCaptureSpy.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCaptureSpy.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCaptureSpy.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCaptureSpy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWChangeMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWChangeMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWChangeMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWChangeMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWConformToProtocolMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWConformToProtocolMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWConformToProtocolMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWConformToProtocolMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWContainMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWContainMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWContainMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWContainMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWContainStringMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWContainStringMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWContainStringMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWContainStringMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWContextNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWContextNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWContextNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWContextNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCountType.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWCountType.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWDeviceInfo.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWDeviceInfo.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWDeviceInfo.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWDeviceInfo.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWEqualMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWEqualMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWEqualMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWEqualMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExample.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExample.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExample.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExample.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleDelegate.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleDelegate.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWExampleNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWExampleNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleNodeVisitor.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleNodeVisitor.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleSuite.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleSuite.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleSuite.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleSuite.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleSuiteBuilder.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleSuiteBuilder.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleSuiteBuilder.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExampleSuiteBuilder.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWExistVerifier.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWExistVerifier.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWExistVerifier.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWExistVerifier.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExpectationType.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWExpectationType.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFailure.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFailure.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFailure.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFailure.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFormatter.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFormatter.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFormatter.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFormatter.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFutureObject.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFutureObject.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFutureObject.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWFutureObject.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchEvaluator.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchEvaluator.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchEvaluator.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchEvaluator.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchingAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchingAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchingAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchingAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveValueMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveValueMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveValueMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveValueMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWInequalityMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWInequalityMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWInequalityMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWInequalityMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/KWIntercept.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/KWIntercept.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/KWIntercept.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/KWIntercept.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWInvocationCapturer.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWInvocationCapturer.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWInvocationCapturer.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWInvocationCapturer.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWItNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWItNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWItNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWItNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWLet.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWLet.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWLetNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWLetNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWLetNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWLetNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWMatchVerifier.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWMatchVerifier.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWMatchVerifier.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWMatchVerifier.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatcherFactory.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatcherFactory.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatcherFactory.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatcherFactory.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatchers.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatchers.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatchers.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatchers.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatching.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMatching.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessagePattern.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessagePattern.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessagePattern.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessagePattern.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessageSpying.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessageSpying.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessageTracker.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessageTracker.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessageTracker.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWMessageTracker.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Mocking/KWMock.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Mocking/KWMock.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Mocking/KWMock.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Mocking/KWMock.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWNilMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWNilMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWNilMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWNilMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWNotificationMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWNotificationMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWNotificationMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWNotificationMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWNull.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWNull.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWNull.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWNull.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWObjCUtilities.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWObjCUtilities.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWObjCUtilities.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWObjCUtilities.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWPendingNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWPendingNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWPendingNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWPendingNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWProbe.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWProbe.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWProbePoller.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWProbePoller.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWProbePoller.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWProbePoller.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWReceiveMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWReceiveMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWReceiveMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWReceiveMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWRegisterMatchersNode.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWRegisterMatchersNode.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWRegisterMatchersNode.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Nodes/KWRegisterMatchersNode.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWRegularExpressionPatternMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWRegularExpressionPatternMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWRegularExpressionPatternMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWRegularExpressionPatternMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWReporting.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWReporting.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWRespondToSelectorMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWRespondToSelectorMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWRespondToSelectorMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWRespondToSelectorMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWSpec.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWSpec.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWSpec.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWSpec.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWStringContainsMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWStringContainsMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWStringContainsMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWStringContainsMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWStringPrefixMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWStringPrefixMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWStringPrefixMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWStringPrefixMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWStringUtilities.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWStringUtilities.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWStringUtilities.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWStringUtilities.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/KWStub.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/KWStub.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/KWStub.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/KWStub.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Config/KWSuiteConfigurationBase.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Config/KWSuiteConfigurationBase.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Config/KWSuiteConfigurationBase.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Config/KWSuiteConfigurationBase.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWSymbolicator.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWSymbolicator.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWSymbolicator.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWSymbolicator.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWUserDefinedMatcher.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWUserDefinedMatcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWUserDefinedMatcher.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Matchers/KWUserDefinedMatcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWValue.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWValue.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWValue.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWValue.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWVerifying.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Verifiers/KWVerifying.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWWorkarounds.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWWorkarounds.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWWorkarounds.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KWWorkarounds.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/Kiwi.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/Kiwi.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KiwiBlockMacros.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KiwiBlockMacros.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KiwiConfiguration.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KiwiConfiguration.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KiwiMacros.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/KiwiMacros.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/LICENSE.md" afterPath="$PROJECT_DIR$/Pods/Mantle/LICENSE.md" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/LICENSE" afterPath="$PROJECT_DIR$/Pods/AppbotX/LICENSE" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/LICENSE" afterPath="$PROJECT_DIR$/Pods/SDWebImage/LICENSE" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/License.txt" afterPath="$PROJECT_DIR$/Pods/Kiwi/License.txt" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/en.lproj/Localizable.strings" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/en.lproj/Localizable.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/es.lproj/Localizable.strings" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/es.lproj/Localizable.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/fr.lproj/Localizable.strings" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/fr.lproj/Localizable.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/ja.lproj/Localizable.strings" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/ja.lproj/Localizable.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/zh-hant.lproj/Localizable.strings" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/zh-hant.lproj/Localizable.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/zh.lproj/Localizable.strings" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/AppbotX.bundle/zh.lproj/Localizable.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLJSONAdapter.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLJSONAdapter.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLJSONAdapter.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLJSONAdapter.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLModel+NSCoding.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLModel+NSCoding.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLModel+NSCoding.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLModel+NSCoding.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLModel.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLModel.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLModel.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLModel.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLReflection.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLReflection.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLReflection.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLReflection.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLTransformerErrorHandling.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLTransformerErrorHandling.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLTransformerErrorHandling.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLTransformerErrorHandling.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLValueTransformer.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLValueTransformer.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLValueTransformer.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/MTLValueTransformer.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Manifest.lock" afterPath="$PROJECT_DIR$/Pods/Manifest.lock" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/Mantle.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/Mantle.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSArray+MTLManipulationAdditions.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSArray+MTLManipulationAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSArray+MTLManipulationAdditions.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSArray+MTLManipulationAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/NSData+ImageContentType.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/NSData+ImageContentType.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/NSData+ImageContentType.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/NSData+ImageContentType.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSDictionary+ABXNSNullAsNull.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSDictionary+ABXNSNullAsNull.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSDictionary+ABXNSNullAsNull.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSDictionary+ABXNSNullAsNull.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSDictionary+ABXQueryString.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSDictionary+ABXQueryString.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSDictionary+ABXQueryString.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSDictionary+ABXQueryString.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLJSONKeyPath.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLJSONKeyPath.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLJSONKeyPath.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLJSONKeyPath.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLManipulationAdditions.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLManipulationAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLManipulationAdditions.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLManipulationAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLMappingAdditions.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLMappingAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLMappingAdditions.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSDictionary+MTLMappingAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSError+MTLModelException.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSError+MTLModelException.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSError+MTLModelException.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSError+MTLModelException.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+KiwiAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+KiwiAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+KiwiAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+KiwiAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+OCMAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+OCMAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+OCMAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+OCMAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSMethodSignature+KiwiAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSMethodSignature+KiwiAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSMethodSignature+KiwiAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSMethodSignature+KiwiAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSNumber+KiwiAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSNumber+KiwiAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSNumber+KiwiAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSNumber+KiwiAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Mocking/NSObject+KiwiMockAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Mocking/NSObject+KiwiMockAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Mocking/NSObject+KiwiMockAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Mocking/NSObject+KiwiMockAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSObject+KiwiSpyAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSObject+KiwiSpyAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSObject+KiwiSpyAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSObject+KiwiSpyAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/NSObject+KiwiStubAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/NSObject+KiwiStubAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/NSObject+KiwiStubAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Stubbing/NSObject+KiwiStubAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSObject+KiwiVerifierAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSObject+KiwiVerifierAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSObject+KiwiVerifierAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSObject+KiwiVerifierAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSObject+MTLComparisonAdditions.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSObject+MTLComparisonAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSObject+MTLComparisonAdditions.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSObject+MTLComparisonAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSProxy+KiwiVerifierAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSProxy+KiwiVerifierAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSProxy+KiwiVerifierAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSProxy+KiwiVerifierAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXLocalized.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXLocalized.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXLocalized.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXLocalized.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXSizing.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXSizing.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXSizing.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXSizing.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXURLEncoding.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXURLEncoding.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXURLEncoding.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/NSString+ABXURLEncoding.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSValue+KiwiAdditions.h" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSValue+KiwiAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSValue+KiwiAdditions.m" afterPath="$PROJECT_DIR$/Pods/Kiwi/Classes/Core/NSValue+KiwiAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSValueTransformer+MTLInversionAdditions.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSValueTransformer+MTLInversionAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSValueTransformer+MTLInversionAdditions.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSValueTransformer+MTLInversionAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSValueTransformer+MTLPredefinedTransformerAdditions.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSValueTransformer+MTLPredefinedTransformerAdditions.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSValueTransformer+MTLPredefinedTransformerAdditions.m" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/NSValueTransformer+MTLPredefinedTransformerAdditions.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Podfile.lock" afterPath="$PROJECT_DIR$/Podfile.lock" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-AFNetworking.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-AFNetworking.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARCollectionViewMasonryLayout/Pods-EpicGlue-ARCollectionViewMasonryLayout-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARCollectionViewMasonryLayout/Pods-EpicGlue-ARCollectionViewMasonryLayout-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARCollectionViewMasonryLayout/Pods-EpicGlue-ARCollectionViewMasonryLayout-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARCollectionViewMasonryLayout/Pods-EpicGlue-ARCollectionViewMasonryLayout-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARCollectionViewMasonryLayout/Pods-EpicGlue-ARCollectionViewMasonryLayout-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARCollectionViewMasonryLayout/Pods-EpicGlue-ARCollectionViewMasonryLayout-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARCollectionViewMasonryLayout/Pods-EpicGlue-ARCollectionViewMasonryLayout.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARCollectionViewMasonryLayout/Pods-EpicGlue-ARCollectionViewMasonryLayout.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-ARCollectionViewMasonryLayout.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-ARCollectionViewMasonryLayout.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-AppbotX.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-AppbotX.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-BlocksKit.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-BlocksKit.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-DateTools.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-DateTools.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-ECSlidingViewController.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-ECSlidingViewController.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-MBProgressHUD.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-MBProgressHUD.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mantle/Pods-EpicGlue-Mantle-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mantle/Pods-EpicGlue-Mantle-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mantle/Pods-EpicGlue-Mantle-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mantle/Pods-EpicGlue-Mantle-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mantle/Pods-EpicGlue-Mantle-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mantle/Pods-EpicGlue-Mantle-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mantle/Pods-EpicGlue-Mantle.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mantle/Pods-EpicGlue-Mantle.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-Mantle.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-Mantle.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-NSDate+TimeAgo.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-NSDate+TimeAgo.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-SDWebImage.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-SDWebImage.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-TTTAttributedLabel.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-TTTAttributedLabel.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-environment.h" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-environment.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-prefix.pch" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-prefix.pch" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlueTests-Kiwi.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlueTests-Kiwi.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-acknowledgements.markdown" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-acknowledgements.markdown" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-acknowledgements.plist" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-acknowledgements.plist" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-dummy.m" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-dummy.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-environment.h" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-environment.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlueTests.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlueTests.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/README.md" afterPath="$PROJECT_DIR$/Pods/AppbotX/README.md" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/README.md" afterPath="$PROJECT_DIR$/Pods/Mantle/README.md" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/README.md" afterPath="$PROJECT_DIR$/Pods/SDWebImage/README.md" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Kiwi/Readme.md" afterPath="$PROJECT_DIR$/Pods/Kiwi/Readme.md" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDImageCache.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDImageCache.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDImageCache.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDImageCache.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageCompat.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageCompat.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageCompat.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageCompat.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDecoder.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDecoder.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDecoder.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDecoder.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDownloader.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDownloader.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDownloader.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDownloader.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDownloaderOperation.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDownloaderOperation.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDownloaderOperation.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageDownloaderOperation.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageManager.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageManager.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageManager.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageManager.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageOperation.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImageOperation.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImagePrefetcher.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImagePrefetcher.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImagePrefetcher.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/SDWebImagePrefetcher.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIButton+WebCache.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIButton+WebCache.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIButton+WebCache.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIButton+WebCache.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImage+MultiFormat.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImage+MultiFormat.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImage+MultiFormat.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImage+MultiFormat.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+HighlightedWebCache.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+HighlightedWebCache.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+HighlightedWebCache.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+HighlightedWebCache.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+WebCache.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+WebCache.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+WebCache.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+WebCache.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIView+WebCacheOperation.h" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIView+WebCacheOperation.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIView+WebCacheOperation.m" afterPath="$PROJECT_DIR$/Pods/SDWebImage/SDWebImage/UIView+WebCacheOperation.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/UIViewController+ABXScreenshot.h" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/UIViewController+ABXScreenshot.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/UIViewController+ABXScreenshot.m" afterPath="$PROJECT_DIR$/Pods/AppbotX/Classes/Classes/UIViewController+ABXScreenshot.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/metamacros.h" afterPath="$PROJECT_DIR$/Pods/Mantle/Mantle/extobjc/metamacros.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/project.pbxproj" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/xcschememanagement.plist" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/xcschememanagement.plist" />
     </list>
     <ignored path="private-ios.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -31,30 +448,8 @@
       <file leaf-file-name="ItemListManager.m" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/EpicGlue/ItemListManager.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="-14.518518" vertical-offset="958" max-vertical-offset="1590">
-              <caret line="102" column="31" selection-start-line="102" selection-start-column="23" selection-end-line="102" selection-end-column="31" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="ItemCollectionViewController.m" pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.58194774" vertical-offset="3700" max-vertical-offset="9675">
-              <caret line="258" column="0" selection-start-line="258" selection-start-column="0" selection-end-line="258" selection-end-column="0" />
-              <folding>
-                <element signature="e#1502#1530#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="CollectionViewCell.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/CollectionViewCell.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0" vertical-offset="2586" max-vertical-offset="4770">
-              <caret line="182" column="4" selection-start-line="182" selection-start-column="4" selection-end-line="182" selection-end-column="4" />
+            <state vertical-scroll-proportion="0.0" vertical-offset="0" max-vertical-offset="1590">
+              <caret line="101" column="119" selection-start-line="101" selection-start-column="119" selection-end-line="101" selection-end-column="119" />
               <folding />
             </state>
           </provider>
@@ -63,9 +458,21 @@
       <file leaf-file-name="DataSource.m" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/EpicGlue/DataSource.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0" vertical-offset="1716" max-vertical-offset="2430">
+            <state vertical-scroll-proportion="0.0" vertical-offset="1261" max-vertical-offset="2430">
               <caret line="129" column="8" selection-start-line="129" selection-start-column="8" selection-end-line="129" selection-end-column="8" />
               <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="CollectionViewCell.m" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/EpicGlue/CollectionViewCell.m">
+          <provider selected="true" editor-type-id="text-editor">
+            <state vertical-scroll-proportion="0.36635944" vertical-offset="2511" max-vertical-offset="5070">
+              <caret line="167" column="0" selection-start-line="167" selection-start-column="0" selection-end-line="167" selection-end-column="0" />
+              <folding>
+                <element signature="e#147#177#0" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
@@ -126,8 +533,8 @@
         <option value="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.h" />
         <option value="$PROJECT_DIR$/EpicGlue/DataSource.m" />
         <option value="$PROJECT_DIR$/EpicGlue/ItemListManager.m" />
-        <option value="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" />
         <option value="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" />
+        <option value="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" />
       </list>
     </option>
   </component>
@@ -582,14 +989,15 @@
     <frame x="47" y="23" width="1233" height="777" extended-state="6" />
     <editor active="true" />
     <layout>
+      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.329927" sideWeight="0.5" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Palette&#9;" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Changes" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="Designer" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
-      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
+      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.32896653" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
       <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" weight="0.32751092" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
-      <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
-      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.26072606" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+      <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" weight="0.26072606" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="7" side_tool="true" content_ui="tabs" />
       <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
@@ -597,7 +1005,6 @@
       <window_info id="Message" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
       <window_info id="Ant Build" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.4" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
-      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.329927" sideWeight="0.5" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="SLIDING" type="SLIDING" visible="false" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
       <window_info id="Hierarchy" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.25" sideWeight="0.5" order="2" side_tool="false" content_ui="combo" />
       <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.4" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
@@ -968,14 +1375,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/ItemListManager.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="-14.518518" vertical-offset="958" max-vertical-offset="1590">
-          <caret line="102" column="31" selection-start-line="102" selection-start-column="23" selection-end-line="102" selection-end-column="31" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/Item.m">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.19354838" vertical-offset="831" max-vertical-offset="1305">
@@ -983,6 +1382,24 @@
           <folding>
             <element signature="e#196#1180#0" expanded="false" />
           </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.68111455" vertical-offset="3535" max-vertical-offset="9750">
+          <caret line="261" column="0" selection-start-line="261" selection-start-column="0" selection-end-line="261" selection-end-column="0" />
+          <folding>
+            <element signature="e#1502#1530#0" expanded="false" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/ItemListManager.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0" vertical-offset="0" max-vertical-offset="1590">
+          <caret line="101" column="119" selection-start-line="101" selection-start-column="119" selection-end-line="101" selection-end-column="119" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -996,18 +1413,10 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/CollectionViewCell.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0" vertical-offset="2586" max-vertical-offset="4770">
-          <caret line="182" column="4" selection-start-line="182" selection-start-column="4" selection-end-line="182" selection-end-column="4" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.58194774" vertical-offset="3700" max-vertical-offset="9675">
-          <caret line="258" column="0" selection-start-line="258" selection-start-column="0" selection-end-line="258" selection-end-column="0" />
+        <state vertical-scroll-proportion="0.36635944" vertical-offset="2511" max-vertical-offset="5070">
+          <caret line="167" column="0" selection-start-line="167" selection-start-column="0" selection-end-line="167" selection-end-column="0" />
           <folding>
-            <element signature="e#1502#1530#0" expanded="true" />
+            <element signature="e#147#177#0" expanded="true" />
           </folding>
         </state>
       </provider>

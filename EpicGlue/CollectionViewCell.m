@@ -162,28 +162,31 @@
         [self.imageAvatar setImageWithURL:urlImage completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageURL) {
         } usingActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
     }
-    
+
+//    [self.buttonServiceImage setTitle:item.service forState:UIControlStateNormal];
+    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
+
     // For service icon
-    if ([item.service isEqualToString:@"instagram"])
-    {
-        [self.buttonServiceImage setImage:[UIImage imageNamed:@"Instagram"] forState:UIControlStateNormal];
-    }
-    else if ([item.service isEqualToString:@"twitter"])
-    {
-        [self.buttonServiceImage setImage:[UIImage imageNamed:@"twitterImage"] forState:UIControlStateNormal];
-    }
-    else if ([item.service isEqualToString:@"kickstarter"])
-    {
-        [self.buttonServiceImage setImage:[UIImage imageNamed:@"kickstarter.jpeg"] forState:UIControlStateNormal];
-    }
-    else if ([item.service isEqualToString:@"hacker_news"])
-    {
-        [self.buttonServiceImage setImage:[UIImage imageNamed:@"hacker_news"] forState:UIControlStateNormal];
-    }
-    else if ([item.service isEqualToString:@"product_hunt"])
-    {
-        [self.buttonServiceImage setImage:[UIImage imageNamed:@"product_hunt"] forState:UIControlStateNormal];
-    }
+//    if ([item.service isEqualToString:@"instagram"])
+//    {
+//        [self.buttonServiceImage setImage:[UIImage imageNamed:@"Instagram"] forState:UIControlStateNormal];
+//    }
+//    else if ([item.service isEqualToString:@"twitter"])
+//    {
+//        [self.buttonServiceImage setImage:[UIImage imageNamed:@"twitterImage"] forState:UIControlStateNormal];
+//    }
+//    else if ([item.service isEqualToString:@"kickstarter"])
+//    {
+//        [self.buttonServiceImage setImage:[UIImage imageNamed:@"kickstarter.jpeg"] forState:UIControlStateNormal];
+//    }
+//    else if ([item.service isEqualToString:@"hacker_news"])
+//    {
+//        [self.buttonServiceImage setImage:[UIImage imageNamed:@"hacker_news"] forState:UIControlStateNormal];
+//    }
+//    else if ([item.service isEqualToString:@"product_hunt"])
+//    {
+//        [self.buttonServiceImage setImage:[UIImage imageNamed:@"product_hunt"] forState:UIControlStateNormal];
+//    }
 
     self.viewInternalContentView.layer.shadowColor = [[item colorForItem] CGColor];
     self.viewInternalContentView.layer.borderColor = [[item colorForItem] CGColor];

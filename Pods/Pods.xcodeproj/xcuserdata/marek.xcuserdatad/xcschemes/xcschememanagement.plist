@@ -6,143 +6,143 @@
 	<dict>
 		<key>Pods-EpicGlue-AFNetworking.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>2</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-ARCollectionViewMasonryLayout.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>3</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-AppbotX.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>4</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-BlocksKit.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>5</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-DateTools.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>6</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-ECSlidingViewController.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>7</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-MBProgressHUD.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>8</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-Mantle.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>9</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-NSDate+TimeAgo.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>10</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-SDWebImage.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>11</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue-TTTAttributedLabel.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>12</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlue.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>1</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlueTests-Kiwi.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>14</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 		<key>Pods-EpicGlueTests.xcscheme</key>
 		<dict>
-			<key>orderHint</key>
-			<integer>13</integer>
+			<key>isShown</key>
+			<false/>
 		</dict>
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>0027CF3313A63DBDA9EA070B</key>
+		<key>0EB9A5A233E4314C8B08EBB1</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>1DB4EE346836B87742A6391B</key>
+		<key>10716499036A77498BD5E2B0</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>1FE00B419472DC44AC06470C</key>
+		<key>1AB1F515A297BD5BB5C67DB6</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>2176190E4105F32C61EEBB79</key>
+		<key>2B4422431CE773B88631FE7B</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>37A1FC596CF55197B3019122</key>
+		<key>487C74773226D8A787F1DC6A</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>5DBB63F10FA6D45F984E4267</key>
+		<key>69A1BF3902D6043A73135BE0</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>60B5F8691FE5B7446ED8E326</key>
+		<key>6FBD22504EF2DFDA2D2C74F3</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>629F717CEC30086A998D7B6C</key>
+		<key>761CBD455E74267F7C41E4FE</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>66D8BF4D49CCF2AC364B5D9A</key>
+		<key>8998E645DFC4649AFDE467F1</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>6DB979F6022AC3C0245DD3E6</key>
+		<key>AE79FAD09D35FF3A9F925C3D</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>75B6AB9B0F12F0535514B037</key>
+		<key>C3A2664DB7EE80E77BF66757</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>895CB30FA3449B0EC532EE37</key>
+		<key>C522666AC6AB1AE38563C2A0</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>BA27E60FB93DB7CA884A1F43</key>
+		<key>DCE3766307A38C1F8A7C6B4B</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>D5D63C51963A34E80BD46AE9</key>
+		<key>EE065012F5D433AB822CA60B</key>
 		<dict>
 			<key>primary</key>
 			<true/>

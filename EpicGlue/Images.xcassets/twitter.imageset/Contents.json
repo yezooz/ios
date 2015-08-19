@@ -3,15 +3,17 @@
     {
       "idiom" : "universal",
       "scale" : "1x",
-      "filename" : "twitterImage.png"
+      "filename" : "Twitter_bird_logo_2012.png"
     },
     {
       "idiom" : "universal",
-      "scale" : "2x"
+      "scale" : "2x",
+      "filename" : "Twitter_bird_logo_2012-1.png"
     },
     {
       "idiom" : "universal",
-      "scale" : "3x"
+      "scale" : "3x",
+      "filename" : "Twitter_bird_logo_2012-2.png"
     }
   ],
   "info" : {
