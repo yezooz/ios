@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BA27E60FB93DB7CA884A1F43"
+               BlueprintIdentifier = "2B4422431CE773B88631FE7B"
                BuildableName = "libPods-EpicGlue-AFNetworking.a"
                BlueprintName = "Pods-EpicGlue-AFNetworking"
                ReferencedContainer = "container:Pods.xcodeproj">
@@ -39,15 +39,6 @@
       ignoresPersistentStateOnLaunch = "NO"
       debugDocumentVersioning = "YES"
       allowLocationSimulation = "YES">
-      <MacroExpansion>
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            BlueprintIdentifier = "BA27E60FB93DB7CA884A1F43"
-            BuildableName = "libPods-EpicGlue-AFNetworking.a"
-            BlueprintName = "Pods-EpicGlue-AFNetworking"
-            ReferencedContainer = "container:Pods.xcodeproj">
-         </BuildableReference>
-      </MacroExpansion>
       <AdditionalOptions>
       </AdditionalOptions>
    </LaunchAction>
@@ -57,15 +48,6 @@
       useCustomWorkingDirectory = "NO"
       buildConfiguration = "Release"
       debugDocumentVersioning = "YES">
-      <MacroExpansion>
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            BlueprintIdentifier = "BA27E60FB93DB7CA884A1F43"
-            BuildableName = "libPods-EpicGlue-AFNetworking.a"
-            BlueprintName = "Pods-EpicGlue-AFNetworking"
-            ReferencedContainer = "container:Pods.xcodeproj">
-         </BuildableReference>
-      </MacroExpansion>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">

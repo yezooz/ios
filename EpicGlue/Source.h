@@ -21,6 +21,7 @@
 @property(readonly) BOOL isPublic;
 
 - (id)initWithJSON:(NSDictionary *)json;
+
 + (Source *)fromJSON:(NSDictionary *)json;
 
 @end

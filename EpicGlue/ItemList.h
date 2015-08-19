@@ -14,20 +14,22 @@
 @property(nonatomic) NSMutableArray *list;
 @property(nonatomic) FilterList *filters;
 
-+ (ItemList *)instance;
-
 - (void)addItem:(NSDictionary *)item;
 
 - (void)setItems:(NSArray *)items;
 
-- (Item *)getItemAtIndex:(NSInteger)index;
-
 - (NSArray *)getList;
+
+- (int)count;
+
+- (Item *)getItemAtIndex:(NSInteger)index;
 
 - (Item *)firstItem;
 
 - (Item *)lastItem;
 
-- (int)count;
+- (void)prependItems:(ItemList *)items;
+
+- (void)appendItems:(ItemList *)items;
 
 @end

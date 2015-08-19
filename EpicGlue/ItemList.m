@@ -13,17 +13,10 @@
 }
 @synthesize list = _list;
 
-+ (ItemList *)instance {
-    static ItemList *_instance = nil;
-
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
-            _instance.list = [NSMutableArray array];
-        }
-    }
-
-    return _instance;
+- (ItemList *)init {
+    self = [super init];
+    self.list = [NSMutableArray array];
+    return self;
 }
 
 - (void)addItem:(NSDictionary *)item {
@@ -53,5 +46,16 @@
 - (int)count {
     return (int) [self.list count];
 }
+
+- (void)prependItems:(ItemList *)items {
+    NSMutableArray *newList = items.list;
+    [newList addObjectsFromArray:self.list];
+    self.list = newList;
+}
+
+- (void)appendItems:(ItemList *)items {
+    [self.list addObjectsFromArray:items.list];
+}
+
 
 @end

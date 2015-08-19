@@ -1,0 +1,119 @@
+//
+// Created by Marek Mikuliszyn on 16/08/15.
+// Copyright (c) 2015 Only Epic Apps. All rights reserved.
+//
+
+#import "APIClient.h"
+#import "APIError.h"
+#import "Payload.h"
+#import "Response.h"
+#import "AFHTTPRequestOperation.h"
+#import "AFHTTPRequestOperationManager.h"
+#import "Notification.h"
+#import "JSONResponse.h"
+
+
+@implementation APIClient {
+
+}
++ (APIClient *)instance {
+    static APIClient *_instance = nil;
+
+    @synchronized (self) {
+        if (_instance == nil) {
+            _instance = [[self alloc] init];
+        }
+    }
+
+    return _instance;
+}
+
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure
+{
+    [self GET:url onSuccess:success onFailure:failure notify:nil];
+}
+
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure
+     notify:(id<Notification>)notification
+{
+    if (notification != nil) {
+        [notification display];
+    }
+
+    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+    manager.requestSerializer = [AFJSONRequestSerializer serializer];
+    manager.requestSerializer.timeoutInterval = 5;
+    [manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
+        if (success != nil) {
+            JSONResponse *response = nil;
+            if ([json isKindOfClass:[NSDictionary class]]) {
+                response = [[JSONResponse alloc] initWithDict:json];
+            } else {
+                response = [[JSONResponse alloc] initWithArray:json];
+            }
+
+            success(response);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        NSLog(@"Error: %@", error);
+
+        if (failure != nil) {
+            failure((APIError *) error);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    }];
+}
+
+- (void)POST:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+{
+    [self POST:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
+}
+
+- (void)POST:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id<Notification>)notification
+{
+    if (notification != nil) {
+        [notification display];
+    }
+
+    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+    manager.requestSerializer = [AFJSONRequestSerializer serializer];
+    [manager POST:url parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
+        if (success != nil) {
+            success(json);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        NSLog(@"Error: %@", error);
+
+        if (failure != nil) {
+            failure(error);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    }];
+}
+
+@end

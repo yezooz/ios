@@ -22,6 +22,7 @@
 @property(readonly) NSString *status;
 
 - (id)initWithJSON:(NSDictionary *)json;
+
 + (Subscription *)fromJSON:(NSDictionary *)json;
 
 @end

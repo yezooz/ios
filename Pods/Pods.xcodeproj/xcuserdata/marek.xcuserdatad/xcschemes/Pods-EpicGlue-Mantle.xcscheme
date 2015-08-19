@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "895CB30FA3449B0EC532EE37"
+               BlueprintIdentifier = "DCE3766307A38C1F8A7C6B4B"
                BuildableName = "libPods-EpicGlue-Mantle.a"
                BlueprintName = "Pods-EpicGlue-Mantle"
                ReferencedContainer = "container:Pods.xcodeproj">
@@ -39,15 +39,6 @@
       ignoresPersistentStateOnLaunch = "NO"
       debugDocumentVersioning = "YES"
       allowLocationSimulation = "YES">
-      <MacroExpansion>
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            BlueprintIdentifier = "895CB30FA3449B0EC532EE37"
-            BuildableName = "libPods-EpicGlue-Mantle.a"
-            BlueprintName = "Pods-EpicGlue-Mantle"
-            ReferencedContainer = "container:Pods.xcodeproj">
-         </BuildableReference>
-      </MacroExpansion>
       <AdditionalOptions>
       </AdditionalOptions>
    </LaunchAction>
@@ -57,15 +48,6 @@
       useCustomWorkingDirectory = "NO"
       buildConfiguration = "Release"
       debugDocumentVersioning = "YES">
-      <MacroExpansion>
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            BlueprintIdentifier = "895CB30FA3449B0EC532EE37"
-            BuildableName = "libPods-EpicGlue-Mantle.a"
-            BlueprintName = "Pods-EpicGlue-Mantle"
-            ReferencedContainer = "container:Pods.xcodeproj">
-         </BuildableReference>
-      </MacroExpansion>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">

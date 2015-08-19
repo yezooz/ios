@@ -49,8 +49,7 @@
 @property(readonly) NSDate *updatedAt;
 
 - (id)initWithJSON:(NSDictionary *)json;
-+ (Item *)fromJSON:(NSDictionary *)json;
 
-- (UIColor *)colorForItem;
++ (Item *)fromJSON:(NSDictionary *)json;
 
 @end

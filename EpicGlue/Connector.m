@@ -117,7 +117,7 @@
         }
 
         [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:[arr copy]];
-    } failure:^(NSError *error) {
+    }     failure:^(NSError *error) {
 
     }];
 }
@@ -137,7 +137,7 @@
         }
 
         [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:[arr copy]];
-    } failure:^(NSError *error) {
+    }     failure:^(NSError *error) {
 
     }];
 }

@@ -1,0 +1,39 @@
+//
+// Created by Marek Mikuliszyn on 16/08/15.
+// Copyright (c) 2015 Only Epic Apps. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+#import "Connector.h"
+
+@class APIError;
+@class Payload;
+@protocol Response;
+@protocol Notification;
+@class JSONResponse;
+
+
+@interface APIClient : NSObject
++ (APIClient *)instance;
+
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure;
+
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure
+     notify:(id<Notification>)notification;
+
+- (void)POST:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure;
+
+- (void)POST:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id <Notification>)notification;
+
+@end

@@ -134,32 +134,12 @@
     if ([json objectForKey:@"lon"] != nil) {
         _lat = [[json objectForKey:@"lon"] floatValue];
     }
-    
+
     return self;
 }
 
 + (Item *)fromJSON:(NSDictionary *)j {
     return [[Item alloc] initWithJSON:j];
-}
-
-- (UIColor *)colorForItem {
-    if ([self.service isEqualToString:@"hacker_news"]) {
-        return [UIColor colorWithRed:(234.0/255.0) green:(95.0/255.0) blue:(37.0/255.0) alpha:1.0];
-    }
-    else if ([self.service isEqualToString:@"twitter"]) {
-        return [UIColor colorWithRed:(119.0/255.0) green:(226.0/255.0) blue:(251.0/255.0) alpha:1.0];
-    }
-    else if ([self.service isEqualToString:@"instagram"]) {
-        return [UIColor colorWithRed:(216.0/255.0) green:(199.0/255.0) blue:(181.0/255.0) alpha:1.0];
-    }
-    else if ([self.service isEqualToString:@"product_hunt"]) {
-        return [UIColor colorWithRed:(119.0/255.0) green:(70.0/255.0) blue:(43.0/255.0) alpha:1.0];
-    }
-    else if ([self.service isEqualToString:@"kickstarter"]) {
-        return [UIColor colorWithRed:(144.0/255.0) green:(194.0/255.0) blue:(43.0/255.0) alpha:1.0];
-    }
-
-    return [UIColor whiteColor];
 }
 
 @end

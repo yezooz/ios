@@ -50,7 +50,7 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
-            _instance.itemList = [ItemList instance];
+            _instance.itemList = [[ItemList alloc] init];
             _instance.additionalFilters = [FilterList instance];
         }
     }
@@ -115,7 +115,6 @@
 #pragma mark Fetch
 
 - (void)fetch {
-    // uncomment to use real server
     Connector *conn = [Connector instance];
 
     NSLog(@"%@", [self getURL]);
@@ -126,12 +125,6 @@
     }     failure:^(NSError *error) {
         NSLog(@"fail");
     }];
-
-    // load mock file
-//    NSString *filePath = [[NSBundle mainBundle] pathForResource:@"items" ofType:@"json"];
-//    NSData *JSONData = [NSData dataWithContentsOfFile:filePath options:NSDataReadingMappedIfSafe error:nil];
-//    NSDictionary *jsonObject = [NSJSONSerialization JSONObjectWithData:JSONData options:NSJSONReadingMutableContainers error:nil];
-//    [self processData:jsonObject];
 }
 
 - (void)processData:(NSDictionary *)data {
@@ -139,7 +132,7 @@
         NSLog(@"%@", data);
         return;
     }
-    
+
     ItemList *newList = [[ItemList alloc] init];
     [newList setItems:[data objectForKey:@"data"]];
 
