@@ -24,13 +24,12 @@
 #import "HUDNotification.h"
 #import "APIError.h"
 
-@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, MBProgressHUDDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
+@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     UISplitViewController *splitViewController;
     ItemCollectionViewController *itemCollectionviewController;
     RightMenuViewController *rightViewController;
     AppDelegate *appdelegate;
     ItemCollectionViewController *itemCollectionView;
-    MBProgressHUD *hud;
     WYPopoverController *popOver;
 
     UISwipeGestureRecognizer *swipeGestureRight;
@@ -122,8 +121,6 @@
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
 
     [self setNotifications];
-    [MBProgressHUD showHUDAddedTo:self.collectionView animated:YES];
-    hud.delegate = self;
 
     // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:UIApplicationWillEnterForegroundNotification object:nil];
@@ -496,8 +493,6 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       ItemList *itemList = notification.object;
 
-                                                      [MBProgressHUD hideHUDForView:self.collectionView animated:YES];
-
                                                       [self.itemListManager.dataSource prependItems:itemList];
                                                       [refreshControl endRefreshing];
                                                       [self.collectionView reloadData];
@@ -510,7 +505,6 @@
                                                       ItemList *itemList = notification.object;
                                                       [self.itemListManager.dataSource appendItems:itemList];
 
-                                                      [MBProgressHUD hideHUDForView:self.collectionView animated:YES];
                                                       [refreshControl endRefreshing];
                                                       [self.collectionView reloadData];
                                                   }];
