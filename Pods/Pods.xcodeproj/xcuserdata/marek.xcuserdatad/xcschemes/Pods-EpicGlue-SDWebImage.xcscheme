@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "AE79FAD09D35FF3A9F925C3D"
+               BlueprintIdentifier = "41548432CE1E3CDE940A349D"
                BuildableName = "libPods-EpicGlue-SDWebImage.a"
                BlueprintName = "Pods-EpicGlue-SDWebImage"
                ReferencedContainer = "container:Pods.xcodeproj">

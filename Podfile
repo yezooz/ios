@@ -16,6 +16,7 @@ target 'EpicGlue' do
   pod 'DateTools'
   pod 'NSDate+TimeAgo'
   pod 'TTTAttributedLabel'
+  pod 'PaperTrailLumberjack'
 end
 
 target 'EpicGlueTests', :exclusive => true do

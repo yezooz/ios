@@ -24,6 +24,16 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
+		<key>Pods-EpicGlue-CocoaAsyncSocket.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>Pods-EpicGlue-CocoaLumberjack.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
 		<key>Pods-EpicGlue-DateTools.xcscheme</key>
 		<dict>
 			<key>isShown</key>
@@ -45,6 +55,11 @@
 			<false/>
 		</dict>
 		<key>Pods-EpicGlue-NSDate+TimeAgo.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>Pods-EpicGlue-PaperTrailLumberjack.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
@@ -77,142 +92,87 @@
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>0027CF3313A63DBDA9EA070B</key>
+		<key>3D6247070A210FEBFEB7DFB7</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>0EB9A5A233E4314C8B08EBB1</key>
+		<key>41548432CE1E3CDE940A349D</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>10716499036A77498BD5E2B0</key>
+		<key>43CA3667B65EFFBFF3204AE5</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>1AB1F515A297BD5BB5C67DB6</key>
+		<key>47A5E047F51FB8D7684FADBB</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>1DB4EE346836B87742A6391B</key>
+		<key>59BDD0F7066BE2C02D18F03A</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>1FE00B419472DC44AC06470C</key>
+		<key>67DBBE20369CA601B7BC9B42</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>2176190E4105F32C61EEBB79</key>
+		<key>6B94E4D86E045883BB19F953</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>2B4422431CE773B88631FE7B</key>
+		<key>6E3FDF09531AB8763E3A7B74</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>37A1FC596CF55197B3019122</key>
+		<key>73BE07AE784309D9EB65D166</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>487C74773226D8A787F1DC6A</key>
+		<key>94BA88FF04F154B0EFF32A38</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>5DBB63F10FA6D45F984E4267</key>
+		<key>9506ED9A3E1FADD0B7B763A8</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>60B5F8691FE5B7446ED8E326</key>
+		<key>D549C81848B92ECC454561A7</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>629F717CEC30086A998D7B6C</key>
+		<key>E5DA02B05879785742F0B6AC</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>66D8BF4D49CCF2AC364B5D9A</key>
+		<key>E7244B99DBA54A9A61AE2E0B</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>69A1BF3902D6043A73135BE0</key>
+		<key>F089E56BE88BF05F44E483FD</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>6DB979F6022AC3C0245DD3E6</key>
+		<key>F7AD56A76AA6B66DD45C0641</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>6FBD22504EF2DFDA2D2C74F3</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>75B6AB9B0F12F0535514B037</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>761CBD455E74267F7C41E4FE</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>895CB30FA3449B0EC532EE37</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>8998E645DFC4649AFDE467F1</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>AE79FAD09D35FF3A9F925C3D</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>BA27E60FB93DB7CA884A1F43</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>C3A2664DB7EE80E77BF66757</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>C522666AC6AB1AE38563C2A0</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>D5D63C51963A34E80BD46AE9</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>DCE3766307A38C1F8A7C6B4B</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>EE065012F5D433AB822CA60B</key>
+		<key>F8AF437E5DC070C61FFAD8E0</key>
 		<dict>
 			<key>primary</key>
 			<true/>
