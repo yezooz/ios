@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "47A5E047F51FB8D7684FADBB"
+               BlueprintIdentifier = "FB5397B67A3D5D285755EFD5"
                BuildableName = "libPods-EpicGlue-BlocksKit.a"
                BlueprintName = "Pods-EpicGlue-BlocksKit"
                ReferencedContainer = "container:Pods.xcodeproj">

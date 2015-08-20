@@ -9,7 +9,10 @@
 #import "AppDelegate.h"
 #import "RightMenuViewController.h"
 #import "Connector.h"
+#import "Mixpanel.h"
 #import <ECSlidingViewController/ECSlidingViewController.h>
+
+#define MIXPANEL_TOKEN @"3fad30395c2d6fcf093a1f4e74800f6e"
 
 @interface AppDelegate ()
 
@@ -43,7 +46,7 @@
         self.window.rootViewController = slidingController;
     }
 
-    [[Connector instance] getUserSubscriptions];
+    [Mixpanel sharedInstanceWithToken:MIXPANEL_TOKEN];
 
     return YES;
 }

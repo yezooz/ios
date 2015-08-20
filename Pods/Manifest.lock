@@ -53,6 +53,9 @@ PODS:
     - Mantle/extobjc (= 2.0.4)
   - Mantle/extobjc (2.0.4)
   - MBProgressHUD (0.9.1)
+  - Mixpanel (2.8.2):
+    - Mixpanel/Mixpanel (= 2.8.2)
+  - Mixpanel/Mixpanel (2.8.2)
   - NSDate+TimeAgo (1.0.3)
   - PaperTrailLumberjack (0.1.1):
     - CocoaAsyncSocket
@@ -72,6 +75,7 @@ DEPENDENCIES:
   - Kiwi
   - Mantle (~> 2.0.2)
   - MBProgressHUD (~> 0.9)
+  - Mixpanel
   - NSDate+TimeAgo
   - PaperTrailLumberjack
   - SDWebImage (~> 3.7.2)
@@ -98,6 +102,7 @@ SPEC CHECKSUMS:
   Kiwi: f49c9d54b28917df5928fe44968a39ed198cb8a8
   Mantle: 6bee68168423948be0c0c5924832bf3af188e099
   MBProgressHUD: c47f2c166c126cf2ce36498d80f33e754d4e93ad
+  Mixpanel: f4d71ac2a306e7cda6ad03d4a2be249a0fd7a967
   NSDate+TimeAgo: 416f55d2696d3744c313091c5a9280d47f8238fe
   PaperTrailLumberjack: e03e5f572fea3219cac145ef4092356b4e15c620
   SDWebImage: 1d2b1a1efda1ade1b00b6f8498865f8ddedc8a84

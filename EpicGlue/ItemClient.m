@@ -11,6 +11,7 @@
 #import "Settings.h"
 #import "Item.h"
 #import "JSONResponse.h"
+#import "Mixpanel.h"
 
 
 @implementation ItemClient {
@@ -82,6 +83,9 @@
         if (success != nil) {
             success(items);
         }
+
+        Mixpanel *mixpanel = [Mixpanel sharedInstance];
+        [mixpanel track:@"Items Loaded" properties:nil];
     } onFailure:^(APIError *error) {
         NSLog(@"failed %@", error.localizedDescription);
 

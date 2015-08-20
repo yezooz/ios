@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "F8AF437E5DC070C61FFAD8E0"
+               BlueprintIdentifier = "7416B92D421678E78F097171"
                BuildableName = "libPods-EpicGlue-CocoaLumberjack.a"
                BlueprintName = "Pods-EpicGlue-CocoaLumberjack"
                ReferencedContainer = "container:Pods.xcodeproj">

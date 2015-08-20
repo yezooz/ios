@@ -54,6 +54,11 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
+		<key>Pods-EpicGlue-Mixpanel.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
 		<key>Pods-EpicGlue-NSDate+TimeAgo.xcscheme</key>
 		<dict>
 			<key>isShown</key>
@@ -92,87 +97,92 @@
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>3D6247070A210FEBFEB7DFB7</key>
+		<key>334F1A4A5657697FDFABAEC7</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>41548432CE1E3CDE940A349D</key>
+		<key>399024A363BA3486C2A16FAC</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>43CA3667B65EFFBFF3204AE5</key>
+		<key>4A4E4779DA29097BBEE61DEE</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>47A5E047F51FB8D7684FADBB</key>
+		<key>65F8574BBAC0BFC39547CA91</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>59BDD0F7066BE2C02D18F03A</key>
+		<key>690ED7FA6C1577E2605D03A7</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>67DBBE20369CA601B7BC9B42</key>
+		<key>72A3780892D7E831262508D5</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>6B94E4D86E045883BB19F953</key>
+		<key>7416B92D421678E78F097171</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>6E3FDF09531AB8763E3A7B74</key>
+		<key>8431779CE5A6B17CF33AF02E</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>73BE07AE784309D9EB65D166</key>
+		<key>857A633F70727140C766A85E</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>94BA88FF04F154B0EFF32A38</key>
+		<key>A668B975DE0C7C040FDFA0E3</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>9506ED9A3E1FADD0B7B763A8</key>
+		<key>B2C76E154337EBA4BF19F13C</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>D549C81848B92ECC454561A7</key>
+		<key>C4AB443F0F0B2961F916033E</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>E5DA02B05879785742F0B6AC</key>
+		<key>C756C5427F260E54B9A85454</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>E7244B99DBA54A9A61AE2E0B</key>
+		<key>D95ED804341DD1BD7B35A53D</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>F089E56BE88BF05F44E483FD</key>
+		<key>DE7CED3C1700537F9EB51205</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>F7AD56A76AA6B66DD45C0641</key>
+		<key>E40C9D070701A3C983BAF426</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>F8AF437E5DC070C61FFAD8E0</key>
+		<key>ED7A7EA7E1A65ADB0993F822</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>FB5397B67A3D5D285755EFD5</key>
 		<dict>
 			<key>primary</key>
 			<true/>
