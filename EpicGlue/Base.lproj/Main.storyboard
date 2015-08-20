@@ -169,26 +169,20 @@
                                         <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" text="Current Plan :" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pQ5-rs-PYb">
-                                        <rect key="frame" x="5" y="100" width="80" height="14"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="11"/>
-                                        <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Plan Description XYZ" lineBreakMode="tailTruncation" numberOfLines="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0jD-lT-qro">
+                                        <rect key="frame" x="5" y="121" width="235" height="15"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                        <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" misplaced="YES" text="Plan Description:" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c8I-GX-h1F">
-                                        <rect key="frame" x="5" y="154" width="80" height="12"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="10"/>
-                                        <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" misplaced="YES" text="Plan Description XYZ" lineBreakMode="tailTruncation" numberOfLines="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0jD-lT-qro">
-                                        <rect key="frame" x="5" y="176" width="235" height="15"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" text="Current Plan XYZ" lineBreakMode="tailTruncation" numberOfLines="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iGU-K4-ztb">
+                                        <rect key="frame" x="5" y="98" width="235" height="15"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                         <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YX4-gN-ZkE">
-                                        <rect key="frame" x="63" y="211" width="120" height="30"/>
+                                        <rect key="frame" x="62" y="144" width="120" height="30"/>
                                         <color key="backgroundColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="120" id="gc2-4J-UiI"/>
@@ -201,36 +195,26 @@
                                             <action selector="buttonUpgrade:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="h2E-bJ-6oo"/>
                                         </connections>
                                     </button>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" text="Current Plan XYZ" lineBreakMode="tailTruncation" numberOfLines="10" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iGU-K4-ztb">
-                                        <rect key="frame" x="5" y="124" width="235" height="15"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
-                                        <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
                                 </subviews>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <constraints>
-                                    <constraint firstItem="YX4-gN-ZkE" firstAttribute="top" secondItem="0jD-lT-qro" secondAttribute="bottom" constant="20" id="1NR-wo-qe5"/>
                                     <constraint firstItem="0jD-lT-qro" firstAttribute="leading" secondItem="NHS-Qt-Nt5" secondAttribute="leading" id="2yj-2l-w46"/>
                                     <constraint firstItem="0jD-lT-qro" firstAttribute="trailing" secondItem="cUd-sj-uNf" secondAttribute="trailing" id="3ob-xG-drd"/>
+                                    <constraint firstItem="iGU-K4-ztb" firstAttribute="top" secondItem="NHS-Qt-Nt5" secondAttribute="bottom" constant="8" id="4tI-Gp-6VH"/>
                                     <constraint firstAttribute="trailing" secondItem="cUd-sj-uNf" secondAttribute="trailing" constant="10" id="4w5-6v-OVo"/>
                                     <constraint firstItem="0jD-lT-qro" firstAttribute="leading" secondItem="iGU-K4-ztb" secondAttribute="leading" id="6eM-Iz-jpK"/>
-                                    <constraint firstAttribute="bottom" secondItem="YX4-gN-ZkE" secondAttribute="bottom" constant="10" id="7CY-6a-P4N"/>
                                     <constraint firstItem="NHS-Qt-Nt5" firstAttribute="top" secondItem="bn3-NH-3bV" secondAttribute="top" constant="10" id="7wT-bE-wPu"/>
-                                    <constraint firstItem="pQ5-rs-PYb" firstAttribute="leading" secondItem="c8I-GX-h1F" secondAttribute="leading" id="9Rv-Zp-TLE"/>
                                     <constraint firstItem="NHS-Qt-Nt5" firstAttribute="leading" secondItem="bn3-NH-3bV" secondAttribute="leading" constant="5" id="CMu-sS-ROn"/>
                                     <constraint firstItem="0jD-lT-qro" firstAttribute="trailing" secondItem="iGU-K4-ztb" secondAttribute="trailing" id="H07-CY-eQc"/>
-                                    <constraint firstItem="pQ5-rs-PYb" firstAttribute="trailing" secondItem="c8I-GX-h1F" secondAttribute="trailing" id="JY0-Qf-pUi"/>
+                                    <constraint firstAttribute="centerY" secondItem="YX4-gN-ZkE" secondAttribute="centerY" id="HGL-RE-Cee"/>
+                                    <constraint firstItem="YX4-gN-ZkE" firstAttribute="top" secondItem="0jD-lT-qro" secondAttribute="bottom" constant="8" id="HR3-vs-ky6"/>
                                     <constraint firstItem="cUd-sj-uNf" firstAttribute="leading" secondItem="NHS-Qt-Nt5" secondAttribute="trailing" constant="5" id="MYu-Kp-uNN"/>
                                     <constraint firstAttribute="width" constant="250" id="OTI-ZP-Dey"/>
-                                    <constraint firstItem="0jD-lT-qro" firstAttribute="top" secondItem="c8I-GX-h1F" secondAttribute="bottom" constant="10" id="Qz4-RF-Wf2"/>
-                                    <constraint firstItem="c8I-GX-h1F" firstAttribute="top" secondItem="iGU-K4-ztb" secondAttribute="bottom" constant="15" id="Utc-nN-MCn"/>
-                                    <constraint firstItem="iGU-K4-ztb" firstAttribute="top" secondItem="pQ5-rs-PYb" secondAttribute="bottom" constant="10" id="UxQ-2q-D0Z"/>
-                                    <constraint firstItem="pQ5-rs-PYb" firstAttribute="top" secondItem="NHS-Qt-Nt5" secondAttribute="bottom" constant="10" id="YQM-go-pX4"/>
-                                    <constraint firstItem="pQ5-rs-PYb" firstAttribute="leading" secondItem="NHS-Qt-Nt5" secondAttribute="leading" id="ZpB-db-Qzb"/>
+                                    <constraint firstItem="YX4-gN-ZkE" firstAttribute="leading" secondItem="bn3-NH-3bV" secondAttribute="leading" constant="62" id="YuA-j8-34O"/>
                                     <constraint firstItem="cUd-sj-uNf" firstAttribute="top" secondItem="NHS-Qt-Nt5" secondAttribute="top" id="bpy-NG-oAS"/>
-                                    <constraint firstItem="YX4-gN-ZkE" firstAttribute="centerX" secondItem="0jD-lT-qro" secondAttribute="centerX" id="h54-nK-RjM"/>
-                                    <constraint firstItem="pQ5-rs-PYb" firstAttribute="trailing" secondItem="NHS-Qt-Nt5" secondAttribute="trailing" id="mch-8T-fFC"/>
+                                    <constraint firstItem="iGU-K4-ztb" firstAttribute="leading" secondItem="bn3-NH-3bV" secondAttribute="leading" constant="5" id="gzG-jv-UdY"/>
+                                    <constraint firstItem="0jD-lT-qro" firstAttribute="top" secondItem="iGU-K4-ztb" secondAttribute="bottom" constant="8" id="h9S-gy-AbE"/>
+                                    <constraint firstItem="0jD-lT-qro" firstAttribute="leading" secondItem="bn3-NH-3bV" secondAttribute="leading" constant="5" id="sOr-c7-R0r"/>
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ufe-As-d6p">
@@ -387,7 +371,7 @@
                     <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
                     <size key="freeformSize" width="250" height="600"/>
                     <connections>
-                        <outlet property="buutonUpgrade" destination="YX4-gN-ZkE" id="aJg-vv-keK"/>
+                        <outlet property="buttonUpgrade" destination="YX4-gN-ZkE" id="aJg-vv-keK"/>
                         <outlet property="imageAvatar" destination="NHS-Qt-Nt5" id="axe-zb-Qid"/>
                         <outlet property="labelCurrentPlan" destination="iGU-K4-ztb" id="Dev-CG-cNU"/>
                         <outlet property="labelPlanDescription" destination="0jD-lT-qro" id="bdo-hO-nkh"/>

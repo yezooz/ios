@@ -24,7 +24,7 @@
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
 @property(strong, nonatomic) IBOutlet UILabel *labelPlanDescription;
 
-@property(strong, nonatomic) IBOutlet UIButton *buutonUpgrade;
+@property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
 
 @end
@@ -99,7 +99,7 @@
     return arrayData.count;
 }
 
-//// HeaderViw
+// HeaderView
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
     headerView.delegate = self;
