@@ -107,8 +107,8 @@
     headerView.labelName.text = [[arrayData objectAtIndex:section] valueForKey:@"name"];
     [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:[[arrayData objectAtIndex:section] valueForKey:@"icon"]]];
     headerView.labelCount.text = [[arrayData objectAtIndex:section] valueForKey:@"count"];
-    NSString *strsectionTag = [NSString stringWithFormat:@"%ld", (long) section];
-    NSNumber *dictNumber = [dictExpand objectForKey:strsectionTag];
+    NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section];
+    NSNumber *dictNumber = [dictExpand objectForKey:strSectionTag];
     bool selected = [dictNumber boolValue];
     if (selected) {
         [headerView.buttonExpand setImage:[UIImage imageNamed:@"ArrowUp"] forState:UIControlStateNormal];
