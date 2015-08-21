@@ -136,13 +136,10 @@
     if (selected == NO) {
         return 0;
     }
-    else {
-        NSDictionary *dictSection = [arrayData objectAtIndex:section];
-        NSArray *arraySources = [dictSection valueForKey:@"sources"];
-        return arraySources.count;
-    }
 
-    return 0;
+    NSDictionary *dictSection = [arrayData objectAtIndex:section];
+    NSArray *arraySources = [dictSection valueForKey:@"sources"];
+    return arraySources.count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -170,7 +167,6 @@
 
 - (IBAction)buttonUpgrade:(UIButton *)sender {
     [self.slidingViewController resetTopViewAnimated:YES];
-
 }
 
 - (IBAction)SubscribeButton:(UIButton *)sender {

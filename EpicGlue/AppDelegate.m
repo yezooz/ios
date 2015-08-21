@@ -8,11 +8,11 @@
 
 #import "AppDelegate.h"
 #import "RightMenuViewController.h"
-#import "Connector.h"
-#import "Mixpanel.h"
+#import "Flurry.h"
+#import "Settings.h"
+#import "RMPaperTrailLogger.h"
+#import "LogFormatter.h"
 #import <ECSlidingViewController/ECSlidingViewController.h>
-
-#define MIXPANEL_TOKEN @"3fad30395c2d6fcf093a1f4e74800f6e"
 
 @interface AppDelegate ()
 
@@ -46,7 +46,16 @@
         self.window.rootViewController = slidingController;
     }
 
-    [Mixpanel sharedInstanceWithToken:MIXPANEL_TOKEN];
+    // Flurry
+    [Flurry startSession:AnalyticsTokenFlurry];
+
+    // Papertrail
+    RMPaperTrailLogger *paperTrailLogger = [RMPaperTrailLogger sharedInstance];
+    paperTrailLogger.host = @"logs3.papertrailapp.com"; //Your host here
+    paperTrailLogger.port = 33392; //Your port number here
+//    paperTrailLogger.useTcp = YES; //TLS is on by default on OS X and ignored on iOS
+    paperTrailLogger.logFormatter = [[LogFormatter alloc] init];
+    [DDLog addLogger:paperTrailLogger];
 
     return YES;
 }

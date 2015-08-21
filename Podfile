@@ -1,10 +1,10 @@
 # Uncomment this line to define a global platform for your project
-platform :ios, '8.0'
+platform :ios, '7.0'
 
 target 'EpicGlue' do
   pod 'FontAwesome'
-  pod 'AFNetworking', '~> 2.6.0'
-  pod "ARAnalytics", :subspecs => ["Mixpanel", "Flurry", "GoogleAnalytics"]
+  # pod 'AFNetworking', '~> 2.6.0'
+  pod 'AFNetworking', '~> 2.5.4'
   pod 'ECSlidingViewController', '~> 2.0.3'
   pod 'MBProgressHUD', '~> 0.9'
   pod 'SDWebImage', '~> 3.7.2'
@@ -14,9 +14,9 @@ target 'EpicGlue' do
   pod 'NSDate+TimeAgo'
   pod 'TTTAttributedLabel'
   pod 'PaperTrailLumberjack'
+  pod 'FlurrySDK'
 end
 
 target 'EpicGlueTests', :exclusive => true do
   pod 'Kiwi'
 end
-

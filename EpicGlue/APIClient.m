@@ -11,6 +11,8 @@
 #import "AFHTTPRequestOperationManager.h"
 #import "Notification.h"
 #import "JSONResponse.h"
+#import "Analytics.h"
+#import "Settings.h"
 
 
 @implementation APIClient {
@@ -30,16 +32,14 @@
 
 - (void)GET:(NSURL *)url
   onSuccess:(void (^)(JSONResponse *json))success
-  onFailure:(void (^)(APIError *error))failure
-{
+  onFailure:(void (^)(APIError *error))failure {
     [self GET:url onSuccess:success onFailure:failure notify:nil];
 }
 
 - (void)GET:(NSURL *)url
   onSuccess:(void (^)(JSONResponse *json))success
   onFailure:(void (^)(APIError *error))failure
-     notify:(id<Notification>)notification
-{
+     notify:(id <Notification>)notification {
     if (notification != nil) {
         [notification display];
     }
@@ -62,7 +62,9 @@
         if (notification != nil) {
             [notification hide];
         }
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+
+        [Analytics event:EventAPISuccess];
+    }    failure:^(AFHTTPRequestOperation *operation, NSError *error) {
         NSLog(@"Error: %@", error);
 
         if (failure != nil) {
@@ -72,14 +74,15 @@
         if (notification != nil) {
             [notification hide];
         }
+
+        [Analytics event:EventAPIFail];
     }];
 }
 
 - (void)POST:(NSURL *)url
  withPayload:(Payload *)payload
    onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure
-{
+   onFailure:(void (^)(APIError *error))failure {
     [self POST:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
 }
 
@@ -87,8 +90,7 @@
  withPayload:(Payload *)payload
    onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
-      notify:(id<Notification>)notification
-{
+      notify:(id <Notification>)notification {
     if (notification != nil) {
         [notification display];
     }
@@ -103,6 +105,8 @@
         if (notification != nil) {
             [notification hide];
         }
+
+        [Analytics event:EventAPISuccess];
     } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
         NSLog(@"Error: %@", error);
 
@@ -113,6 +117,8 @@
         if (notification != nil) {
             [notification hide];
         }
+
+        [Analytics event:EventAPIFail];
     }];
 }
 

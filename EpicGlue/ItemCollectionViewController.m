@@ -17,7 +17,6 @@
 #import "ECSlidingViewController.h"
 #import "UIViewController+ECSlidingViewController.h"
 #import "AppDelegate.h"
-#import "MBProgressHUD.h"
 #import "WYPopoverController.h"
 #import "ArrowPopViewController.h"
 #import "ItemClient.h"
@@ -138,6 +137,8 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         NSLog(@"DidBecomeActiveNotification");
         self.viewInTransition = FALSE;
+
+//        [ARAnalytics event:EventAppReopen];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         NSLog(@"DidEnterBackgroundNotification");
@@ -145,6 +146,8 @@
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         NSLog(@"DidFinishLaunchingNotification");
+
+//        [ARAnalytics event:EventAppOpen];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationSignificantTimeChangeNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         NSLog(@"SignificantTimeChangeNotification");
@@ -154,6 +157,8 @@
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         NSLog(@"WillResignActiveNotification");
+
+//        [ARAnalytics event:EventAppClose];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillTerminateNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         NSLog(@"WillTerminateNotification");
@@ -199,7 +204,7 @@
         self.lastContentOffset = 0;
         [self scrollToTop];
         [self.collectionView reloadData];
-    } onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
+    }                   onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
 }
 
 - (void)loadLatest {

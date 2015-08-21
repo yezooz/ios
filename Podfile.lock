@@ -1,36 +1,26 @@
 PODS:
-  - AFNetworking (2.6.0):
-    - AFNetworking/NSURLConnection (= 2.6.0)
-    - AFNetworking/NSURLSession (= 2.6.0)
-    - AFNetworking/Reachability (= 2.6.0)
-    - AFNetworking/Security (= 2.6.0)
-    - AFNetworking/Serialization (= 2.6.0)
-    - AFNetworking/UIKit (= 2.6.0)
-  - AFNetworking/NSURLConnection (2.6.0):
+  - AFNetworking (2.5.4):
+    - AFNetworking/NSURLConnection (= 2.5.4)
+    - AFNetworking/NSURLSession (= 2.5.4)
+    - AFNetworking/Reachability (= 2.5.4)
+    - AFNetworking/Security (= 2.5.4)
+    - AFNetworking/Serialization (= 2.5.4)
+    - AFNetworking/UIKit (= 2.5.4)
+  - AFNetworking/NSURLConnection (2.5.4):
     - AFNetworking/Reachability
     - AFNetworking/Security
     - AFNetworking/Serialization
-  - AFNetworking/NSURLSession (2.6.0):
+  - AFNetworking/NSURLSession (2.5.4):
     - AFNetworking/Reachability
     - AFNetworking/Security
     - AFNetworking/Serialization
-  - AFNetworking/Reachability (2.6.0)
-  - AFNetworking/Security (2.6.0)
-  - AFNetworking/Serialization (2.6.0)
-  - AFNetworking/UIKit (2.6.0):
+  - AFNetworking/Reachability (2.5.4)
+  - AFNetworking/Security (2.5.4)
+  - AFNetworking/Serialization (2.5.4)
+  - AFNetworking/UIKit (2.5.4):
     - AFNetworking/NSURLConnection
     - AFNetworking/NSURLSession
   - AppbotX (1.0.6)
-  - ARAnalytics/CoreIOS (3.7.0)
-  - ARAnalytics/Flurry (3.7.0):
-    - ARAnalytics/CoreIOS
-    - FlurrySDK
-  - ARAnalytics/GoogleAnalytics (3.7.0):
-    - ARAnalytics/CoreIOS
-    - Google/Analytics
-  - ARAnalytics/Mixpanel (3.7.0):
-    - ARAnalytics/CoreIOS
-    - Mixpanel
   - BlocksKit (2.2.5):
     - BlocksKit/All (= 2.2.5)
   - BlocksKit/All (2.2.5):
@@ -61,24 +51,8 @@ PODS:
     - FlurrySDK/FlurrySDK (= 6.7.0)
   - FlurrySDK/FlurrySDK (6.7.0)
   - FontAwesome (4.3.0)
-  - Google/Analytics (1.0.7):
-    - Google/Core
-    - GoogleAnalytics (~> 3.12)
-  - Google/Core (1.0.7):
-    - GoogleNetworkingUtilities (~> 1.0)
-    - GoogleSymbolUtilities (~> 1.0)
-    - GoogleUtilities (~> 1.0)
-  - GoogleAnalytics (3.13.0)
-  - GoogleNetworkingUtilities (1.0.0):
-    - GoogleSymbolUtilities (~> 1.0)
-  - GoogleSymbolUtilities (1.0.0)
-  - GoogleUtilities (1.0.1):
-    - GoogleSymbolUtilities (~> 1.0)
   - Kiwi (2.4.0)
   - MBProgressHUD (0.9.1)
-  - Mixpanel (2.8.2):
-    - Mixpanel/Mixpanel (= 2.8.2)
-  - Mixpanel/Mixpanel (2.8.2)
   - NSDate+TimeAgo (1.0.3)
   - PaperTrailLumberjack (0.1.1):
     - CocoaAsyncSocket
@@ -89,14 +63,12 @@ PODS:
   - TTTAttributedLabel (1.13.4)
 
 DEPENDENCIES:
-  - AFNetworking (~> 2.6.0)
+  - AFNetworking (~> 2.5.4)
   - AppbotX (from `https://github.com/appbotx/appbotx.git`)
-  - ARAnalytics/Flurry
-  - ARAnalytics/GoogleAnalytics
-  - ARAnalytics/Mixpanel
   - BlocksKit (~> 2.2.5)
   - DateTools
   - ECSlidingViewController (~> 2.0.3)
+  - FlurrySDK
   - FontAwesome
   - Kiwi
   - MBProgressHUD (~> 0.9)
@@ -115,9 +87,8 @@ CHECKOUT OPTIONS:
     :git: https://github.com/appbotx/appbotx.git
 
 SPEC CHECKSUMS:
-  AFNetworking: 79f7eb1a0fcfa7beb409332b2ca49afe9ce53b05
+  AFNetworking: 05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
   AppbotX: 57bbefff2b359c9d0407a0d90588fd91cff45027
-  ARAnalytics: 973cdf9d6d759414d75ed1a8eaa4f60e7e23a066
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
   CocoaAsyncSocket: f5783bdedd232d91b89769bc4b5a1580aed518ad
   CocoaLumberjack: 019d1361244274a6138c788c6cb80baabc13fb8f
@@ -125,17 +96,11 @@ SPEC CHECKSUMS:
   ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
   FlurrySDK: 671e8d5769ef42a9940854c735b1eee32763eea5
   FontAwesome: 341b52261cad8254017da3ddfc01d67c87c0ca88
-  Google: 875f5a8ade86dd02e36586e4a54814843938c7f6
-  GoogleAnalytics: fcf1f1cad57ae1a9a53520018f0f680ceeeb8b49
-  GoogleNetworkingUtilities: 292992ab31b7b4ba32809a0e8b40e324cdfb2c0c
-  GoogleSymbolUtilities: a7b0feed1fe667c8d5e647177938d0ecd62d6948
-  GoogleUtilities: e3475cd4d45134221d2f3f3626095a1c49b62041
   Kiwi: f49c9d54b28917df5928fe44968a39ed198cb8a8
   MBProgressHUD: c47f2c166c126cf2ce36498d80f33e754d4e93ad
-  Mixpanel: f4d71ac2a306e7cda6ad03d4a2be249a0fd7a967
   NSDate+TimeAgo: 416f55d2696d3744c313091c5a9280d47f8238fe
   PaperTrailLumberjack: e03e5f572fea3219cac145ef4092356b4e15c620
   SDWebImage: 1d2b1a1efda1ade1b00b6f8498865f8ddedc8a84
   TTTAttributedLabel: 0a2ac7b2dd726d32a070dafb01446026b11e624f
 
-COCOAPODS: 0.37.2
+COCOAPODS: 0.38.2

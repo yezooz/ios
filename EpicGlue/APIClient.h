@@ -23,7 +23,7 @@
 - (void)GET:(NSURL *)url
   onSuccess:(void (^)(JSONResponse *json))success
   onFailure:(void (^)(APIError *error))failure
-     notify:(id<Notification>)notification;
+     notify:(id <Notification>)notification;
 
 - (void)POST:(NSURL *)url
  withPayload:(Payload *)payload

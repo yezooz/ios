@@ -10,10 +10,12 @@
 @protocol Notification <NSObject>
 
 - (void)display;
+
 - (void)hide;
 
 @optional
 - (void)displayMessage:(NSString *)msg;
+
 - (void)displayError:(APIError *)error;
 
 @end

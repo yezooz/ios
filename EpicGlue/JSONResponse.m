@@ -10,7 +10,7 @@
 
 }
 
-- (JSONResponse*)initWithArray:(NSArray *)array {
+- (JSONResponse *)initWithArray:(NSArray *)array {
     self = [super init];
     if (self) {
         _array = array;
@@ -19,7 +19,7 @@
     return self;
 }
 
-- (JSONResponse*)initWithDict:(NSDictionary *)dict {
+- (JSONResponse *)initWithDict:(NSDictionary *)dict {
     self = [super init];
     if (self) {
         _dict = dict;

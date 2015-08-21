@@ -10,10 +10,10 @@
 @class MBProgressHUD;
 
 
-@interface HUDNotification : NSObject<Notification>
+@interface HUDNotification : NSObject <Notification>
 
-@property (nonatomic) UIView *view;
-@property (nonatomic) MBProgressHUD *hud;
+@property(nonatomic) UIView *view;
+@property(nonatomic) MBProgressHUD *hud;
 
 - (HUDNotification *)initWithView:(UIView *)view;
 

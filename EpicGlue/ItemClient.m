@@ -6,12 +6,8 @@
 #import "ItemClient.h"
 #import "ItemList.h"
 #import "APIError.h"
-#import "Filter.h"
-#import "FilterList.h"
 #import "Settings.h"
-#import "Item.h"
 #import "JSONResponse.h"
-#import "Mixpanel.h"
 
 
 @implementation ItemClient {
@@ -68,7 +64,9 @@
 }
 
 - (void)getAll:(void (^)(ItemList *items))success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
-    [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
+//    [ARAnalytics startTimingEvent:EventGetItems];
+
+    [self   GET:[self getURL] onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
         [items setItems:[[json getResponse] objectForKey:@"data"]];
 
@@ -84,15 +82,16 @@
             success(items);
         }
 
-        Mixpanel *mixpanel = [Mixpanel sharedInstance];
-        [mixpanel track:@"Items Loaded" properties:nil];
+//        [ARAnalytics finishTimingEvent:EventGetItems];
     } onFailure:^(APIError *error) {
         NSLog(@"failed %@", error.localizedDescription);
 
         if (failure != nil) {
             failure(error);
         }
-    } notify:notification];
+
+//        [ARAnalytics finishTimingEvent:EventGetItems];
+    }    notify:notification];
 
 }
 

@@ -62,6 +62,7 @@
 		62DD2546520F11CF65670AAD /* Item.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD269137479F5DC486E92B /* Item.m */; };
 		62DD26B19E251291C181D41A /* Service.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F4FDB9198F6F99A43AB /* Service.m */; };
 		62DD26BC112F83EAA96DC7C7 /* ServiceProfile.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22B0E63409D33BF999BA /* ServiceProfile.m */; };
+		62DD26D4D304A95292BB0F2E /* LogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2986300F6EB8CE4F9B69 /* LogFormatter.m */; };
 		62DD2707700A7DF0419AD2BC /* TaskQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28F47A9A6BA282A9CC6B /* TaskQueue.m */; };
 		62DD2712E5C33C63B232EB47 /* DataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD26640BDA5009B7A90066 /* DataSource.m */; };
 		62DD27212753DBDBFBA29EDA /* ItemListManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DF1B3543C94AE24A58E /* ItemListManager.m */; };
@@ -71,6 +72,7 @@
 		62DD27C0E473D6D2C9D91553 /* ItemSyncError.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20C351AE70DCFFDC7552 /* ItemSyncError.m */; };
 		62DD27FDE1942867A3029AA8 /* Plan.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2826B0898CE6981C6E82 /* Plan.m */; };
 		62DD2871EB7CD85E534A0403 /* Source.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25D44366DB7E88594E3B /* Source.m */; };
+		62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD242FBF5A6415C32AD58D /* Analytics.m */; };
 		62DD288B02B7DB13CB7332F1 /* UserStat.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2CD1E5D3E8286B7CD19B /* UserStat.m */; };
 		62DD289CAC2D677D3E31C164 /* Subscription.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20372E7625EE80EC68AD /* Subscription.m */; };
 		62DD292C85E67B9236F1870E /* Source.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25D44366DB7E88594E3B /* Source.m */; };
@@ -209,6 +211,7 @@
 		62DD23BD03AD3C7E4C135ADF /* Service.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Service.h; sourceTree = "<group>"; };
 		62DD23E86CA420DBA307D800 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = EpicGlue/AppDelegate.m; sourceTree = "<group>"; };
 		62DD23F754A600E12DC7E77A /* ShredItemTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ShredItemTask.h; sourceTree = "<group>"; };
+		62DD242FBF5A6415C32AD58D /* Analytics.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Analytics.m; sourceTree = "<group>"; };
 		62DD24B7F3DCB23F8CE4C0DD /* APIClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIClient.h; sourceTree = "<group>"; };
 		62DD24BFC344AE3E7DA1BE76 /* RequestTask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RequestTask.m; sourceTree = "<group>"; };
 		62DD250201BA86ABA6C936F2 /* Token.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Token.h; sourceTree = "<group>"; };
@@ -224,6 +227,7 @@
 		62DD269137479F5DC486E92B /* Item.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Item.m; sourceTree = "<group>"; };
 		62DD26AABAECC8A6FDE63AEE /* Response.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Response.h; sourceTree = "<group>"; };
 		62DD26AEE7329CBD83760E60 /* APIRequestTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIRequestTask.h; sourceTree = "<group>"; };
+		62DD26BB4C881F47DD8FBDC8 /* Analytics.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Analytics.h; sourceTree = "<group>"; };
 		62DD26C05174E64DA47C31AC /* Location.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Location.m; sourceTree = "<group>"; };
 		62DD26E909FCD22D0A64EE4F /* Task.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Task.m; sourceTree = "<group>"; };
 		62DD2775776A4FC9D39875B8 /* APIError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = APIError.m; sourceTree = "<group>"; };
@@ -232,6 +236,7 @@
 		62DD27E08BA0F79BDDA25FEF /* APIError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIError.h; sourceTree = "<group>"; };
 		62DD27F0EA99E2506EE7EB61 /* CurrentServiceState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CurrentServiceState.h; sourceTree = "<group>"; };
 		62DD2826B0898CE6981C6E82 /* Plan.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Plan.m; sourceTree = "<group>"; };
+		62DD284FE80EA06FBD25ACE4 /* LogFormatter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogFormatter.h; sourceTree = "<group>"; };
 		62DD28530E8B649FE5486F9D /* ItemFetchError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemFetchError.m; sourceTree = "<group>"; };
 		62DD2890D451889A18F92AA5 /* ServiceCategory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceCategory.m; sourceTree = "<group>"; };
 		62DD28EA29266838BCE707D5 /* CurrentSubscriptionState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CurrentSubscriptionState.m; sourceTree = "<group>"; };
@@ -240,6 +245,7 @@
 		62DD28FCB80C31FAA1E6450F /* UserStat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserStat.h; sourceTree = "<group>"; };
 		62DD291B51271B323D108703 /* Subscription.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Subscription.h; sourceTree = "<group>"; };
 		62DD291F44CEE426944C013A /* ServiceCategory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceCategory.h; sourceTree = "<group>"; };
+		62DD2986300F6EB8CE4F9B69 /* LogFormatter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogFormatter.m; sourceTree = "<group>"; };
 		62DD29DFFD5D62AE7CDEAD9E /* Settings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Settings.m; sourceTree = "<group>"; };
 		62DD2A25026917FC53DC98B9 /* ItemList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemList.h; sourceTree = "<group>"; };
 		62DD2A69658B3BE8F63000C8 /* DataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DataSource.h; sourceTree = "<group>"; };
@@ -544,6 +550,10 @@
 				62DD26822A9FAB6895A351B2 /* Connector.m */,
 				62DD2062F86A7E5A6E382708 /* Settings.h */,
 				62DD29DFFD5D62AE7CDEAD9E /* Settings.m */,
+				62DD242FBF5A6415C32AD58D /* Analytics.m */,
+				62DD26BB4C881F47DD8FBDC8 /* Analytics.h */,
+				62DD2986300F6EB8CE4F9B69 /* LogFormatter.m */,
+				62DD284FE80EA06FBD25ACE4 /* LogFormatter.h */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -980,6 +990,8 @@
 				62DD29346C427DFCC8F471D9 /* Payload.m in Sources */,
 				62DD2C260CE13BB5F6DB64E9 /* JSONResponse.m in Sources */,
 				62DD2C3111660D971757C4DC /* State.m in Sources */,
+				62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */,
+				62DD26D4D304A95292BB0F2E /* LogFormatter.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1063,8 +1075,8 @@
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer: Iftekhar Qurashi (RFN29V7Q6Y)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Iftekhar Qurashi (RFN29V7Q6Y)";
+				CODE_SIGN_IDENTITY = "iPhone Developer: Marek Mikuliszyn (BTP3AVBETR)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Marek Mikuliszyn (BTP3AVBETR)";
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
@@ -1107,8 +1119,8 @@
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer: Iftekhar Qurashi (RFN29V7Q6Y)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Iftekhar Qurashi (RFN29V7Q6Y)";
+				CODE_SIGN_IDENTITY = "iPhone Developer: Marek Mikuliszyn (BTP3AVBETR)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Marek Mikuliszyn (BTP3AVBETR)";
 				COPY_PHASE_STRIP = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1182,7 +1194,6 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
-					"-l\"Pods-EpicGlueTests-Kiwi\"",
 					"-framework",
 					"\"SenTestingKit\"",
 				);
@@ -1208,7 +1219,6 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
-					"-l\"Pods-EpicGlueTests-Kiwi\"",
 					"-framework",
 					"\"SenTestingKit\"",
 				);

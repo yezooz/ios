@@ -4,7 +4,6 @@
 //
 
 #import "CurrentServiceState.h"
-#import "Settings.h"
 
 static NSString *ServiceIdKey = @"serviceId";
 

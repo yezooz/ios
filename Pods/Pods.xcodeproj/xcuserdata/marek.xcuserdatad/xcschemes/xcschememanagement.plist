@@ -4,82 +4,67 @@
 <dict>
 	<key>SchemeUserState</key>
 	<dict>
-		<key>Pods-EpicGlue-AFNetworking.xcscheme</key>
+		<key>AFNetworking.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-ARAnalytics.xcscheme</key>
+		<key>AppbotX.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-AppbotX.xcscheme</key>
+		<key>BlocksKit.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-BlocksKit.xcscheme</key>
+		<key>CocoaAsyncSocket.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-CocoaAsyncSocket.xcscheme</key>
+		<key>CocoaLumberjack.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-CocoaLumberjack.xcscheme</key>
+		<key>DateTools.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-DateTools.xcscheme</key>
+		<key>ECSlidingViewController.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-ECSlidingViewController.xcscheme</key>
+		<key>FlurrySDK.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-FlurrySDK.xcscheme</key>
+		<key>FontAwesome.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-FontAwesome.xcscheme</key>
+		<key>Kiwi.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-MBProgressHUD.xcscheme</key>
+		<key>MBProgressHUD.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-Mixpanel.xcscheme</key>
+		<key>NSDate+TimeAgo.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-NSDate+TimeAgo.xcscheme</key>
-		<dict>
-			<key>isShown</key>
-			<false/>
-		</dict>
-		<key>Pods-EpicGlue-PaperTrailLumberjack.xcscheme</key>
-		<dict>
-			<key>isShown</key>
-			<false/>
-		</dict>
-		<key>Pods-EpicGlue-SDWebImage.xcscheme</key>
-		<dict>
-			<key>isShown</key>
-			<false/>
-		</dict>
-		<key>Pods-EpicGlue-TTTAttributedLabel.xcscheme</key>
+		<key>PaperTrailLumberjack.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
@@ -89,12 +74,17 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlueTests-Kiwi.xcscheme</key>
+		<key>Pods-EpicGlueTests.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlueTests.xcscheme</key>
+		<key>SDWebImage.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>TTTAttributedLabel.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
@@ -102,97 +92,87 @@
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>1241299D574D4823EE1FFC6B</key>
+		<key>0CE42F3E303DE697B1195A31101A248D</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>2E46F1478480051FE1E95570</key>
+		<key>21FFDC318D83F78B2ADA9B27B27800AD</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>54FE6401EF685A6FAB02D963</key>
+		<key>41088874C213EF813924399392F299C8</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>795B8E8580360F158BE47CEC</key>
+		<key>46BF948C7E50871EDBAD6D0DC4579CC0</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>88BA0875B41E4865DA6D354E</key>
+		<key>4A9CA095E6C7FE74FA47BDB2AACAAC9B</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>8F01B812262653839619E82D</key>
+		<key>4C8DD64BCB449C039AB404452F4EEDBA</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>93A5AC87E85853BD7AA1267B</key>
+		<key>5352D432641F0656C90741034E32F31E</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>A1B79CF022AE1300F5B83F7E</key>
+		<key>54514D469930FB0DF3606D359AC0380E</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>AEBF4DFB55386C9E794D4316</key>
+		<key>55E3BAD594CAB8A0672DDE1E423B67E8</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>B4B71C9737FC2DC9E70F504E</key>
+		<key>6F4132E98B140ACE2F2BC6FF629F376C</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>B819A84096BDEBB1B32D6BEB</key>
+		<key>7DA91312D01E6AD2DFE120877B6E3F3A</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>B956C7D959D27791E8308810</key>
+		<key>7F684F35D11836FD782E7CB013C487E4</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>C402D34D386F57BF9097FF2A</key>
+		<key>8BA0E5FE6FE3C9381B33ED3133928E74</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>C78A5100BE65B966D0B048BB</key>
+		<key>B47AAEB145DBB006B3CD8C2315EA0C99</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>D3648F756C6B67ED59D47880</key>
+		<key>BE0D4286BCF14CFFAC1542406360BFFD</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>DE82C5500F9481997E43C4A6</key>
+		<key>C352A800E4A33925F9BED7368A0D48F9</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>E277712424C7ADD2FE9BCF3A</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>EEAC70FC2CDDC03EEDA126D0</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>F9A407FB335A1E768EFCC545</key>
+		<key>FA73F61484A84CD8A7319390415D02E7</key>
 		<dict>
 			<key>primary</key>
 			<true/>

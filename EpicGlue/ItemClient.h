@@ -14,7 +14,7 @@
 
 - (void)getAll:(void (^)(ItemList *items))success
      onFailure:(void (^)(APIError *error))failure
-        notify:(id<Notification>)notification;
+        notify:(id <Notification>)notification;
 
 //- (void)getNewerThan:(Item *)item
 //           onSuccess:(void (^)(ItemList *items))success

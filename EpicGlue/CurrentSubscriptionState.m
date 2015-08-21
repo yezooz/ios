@@ -4,7 +4,6 @@
 //
 
 #import "CurrentSubscriptionState.h"
-#import "Settings.h"
 
 static NSString *SubscriptionIdKey = @"subscriptionId";
 

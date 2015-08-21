@@ -8,8 +8,8 @@
 
 @interface State : NSObject
 
-@property (readonly) NSString *key;
-@property (atomic) NSUserDefaults *userDefaults;
+@property(readonly) NSString *key;
+@property(atomic) NSUserDefaults *userDefaults;
 
 - (State *)initWithKey:(NSString *)key;
 

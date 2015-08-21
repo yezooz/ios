@@ -59,16 +59,6 @@
 //    layer.shouldRasterize = YES;
     layer.shadowRadius = 2.0f;
 
-//    CGSize size = self.viewInternalContentView.frame.size;
-//    UIBezierPath* path = [UIBezierPath bezierPath];
-//    [path addCurveToPoint:CGPointMake(0.0, size.height + 15.0f)
-//            controlPoint1:CGPointMake(size.width - 15.0f, size.height)
-//            controlPoint2:CGPointMake(15.0f, size.height)];
-//    [path closePath];
-
-//    layer.shadowOffset = CGSizeZero;
-//    layer.shadowPath = path.CGPath;
-
     [layer setCornerRadius:10.0f];
 
     [layer setBorderWidth:1.0f];

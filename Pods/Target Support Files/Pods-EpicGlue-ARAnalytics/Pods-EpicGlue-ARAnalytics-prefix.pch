@@ -1,8 +1,0 @@
-#ifdef __OBJC__
-#import <UIKit/UIKit.h>
-#endif
-
-#import "Pods-EpicGlue-environment.h"
-#define AR_FLURRY_EXISTS 1
-#define AR_GOOGLEANALYTICS_EXISTS 1
-#define AR_MIXPANEL_EXISTS 1
