@@ -47,8 +47,7 @@
     }
 
     // Amplitude
-    [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude];
-    [[Amplitude instance] logEvent:@"init"];
+    [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:@"marek"];
 
     // Papertrail
     RMPaperTrailLogger *paperTrailLogger = [RMPaperTrailLogger sharedInstance];

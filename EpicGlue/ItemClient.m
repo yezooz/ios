@@ -9,6 +9,7 @@
 #import "APIError.h"
 #import "Settings.h"
 #import "JSONResponse.h"
+#import "Analytics.h"
 
 
 @implementation ItemClient {
@@ -65,9 +66,7 @@
 }
 
 - (void)getAll:(void (^)(ItemList *items))success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
-//    [ARAnalytics startTimingEvent:EventGetItems];
-
-    [self   GET:[self getURL] onSuccess:^(JSONResponse *json) {
+    [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
         [items setItems:[[json getResponse] objectForKey:@"data"]];
 
@@ -83,7 +82,7 @@
             success(items);
         }
 
-//        [ARAnalytics finishTimingEvent:EventGetItems];
+        [Analytics event:EventGetItems];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
 
@@ -91,8 +90,7 @@
             failure(error);
         }
 
-//        [ARAnalytics finishTimingEvent:EventGetItems];
-    }    notify:notification];
+    }   notify:notification];
 
 }
 

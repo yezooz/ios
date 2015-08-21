@@ -13,6 +13,7 @@
 #import "Item.h"
 #import "FilterList.h"
 #import "Settings.h"
+#import "Analytics.h"
 
 @implementation ItemListManager {
 
@@ -64,6 +65,7 @@
     [[self.dataSource additionalFilters] addFilter:filter];
 
     [self.dataSource fetch];
+    [Analytics event:EventGetNewerItems];
 }
 
 - (void)loadLater {
@@ -75,6 +77,7 @@
     [[self.dataSource additionalFilters] addFilter:filter];
 
     [self.dataSource fetch];
+    [Analytics event:EventGetOlderItems];
 }
 
 - (void)newDataSource:(DataSource *)data {
@@ -83,6 +86,7 @@
 
 - (void)addReadItem:(NSString *)hash {
     [self.readItems addObject:hash];
+    [Analytics event:EventReadItem];
 
     if ([self.readItems count] >= 10) {
         [self syncReadItems];

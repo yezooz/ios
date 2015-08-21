@@ -16,7 +16,6 @@
 // Add extra properties to get sent along with every event
 + (void)addEventSuperProperties:(NSDictionary *)superProperties;
 
-
 // Let ARAnalytics deal with the timing of an event
 + (void)startTimingEvent:(NSString *)event;
 + (void)finishTimingEvent:(NSString *)event;
