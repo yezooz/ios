@@ -3,6 +3,7 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "ItemClient.h"
 #import "ItemList.h"
 #import "APIError.h"
@@ -44,7 +45,7 @@
 //    }
 //    else {
 //        url = [NSString stringWithFormat:@"%@", [self getAllPath]];
-//        NSLog(@"notification posted");
+//        DDLogInfo(@"notification posted");
 //    }
 //
 //    if ([self.additionalFilters count] > 0) {
@@ -71,11 +72,11 @@
         [items setItems:[[json getResponse] objectForKey:@"data"]];
 
         if ([items count] == 0) {
-            NSLog(@"Nothing to add");
+            DDLogInfo(@"Nothing to add");
             return;
         }
 
-        NSLog(@"Added %d items", [items count]);
+        DDLogInfo(@"Added %d items", [items count]);
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:items];
 
         if (success != nil) {
@@ -84,7 +85,7 @@
 
 //        [ARAnalytics finishTimingEvent:EventGetItems];
     } onFailure:^(APIError *error) {
-        NSLog(@"failed %@", error.localizedDescription);
+        DDLogInfo(@"failed %@", error.localizedDescription);
 
         if (failure != nil) {
             failure(error);

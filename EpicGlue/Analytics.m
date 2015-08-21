@@ -3,10 +3,9 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
-#import "Settings.h"
 #import <FlurrySDK/Flurry.h>
-#import <CocoaLumberjack/DDLegacyMacros.h>
-#import <CocoaLumberjack/DDLog.h>
+#import <CocoaLumberjack/DDLogMacros.h>
+#import "Settings.h"
 #import "Analytics.h"
 
 
@@ -28,7 +27,7 @@
 
 + (void)event:(NSString *)event {
     [Flurry logEvent:event];
-    DDLogInfo(@"%@", event);
+    DDLogInfo(@"Event: %@", event);
 }
 
 + (void)event:(NSString *)event withProperties:(NSDictionary *)properties {

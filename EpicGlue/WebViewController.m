@@ -6,6 +6,7 @@
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "WebViewController.h"
 #import "OTMWebViewProgressBar.h"
 #import "WYPopoverController.h"
@@ -43,7 +44,6 @@
     {
         self.webView.delegate = self;
         urlStr = [_webUrl absoluteString];
-        NSLog(@"Title- %@", _strTitle);
         labelTitleUrl.text = urlStr;
         [self.webView sizeToFit];
         self.navigationItem.titleView = viewTitle;
@@ -166,7 +166,7 @@
 - (void)clickedSelectedIndex:(NSInteger)index {
     switch (index) {
         case 0:
-            NSLog(@"PIN");
+//            DDLogInfo(@"PIN");
             break;
 
         case 1: {

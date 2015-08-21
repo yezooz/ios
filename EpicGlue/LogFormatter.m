@@ -42,8 +42,8 @@ static NSString * const RMAppUUIDKey = @"RMAppUUIDKey";
     //Get program name
     NSString *programName = [self programName];
 
-    NSString *log = [NSString stringWithFormat:@"<%@>%@ %@ %@: %@ %@ \"%@\"", logLevel, timestamp, machineName, programName, logMessage.threadID, logMessage.fileName, msg];
-//    NSString *log = [NSString stringWithFormat:@"<%@>%@ %@ %@: %@ %@@%@@%lu \"%@\"", logLevel, timestamp, machineName, programName, logMessage.threadID, logMessage.fileName, logMessage.function, (unsigned long)logMessage.line, msg];
+//    NSString *log = [NSString stringWithFormat:@"<%@>%@ %@ %@: %@ %@ \"%@\"", logLevel, timestamp, machineName, programName, logMessage.threadID, logMessage.fileName, msg];
+    NSString *log = [NSString stringWithFormat:@"<%@>%@ %@ %@: %@ %@@%@@%lu \"%@\"", logLevel, timestamp, machineName, programName, logMessage.threadID, logMessage.fileName, logMessage.function, (unsigned long)logMessage.line, msg];
 
     return log;
 }

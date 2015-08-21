@@ -106,7 +106,7 @@
 - (void)setItem:(Item *)item {
     _item = item;
 
-//    NSLog(@"Item URL- %@",item.url);
+//    DDLogInfo(@"Item URL- %@",item.url);
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
     [self.labelDescription setText:item.description];
     [self.labelTitle setText:item.title];
@@ -182,10 +182,10 @@
         // MHFaceBook ImageView
         [self.imageView setupImageViewer];
         [self.imageView setupImageViewerWithCompletionOnOpen:^{
-//            NSLog(@"OPEN");
+//            DDLogInfo(@"OPEN");
 
         }                                            onClose:^{
-//            NSLog(@"Close");
+//            DDLogInfo(@"Close");
         }];
 
         [self.viewImageContentView removeConstraint:constraintAspectRatio];

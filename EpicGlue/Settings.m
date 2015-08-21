@@ -4,8 +4,8 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <CocoaLumberjack/DDLogMacros.h>
 #import <CocoaLumberjack/DDLegacyMacros.h>
-#import <CocoaLumberjack/DDLog.h>
 #import "Settings.h"
 
 int ddLogLevel =

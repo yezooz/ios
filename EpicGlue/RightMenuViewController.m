@@ -6,6 +6,7 @@
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "RightMenuViewController.h"
 #import "RightMenuViewCell.h"
 #import "ECSlidingViewController.h"
@@ -51,7 +52,7 @@
         [NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *connectionError) {
 
             //             NSString* responseString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            //             NSLog(@"dic- %@",responseString);
+            //             DDLogInfo(@"dic- %@",responseString);
 
             arrayData = [NSJSONSerialization JSONObjectWithData:data options:0 error:&connectionError];
             dictExpand = [[NSMutableDictionary alloc] init];
@@ -89,7 +90,7 @@
                                                       self.subscriptions = notification.object;
 
                                                       [self.tableView reloadData];
-                                                      NSLog(@"data reloaded");
+                                                      DDLogInfo(@"data reloaded");
                                                   }];
 }
 

@@ -3,6 +3,7 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "DataSource.h"
 #import "Filter.h"
 #import "FilterList.h"
@@ -95,7 +96,7 @@
     }
     else {
         url = [NSString stringWithFormat:@"%@", [self getAllPath]];
-        NSLog(@"notification posted");
+        DDLogInfo(@"notification posted");
     }
 
     if ([self.additionalFilters count] > 0) {
@@ -117,19 +118,19 @@
 - (void)fetch {
     Connector *conn = [Connector instance];
 
-    NSLog(@"%@", [self getURL]);
+    DDLogInfo(@"%@", [self getURL]);
 
     [conn sendGET:[self getURL] success:^(NSDictionary *source) {
         [self processData:source];
 
     }     failure:^(NSError *error) {
-        NSLog(@"fail");
+        DDLogInfo(@"fail");
     }];
 }
 
 - (void)processData:(NSDictionary *)data {
     if ([data objectForKey:@"error"] != nil) {
-        NSLog(@"%@", data);
+        DDLogInfo(@"%@", data);
         return;
     }
 
@@ -137,20 +138,20 @@
     [newList setItems:[data objectForKey:@"data"]];
 
     if ([newList count] == 0) {
-        NSLog(@"Nothing to add");
+        DDLogInfo(@"Nothing to add");
         return;
     }
 
     if ([self.additionalFilters hasAfterFilter]) {
-        NSLog(@"Added %d older items", [newList count]);
+        DDLogInfo(@"Added %d older items", [newList count]);
         [[NSNotificationCenter defaultCenter] postNotificationName:OlderItemsAvailableNotification object:newList];
     }
     else if ([self.additionalFilters hasBeforeFilter]) {
-        NSLog(@"Added %d newer items", [newList count]);
+        DDLogInfo(@"Added %d newer items", [newList count]);
         [[NSNotificationCenter defaultCenter] postNotificationName:NewerItemsAvailableNotification object:newList];
     }
     else {
-        NSLog(@"Added %d items", [newList count]);
+        DDLogInfo(@"Added %d items", [newList count]);
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:newList];
     }
 }

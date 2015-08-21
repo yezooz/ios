@@ -6,6 +6,7 @@
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "ItemCollectionViewController.h"
 #import "DataSource.h"
 #import "ItemList.h"
@@ -135,33 +136,33 @@
 //    ];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        NSLog(@"DidBecomeActiveNotification");
+        DDLogInfo(@"DidBecomeActiveNotification");
         self.viewInTransition = FALSE;
 
 //        [ARAnalytics event:EventAppReopen];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        NSLog(@"DidEnterBackgroundNotification");
+        DDLogInfo(@"DidEnterBackgroundNotification");
         self.viewInTransition = TRUE;
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        NSLog(@"DidFinishLaunchingNotification");
+        DDLogInfo(@"DidFinishLaunchingNotification");
 
 //        [ARAnalytics event:EventAppOpen];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationSignificantTimeChangeNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        NSLog(@"SignificantTimeChangeNotification");
+        DDLogInfo(@"SignificantTimeChangeNotification");
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        NSLog(@"WillEnterForegroundNotification");
+        DDLogInfo(@"WillEnterForegroundNotification");
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        NSLog(@"WillResignActiveNotification");
+        DDLogInfo(@"WillResignActiveNotification");
 
 //        [ARAnalytics event:EventAppClose];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillTerminateNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        NSLog(@"WillTerminateNotification");
+        DDLogInfo(@"WillTerminateNotification");
     }];
 
 };
@@ -174,13 +175,13 @@
 
     self.viewInTransition = FALSE;
 
-//    NSLog(@"viewDidAppear");
+//    DDLogInfo(@"viewDidAppear");
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
     self.viewInTransition = TRUE;
 
-//    NSLog(@"viewWillDisappear");
+//    DDLogInfo(@"viewWillDisappear");
 }
 
 - (void)onTimer {
@@ -255,7 +256,7 @@
 }
 
 - (void)collectionView:(UICollectionView *)collectionView willDisplayCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
-//    NSLog(@"willDisplayCell %ld", (long)indexPath.row);
+//    DDLogInfo(@"willDisplayCell %ld", (long)indexPath.row);
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
@@ -266,19 +267,19 @@
 
     // Shredding
     if (self.viewInTransition) {
-        NSLog(@"IGNORED [T]");
+        DDLogInfo(@"IGNORED [T]");
         return;
     }
 
     if (self.lastContentOffset > self.collectionView.contentOffset.y) {
-        NSLog(@"IGNORED [OFFSET]");
+        DDLogInfo(@"IGNORED [OFFSET]");
         return;
     }
 
-    NSLog(@"didEndDisplayingCell %ld", (long) indexPath.row);
+    DDLogInfo(@"didEndDisplayingCell %ld", (long) indexPath.row);
 
     Item *item = [self.itemListManager.dataSource itemAtIndex:(int) indexPath.row];
-    NSLog(@"Read %@", item.itemId);
+    DDLogInfo(@"Read %@", item.itemId);
     [self.itemListManager addReadItem:item.itemId];
 }
 
@@ -428,7 +429,7 @@
 - (void)clickedSelectedIndex:(NSInteger)index {
     switch (index) {
         case 0:
-            NSLog(@"PIN");
+            DDLogInfo(@"PIN");
             break;
         case 1: {
             UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
@@ -560,7 +561,7 @@
 
 - (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
     NSPredicate *predicate = [NSPredicate predicateWithFormat:@"Any data CONTAINS[c] %@", searchText];
-    NSLog(@"STRING - %@", predicate);
+    DDLogInfo(@"STRING - %@", predicate);
     [self.collectionView reloadData];
 }
 

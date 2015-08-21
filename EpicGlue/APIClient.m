@@ -3,6 +3,7 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "APIClient.h"
 #import "APIError.h"
 #import "Payload.h"
@@ -65,7 +66,7 @@
 
         [Analytics event:EventAPISuccess];
     }    failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        NSLog(@"Error: %@", error);
+        DDLogInfo(@"Error: %@", error);
 
         if (failure != nil) {
             failure((APIError *) error);
@@ -108,7 +109,7 @@
 
         [Analytics event:EventAPISuccess];
     } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        NSLog(@"Error: %@", error);
+        DDLogInfo(@"Error: %@", error);
 
         if (failure != nil) {
             failure(error);

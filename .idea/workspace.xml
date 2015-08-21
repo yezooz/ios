@@ -2,523 +2,22 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="">
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Analytics.h" />
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/Analytics.m" />
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/LogFormatter.h" />
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/LogFormatter.m" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIImage+AFNetworking.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/ARAnalyticalProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/ARAnalyticalProvider.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/ARAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/ARAnalytics.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/ARNavigationControllerDelegateProxy.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/ARNavigationControllerDelegateProxy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Extensions/ARAnalytics+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Extensions/ARAnalytics+GoogleAnalytics.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Extensions/NSDictionary+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Extensions/NSDictionary+GoogleAnalytics.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Extensions/NSMutableDictionary+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Extensions/NSMutableDictionary+GoogleAnalytics.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/LICENSE" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Providers/ARAnalyticsProviders.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Providers/FlurryProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Providers/FlurryProvider.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Providers/GoogleAnalyticsProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Providers/GoogleAnalyticsProvider.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Providers/MixpanelProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/Providers/MixpanelProvider.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/ARAnalytics/README.md" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Google/Headers/GGLAnalytics/Public/Analytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Google/Headers/GGLAnalytics/Public/GGLContext+Analytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Google/Headers/GGLCore/Public/Core.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Google/Headers/GGLCore/Public/GGLConfiguration.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Google/Headers/GGLCore/Public/GGLContext.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Google/Headers/GGLCore/Public/GGLErrorCode.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Google/Libraries/libGGLAnalytics.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Google/Libraries/libGGLCore.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAI.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAIDictionaryBuilder.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAIEcommerceFields.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAIEcommerceProduct.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAIEcommerceProductAction.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAIEcommercePromotion.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAIFields.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAILogger.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAITrackedViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Headers/Public/GAITracker.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleAnalytics/Libraries/libGoogleAnalytics.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleNetworkingUtilities/Libraries/libGTMSessionFetcher_core.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleNetworkingUtilities/Libraries/libGTMSessionFetcher_full.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleSymbolUtilities/Libraries/libGSDK_Overload.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTMStackTrace.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_AddressBook.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_DebugUtils.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_GTMURLBuilder.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_KVO.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_NSDictionary+URLArguments.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_NSScannerJSON.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_NSStringHTML.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_NSStringXML.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_Regex.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_RoundedRectPath.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_StringEncoding.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_SystemVersion.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_UIFont+LineHeight.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_core.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/GoogleUtilities/Libraries/libGTM_iPhone.a" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/AFNetworking/UIImage+AFNetworking.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/ARAnalyticalProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/ARAnalytics+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/ARAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/ARAnalyticsProviders.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/ARNavigationControllerDelegateProxy.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/FlurryProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/GoogleAnalyticsProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/MixpanelProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/NSDictionary+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/ARAnalytics/NSMutableDictionary+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Google/Google/Analytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Google/Google/Core.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Google/Google/GGLConfiguration.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Google/Google/GGLContext+Analytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Google/Google/GGLContext.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Google/Google/GGLErrorCode.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAI.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAIDictionaryBuilder.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAIEcommerceFields.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAIEcommerceProduct.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAIEcommerceProductAction.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAIEcommercePromotion.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAIFields.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAILogger.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAITrackedViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/GoogleAnalytics/GAITracker.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerChangeRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerChangeResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerClearRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerClearResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerConnection.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerDeviceInfoRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerDeviceInfoResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerDisconnectMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerSnapshotRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerSnapshotResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerTweakRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPABTestDesignerTweakResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPAbstractABTestDesignerMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPApplicationStateSerializer.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPCategoryHelpers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPClassDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPDesignerEventBindingMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPDesignerSessionCollection.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPEnumDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPEventBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPLogger.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPNotification.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPNotificationViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPObjectIdentifierProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPObjectIdentityProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPObjectSelector.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPObjectSerializer.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPObjectSerializerConfig.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPObjectSerializerContext.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPPropertyDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPSequenceGenerator.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPSurvey.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPSurveyNavigationController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPSurveyQuestion.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPSurveyQuestionViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPSwizzler.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPTweak.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPTweakInline.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPTweakInlineInternal.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPTweakStore.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPTypeDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPUIControlBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPUITableViewBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPValueTransformers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPVariant.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/MPWebSocket.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/Mixpanel.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/NSData+MPBase64.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/NSInvocation+MPHelpers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/UIColor+MPColor.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/UIImage+MPAverageColor.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/UIImage+MPImageEffects.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/Mixpanel/_MPTweakBindObserver.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/AFNetworking/UIImage+AFNetworking.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/ARAnalyticalProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/ARAnalytics+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/ARAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/ARAnalyticsProviders.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/FlurryProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/GoogleAnalyticsProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/MixpanelProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/NSDictionary+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/ARAnalytics/NSMutableDictionary+GoogleAnalytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Google/Google/Analytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Google/Google/Core.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Google/Google/GGLConfiguration.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Google/Google/GGLContext+Analytics.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Google/Google/GGLContext.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Google/Google/GGLErrorCode.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAI.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAIDictionaryBuilder.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAIEcommerceFields.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAIEcommerceProduct.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAIEcommerceProductAction.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAIEcommercePromotion.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAIFields.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAILogger.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAITrackedViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/GoogleAnalytics/GAITracker.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerChangeRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerChangeResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerClearRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerClearResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerConnection.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerDeviceInfoRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerDeviceInfoResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerDisconnectMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerSnapshotRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerSnapshotResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerTweakRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPABTestDesignerTweakResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPAbstractABTestDesignerMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPApplicationStateSerializer.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPCategoryHelpers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPClassDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPDesignerEventBindingMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPDesignerSessionCollection.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPEnumDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPEventBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPLogger.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPNotification.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPNotificationViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPObjectIdentifierProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPObjectIdentityProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPObjectSelector.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPObjectSerializer.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPObjectSerializerConfig.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPObjectSerializerContext.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPPropertyDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPSequenceGenerator.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPSurvey.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPSurveyNavigationController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPSurveyQuestion.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPSurveyQuestionViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPSwizzler.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPTweak.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPTweakInline.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPTweakInlineInternal.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPTweakStore.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPTypeDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPUIControlBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPUITableViewBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPValueTransformers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPVariant.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/MPWebSocket.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/Mixpanel.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/NSData+MPBase64.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/NSInvocation+MPHelpers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/UIColor+MPColor.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/UIImage+MPAverageColor.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/UIImage+MPImageEffects.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/Mixpanel/_MPTweakBindObserver.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/LICENSE" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerChangeRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerChangeRequestMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerChangeResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerChangeResponseMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerClearRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerClearRequestMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerClearResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerClearResponseMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerConnection.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerConnection.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerDeviceInfoRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerDeviceInfoRequestMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerDeviceInfoResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerDeviceInfoResponseMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerDisconnectMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerDisconnectMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerSnapshotRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerSnapshotRequestMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerSnapshotResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerSnapshotResponseMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerTweakRequestMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerTweakRequestMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerTweakResponseMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPABTestDesignerTweakResponseMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPAbstractABTestDesignerMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPAbstractABTestDesignerMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPApplicationStateSerializer.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPApplicationStateSerializer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPBOOLToNSNumberValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPCATransform3DToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPCGAffineTransformToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPCGColorRefToNSStringValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPCGPointToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPCGRectToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPCGSizeToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPCategoryHelpers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPClassDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPClassDescription.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPDesignerEventBindingMessage.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPDesignerEventBindingRequestMesssage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPDesignerEventBindingResponseMesssage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPDesignerSessionCollection.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPDesignerTrackMessage.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPEnumDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPEnumDescription.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPEventBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPEventBinding.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPLogger.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPNSAttributedStringToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPNSNumberToCGFloatValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPNotification.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPNotification.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPNotification.storyboard" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPNotificationViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPNotificationViewController.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectIdentifierProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectIdentityProvider.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectIdentityProvider.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectSelector.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectSelector.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectSerializer.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectSerializer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectSerializerConfig.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectSerializerConfig.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectSerializerContext.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPObjectSerializerContext.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPPassThroughValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPPropertyDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPPropertyDescription.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSequenceGenerator.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSequenceGenerator.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurvey.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurvey.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurvey.storyboard" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurveyNavigationController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurveyNavigationController.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurveyQuestion.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurveyQuestion.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurveyQuestionViewController.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSurveyQuestionViewController.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSwizzler.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPSwizzler.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTweak.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTweak.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTweakInline.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTweakInline.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTweakInlineInternal.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTweakStore.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTweakStore.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTypeDescription.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPTypeDescription.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPUIColorToNSStringValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPUIControlBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPUIControlBinding.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPUIEdgeInsetsToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPUIFontToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPUIImageToNSDictionaryValueTransformer.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPUITableViewBinding.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPUITableViewBinding.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPValueTransformers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPVariant.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPVariant.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPWebSocket.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/MPWebSocket.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPArrowLeft.imageset/MPArrowLeft.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPArrowLeft.imageset/MPArrowLeft@2x.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPArrowRight.imageset/MPArrowRight.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPArrowRight.imageset/MPArrowRight@2x.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPCheckmark.imageset/MPCheckmark.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPCheckmark.imageset/MPCheckmark@2x.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPCloseBtn.imageset/MPCloseBtn.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPCloseBtn.imageset/MPCloseBtn@2x.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPDismissKeyboard.imageset/MPDismissKeyboard.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPDismissKeyboard.imageset/MPDismissKeyboard@2x.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPLogo.imageset/MPLogo.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Media.xcassets/MPLogo.imageset/MPLogo@2x.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Mixpanel.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/Mixpanel.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/NSData+MPBase64.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/NSData+MPBase64.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/NSInvocation+MPHelpers.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/NSInvocation+MPHelpers.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/UIColor+MPColor.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/UIColor+MPColor.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/UIImage+MPAverageColor.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/UIImage+MPAverageColor.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/UIImage+MPImageEffects.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/UIImage+MPImageEffects.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/UIView+MPHelpers.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/_MPTweakBindObserver.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/Mixpanel/_MPTweakBindObserver.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Mixpanel/README.md" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-AFNetworking.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-ARAnalytics.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-AppbotX.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-BlocksKit.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-CocoaAsyncSocket.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-CocoaLumberjack.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-DateTools.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-ECSlidingViewController.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-FlurrySDK.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-FontAwesome.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-MBProgressHUD.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-Mixpanel.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-NSDate+TimeAgo.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-PaperTrailLumberjack.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-SDWebImage.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue-TTTAttributedLabel.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlueTests-Kiwi.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AFNetworking/Pods-EpicGlue-AFNetworking.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARAnalytics/Pods-EpicGlue-ARAnalytics-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARAnalytics/Pods-EpicGlue-ARAnalytics-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARAnalytics/Pods-EpicGlue-ARAnalytics-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ARAnalytics/Pods-EpicGlue-ARAnalytics.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-AppbotX/Pods-EpicGlue-AppbotX.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-BlocksKit/Pods-EpicGlue-BlocksKit.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-CocoaAsyncSocket/Pods-EpicGlue-CocoaAsyncSocket-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-CocoaAsyncSocket/Pods-EpicGlue-CocoaAsyncSocket-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-CocoaAsyncSocket/Pods-EpicGlue-CocoaAsyncSocket-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-CocoaAsyncSocket/Pods-EpicGlue-CocoaAsyncSocket.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-CocoaLumberjack/Pods-EpicGlue-CocoaLumberjack-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-CocoaLumberjack/Pods-EpicGlue-CocoaLumberjack-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-CocoaLumberjack/Pods-EpicGlue-CocoaLumberjack-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-CocoaLumberjack/Pods-EpicGlue-CocoaLumberjack.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-DateTools/Pods-EpicGlue-DateTools.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-ECSlidingViewController/Pods-EpicGlue-ECSlidingViewController.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-FlurrySDK/Pods-EpicGlue-FlurrySDK-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-FlurrySDK/Pods-EpicGlue-FlurrySDK-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-FlurrySDK/Pods-EpicGlue-FlurrySDK-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-FlurrySDK/Pods-EpicGlue-FlurrySDK.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-FontAwesome/Pods-EpicGlue-FontAwesome-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-FontAwesome/Pods-EpicGlue-FontAwesome-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-FontAwesome/Pods-EpicGlue-FontAwesome-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-FontAwesome/Pods-EpicGlue-FontAwesome.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-MBProgressHUD/Pods-EpicGlue-MBProgressHUD.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mixpanel/Pods-EpicGlue-Mixpanel-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mixpanel/Pods-EpicGlue-Mixpanel-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mixpanel/Pods-EpicGlue-Mixpanel-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-Mixpanel/Pods-EpicGlue-Mixpanel.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-NSDate+TimeAgo/Pods-EpicGlue-NSDate+TimeAgo.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-PaperTrailLumberjack/Pods-EpicGlue-PaperTrailLumberjack-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-PaperTrailLumberjack/Pods-EpicGlue-PaperTrailLumberjack-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-PaperTrailLumberjack/Pods-EpicGlue-PaperTrailLumberjack-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-PaperTrailLumberjack/Pods-EpicGlue-PaperTrailLumberjack.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-SDWebImage/Pods-EpicGlue-SDWebImage.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue-TTTAttributedLabel/Pods-EpicGlue-TTTAttributedLabel.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-environment.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests-Kiwi/Pods-EpicGlueTests-Kiwi.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-environment.h" afterPath="" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/UserInterfaceState.xcuserstate" afterPath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/UserInterfaceState.xcuserstate" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPRequestOperation.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPRequestOperation.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPRequestOperationManager.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPRequestOperationManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPSessionManager.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPSessionManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPSessionManager.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPSessionManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/AFNetworkActivityIndicatorManager.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/AFNetworkActivityIndicatorManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/AFNetworkActivityIndicatorManager.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/AFNetworkActivityIndicatorManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFNetworkReachabilityManager.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFNetworkReachabilityManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFNetworkReachabilityManager.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFNetworkReachabilityManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFSecurityPolicy.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFSecurityPolicy.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFSecurityPolicy.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFSecurityPolicy.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLConnectionOperation.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLConnectionOperation.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLConnectionOperation.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLConnectionOperation.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLRequestSerialization.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLRequestSerialization.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLRequestSerialization.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLRequestSerialization.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLResponseSerialization.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLResponseSerialization.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLResponseSerialization.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLResponseSerialization.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLSessionManager.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLSessionManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLSessionManager.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/AFNetworking/AFURLSessionManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/APIClient.h" afterPath="$PROJECT_DIR$/EpicGlue/APIClient.h" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/APIClient.m" afterPath="$PROJECT_DIR$/EpicGlue/APIClient.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Analytics.m" afterPath="$PROJECT_DIR$/EpicGlue/Analytics.m" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/AppDelegate.m" afterPath="$PROJECT_DIR$/EpicGlue/AppDelegate.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" afterPath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentServiceState.h" afterPath="$PROJECT_DIR$/EpicGlue/CurrentServiceState.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentServiceState.m" afterPath="$PROJECT_DIR$/EpicGlue/CurrentServiceState.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSession.m" afterPath="$PROJECT_DIR$/EpicGlue/CurrentSession.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSubscriptionState.h" afterPath="$PROJECT_DIR$/EpicGlue/CurrentSubscriptionState.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSubscriptionState.m" afterPath="$PROJECT_DIR$/EpicGlue/CurrentSubscriptionState.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/HUDNotification.h" afterPath="$PROJECT_DIR$/EpicGlue/HUDNotification.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemClient.h" afterPath="$PROJECT_DIR$/EpicGlue/ItemClient.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Connector.m" afterPath="$PROJECT_DIR$/EpicGlue/Connector.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/DataSource.m" afterPath="$PROJECT_DIR$/EpicGlue/DataSource.m" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemClient.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemClient.m" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/JSONResponse.h" afterPath="$PROJECT_DIR$/EpicGlue/JSONResponse.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/JSONResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/JSONResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Manifest.lock" afterPath="$PROJECT_DIR$/Pods/Manifest.lock" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Notification.h" afterPath="$PROJECT_DIR$/EpicGlue/Notification.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Podfile.lock" afterPath="$PROJECT_DIR$/Podfile.lock" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Podfile" afterPath="$PROJECT_DIR$/Podfile" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-resources.sh" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-resources.sh" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlue.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-resources.sh" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-resources.sh" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlueTests.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Pods-EpicGlueTests.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/README.md" afterPath="$PROJECT_DIR$/Pods/AFNetworking/README.md" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Response.h" afterPath="$PROJECT_DIR$/EpicGlue/Response.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemListManager.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemListManager.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/LogFormatter.m" afterPath="$PROJECT_DIR$/EpicGlue/LogFormatter.m" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Settings.h" afterPath="$PROJECT_DIR$/EpicGlue/Settings.h" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Settings.m" afterPath="$PROJECT_DIR$/EpicGlue/Settings.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/State.h" afterPath="$PROJECT_DIR$/EpicGlue/State.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIActivityIndicatorView+AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIActivityIndicatorView+AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIActivityIndicatorView+AFNetworking.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIActivityIndicatorView+AFNetworking.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIAlertView+AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIAlertView+AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIAlertView+AFNetworking.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIAlertView+AFNetworking.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIButton+AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIButton+AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIImageView+AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIImageView+AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIImageView+AFNetworking.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIImageView+AFNetworking.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIKit+AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIKit+AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIProgressView+AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIProgressView+AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIRefreshControl+AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIRefreshControl+AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIRefreshControl+AFNetworking.m" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIRefreshControl+AFNetworking.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIWebView+AFNetworking.h" afterPath="$PROJECT_DIR$/Pods/AFNetworking/UIKit+AFNetworking/UIWebView+AFNetworking.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/project.pbxproj" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/WebViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/WebViewController.m" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/xcschememanagement.plist" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/xcschememanagement.plist" />
     </list>
     <ignored path="private-ios.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -545,8 +44,8 @@
       <file leaf-file-name="ItemClient.m" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/EpicGlue/ItemClient.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0" vertical-offset="826" max-vertical-offset="1485">
-              <caret line="93" column="23" selection-start-line="93" selection-start-column="23" selection-end-line="93" selection-end-column="23" />
+            <state vertical-scroll-proportion="0.0" vertical-offset="856" max-vertical-offset="1500">
+              <caret line="95" column="0" selection-start-line="95" selection-start-column="0" selection-end-line="95" selection-end-column="0" />
               <folding />
             </state>
           </provider>
@@ -555,43 +54,23 @@
       <file leaf-file-name="APIClient.m" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/EpicGlue/APIClient.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0" vertical-offset="315" max-vertical-offset="1950">
-              <caret line="31" column="0" selection-start-line="31" selection-start-column="0" selection-end-line="31" selection-end-column="0" />
+            <state vertical-scroll-proportion="0.0" vertical-offset="0" max-vertical-offset="1965">
+              <caret line="5" column="0" selection-start-line="5" selection-start-column="0" selection-end-line="5" selection-end-column="0" />
               <folding>
-                <element signature="e#110#131#0" expanded="true" />
+                <element signature="e#110#149#0" expanded="true" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="AppDelegate.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/AppDelegate.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0" vertical-offset="495" max-vertical-offset="3210">
-              <caret line="56" column="64" selection-start-line="56" selection-start-column="64" selection-end-line="56" selection-end-column="64" />
-              <folding>
-                <element signature="e#137#160#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="LogFormatter.m" pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/LogFormatter.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.31105992" vertical-offset="375" max-vertical-offset="1335">
-              <caret line="34" column="7" selection-start-line="34" selection-start-column="7" selection-end-line="34" selection-end-column="7" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="Analytics.m" pinned="false" current-in-tab="false">
+      <file leaf-file-name="Analytics.m" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/EpicGlue/Analytics.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0" vertical-offset="120" max-vertical-offset="1065">
-              <caret line="42" column="0" selection-start-line="42" selection-start-column="0" selection-end-line="42" selection-end-column="0" />
-              <folding />
+            <state vertical-scroll-proportion="0.4157044" vertical-offset="255" max-vertical-offset="1110">
+              <caret line="29" column="23" selection-start-line="29" selection-start-column="23" selection-end-line="29" selection-end-column="23" />
+              <folding>
+                <element signature="e#110#138#0" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
@@ -648,13 +127,13 @@
         <option value="$PROJECT_DIR$/EpicGlue/Analyics.h" />
         <option value="$PROJECT_DIR$/EpicGlue/Analytics.h" />
         <option value="$PROJECT_DIR$/EpicGlue/Settings.h" />
-        <option value="$PROJECT_DIR$/EpicGlue/Settings.m" />
         <option value="$PROJECT_DIR$/Podfile" />
-        <option value="$PROJECT_DIR$/EpicGlue/APIClient.m" />
-        <option value="$PROJECT_DIR$/EpicGlue/Analytics.m" />
         <option value="$PROJECT_DIR$/EpicGlue/LogFormatter.h" />
         <option value="$PROJECT_DIR$/EpicGlue/AppDelegate.m" />
+        <option value="$PROJECT_DIR$/EpicGlue/APIClient.m" />
+        <option value="$PROJECT_DIR$/EpicGlue/Settings.m" />
         <option value="$PROJECT_DIR$/EpicGlue/LogFormatter.m" />
+        <option value="$PROJECT_DIR$/EpicGlue/Analytics.m" />
       </list>
     </option>
   </component>
@@ -1176,7 +655,7 @@
       <window_info id="Designer" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="Changes" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.32896653" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
-      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" weight="0.32751092" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" weight="0.3270073" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.4" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="7" side_tool="true" content_ui="tabs" />
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
@@ -1490,7 +969,7 @@
         <state vertical-scroll-proportion="0.09006929" vertical-offset="2511" max-vertical-offset="9270">
           <caret line="161" column="7" selection-start-line="161" selection-start-column="7" selection-end-line="161" selection-end-column="7" />
           <folding>
-            <element signature="e#154#194#0" expanded="false" />
+            <element signature="e#194#234#0" expanded="false" />
           </folding>
         </state>
       </provider>
@@ -1505,8 +984,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/ItemClient.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0" vertical-offset="1111" max-vertical-offset="1545">
-          <caret line="93" column="23" selection-start-line="93" selection-start-column="23" selection-end-line="93" selection-end-column="23" />
+        <state vertical-scroll-proportion="0.0" vertical-offset="856" max-vertical-offset="1500">
+          <caret line="95" column="0" selection-start-line="95" selection-start-column="0" selection-end-line="95" selection-end-column="0" />
           <folding />
         </state>
       </provider>
@@ -1524,26 +1003,6 @@
         <state vertical-scroll-proportion="0.18209408" vertical-offset="0" max-vertical-offset="1020">
           <caret line="8" column="0" selection-start-line="8" selection-start-column="0" selection-end-line="8" selection-end-column="0" />
           <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/Settings.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.29590288" vertical-offset="0" max-vertical-offset="1350">
-          <caret line="16" column="0" selection-start-line="16" selection-start-column="0" selection-end-line="16" selection-end-column="0" />
-          <folding>
-            <element signature="e#296#312#0" expanded="false" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/APIClient.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0" vertical-offset="315" max-vertical-offset="1950">
-          <caret line="31" column="0" selection-start-line="31" selection-start-column="0" selection-end-line="31" selection-end-column="0" />
-          <folding>
-            <element signature="e#110#131#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1625,17 +1084,29 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/Analytics.m">
+    <entry file="file://$PROJECT_DIR$/EpicGlue/APIClient.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0" vertical-offset="120" max-vertical-offset="1065">
-          <caret line="42" column="0" selection-start-line="42" selection-start-column="0" selection-end-line="42" selection-end-column="0" />
-          <folding />
+        <state vertical-scroll-proportion="0.0" vertical-offset="0" max-vertical-offset="1965">
+          <caret line="5" column="0" selection-start-line="5" selection-start-column="0" selection-end-line="5" selection-end-column="0" />
+          <folding>
+            <element signature="e#110#149#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/Settings.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.2078522" vertical-offset="0" max-vertical-offset="1395">
+          <caret line="6" column="39" selection-start-line="6" selection-start-column="39" selection-end-line="6" selection-end-column="39" />
+          <folding>
+            <element signature="e#302#318#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/AppDelegate.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0" vertical-offset="495" max-vertical-offset="3210">
+        <state vertical-scroll-proportion="0.93533486" vertical-offset="465" max-vertical-offset="3210">
           <caret line="56" column="64" selection-start-line="56" selection-start-column="64" selection-end-line="56" selection-end-column="64" />
           <folding>
             <element signature="e#137#160#0" expanded="true" />
@@ -1645,9 +1116,19 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/LogFormatter.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.31105992" vertical-offset="375" max-vertical-offset="1335">
-          <caret line="34" column="7" selection-start-line="34" selection-start-column="7" selection-end-line="34" selection-end-column="7" />
+        <state vertical-scroll-proportion="0.8314088" vertical-offset="375" max-vertical-offset="1335">
+          <caret line="46" column="0" selection-start-line="46" selection-start-column="0" selection-end-line="46" selection-end-column="0" />
           <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/Analytics.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.4157044" vertical-offset="255" max-vertical-offset="1110">
+          <caret line="29" column="23" selection-start-line="29" selection-start-column="23" selection-end-line="29" selection-end-column="23" />
+          <folding>
+            <element signature="e#110#138#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>

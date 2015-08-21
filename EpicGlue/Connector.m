@@ -6,9 +6,9 @@
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import <MBProgressHUD/MBProgressHUD.h>
 #import "Connector.h"
-
 #import "AFNetworking.h"
 #import "Settings.h"
 #import "Subscription.h"
@@ -44,7 +44,7 @@
 
         [MBProgressHUD hideHUDForView:[UIApplication sharedApplication].keyWindow.rootViewController.view animated:YES];
     }    failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        NSLog(@"Error: %@", error);
+        DDLogInfo(@"Error: %@", error);
 
         failure(error);
 
@@ -89,12 +89,12 @@
     AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
     manager.requestSerializer = [AFJSONRequestSerializer serializer];
     [manager POST:url parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
-        NSLog(@"JSON: %@", json);
+        DDLogInfo(@"JSON: %@", json);
         if (success != nil) {
             success(json);
         }
     }     failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        NSLog(@"Error: %@", error);
+        DDLogInfo(@"Error: %@", error);
         if (failure != nil) {
             failure(error);
         }

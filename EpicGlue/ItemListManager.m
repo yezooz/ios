@@ -4,6 +4,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "ItemListManager.h"
 #import "ItemList.h"
 #import "DataSource.h"
@@ -96,13 +97,13 @@
 
     NSArray *toSync = [[self.readItems copy] allObjects];
 
-    NSLog(@"syncing %@", toSync);
+    DDLogInfo(@"syncing %@", toSync);
 
     NSString *url = [NSString stringWithFormat:@"%@/item/read", ApiServer];
     [_conn sendPOST:url withPayload:@{@"items" : [toSync componentsJoinedByString:@","]} success:^(NSDictionary *json) {
-        NSLog(@"synced read items");
+        DDLogInfo(@"synced read items");
     }       failure:^(NSError *error) {
-        NSLog(@"failed to sync items");
+        DDLogInfo(@"failed to sync items");
 
         [self.readItems addObjectsFromArray:toSync];
     }];
