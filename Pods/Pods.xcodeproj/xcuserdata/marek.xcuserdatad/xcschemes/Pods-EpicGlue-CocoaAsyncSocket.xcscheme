@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4A4E4779DA29097BBEE61DEE"
+               BlueprintIdentifier = "B956C7D959D27791E8308810"
                BuildableName = "libPods-EpicGlue-CocoaAsyncSocket.a"
                BlueprintName = "Pods-EpicGlue-CocoaAsyncSocket"
                ReferencedContainer = "container:Pods.xcodeproj">

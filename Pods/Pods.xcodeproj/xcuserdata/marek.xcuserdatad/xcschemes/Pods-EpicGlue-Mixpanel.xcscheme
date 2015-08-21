@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A668B975DE0C7C040FDFA0E3"
+               BlueprintIdentifier = "C78A5100BE65B966D0B048BB"
                BuildableName = "libPods-EpicGlue-Mixpanel.a"
                BlueprintName = "Pods-EpicGlue-Mixpanel"
                ReferencedContainer = "container:Pods.xcodeproj">

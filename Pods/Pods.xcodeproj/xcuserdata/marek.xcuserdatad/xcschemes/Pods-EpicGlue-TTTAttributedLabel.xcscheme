@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "65F8574BBAC0BFC39547CA91"
+               BlueprintIdentifier = "DE82C5500F9481997E43C4A6"
                BuildableName = "libPods-EpicGlue-TTTAttributedLabel.a"
                BlueprintName = "Pods-EpicGlue-TTTAttributedLabel"
                ReferencedContainer = "container:Pods.xcodeproj">

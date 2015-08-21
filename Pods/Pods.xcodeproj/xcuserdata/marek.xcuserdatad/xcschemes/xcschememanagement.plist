@@ -9,7 +9,7 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-ARCollectionViewMasonryLayout.xcscheme</key>
+		<key>Pods-EpicGlue-ARAnalytics.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
@@ -44,12 +44,17 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-MBProgressHUD.xcscheme</key>
+		<key>Pods-EpicGlue-FlurrySDK.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
 		</dict>
-		<key>Pods-EpicGlue-Mantle.xcscheme</key>
+		<key>Pods-EpicGlue-FontAwesome.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>Pods-EpicGlue-MBProgressHUD.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
@@ -97,92 +102,97 @@
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>334F1A4A5657697FDFABAEC7</key>
+		<key>1241299D574D4823EE1FFC6B</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>399024A363BA3486C2A16FAC</key>
+		<key>2E46F1478480051FE1E95570</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>4A4E4779DA29097BBEE61DEE</key>
+		<key>54FE6401EF685A6FAB02D963</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>65F8574BBAC0BFC39547CA91</key>
+		<key>795B8E8580360F158BE47CEC</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>690ED7FA6C1577E2605D03A7</key>
+		<key>88BA0875B41E4865DA6D354E</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>72A3780892D7E831262508D5</key>
+		<key>8F01B812262653839619E82D</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>7416B92D421678E78F097171</key>
+		<key>93A5AC87E85853BD7AA1267B</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>8431779CE5A6B17CF33AF02E</key>
+		<key>A1B79CF022AE1300F5B83F7E</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>857A633F70727140C766A85E</key>
+		<key>AEBF4DFB55386C9E794D4316</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>A668B975DE0C7C040FDFA0E3</key>
+		<key>B4B71C9737FC2DC9E70F504E</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>B2C76E154337EBA4BF19F13C</key>
+		<key>B819A84096BDEBB1B32D6BEB</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>C4AB443F0F0B2961F916033E</key>
+		<key>B956C7D959D27791E8308810</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>C756C5427F260E54B9A85454</key>
+		<key>C402D34D386F57BF9097FF2A</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>D95ED804341DD1BD7B35A53D</key>
+		<key>C78A5100BE65B966D0B048BB</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>DE7CED3C1700537F9EB51205</key>
+		<key>D3648F756C6B67ED59D47880</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>E40C9D070701A3C983BAF426</key>
+		<key>DE82C5500F9481997E43C4A6</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>ED7A7EA7E1A65ADB0993F822</key>
+		<key>E277712424C7ADD2FE9BCF3A</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>FB5397B67A3D5D285755EFD5</key>
+		<key>EEAC70FC2CDDC03EEDA126D0</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>F9A407FB335A1E768EFCC545</key>
 		<dict>
 			<key>primary</key>
 			<true/>

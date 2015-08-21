@@ -60,6 +60,7 @@ install_resource()
 if [[ "$CONFIGURATION" == "Debug" ]]; then
   install_resource "AppbotX/Classes/AppbotX.bundle"
   install_resource "DateTools/DateTools/DateTools.bundle"
+  install_resource "FontAwesome/Resources/FontAwesome.ttf"
   install_resource "Mixpanel/Mixpanel/Media.xcassets/MPArrowLeft.imageset/MPArrowLeft.png"
   install_resource "Mixpanel/Mixpanel/Media.xcassets/MPArrowLeft.imageset/MPArrowLeft@2x.png"
   install_resource "Mixpanel/Mixpanel/Media.xcassets/MPArrowRight.imageset/MPArrowRight.png"
@@ -79,6 +80,7 @@ fi
 if [[ "$CONFIGURATION" == "Release" ]]; then
   install_resource "AppbotX/Classes/AppbotX.bundle"
   install_resource "DateTools/DateTools/DateTools.bundle"
+  install_resource "FontAwesome/Resources/FontAwesome.ttf"
   install_resource "Mixpanel/Mixpanel/Media.xcassets/MPArrowLeft.imageset/MPArrowLeft.png"
   install_resource "Mixpanel/Mixpanel/Media.xcassets/MPArrowLeft.imageset/MPArrowLeft@2x.png"
   install_resource "Mixpanel/Mixpanel/Media.xcassets/MPArrowRight.imageset/MPArrowRight.png"

@@ -2,12 +2,9 @@
 platform :ios, '8.0'
 
 target 'EpicGlue' do
-
-  pod 'AFNetworking', '~> 2.5.4'
-#pod 'ARAnalytics', :git => 'git@github.com:orta/ARAnalytics.git'
-  pod 'Mantle', '~> 2.0.2'
-  pod 'ARCollectionViewMasonryLayout', '~> 2.1.2'
-#pod 'Reliant', '~> 2.2.1'
+  pod 'FontAwesome'
+  pod 'AFNetworking', '~> 2.6.0'
+  pod "ARAnalytics", :subspecs => ["Mixpanel", "Flurry", "GoogleAnalytics"]
   pod 'ECSlidingViewController', '~> 2.0.3'
   pod 'MBProgressHUD', '~> 0.9'
   pod 'SDWebImage', '~> 3.7.2'
@@ -17,7 +14,6 @@ target 'EpicGlue' do
   pod 'NSDate+TimeAgo'
   pod 'TTTAttributedLabel'
   pod 'PaperTrailLumberjack'
-  pod 'Mixpanel'
 end
 
 target 'EpicGlueTests', :exclusive => true do
