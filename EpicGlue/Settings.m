@@ -16,9 +16,7 @@ int ddLogLevel =
 #endif
 
 NSString *const ApiServer = @"http://46.4.68.112:7000";
-NSString *const AnalyticsTokenMixpanel = @"3fad30395c2d6fcf093a1f4e74800f6e";
-NSString *const AnalyticsTokenGoogleAnalytics = @"UA-317705-29";
-NSString *const AnalyticsTokenFlurry = @"6XZBHW5Z5K6DTBT4YRFW";
+NSString *const AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
 
 NSString *const Instagram = @"instagram";
 NSString *const Twitter = @"twitter";

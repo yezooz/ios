@@ -3,8 +3,8 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
-#import <FlurrySDK/Flurry.h>
 #import <CocoaLumberjack/DDLogMacros.h>
+#import "Amplitude.h"
 #import "Settings.h"
 #import "Analytics.h"
 
@@ -26,12 +26,13 @@
 }
 
 + (void)event:(NSString *)event {
-    [Flurry logEvent:event];
     DDLogInfo(@"Event: %@", event);
+    [[Amplitude instance] logEvent:event];
 }
 
 + (void)event:(NSString *)event withProperties:(NSDictionary *)properties {
-
+    DDLogInfo(@"Event: %@ (%@)", event, properties);
+    [[Amplitude instance] logEvent:event withEventProperties:properties];
 }
 
 + (void)addEventSuperProperties:(NSDictionary *)superProperties {

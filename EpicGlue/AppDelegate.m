@@ -8,10 +8,10 @@
 
 #import "AppDelegate.h"
 #import "RightMenuViewController.h"
-#import "Flurry.h"
 #import "Settings.h"
 #import "RMPaperTrailLogger.h"
 #import "LogFormatter.h"
+#import "Amplitude.h"
 #import <ECSlidingViewController/ECSlidingViewController.h>
 
 @interface AppDelegate ()
@@ -46,16 +46,20 @@
         self.window.rootViewController = slidingController;
     }
 
-    // Flurry
-    [Flurry startSession:AnalyticsTokenFlurry];
+    // Amplitude
+    [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude];
+    [[Amplitude instance] logEvent:@"init"];
 
     // Papertrail
     RMPaperTrailLogger *paperTrailLogger = [RMPaperTrailLogger sharedInstance];
     paperTrailLogger.host = @"logs3.papertrailapp.com"; //Your host here
     paperTrailLogger.port = 33392; //Your port number here
 //    paperTrailLogger.useTcp = YES; //TLS is on by default on OS X and ignored on iOS
-    paperTrailLogger.logFormatter = [[LogFormatter alloc] init];
+//    paperTrailLogger.logFormatter = [[LogFormatter alloc] init];
+    [DDLog addLogger:[DDASLLogger sharedInstance]];
+    [DDLog addLogger:[DDTTYLogger sharedInstance]];
     [DDLog addLogger:paperTrailLogger];
+//    [DDLog addLogger:];
 
     return YES;
 }

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4C8DD64BCB449C039AB404452F4EEDBA"
+               BlueprintIdentifier = "35004B8CBF349659C64B59BD5923C5EA"
                BuildableName = "libPaperTrailLumberjack.a"
                BlueprintName = "PaperTrailLumberjack"
                ReferencedContainer = "container:Pods.xcodeproj">

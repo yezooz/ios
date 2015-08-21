@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "46BF948C7E50871EDBAD6D0DC4579CC0"
+               BlueprintIdentifier = "A6FE5AA2900CD9220778393091A90FDA"
                BuildableName = "libBlocksKit.a"
                BlueprintName = "BlocksKit"
                ReferencedContainer = "container:Pods.xcodeproj">

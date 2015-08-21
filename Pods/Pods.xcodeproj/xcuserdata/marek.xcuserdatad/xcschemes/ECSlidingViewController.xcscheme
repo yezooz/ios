@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4A9CA095E6C7FE74FA47BDB2AACAAC9B"
+               BlueprintIdentifier = "8C9516ED6D8209AC4E90883DAEE398FD"
                BuildableName = "libECSlidingViewController.a"
                BlueprintName = "ECSlidingViewController"
                ReferencedContainer = "container:Pods.xcodeproj">

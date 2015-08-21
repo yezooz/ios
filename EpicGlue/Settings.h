@@ -10,9 +10,7 @@
 extern int ddLogLevel;
 
 FOUNDATION_EXPORT NSString *const ApiServer;
-FOUNDATION_EXPORT NSString *const AnalyticsTokenMixpanel;
-FOUNDATION_EXPORT NSString *const AnalyticsTokenGoogleAnalytics;
-FOUNDATION_EXPORT NSString *const AnalyticsTokenFlurry;
+FOUNDATION_EXPORT NSString *const AnalyticsTokenAmplitude;
 
 FOUNDATION_EXPORT NSString *const Instagram;
 FOUNDATION_EXPORT NSString *const Twitter;
