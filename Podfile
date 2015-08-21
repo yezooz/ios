@@ -14,7 +14,7 @@ target 'EpicGlue' do
   pod 'NSDate+TimeAgo'
   pod 'TTTAttributedLabel'
   pod 'PaperTrailLumberjack'
-  pod 'FlurrySDK'
+  pod 'Amplitude-iOS'
 end
 
 target 'EpicGlueTests', :exclusive => true do

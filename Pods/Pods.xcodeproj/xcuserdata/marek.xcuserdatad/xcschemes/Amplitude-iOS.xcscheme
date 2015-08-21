@@ -14,9 +14,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FA73F61484A84CD8A7319390415D02E7"
-               BuildableName = "libFlurrySDK.a"
-               BlueprintName = "FlurrySDK"
+               BlueprintIdentifier = "1A61874A9D20993C664E23C809EAA7E9"
+               BuildableName = "libAmplitude-iOS.a"
+               BlueprintName = "Amplitude-iOS"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>

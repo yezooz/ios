@@ -9,6 +9,11 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
+		<key>Amplitude-iOS.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
 		<key>AppbotX.xcscheme</key>
 		<dict>
 			<key>isShown</key>
@@ -35,11 +40,6 @@
 			<false/>
 		</dict>
 		<key>ECSlidingViewController.xcscheme</key>
-		<dict>
-			<key>isShown</key>
-			<false/>
-		</dict>
-		<key>FlurrySDK.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
@@ -92,32 +92,17 @@
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
-		<key>0CE42F3E303DE697B1195A31101A248D</key>
+		<key>1A61874A9D20993C664E23C809EAA7E9</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>21FFDC318D83F78B2ADA9B27B27800AD</key>
+		<key>35004B8CBF349659C64B59BD5923C5EA</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>41088874C213EF813924399392F299C8</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>46BF948C7E50871EDBAD6D0DC4579CC0</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>4A9CA095E6C7FE74FA47BDB2AACAAC9B</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
-		<key>4C8DD64BCB449C039AB404452F4EEDBA</key>
+		<key>3A3E8D6E9DC2463278C0A56205ED023B</key>
 		<dict>
 			<key>primary</key>
 			<true/>
@@ -127,37 +112,37 @@
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>54514D469930FB0DF3606D359AC0380E</key>
-		<dict>
-			<key>primary</key>
-			<true/>
-		</dict>
 		<key>55E3BAD594CAB8A0672DDE1E423B67E8</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>6F4132E98B140ACE2F2BC6FF629F376C</key>
+		<key>572EE6B0E79A029731AA29AFC79A328F</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>7DA91312D01E6AD2DFE120877B6E3F3A</key>
+		<key>64F33120111371C22DC41712C70AA4E6</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>7F684F35D11836FD782E7CB013C487E4</key>
+		<key>8C6585ED25B18171EA4DA97B26870CCE</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>8BA0E5FE6FE3C9381B33ED3133928E74</key>
+		<key>8C9516ED6D8209AC4E90883DAEE398FD</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>B47AAEB145DBB006B3CD8C2315EA0C99</key>
+		<key>A6FE5AA2900CD9220778393091A90FDA</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>A8E1876661CE5A8851AD95AE6F1842E9</key>
 		<dict>
 			<key>primary</key>
 			<true/>
@@ -167,12 +152,27 @@
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>C352A800E4A33925F9BED7368A0D48F9</key>
+		<key>CB816895B47734782D2FADBA458795DD</key>
 		<dict>
 			<key>primary</key>
 			<true/>
 		</dict>
-		<key>FA73F61484A84CD8A7319390415D02E7</key>
+		<key>D1CE497320262E12300385CC421A56E9</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>D57E9E28D56C99C9583DDD71BECC84D7</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>DE0FF5651133F545BDCF91ECE472711C</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>E0AFFB412F5C0EEB5D0864A83B395553</key>
 		<dict>
 			<key>primary</key>
 			<true/>
