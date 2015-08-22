@@ -138,8 +138,6 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidBecomeActiveNotification");
         self.viewInTransition = FALSE;
-
-//        [ARAnalytics event:EventAppReopen];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidEnterBackgroundNotification");
@@ -147,8 +145,6 @@
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidFinishLaunchingNotification");
-
-//        [ARAnalytics event:EventAppOpen];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationSignificantTimeChangeNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"SignificantTimeChangeNotification");
@@ -158,8 +154,6 @@
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"WillResignActiveNotification");
-
-//        [ARAnalytics event:EventAppClose];
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillTerminateNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"WillTerminateNotification");

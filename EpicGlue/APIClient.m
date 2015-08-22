@@ -63,11 +63,7 @@
         if (notification != nil) {
             [notification hide];
         }
-
-        [Analytics event:EventAPISuccess];
     }    failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        DDLogInfo(@"Error: %@", error);
-
         if (failure != nil) {
             failure((APIError *) error);
         }
@@ -106,8 +102,6 @@
         if (notification != nil) {
             [notification hide];
         }
-
-        [Analytics event:EventAPISuccess];
     } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
         DDLogInfo(@"Error: %@", error);
 

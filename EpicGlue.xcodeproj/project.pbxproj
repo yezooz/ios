@@ -86,6 +86,7 @@
 		62DD2B776AEB2219F00E3322 /* HUDErrorNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD254272E1F7A53A5A529A /* HUDErrorNotification.m */; };
 		62DD2B9FC290A7D1A447B828 /* DateParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */; };
 		62DD2BBB23F7B3E6D6D84E79 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22428AFDA4B5F2094370 /* User.m */; };
+		62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A045511FFC14FC2B838 /* Constants.m */; };
 		62DD2C260CE13BB5F6DB64E9 /* JSONResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2218587D7FFF4552CB38 /* JSONResponse.m */; };
 		62DD2C3111660D971757C4DC /* State.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2787262DB06C46123F89 /* State.m */; };
 		62DD2C3DD678C7FBF496B136 /* DataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD26640BDA5009B7A90066 /* DataSource.m */; };
@@ -195,6 +196,7 @@
 		62DD20F939C49300E1D5ED4F /* User.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = User.h; sourceTree = "<group>"; };
 		62DD21035E6AEEC8C0C9C1C0 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = EpicGlue/AppDelegate.h; sourceTree = "<group>"; };
 		62DD21A7EE6F708BB79342CA /* SearchForNewerItemsTask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SearchForNewerItemsTask.m; sourceTree = "<group>"; };
+		62DD21C72287A4C5286C4FFA /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
 		62DD2218587D7FFF4552CB38 /* JSONResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JSONResponse.m; sourceTree = "<group>"; };
 		62DD22428AFDA4B5F2094370 /* User.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = User.m; sourceTree = "<group>"; };
 		62DD224CA56696B096D6C7B7 /* Notification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Notification.h; sourceTree = "<group>"; };
@@ -247,6 +249,7 @@
 		62DD291F44CEE426944C013A /* ServiceCategory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceCategory.h; sourceTree = "<group>"; };
 		62DD2986300F6EB8CE4F9B69 /* LogFormatter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogFormatter.m; sourceTree = "<group>"; };
 		62DD29DFFD5D62AE7CDEAD9E /* Settings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Settings.m; sourceTree = "<group>"; };
+		62DD2A045511FFC14FC2B838 /* Constants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Constants.m; sourceTree = "<group>"; };
 		62DD2A25026917FC53DC98B9 /* ItemList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemList.h; sourceTree = "<group>"; };
 		62DD2A69658B3BE8F63000C8 /* DataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DataSource.h; sourceTree = "<group>"; };
 		62DD2A719022556CDAF8D2FB /* CurrentSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CurrentSession.h; sourceTree = "<group>"; };
@@ -554,6 +557,8 @@
 				62DD26BB4C881F47DD8FBDC8 /* Analytics.h */,
 				62DD2986300F6EB8CE4F9B69 /* LogFormatter.m */,
 				62DD284FE80EA06FBD25ACE4 /* LogFormatter.h */,
+				62DD2A045511FFC14FC2B838 /* Constants.m */,
+				62DD21C72287A4C5286C4FFA /* Constants.h */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -992,6 +997,7 @@
 				62DD2C3111660D971757C4DC /* State.m in Sources */,
 				62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */,
 				62DD26D4D304A95292BB0F2E /* LogFormatter.m in Sources */,
+				62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

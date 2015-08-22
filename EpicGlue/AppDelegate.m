@@ -12,6 +12,7 @@
 #import "RMPaperTrailLogger.h"
 #import "LogFormatter.h"
 #import "Amplitude.h"
+#import "Analytics.h"
 #import <ECSlidingViewController/ECSlidingViewController.h>
 
 @interface AppDelegate ()
@@ -53,12 +54,12 @@
     RMPaperTrailLogger *paperTrailLogger = [RMPaperTrailLogger sharedInstance];
     paperTrailLogger.host = @"logs3.papertrailapp.com"; //Your host here
     paperTrailLogger.port = 33392; //Your port number here
-//    paperTrailLogger.useTcp = YES; //TLS is on by default on OS X and ignored on iOS
 //    paperTrailLogger.logFormatter = [[LogFormatter alloc] init];
     [DDLog addLogger:[DDASLLogger sharedInstance]];
     [DDLog addLogger:[DDTTYLogger sharedInstance]];
     [DDLog addLogger:paperTrailLogger];
-//    [DDLog addLogger:];
+
+    [Analytics event:EventAppOpen];
 
     return YES;
 }
@@ -75,6 +76,7 @@
 
 - (void)applicationWillEnterForeground:(UIApplication *)application {
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
+    [Analytics event:EventAppReopen];
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application {
@@ -85,6 +87,8 @@
     // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     // Saves changes in the application's managed object context before the application terminates.
     [self saveContext];
+
+    [Analytics event:EventAppClose];
 }
 
 #pragma mark - Core Data stack
