@@ -16,7 +16,6 @@
 //    {
 //    self.imageView.image = [self.imageView.image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
 //    }
-
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

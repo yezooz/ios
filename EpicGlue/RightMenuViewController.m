@@ -14,6 +14,7 @@
 #import "HeaderView.h"
 #import "UIImageView+AFNetworking.h"
 #import "Settings.h"
+#import "NSString+FontAwesome.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
     NSArray *arrayData;
@@ -44,6 +45,7 @@
 
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
+    
     // Request
     {
         NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"https://trello-attachments.s3.amazonaws.com/55b777905607ef0dbe26649f/55c056e52f22eb801730a3ba/18b7622d03d0f3b7867928425b50a5dc/data.json"]];
@@ -51,8 +53,8 @@
 
         [NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *connectionError) {
 
-            //             NSString* responseString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            //             DDLogInfo(@"dic- %@",responseString);
+            NSString* responseString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+            DDLogInfo(@"dic- %@",responseString);
 
             arrayData = [NSJSONSerialization JSONObjectWithData:data options:0 error:&connectionError];
             dictExpand = [[NSMutableDictionary alloc] init];
@@ -110,17 +112,19 @@
     headerView.labelCount.text = [[arrayData objectAtIndex:section] valueForKey:@"count"];
     NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section];
     NSNumber *dictNumber = [dictExpand objectForKey:strSectionTag];
+
+//    [headerView.buttonExpand.titleLabel setFont:[UIFont fontWithName:@"FontAwesome" size:20.0]];
     bool selected = [dictNumber boolValue];
     if (selected) {
-        [headerView.buttonExpand setImage:[UIImage imageNamed:@"ArrowUp"] forState:UIControlStateNormal];
+        headerView.buttonExpand.titleLabel.text = [NSString fontAwesomeIconStringForEnum:FAChevronUp];
     }
     else {
-        [headerView.buttonExpand setImage:[UIImage imageNamed:@"arrow_down"] forState:UIControlStateNormal];
+        headerView.buttonExpand.titleLabel.text = [NSString fontAwesomeIconStringForEnum:FAChevronDown];
     }
 
     if (section == 0) {
         headerView.buttonExpand.enabled = NO;
-        [headerView.buttonExpand setImage:[UIImage imageNamed:@"arrow_down"] forState:UIControlStateNormal];
+        headerView.buttonExpand.titleLabel.text = [NSString fontAwesomeIconStringForEnum:FAChevronDown];
     }
     return headerView;
 }

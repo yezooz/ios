@@ -7,6 +7,7 @@
 //
 
 #import <CocoaLumberjack/DDLogMacros.h>
+#import <FontAwesome/NSString+FontAwesome.h>
 #import "WebViewController.h"
 #import "OTMWebViewProgressBar.h"
 #import "WYPopoverController.h"
@@ -58,6 +59,13 @@
         self.progressBar.frame = CGRectMake(0.0, CGRectGetMaxY(navBar.bounds) - progressBarHeight, CGRectGetWidth(navBar.bounds), progressBarHeight);
         self.progressBar.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
         [navBar addSubview:self.progressBar];
+    }
+    // Close Action
+    {
+        [self.buttonSave setTitleTextAttributes:@{
+                NSFontAttributeName: [UIFont fontWithName:@"FontAwesome" size:20.0f],
+        } forState:UIControlStateNormal];
+        [self.buttonSave setTitle:[NSString fontAwesomeIconStringForEnum:FAChevronDown]];
     }
 }
 
