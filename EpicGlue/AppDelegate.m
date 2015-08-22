@@ -10,7 +10,6 @@
 #import "RightMenuViewController.h"
 #import "Settings.h"
 #import "RMPaperTrailLogger.h"
-#import "LogFormatter.h"
 #import "Amplitude.h"
 #import "Analytics.h"
 #import <ECSlidingViewController/ECSlidingViewController.h>

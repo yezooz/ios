@@ -7,7 +7,6 @@
 #import <CocoaLumberjack/DDLogMacros.h>
 #import <CocoaLumberjack/DDLegacyMacros.h>
 #import "Settings.h"
-#import "Constants.h"
 
 int ddLogLevel =
 #ifdef DEBUG
@@ -20,20 +19,16 @@ int ddLogLevel =
 
 }
 + (UIColor *)colorForServiceName:(NSString *)name {
-    if ([name isEqualToString:HackerNews]) {
-        return [UIColor colorWithRed:(246.0 / 255.0) green:(132.0 / 255.0) blue:(35.0 / 255.0) alpha:1.0];
-    }
-    else if ([name isEqualToString:Twitter]) {
-        return [UIColor colorWithRed:(42.0 / 255.0) green:(169.0 / 255.0) blue:(224.0 / 255.0) alpha:1.0];
-    }
-    else if ([name isEqualToString:Instagram]) {
-        return [UIColor colorWithRed:(97.0 / 255.0) green:(48.0 / 255.0) blue:(35.0 / 255.0) alpha:1.0];
-    }
-    else if ([name isEqualToString:ProductHunt]) {
-        return [UIColor colorWithRed:(214.0 / 255.0) green:(87.0 / 255.0) blue:(61.0 / 255.0) alpha:1.0];
-    }
-    else if ([name isEqualToString:Kickstarter]) {
-        return [UIColor colorWithRed:(123.0 / 255.0) green:(194.0 / 255.0) blue:(66.0 / 255.0) alpha:1.0];
+    NSDictionary *colors = @{
+            Instagram: [UIColor colorWithRed:(97.0 / 255.0) green:(48.0 / 255.0) blue:(35.0 / 255.0) alpha:1.0],
+            HackerNews: [UIColor colorWithRed:(246.0 / 255.0) green:(132.0 / 255.0) blue:(35.0 / 255.0) alpha:1.0],
+            Twitter: [UIColor colorWithRed:(42.0 / 255.0) green:(169.0 / 255.0) blue:(224.0 / 255.0) alpha:1.0],
+            ProductHunt: [UIColor colorWithRed:(214.0 / 255.0) green:(87.0 / 255.0) blue:(61.0 / 255.0) alpha:1.0],
+            Kickstarter: [UIColor colorWithRed:(123.0 / 255.0) green:(194.0 / 255.0) blue:(66.0 / 255.0) alpha:1.0]
+    };
+
+    if ([colors objectForKey:name] != nil) {
+        return [colors objectForKey:name];
     }
 
     return [UIColor whiteColor];

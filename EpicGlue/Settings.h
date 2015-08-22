@@ -4,6 +4,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Constants.h"
 
 @class UIColor;
 
