@@ -8,5 +8,16 @@
 
 @implementation Payload {
 
+@private
+    NSDictionary *_dict;
 }
+
+@synthesize dict = _dict;
+
++ (Payload *)instanceWith:(NSDictionary *)dict {
+    Payload *payload = [[self alloc] init];
+    payload.dict = dict;
+    return payload;
+}
+
 @end

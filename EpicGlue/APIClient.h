@@ -4,7 +4,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "Connector.h"
 
 @class APIError;
 @class Payload;
@@ -35,5 +34,7 @@
    onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification;
+
+- (NSURL *)buidURLWith:(NSString *)path;
 
 @end

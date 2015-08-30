@@ -21,8 +21,17 @@
     [self.array addObjectsFromArray:list];
 }
 
+- (void)removeHash:(NSString *)hash {
+    [self.array removeObject:hash];
+}
+
 - (NSArray *)getList {
     return self.array;
 }
+
+- (int)count {
+    return [self.array count];
+}
+
 
 @end

@@ -117,4 +117,9 @@
     }];
 }
 
+- (NSURL *)buidURLWith:(NSString *)path {
+    return [NSURL URLWithString:[NSString stringWithFormat:@"%@%@", ApiServer, path]];
+}
+
+
 @end

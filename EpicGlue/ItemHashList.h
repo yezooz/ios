@@ -15,6 +15,10 @@
 
 - (void)addHashList:(NSArray *)list;
 
+- (void)removeHash:(NSString *)hash;
+
 - (NSArray *)getList;
+
+- (int)count;
 
 @end

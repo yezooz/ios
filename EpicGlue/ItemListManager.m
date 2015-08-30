@@ -7,28 +7,23 @@
 #import <CocoaLumberjack/DDLogMacros.h>
 #import "ItemListManager.h"
 #import "ItemList.h"
-#import "DataSource.h"
-#import "Connector.h"
-#import "Filter.h"
 #import "Item.h"
-#import "FilterList.h"
 #import "Settings.h"
 #import "Analytics.h"
+#import "ItemClient.h"
+#import "ItemHashList.h"
+#import "SyncItemClient.h"
 
 @implementation ItemListManager {
 
 @private
-    DataSource *_dataSource;
     ItemList *_currentItemList;
     BOOL _inProgress;
-    Connector *_conn;
-    NSMutableSet *_readItems;
+    ItemHashList *_readItems;
 }
 
-@synthesize dataSource = _dataSource;
 @synthesize currentItemList = _currentItemList;
 @synthesize inProgress = _inProgress;
-@synthesize conn = _conn;
 @synthesize readItems = _readItems;
 
 + (ItemListManager *)instance {
@@ -37,60 +32,50 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
-            _instance.conn = [Connector instance];
-            _instance.readItems = [NSMutableSet set];
+            _instance.readItems = [[ItemHashList alloc] init];
         }
     }
 
     return _instance;
 }
 
-+ (ItemListManager *)initWithDataSource:(DataSource *)ds {
-    ItemListManager *manager = [ItemListManager instance];
-    manager.dataSource = ds;
-
-    return manager;
+- (int)count {
+    return [self.currentItemList count];
 }
 
-- (int)count {
-    return [[self.dataSource itemList] count];
+- (void)loadAll {
+
 }
 
 - (void)loadEarlier {
-    Filter *filter = [[Filter alloc] init];
-    filter.key = @"before";
-    filter.value = [[self.dataSource.itemList firstItem] itemId];
+    [[ItemClient instance] getNewerThan:[self.currentItemList firstItem] onSuccess:^(ItemList *list) {
+        if ([list count] > 0) {
+            [self.currentItemList prependItems:list];
+        }
+    } onFailure:^(APIError *error) {
 
-    [[self.dataSource additionalFilters] purgeBeforeAfterFilters];
-    [[self.dataSource additionalFilters] addFilter:filter];
+    } notify:nil];
 
-    [self.dataSource fetch];
     [Analytics event:EventGetNewerItems];
 }
 
 - (void)loadLater {
-    Filter *filter = [[Filter alloc] init];
-    filter.key = @"after";
-    filter.value = [[self.dataSource.itemList lastItem] itemId];
+    [[ItemClient instance] getOlderThan:[self.currentItemList firstItem] onSuccess:^(ItemList *list) {
+        if ([list count] > 0) {
+            [self.currentItemList appendItems:list];
+        }
+    } onFailure:nil notify:nil];
 
-    [[self.dataSource additionalFilters] purgeBeforeAfterFilters];
-    [[self.dataSource additionalFilters] addFilter:filter];
-
-    [self.dataSource fetch];
     [Analytics event:EventGetOlderItems];
 }
 
-- (void)newDataSource:(DataSource *)data {
-    self.dataSource = data;
-}
-
 - (void)addReadItem:(NSString *)hash {
-    [self.readItems addObject:hash];
+    [self.readItems addHash:hash];
     [Analytics event:EventReadItem];
 
-    if ([self.readItems count] >= 10) {
+    if ([self.readItems count] % 10 == 0) {
         [self syncReadItems];
-        self.readItems = [NSMutableSet set];
+        self.readItems = [[ItemHashList alloc] init];
     }
 }
 
@@ -99,18 +84,20 @@
         return;
     }
 
-    NSArray *toSync = [[self.readItems copy] allObjects];
+    DDLogInfo(@"syncing %@", [self.readItems getList]);
 
-    DDLogInfo(@"syncing %@", toSync);
+    NSArray *synced = [[self.readItems getList] copy];
 
-    NSString *url = [NSString stringWithFormat:@"%@/item/read", ApiServer];
-    [_conn sendPOST:url withPayload:@{@"items" : [toSync componentsJoinedByString:@","]} success:^(NSDictionary *json) {
+    [[SyncItemClient instance] sync:synced onSuccess:^() {
         DDLogInfo(@"synced read items");
-    }       failure:^(NSError *error) {
-        DDLogInfo(@"failed to sync items");
 
-        [self.readItems addObjectsFromArray:toSync];
-    }];
+        for (NSString *hash in synced) {
+            [self.readItems removeHash:hash];
+        }
+
+    } onFailure:^(APIError *error) {
+        DDLogInfo(@"failed to sync items");
+    } notify:nil];
 }
 
 

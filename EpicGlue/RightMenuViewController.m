@@ -48,7 +48,7 @@
     
     // Request
     {
-        NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"https://trello-attachments.s3.amazonaws.com/55b777905607ef0dbe26649f/55c056e52f22eb801730a3ba/18b7622d03d0f3b7867928425b50a5dc/data.json"]];
+        NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"http://epic1:7000/subscriptions"]];
         request.HTTPMethod = @"GET";
 
         [NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *connectionError) {

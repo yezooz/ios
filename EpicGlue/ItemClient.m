@@ -10,6 +10,7 @@
 #import "Settings.h"
 #import "JSONResponse.h"
 #import "Analytics.h"
+#import "Item.h"
 
 
 @implementation ItemClient {
@@ -33,8 +34,8 @@
 }
 
 - (NSURL *)getURL {
-    NSString *url;
-
+//    NSString *url;
+//
 //    if (self.mainFilter == nil) {
 //        url = [NSString stringWithFormat:@"%@", [self getAllPath]];
 //    }
@@ -60,9 +61,7 @@
 //        }
 //    }
 
-    url = [NSString stringWithFormat:@"%@", [self getAllPath]];
-
-    return [NSURL URLWithString:[NSString stringWithFormat:@"%@%@", ApiServer, url]];
+    return [self buidURLWith:[self getAllPath]];
 }
 
 - (void)getAll:(void (^)(ItemList *items))success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
@@ -91,7 +90,15 @@
         }
 
     }   notify:notification];
+}
+
+- (void)getNewerThan:(Item *)item onSuccess:(void (^)(ItemList *items))success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
 
 }
+
+- (void)getOlderThan:(Item *)item onSuccess:(void (^)(ItemList *items))success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
+
+}
+
 
 @end

@@ -6,6 +6,16 @@
 #import <Foundation/Foundation.h>
 #import "APIClient.h"
 
+@class ItemHashList;
+
 
 @interface SyncItemClient : APIClient
++ (SyncItemClient *)instance;
+
+
+- (void)sync:(ItemHashList *)items
+   onSuccess:(void (^)())success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id <Notification>)notification;
+
 @end

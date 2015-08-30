@@ -8,7 +8,6 @@
 
 #import <CocoaLumberjack/DDLogMacros.h>
 #import "ItemCollectionViewController.h"
-#import "DataSource.h"
 #import "ItemList.h"
 #import "ItemListManager.h"
 #import "CollectionViewCell.h"
@@ -53,11 +52,10 @@
 }
 
 @synthesize itemListManager;
-
 @synthesize timer = _timer;
-
 @synthesize viewInTransition = _viewInTransition;
 @synthesize lastContentOffset = _lastContentOffset;
+
 #pragma mark ItemListManager
 
 - (void)viewDidLoad {
@@ -100,16 +98,10 @@
         }
         self.navigationItem.rightBarButtonItem = nil;
     }
-    [self.collectionView reloadData];
 
     {
         self.collectionView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
     }
-
-    self.itemListManager = [ItemListManager initWithDataSource:[DataSource instance]];
-//    [self.itemListManager.dataSource fetch];
-
-    [[ItemClient instance] getAll:nil onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
 
     // Refresh Control
     {
@@ -120,12 +112,10 @@
 
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
 
+    self.itemListManager = [ItemListManager instance];
+//    [self refresh];
+    [[ItemClient instance] getAll:nil onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
     [self setNotifications];
-
-    // Enter Foreground Method
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:UIApplicationWillEnterForegroundNotification object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
-//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
 
 //    CRON
 //    self.timer = [NSTimer scheduledTimerWithTimeInterval:5
@@ -134,31 +124,6 @@
 //                                                    userInfo:nil
 //                                                     repeats:YES
 //    ];
-
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"DidBecomeActiveNotification");
-        self.viewInTransition = FALSE;
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"DidEnterBackgroundNotification");
-        self.viewInTransition = TRUE;
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"DidFinishLaunchingNotification");
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationSignificantTimeChangeNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"SignificantTimeChangeNotification");
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"WillEnterForegroundNotification");
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"WillResignActiveNotification");
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillTerminateNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"WillTerminateNotification");
-    }];
-
 };
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -199,7 +164,7 @@
         self.lastContentOffset = 0;
         [self scrollToTop];
         [self.collectionView reloadData];
-    }                   onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
+    } onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
 }
 
 - (void)loadLatest {
@@ -222,11 +187,7 @@
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-//    if ([self.itemListManager.dataSource itemsCount] > 0) {
-//        return 10;
-//    }
-
-    return [self.itemListManager.dataSource itemsCount];
+    return [self.itemListManager.currentItemList count];
 }
 
 - (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section {
@@ -238,7 +199,7 @@
     // Cell
     CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
 
-    cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
+    cell.item = [self.itemListManager.currentItemList getItemAtIndex:indexPath.item];
     cell.delegate = self;
     cell.tag = indexPath.item;
     cell.buttonPlayVideo.tag = indexPath.item;
@@ -255,7 +216,7 @@
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
     // Load more if less then 30 items left
-    if ([self.itemListManager.dataSource itemsCount] - 30 == (int) indexPath.row) {
+    if ([self.itemListManager.currentItemList count] - 30 == (int) indexPath.row) {
         [self.itemListManager loadLater];
     }
 
@@ -272,7 +233,7 @@
 
     DDLogInfo(@"didEndDisplayingCell %ld", (long) indexPath.row);
 
-    Item *item = [self.itemListManager.dataSource itemAtIndex:(int) indexPath.row];
+    Item *item = [self.itemListManager.currentItemList getItemAtIndex:(int) indexPath.row];
     DDLogInfo(@"Read %@", item.itemId);
     [self.itemListManager addReadItem:item.itemId];
 }
@@ -309,7 +270,7 @@
         }
     }
 
-    cell.item = [self.itemListManager.dataSource itemAtIndex:indexPath.item];
+    cell.item = [self.itemListManager.currentItemList getItemAtIndex:indexPath.item];
 
     [cell.viewInternalContentView setNeedsLayout];
     [cell setNeedsLayout];
@@ -345,7 +306,7 @@
 #pragma mark - CollectionViewDelegate Method
 
 - (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item {
-    item = [self.itemListManager.dataSource itemAtIndex:cell.tag];
+    item = [self.itemListManager.currentItemList getItemAtIndex:cell.tag];
     NSURL *urlVideo = [NSURL URLWithString:item.video];
 
     UINavigationController *navcontroller = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
@@ -470,9 +431,7 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       ItemList *itemList = notification.object;
 
-//                                                      [MBProgressHUD hideHUDForView:self.collectionView animated:YES];
-
-                                                      [self.itemListManager.dataSource replaceItems:itemList];
+                                                      self.itemListManager.currentItemList = itemList;
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
@@ -484,7 +443,7 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       ItemList *itemList = notification.object;
 
-                                                      [self.itemListManager.dataSource prependItems:itemList];
+                                                      [self.itemListManager.currentItemList prependItems:itemList];
                                                       [refreshControl endRefreshing];
                                                       [self.collectionView reloadData];
                                                   }];
@@ -494,12 +453,40 @@
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       ItemList *itemList = notification.object;
-                                                      [self.itemListManager.dataSource appendItems:itemList];
+                                                      [self.itemListManager.currentItemList appendItems:itemList];
 
                                                       [refreshControl endRefreshing];
                                                       [self.collectionView reloadData];
                                                   }];
-    [self.collectionView reloadData];
+//    [self.collectionView reloadData];
+
+    // Enter Foreground Method
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:UIApplicationWillEnterForegroundNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
+//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"DidBecomeActiveNotification");
+        self.viewInTransition = FALSE;
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"DidEnterBackgroundNotification");
+        self.viewInTransition = TRUE;
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"DidFinishLaunchingNotification");
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationSignificantTimeChangeNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"SignificantTimeChangeNotification");
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"WillEnterForegroundNotification");
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"WillResignActiveNotification");
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillTerminateNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"WillTerminateNotification");
+    }];
 }
 
 #pragma mark - Menu Button Actions

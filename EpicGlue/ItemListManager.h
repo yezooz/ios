@@ -6,31 +6,23 @@
 #import <Foundation/Foundation.h>
 
 @class ItemList;
-@class DataSource;
-@class Filter;
-@class Connector;
 @class URL;
-@class FilterList;
+@class ItemHashList;
 
 @interface ItemListManager : NSObject
 
-@property(nonatomic) Connector *conn;
 @property(nonatomic) URL *url;
-@property(nonatomic) FilterList *filterList;
 @property(nonatomic) ItemList *currentItemList;
-@property(nonatomic) DataSource *dataSource;
 @property(nonatomic) BOOL inProgress;
-@property(atomic) NSMutableSet *readItems;
+@property(atomic) ItemHashList *readItems;
 
 + (ItemListManager *)instance;
 
-+ (ItemListManager *)initWithDataSource:(DataSource *)ds;
+- (void)loadAll;
 
 - (void)loadEarlier;
 
 - (void)loadLater;
-
-- (void)newDataSource:(DataSource *)data;
 
 - (void)addReadItem:(NSString *)hash;
 
