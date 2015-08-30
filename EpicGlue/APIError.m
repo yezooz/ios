@@ -4,6 +4,7 @@
 //
 
 #import "APIError.h"
+#import "Notification.h"
 
 
 @implementation APIError {

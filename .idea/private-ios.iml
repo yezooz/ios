@@ -17,8 +17,6 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CollectionViewCell.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CollectionViewCell.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CollectionViewCell.xib" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Connector.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Connector.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Constants.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Constants.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentServiceState.h" isTestSource="false" />
@@ -27,8 +25,6 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentSession.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentSubscriptionState.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentSubscriptionState.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DataSource.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DataSource.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DateParser.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DateParser.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/EpicGlue.entitlements" isTestSource="false" />
@@ -71,6 +67,8 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Notification.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Payload.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Payload.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PinItemClient.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PinItemClient.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Plan.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Plan.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PopViewController.h" isTestSource="false" />
@@ -80,6 +78,12 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RightMenuViewCell.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RightMenuViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RightMenuViewController.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SearchAttribute.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SearchAttribute.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SearchAttributeList.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SearchAttributeList.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SearchItemClient.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SearchItemClient.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SearchViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SearchViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Service.h" isTestSource="false" />

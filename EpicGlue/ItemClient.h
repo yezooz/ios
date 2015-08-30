@@ -1,3 +1,4 @@
+// Client responsible for fetching ItemList from the server, latest items, earlier and later.
 //
 // Created by Marek Mikuliszyn on 16/08/15.
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.

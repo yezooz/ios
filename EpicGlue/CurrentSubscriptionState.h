@@ -1,4 +1,4 @@
-// Current subscription
+// Store and read from session current subscription
 //
 // Created by Marek Mikuliszyn on 16/08/15.
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.

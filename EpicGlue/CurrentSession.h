@@ -1,4 +1,4 @@
-// Holds current user session
+// Allows to interact with session
 //
 // Created by Marek Mikuliszyn on 16/08/15.
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
