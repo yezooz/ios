@@ -20,6 +20,9 @@
 #import "Service.h"
 #import "Source.h"
 #import "Subscription.h"
+#import "DataSource.h"
+#import "ItemListManager.h"
+#import "HUDNotification.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
     NSMutableDictionary *dictExpand;
@@ -82,7 +85,7 @@
 
 #pragma mark - Section
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+- (NSInteger *)numberOfSectionsInTableView:(UITableView *)tableView {
     return [self.subscriptions count];
 }
 
@@ -170,23 +173,52 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    Service *service = [self.subscriptions serviceAtIndex:indexPath.section];
+
+    Source *source = nil;
+    Subscription *subscription = nil;
+    int total = 0;
+    for (Source *src in service.sources) {
+        for (Subscription *sub in src.subscriptions) {
+            if (total++ == indexPath.row) {
+                source = src;
+                subscription = sub;
+
+                break;
+            }
+        }
+    }
+
+//    DataSource *ds = [[DataSource alloc] init];
+//    [ds setOnlyRead:YES];
+//    [ds addSubscription:subscription];
+
+//    DDLogInfo(@"%@", [ds buildFilter]);
+
+
+    [[ItemListManager instance].dataSource addSubscription:subscription];
+    [[ItemListManager instance] load];
+
     [self.slidingViewController resetTopViewAnimated:YES];
 }
-
 
 #pragma mark - Actions
 
 - (IBAction)buttonUpgrade:(UIButton *)sender {
+    DDLogInfo(@"UPGRADE");
+
     [self.slidingViewController resetTopViewAnimated:YES];
 }
 
 - (IBAction)SubscribeButton:(UIButton *)sender {
-
+    DDLogInfo(@"SUBSCRIBE");
 }
 
 #pragma mark - HeaderView Delegate
 
 - (void)clickedCollapsedButton:(UIButton *)abutton {
+    DDLogInfo(@"Collapsed");
+
 //    NSString *strsectionTag = [NSString stringWithFormat:@"%ld", (long) abutton.tag];
 //    NSNumber *dictNumber = [dictExpand objectForKey:strsectionTag];
 //    bool selected = [dictNumber boolValue];

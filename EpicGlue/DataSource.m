@@ -32,6 +32,27 @@
 
 @synthesize itemIDs = _itemIDs;
 
+- (id)init {
+    self = [super init];
+    if (self) {
+        _itemIDs = [NSMutableArray array];
+        _blacklistItemIDs = [NSMutableArray array];
+        _services = [NSMutableArray array];
+        _subscriptions = [NSMutableArray array];
+        _tags = [NSMutableArray array];
+        _authors = [NSMutableArray array];
+        _mediaTypes = [NSMutableArray array];
+        _searchQueries = [NSMutableArray array];
+
+        _onlyRead = NO;
+        _onlyNotRead = NO;
+        _onlyPinned = NO;
+        _onlyNotPinned = NO;
+    }
+
+    return self;
+}
+
 - (void)addItem:(Item *)item {
     [self addItemHash:item.itemId];
 }
@@ -57,7 +78,7 @@
 }
 
 - (void)addSubscription:(Subscription *)subscription {
-    [self.subscriptions addObject:[NSNumber numberWithInteger:subscription.subscriptionId]];
+    [self.subscriptions addObject:[NSString stringWithFormat:@"%d", [subscription.subscriptionId integerValue]]];
 }
 
 - (void)addSearchQuery:(NSString *)query {
@@ -128,6 +149,8 @@
         DDLogInfo(@"Set NOT PIN");
         [filters addObject:@"not_pinned"];
     }
+
+    DDLogInfo(@"%@", [filters componentsJoinedByString:@"|"]);
     
     return [filters componentsJoinedByString:@"|"];
 }

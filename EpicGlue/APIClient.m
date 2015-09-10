@@ -46,6 +46,8 @@
             [notification display];
         }
 
+        DDLogInfo(@"GET %@", [url absoluteString]);
+
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
         manager.requestSerializer = [AFJSONRequestSerializer serializer];
         manager.requestSerializer.timeoutInterval = 10;
@@ -95,6 +97,8 @@
         if (notification != nil) {
             [notification display];
         }
+
+    DDLogInfo(@"POST %@", [url absoluteString]);
 
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
         manager.requestSerializer = [AFJSONRequestSerializer serializer];

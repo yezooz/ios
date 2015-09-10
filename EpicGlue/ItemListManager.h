@@ -7,15 +7,13 @@
 #import <Foundation/Foundation.h>
 
 @class ItemList;
-@class URL;
 @class ItemHashList;
 @class DataSource;
 @protocol Notification;
 
 @interface ItemListManager : NSObject
 
-@property(nonatomic) DataSource *dataSource;
-@property(nonatomic) URL *url;
+@property(atomic) DataSource *dataSource;
 @property(atomic) ItemList *currentItemList;
 @property(atomic) ItemHashList *readItems;
 

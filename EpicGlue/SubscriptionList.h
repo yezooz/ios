@@ -12,11 +12,6 @@
 
 @property (atomic) NSMutableArray *list;
 
-- (instancetype)initWithList:(NSMutableArray *)list;
-
-+ (instancetype)listWithList:(NSMutableArray *)list;
-
-
 - (Service *)serviceAtIndex:(NSInteger *)index;
 
 - (void)addService:(Service *)service;

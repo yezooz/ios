@@ -50,7 +50,9 @@
 }
 
 - (void)load {
-    [[ItemClient instance] getItems:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items?q=%@", ApiServer, [self.dataSource buildFilter]]] onSuccess:nil onFailure:nil notify:nil];
+    // TODO: jak to kurwa *ItemListManager ?!?!?
+    NSURL *fetchURL = [NSURL URLWithString:[NSString stringWithFormat:@"%@/items?q=%@", ApiServer, [self.dataSource buildFilter]]];
+    [[ItemClient instance] getItems:fetchURL onSuccess:nil onFailure:nil notify:nil];
 }
 
 - (void)loadWithNotification:(id<Notification>)notification; {

@@ -26,12 +26,7 @@
     return self;
 }
 
-+ (instancetype)listWithList:(NSMutableArray *)list {
-    return [[self alloc] initWithList:list];
-}
-
-
-- (Service *)serviceAtIndex:(NSInteger)index {
+- (Service *)serviceAtIndex:(NSInteger *)index {
     return [self.list objectAtIndex:index];
 }
 
@@ -39,9 +34,8 @@
     [self.list addObject:service];
 }
 
-- (NSInteger)count {
+- (NSInteger *)count {
     return [self.list count];
 }
-
 
 @end

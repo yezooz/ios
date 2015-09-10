@@ -13,7 +13,6 @@
 @interface ItemList : NSObject
 
 @property(nonatomic) NSMutableArray *list;
-@property(nonatomic) FilterList *filters;
 
 - (void)addItem:(NSDictionary *)item;
 
