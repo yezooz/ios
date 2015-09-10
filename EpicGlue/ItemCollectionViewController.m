@@ -51,7 +51,6 @@
     CGFloat _lastContentOffset;
 }
 
-@synthesize itemListManager;
 @synthesize timer = _timer;
 @synthesize viewInTransition = _viewInTransition;
 @synthesize lastContentOffset = _lastContentOffset;
@@ -111,19 +110,18 @@
     }
 
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
+    
+    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
 
-    self.itemListManager = [ItemListManager instance];
-//    [self refresh];
-    [[ItemClient instance] getAll:nil onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
     [self setNotifications];
 
 //    CRON
-//    self.timer = [NSTimer scheduledTimerWithTimeInterval:5
-//                                                      target:self
-//                                                selector:@selector(onTimer)
-//                                                    userInfo:nil
-//                                                     repeats:YES
-//    ];
+    self.timer = [NSTimer scheduledTimerWithTimeInterval:15
+                                                      target:self
+                                                selector:@selector(onTimer)
+                                                    userInfo:nil
+                                                     repeats:YES
+    ];
 };
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -156,28 +154,39 @@
 }
 
 - (void)refresh {
-    [[ItemClient instance] getAll:^(ItemList *items) {
-        if ([items count] == 0) {
-            return;
-        }
-
-        self.lastContentOffset = 0;
-        [self scrollToTop];
-        [self.collectionView reloadData];
-    } onFailure:nil notify:[[HUDNotification alloc] initWithView:self.collectionView]];
+    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
+    
+//    [[ItemClient instance] getAll:^(ItemList *items) {
+//        if ([items count] == 0) {
+//            return;
+//        }
+//
+//        self.lastContentOffset = 0;
+//        [self scrollToTop];
+//        [self.collectionView reloadData];
+//    } onFailure:nil notify:];
 }
 
 - (void)loadLatest {
     [refreshControl beginRefreshing];
-    [self.itemListManager loadEarlier];
+    [[ItemListManager instance] loadEarlier];
 
     [refreshControl endRefreshing];
     [self.collectionView reloadData];
     [self.collectionViewLayout invalidateLayout];
 }
 
+- (void)reloadVisible {
+    [UIView animateWithDuration:0 animations:^{
+        [self.collectionView performBatchUpdates:^{
+            [self.collectionView reloadItemsAtIndexPaths:[self.collectionView visibleCells]];
+        } completion:nil];
+    }];
+}
+
+
 - (void)syncReadItems {
-    [self.itemListManager syncReadItems];
+    [[ItemListManager instance] syncReadItems];
 }
 
 #pragma mark <UICollectionViewDataSource>
@@ -187,7 +196,9 @@
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-    return [self.itemListManager.currentItemList count];
+    DDLogInfo(@"%d elements", [[[ItemListManager instance] currentItemList] count]);
+
+    return [[[ItemListManager instance] currentItemList] count];
 }
 
 - (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section {
@@ -199,7 +210,7 @@
     // Cell
     CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
 
-    cell.item = [self.itemListManager.currentItemList getItemAtIndex:indexPath.item];
+    cell.item = [[ItemListManager instance].currentItemList getItemAtIndex:indexPath.item];
     cell.delegate = self;
     cell.tag = indexPath.item;
     cell.buttonPlayVideo.tag = indexPath.item;
@@ -216,8 +227,8 @@
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
     // Load more if less then 30 items left
-    if ([self.itemListManager.currentItemList count] - 30 == (int) indexPath.row) {
-        [self.itemListManager loadLater];
+    if ([[ItemListManager instance].currentItemList count] - 30 == (int) indexPath.row) {
+        [[ItemListManager instance] loadLater];
     }
 
     // Shredding
@@ -233,9 +244,9 @@
 
     DDLogInfo(@"didEndDisplayingCell %ld", (long) indexPath.row);
 
-    Item *item = [self.itemListManager.currentItemList getItemAtIndex:(int) indexPath.row];
+    Item *item = [[ItemListManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
     DDLogInfo(@"Read %@", item.itemId);
-    [self.itemListManager addReadItem:item.itemId];
+    [[ItemListManager instance] addReadItem:item.itemId];
 }
 
 - (CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section {
@@ -270,7 +281,7 @@
         }
     }
 
-    cell.item = [self.itemListManager.currentItemList getItemAtIndex:indexPath.item];
+    cell.item = [[ItemListManager instance].currentItemList getItemAtIndex:indexPath.item];
 
     [cell.viewInternalContentView setNeedsLayout];
     [cell setNeedsLayout];
@@ -306,7 +317,7 @@
 #pragma mark - CollectionViewDelegate Method
 
 - (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item {
-    item = [self.itemListManager.currentItemList getItemAtIndex:cell.tag];
+    item = [[ItemListManager instance].currentItemList getItemAtIndex:cell.tag];
     NSURL *urlVideo = [NSURL URLWithString:item.video];
 
     UINavigationController *navcontroller = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
@@ -396,10 +407,13 @@
         }
             break;
         case 2: {
+            DDLogInfo(@"Open URL");
             [[UIApplication sharedApplication] openURL:_url];
         }
             break;
         case 3: {
+            DDLogInfo(@"Share");
+
             NSArray *activityItems = @[_url];
             NSArray *excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage, UIActivityTypePostToFacebook, UIActivityTypePostToFlickr];
 
@@ -429,9 +443,11 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      ItemList *itemList = notification.object;
+                                                      DDLogInfo(@"NewItemsNotification");
 
-                                                      self.itemListManager.currentItemList = itemList;
+                                                      ItemList *itemList = [notification object];
+                                                      [[ItemListManager instance] setCurrentItemList:itemList];
+
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
@@ -441,24 +457,29 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      ItemList *itemList = notification.object;
+                                                      DDLogInfo(@"NewerItemsAvailableNotification");
 
-                                                      [self.itemListManager.currentItemList prependItems:itemList];
+                                                      ItemList *itemList = [notification object];
+                                                      [[ItemListManager instance].currentItemList prependItems:itemList];
+
                                                       [refreshControl endRefreshing];
-                                                      [self.collectionView reloadData];
+
+                                                      [self reloadVisible];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:OlderItemsAvailableNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      ItemList *itemList = notification.object;
-                                                      [self.itemListManager.currentItemList appendItems:itemList];
+                                                      DDLogInfo(@"OlderItemsAvailableNotification");
+
+                                                      ItemList *itemList = [notification object];
+                                                      [[ItemListManager instance].currentItemList appendItems:itemList];
 
                                                       [refreshControl endRefreshing];
-                                                      [self.collectionView reloadData];
+
+                                                      [self reloadVisible];
                                                   }];
-//    [self.collectionView reloadData];
 
     // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:UIApplicationWillEnterForegroundNotification object:nil];

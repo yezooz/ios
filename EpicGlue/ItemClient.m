@@ -29,43 +29,11 @@
     return _instance;
 }
 
-- (NSString *)getAllPath {
-    return @"/items";
-}
-
-- (NSURL *)getURL {
-//    NSString *url;
-//
-//    if (self.mainFilter == nil) {
-//        url = [NSString stringWithFormat:@"%@", [self getAllPath]];
-//    }
-//    else if (self.mainFilter.subscription != nil) {
-//        url = [NSString stringWithFormat:@"/items/service/%@/%@", self.mainFilter.subscription.source.service.shortName, self.mainFilter.subscription.subscriptionId];
-//    }
-//    else if (self.mainFilter.service != nil) {
-//        url = [NSString stringWithFormat:@"/service/%@", self.mainFilter.service.shortName];
-//    }
-//    else {
-//        url = [NSString stringWithFormat:@"%@", [self getAllPath]];
-//        DDLogInfo(@"notification posted");
-//    }
-//
-//    if ([self.additionalFilters count] > 0) {
-//        NSMutableArray *params = [NSMutableArray array];
-//        for (Filter *filter in [self.additionalFilters getFilters]) {
-//            [params addObject:[NSString stringWithFormat:@"%@=%@", filter.key, [filter.value urlEncodedString]]];
-//        }
-//
-//        if ([params count] > 0) {
-//            url = [NSString stringWithFormat:@"%@?%@", url, [params componentsJoinedByString:@"&"]];
-//        }
-//    }
-
-    return [self buidURLWith:[self getAllPath]];
-}
-
-- (void)getAll:(void (^)(ItemList *items))success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
-    [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
+- (void)getItems:(NSURL *)URL
+       onSuccess:(void (^)(ItemList *items))success
+       onFailure:(void (^)(APIError *error))failure
+          notify:(id <Notification>)notification {
+    [self GET:URL onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
         [items setItems:[[json getResponse] objectForKey:@"data"]];
 
@@ -75,13 +43,21 @@
         }
 
         DDLogInfo(@"Added %d items", [items count]);
-        [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:items];
+
+        if ([[URL absoluteString] rangeOfString:@"before:"].location != NSNotFound) {
+            [Analytics event:EventGetItems];
+            [[NSNotificationCenter defaultCenter] postNotificationName:NewerItemsAvailableNotification object:items];
+        } else if ([[URL absoluteString] rangeOfString:@"after:"].location != NSNotFound) {
+            [Analytics event:EventGetOlderItems];
+            [[NSNotificationCenter defaultCenter] postNotificationName:OlderItemsAvailableNotification object:items];
+        } else {
+            [Analytics event:EventGetNewerItems];
+            [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:items];
+        }
 
         if (success != nil) {
             success(items);
         }
-
-        [Analytics event:EventGetItems];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
 
@@ -89,15 +65,7 @@
             failure(error);
         }
 
-    }   notify:notification];
-}
-
-- (void)getNewerThan:(Item *)item onSuccess:(void (^)(ItemList *items))success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
-
-}
-
-- (void)getOlderThan:(Item *)item onSuccess:(void (^)(ItemList *items))success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
-
+    } notify:notification];
 }
 
 

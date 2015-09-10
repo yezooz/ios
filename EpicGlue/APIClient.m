@@ -41,39 +41,42 @@
   onSuccess:(void (^)(JSONResponse *json))success
   onFailure:(void (^)(APIError *error))failure
      notify:(id <Notification>)notification {
-    if (notification != nil) {
-        [notification display];
-    }
 
-    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-    manager.requestSerializer = [AFJSONRequestSerializer serializer];
-    manager.requestSerializer.timeoutInterval = 5;
-    [manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
-        if (success != nil) {
-            JSONResponse *response = nil;
-            if ([json isKindOfClass:[NSDictionary class]]) {
-                response = [[JSONResponse alloc] initWithDict:json];
-            } else {
-                response = [[JSONResponse alloc] initWithArray:json];
+        if (notification != nil) {
+            [notification display];
+        }
+
+        AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+        manager.requestSerializer = [AFJSONRequestSerializer serializer];
+        manager.requestSerializer.timeoutInterval = 10;
+        //[manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
+
+        [manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
+            if (success != nil) {
+                JSONResponse *response = nil;
+                if ([json isKindOfClass:[NSDictionary class]]) {
+                    response = [[JSONResponse alloc] initWithDict:json];
+                } else {
+                    response = [[JSONResponse alloc] initWithArray:json];
+                }
+
+                success(response);
             }
 
-            success(response);
-        }
+            if (notification != nil) {
+                [notification hide];
+            }
+        }    failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+            if (failure != nil) {
+                failure((APIError *) error);
+            }
 
-        if (notification != nil) {
-            [notification hide];
-        }
-    }    failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        if (failure != nil) {
-            failure((APIError *) error);
-        }
+            if (notification != nil) {
+                [notification hide];
+            }
 
-        if (notification != nil) {
-            [notification hide];
-        }
-
-        [Analytics event:EventAPIFail];
-    }];
+            [Analytics event:EventAPIFail];
+        }];
 }
 
 - (void)POST:(NSURL *)url
@@ -88,33 +91,35 @@
    onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification {
-    if (notification != nil) {
-        [notification display];
-    }
-
-    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-    manager.requestSerializer = [AFJSONRequestSerializer serializer];
-    [manager POST:url parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
-        if (success != nil) {
-            success(json);
-        }
 
         if (notification != nil) {
-            [notification hide];
-        }
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        DDLogInfo(@"Error: %@", error);
-
-        if (failure != nil) {
-            failure(error);
+            [notification display];
         }
 
-        if (notification != nil) {
-            [notification hide];
-        }
+        AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+        manager.requestSerializer = [AFJSONRequestSerializer serializer];
+        //[manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
+        [manager POST:url parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
+            if (success != nil) {
+                success(json);
+            }
 
-        [Analytics event:EventAPIFail];
-    }];
+            if (notification != nil) {
+                [notification hide];
+            }
+        } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+            DDLogInfo(@"Error: %@", error);
+
+            if (failure != nil) {
+                failure(error);
+            }
+
+            if (notification != nil) {
+                [notification hide];
+            }
+
+            [Analytics event:EventAPIFail];
+        }];
 }
 
 - (NSURL *)buidURLWith:(NSString *)path {

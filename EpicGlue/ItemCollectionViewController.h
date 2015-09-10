@@ -13,7 +13,6 @@
 @interface ItemCollectionViewController : UICollectionViewController <UICollectionViewDataSource, UICollectionViewDelegateFlowLayout, UISearchBarDelegate>
 
 @property(strong, nonatomic) IBOutlet UICollectionView *collectionView;
-@property(nonatomic) ItemListManager *itemListManager;
 @property(nonatomic) NSTimer *timer;
 @property(atomic) BOOL viewInTransition;
 @property(nonatomic) CGFloat lastContentOffset;
@@ -27,6 +26,8 @@
 - (void)setNotifications;
 
 - (void)loadLatest;
+
+- (void)reloadVisible;
 
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentTitle;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMagnifying;

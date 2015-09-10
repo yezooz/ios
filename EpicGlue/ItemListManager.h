@@ -9,17 +9,20 @@
 @class ItemList;
 @class URL;
 @class ItemHashList;
+@class DataSource;
+@protocol Notification;
 
 @interface ItemListManager : NSObject
 
+@property(nonatomic) DataSource *dataSource;
 @property(nonatomic) URL *url;
-@property(nonatomic) ItemList *currentItemList;
-@property(nonatomic) BOOL inProgress;
+@property(atomic) ItemList *currentItemList;
 @property(atomic) ItemHashList *readItems;
 
 + (ItemListManager *)instance;
 
-- (void)loadAll;
+- (void)load;
+- (void)loadWithNotification:(id<Notification>)notification;
 
 - (void)loadEarlier;
 

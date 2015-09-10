@@ -14,22 +14,9 @@
 
 + (ItemClient *)instance;
 
-- (void)getAll:(void (^)(ItemList *items))success
-     onFailure:(void (^)(APIError *error))failure
-        notify:(id <Notification>)notification;
-
-- (void)getNewerThan:(Item *)item
-           onSuccess:(void (^)(ItemList *items))success
-           onFailure:(void (^)(APIError *error))failure
-              notify:(id<Notification>)notification;
-
-- (void)getOlderThan:(Item *)item
-           onSuccess:(void (^)(ItemList *items))success
-           onFailure:(void (^)(APIError *error))failure
-              notify:(id<Notification>)notification;
-
-- (NSString *)getAllPath;
-
-- (NSURL *)getURL;
+- (void)getItems:(NSURL *)URL
+       onSuccess:(void (^)(ItemList *items))success
+       onFailure:(void (^)(APIError *error))failure
+          notify:(id <Notification>)notification;
 
 @end

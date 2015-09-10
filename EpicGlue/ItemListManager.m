@@ -10,21 +10,23 @@
 #import "Item.h"
 #import "Settings.h"
 #import "Analytics.h"
+#import "DataSource.h"
 #import "ItemClient.h"
 #import "ItemHashList.h"
 #import "SyncItemClient.h"
+#import "Notification.h"
 
 @implementation ItemListManager {
 
 @private
     ItemList *_currentItemList;
-    BOOL _inProgress;
     ItemHashList *_readItems;
+    DataSource *_dataSource;
 }
 
 @synthesize currentItemList = _currentItemList;
-@synthesize inProgress = _inProgress;
 @synthesize readItems = _readItems;
+@synthesize dataSource = _dataSource;
 
 + (ItemListManager *)instance {
     static ItemListManager *_instance = nil;
@@ -32,6 +34,10 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
+
+            _instance.dataSource = [[DataSource alloc] init];
+            [_instance.dataSource setOnlyNotRead:YES];
+
             _instance.readItems = [[ItemHashList alloc] init];
         }
     }
@@ -43,40 +49,31 @@
     return [self.currentItemList count];
 }
 
-- (void)loadAll {
+- (void)load {
+    [[ItemClient instance] getItems:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items?q=%@", ApiServer, [self.dataSource buildFilter]]] onSuccess:nil onFailure:nil notify:nil];
+}
 
+- (void)loadWithNotification:(id<Notification>)notification; {
+    [[ItemClient instance] getItems:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items?q=%@", ApiServer, [self.dataSource buildFilter]]] onSuccess:nil onFailure:nil notify:notification];
 }
 
 - (void)loadEarlier {
-    [[ItemClient instance] getNewerThan:[self.currentItemList firstItem] onSuccess:^(ItemList *list) {
-        if ([list count] > 0) {
-            [self.currentItemList prependItems:list];
-        }
-    } onFailure:^(APIError *error) {
-
-    } notify:nil];
-
-    [Analytics event:EventGetNewerItems];
+    [self.dataSource setAfter:nil];
+    [self.dataSource setBefore:[[self.currentItemList lastItem] createdAt]];
+    [self load];
 }
 
 - (void)loadLater {
-    [[ItemClient instance] getOlderThan:[self.currentItemList firstItem] onSuccess:^(ItemList *list) {
-        if ([list count] > 0) {
-            [self.currentItemList appendItems:list];
-        }
-    } onFailure:nil notify:nil];
-
-    [Analytics event:EventGetOlderItems];
+    [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
+    [self.dataSource setBefore:nil];
+    [self load];
 }
 
 - (void)addReadItem:(NSString *)hash {
     [self.readItems addHash:hash];
-    [Analytics event:EventReadItem];
+    [self.dataSource addItemHashToBlacklist:hash];
 
-    if ([self.readItems count] % 10 == 0) {
-        [self syncReadItems];
-        self.readItems = [[ItemHashList alloc] init];
-    }
+    [Analytics event:EventReadItem];
 }
 
 - (void)syncReadItems {
@@ -92,8 +89,12 @@
         DDLogInfo(@"synced read items");
 
         for (NSString *hash in synced) {
+            [self.dataSource removeItemHashFromBlacklist:hash];
+
             [self.readItems removeHash:hash];
         }
+
+        self.readItems = [[ItemHashList alloc] init];
 
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed to sync items");

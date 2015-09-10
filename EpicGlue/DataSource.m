@@ -1,0 +1,135 @@
+//
+// Created by Marek Mikuliszyn on 10/09/15.
+// Copyright (c) 2015 Only Epic Apps. All rights reserved.
+//
+
+#import "DataSource.h"
+#import "Item.h"
+#import "Service.h"
+#import "Subscription.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
+
+
+@implementation DataSource {
+
+@private
+    NSMutableArray *_itemIDs;
+    NSMutableArray *_blacklistItemIDs;
+    NSMutableArray *_services;
+    NSMutableArray *_subscriptions;
+    NSMutableArray *_tags;
+    NSMutableArray *_authors;
+    NSMutableArray *_mediaTypes;
+    NSMutableArray *_searchQueries;
+    NSDate *_before;
+    NSDate *_after;
+    BOOL _onlyRead;
+    BOOL _onlyNotRead;
+    BOOL _onlyPinned;
+    BOOL _onlyNotPinned;
+}
+
+@synthesize itemIDs = _itemIDs;
+
+- (void)addItem:(Item *)item {
+    [self addItemHash:item.itemId];
+}
+
+- (void) addItemHash:(NSString *)hash {
+    [self.itemIDs addObject:hash];
+}
+
+- (void)addItemToBlacklist:(Item *)item {
+    [self addItemHashToBlacklist:item.itemId];
+}
+
+- (void) addItemHashToBlacklist:(NSString *)hash {
+    [self.blacklistItemIDs addObject:hash];
+}
+
+- (void) removeItemHashFromBlacklist:(NSString *)hash {
+    [self.blacklistItemIDs removeObject:hash];
+}
+
+- (void)addService:(Service *)service {
+    [self.services addObject:service.shortName];
+}
+
+- (void)addSubscription:(Subscription *)subscription {
+    [self.subscriptions addObject:subscription.subscriptionId];
+}
+
+- (void)addSearchQuery:(NSString *)query {
+    [self.searchQueries addObject:query];
+}
+
+- (void)addTag:(NSString *)tag {
+    [self.tags addObject:tag];
+}
+
+- (void)addAuthor:(NSString *)author {
+    [self.authors addObject:author];
+}
+
+- (void)addMediaType:(NSString *)mediaType {
+    [self.mediaTypes addObject:mediaType];
+}
+
+- (NSString *)buildFilter {
+    NSMutableArray *filters = [NSMutableArray array];
+
+    if ([self.itemIDs count] > 0) {
+        DDLogInfo(@"Set ID");
+        [filters addObject:[NSString stringWithFormat:@"id:%@", [self.itemIDs componentsJoinedByString:@","]]];
+    }
+    if ([self.blacklistItemIDs count] > 0) {
+        DDLogInfo(@"Set BLACKLIST");
+        [filters addObject:[NSString stringWithFormat:@"blacklist:%@", [self.blacklistItemIDs componentsJoinedByString:@","]]];
+    }
+    if ([self.services count] > 0) {
+        DDLogInfo(@"Set Service");
+        [filters addObject:[NSString stringWithFormat:@"service:%@", [self.itemIDs componentsJoinedByString:@","]]];
+    }
+    if ([self.subscriptions count] > 0) {
+        DDLogInfo(@"Set Subscription");
+        [filters addObject:[NSString stringWithFormat:@"sub:%@", [self.subscriptions componentsJoinedByString:@","]]];
+    }
+    if ([self.searchQueries count] > 0) {
+        DDLogInfo(@"Set Search");
+        [filters addObject:[NSString stringWithFormat:@"search:%@", [self.searchQueries componentsJoinedByString:@","]]];
+    }
+    if ([self.tags count] > 0) {
+        DDLogInfo(@"Set Tag");
+        [filters addObject:[NSString stringWithFormat:@"tag:%@", [self.tags componentsJoinedByString:@","]]];
+    }
+    if ([self.authors count] > 0) {
+        DDLogInfo(@"Set Author");
+        [filters addObject:[NSString stringWithFormat:@"author:%@", [self.authors componentsJoinedByString:@","]]];
+    }
+    if ([self.mediaTypes count] > 0) {
+        DDLogInfo(@"Set Media Type");
+        [filters addObject:[NSString stringWithFormat:@"media:%@", [self.mediaTypes componentsJoinedByString:@","]]];
+    }
+
+    if (self.onlyRead) {
+        DDLogInfo(@"Set READ");
+        [filters addObject:@"read"];
+    }
+    if (self.onlyNotRead) {
+        DDLogInfo(@"Set NOT READ");
+        [filters addObject:@"not_read"];
+    }
+    if (self.onlyPinned) {
+        DDLogInfo(@"Set PIN");
+        [filters addObject:@"pinned"];
+    }
+    if (self.onlyNotPinned) {
+        DDLogInfo(@"Set NOT PIN");
+        [filters addObject:@"not_pinned"];
+    }
+    
+    return [filters componentsJoinedByString:@"|"];
+}
+
+@end
