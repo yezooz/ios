@@ -11,13 +11,17 @@
 #import "RightMenuViewCell.h"
 #import "ECSlidingViewController.h"
 #import "UIViewController+ECSlidingViewController.h"
+#import "SubscriptionList.h"
 #import "HeaderView.h"
 #import "UIImageView+AFNetworking.h"
 #import "Settings.h"
 #import "NSString+FontAwesome.h"
+#import "SubscriptionManager.h"
+#import "Service.h"
+#import "Source.h"
+#import "Subscription.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
-    NSArray *arrayData;
     NSMutableDictionary *dictExpand;
 }
 
@@ -33,7 +37,7 @@
 
 @implementation RightMenuViewController {
 @private
-    NSArray *_subscriptions;
+    SubscriptionList *_subscriptions;
 }
 
 #pragma mark - ViewLifeCycle
@@ -45,30 +49,32 @@
 
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
-    
+
+    [[SubscriptionManager instance] fetchUsers];
+
     // Request
-    {
-        NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"http://epic1:7000/subscriptions"]];
-        request.HTTPMethod = @"GET";
-
-        [NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *connectionError) {
-
-            NSString* responseString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-            DDLogInfo(@"dic- %@",responseString);
-
-            arrayData = [NSJSONSerialization JSONObjectWithData:data options:0 error:&connectionError];
-            dictExpand = [[NSMutableDictionary alloc] init];
-            int i;
-
-            for (i = 0; i < [arrayData count]; i++) {
-                NSString *strName = [NSString stringWithFormat:@"%d", i];
-                [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strName];
-
-            }
-
-            [self loadData];
-        }];
-    }
+//    {
+//        NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"http://epic1:7000/subscriptions"]];
+//        request.HTTPMethod = @"GET";
+//
+//        [NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *connectionError) {
+//
+//            NSString* responseString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+//            DDLogInfo(@"dic- %@",responseString);
+//
+//            arrayData = [NSJSONSerialization JSONObjectWithData:data options:0 error:&connectionError];
+//            dictExpand = [[NSMutableDictionary alloc] init];
+//            int i;
+//
+//            for (i = 0; i < [arrayData count]; i++) {
+//                NSString *strName = [NSString stringWithFormat:@"%d", i];
+//                [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strName];
+//
+//            }
+//
+//            [self loadData];
+//        }];
+//    }
 
     // Do any additional setup after loading the view.
     [self setNotifications];
@@ -89,27 +95,31 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      self.subscriptions = notification.object;
+                                                      SubscriptionList *list = notification.object;
+                                                      self.subscriptions = list;
 
                                                       [self.tableView reloadData];
                                                       DDLogInfo(@"data reloaded");
                                                   }];
 }
 
-#pragma mark - UITableView Data Source
+#pragma mark - Section
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return arrayData.count;
+    return [self.subscriptions count];
 }
 
 // HeaderView
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    Service *service = [self.subscriptions serviceAtIndex:section];
+
     HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
-    headerView.labelName.text = [[arrayData objectAtIndex:section] valueForKey:@"name"];
-    [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:[[arrayData objectAtIndex:section] valueForKey:@"icon"]]];
-    headerView.labelCount.text = [[arrayData objectAtIndex:section] valueForKey:@"count"];
+    headerView.labelName.text = service.name;
+//    [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:[[arrayData objectAtIndex:section] valueForKey:@"icon"]]];
+
+    headerView.labelCount.text = @"100";
     NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section];
     NSNumber *dictNumber = [dictExpand objectForKey:strSectionTag];
 
@@ -133,31 +143,43 @@
     return 40;
 }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSString *strSection = [NSString stringWithFormat:@"%ld", (long) section];
-    NSNumber *dictNumber = [dictExpand objectForKey:strSection];
-    bool selected = [dictNumber boolValue];
+#pragma mark - Cells
 
-    if (selected == NO) {
-        return 0;
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger *)section {
+    Service *service = [self.subscriptions serviceAtIndex:section];
+
+    int total = 0;
+    for (Source *source in service.sources) {
+        for (Subscription *subscription in source.subscriptions) {
+            total++;
+        }
     }
 
-    NSDictionary *dictSection = [arrayData objectAtIndex:section];
-    NSArray *arraySources = [dictSection valueForKey:@"sources"];
-    return arraySources.count;
+    return (NSInteger *)total;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    Service *service = [self.subscriptions serviceAtIndex:indexPath.section];
+
+    Source *source = nil;
+    Subscription *subscription = nil;
+    int total = 0;
+    for (Source *src in service.sources) {
+        for (Subscription *sub in src.subscriptions) {
+            if (total++ == indexPath.row) {
+                source = src;
+                subscription = sub;
+
+                break;
+            }
+        }
+    }
+
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"RightMenuViewCell"];
 
-    NSDictionary *dictSection = [arrayData objectAtIndex:indexPath.section];
-
-    NSArray *arraySources = [dictSection valueForKey:@"sources"];
-    NSDictionary *dictSources = [arraySources objectAtIndex:indexPath.row];
-
-    cell.labelName.text = [dictSources valueForKey:@"name"];
-    cell.labelCount.text = [dictSources valueForKey:@"count"];
-    cell.labelDescription.text = [dictSources valueForKey:@"description"];
+    cell.labelName.text = source.name;
+    cell.labelCount.text = [NSString stringWithFormat:@"%d", subscription.count];
+    cell.labelDescription.text = source.description;
 
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     return cell;
@@ -178,28 +200,20 @@
 
 }
 
-- (void)loadData {
-    //    NSArray *twitterArray = [arrayData objectAtIndex:1];
-    //    arrayTwitter = [twitterArray valueForKey:@"sources"];
-    //
-    //    NSArray *instagramArray = [arrayData lastObject];
-    //    arrayInstagram = [instagramArray valueForKey:@"sources"];
-}
-
 #pragma mark - HeaderView Delegate
 
 - (void)clickedCollapsedButton:(UIButton *)abutton {
-    NSString *strsectionTag = [NSString stringWithFormat:@"%ld", (long) abutton.tag];
-    NSNumber *dictNumber = [dictExpand objectForKey:strsectionTag];
-    bool selected = [dictNumber boolValue];
-
-    if (selected) {
-        [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strsectionTag];
-    }
-    else {
-        [dictExpand setObject:[NSNumber numberWithBool:YES] forKey:strsectionTag];
-    }
-
-    [self.tableView reloadSections:[NSIndexSet indexSetWithIndex:abutton.tag] withRowAnimation:UITableViewRowAnimationAutomatic];
+//    NSString *strsectionTag = [NSString stringWithFormat:@"%ld", (long) abutton.tag];
+//    NSNumber *dictNumber = [dictExpand objectForKey:strsectionTag];
+//    bool selected = [dictNumber boolValue];
+//
+//    if (selected) {
+//        [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strsectionTag];
+//    }
+//    else {
+//        [dictExpand setObject:[NSNumber numberWithBool:YES] forKey:strsectionTag];
+//    }
+//
+//    [self.tableView reloadSections:[NSIndexSet indexSetWithIndex:abutton.tag] withRowAnimation:UITableViewRowAnimationAutomatic];
 }
 @end

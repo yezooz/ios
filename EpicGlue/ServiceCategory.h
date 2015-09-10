@@ -8,8 +8,9 @@
 
 @interface ServiceCategory : NSObject
 
-@property(readonly) NSString *categoryId;
+@property(readonly) NSInteger *categoryId;
 @property(readonly) NSString *name;
+@property(readonly) NSString *icon;
 
 - (id)initWithJSON:(NSDictionary *)json;
 

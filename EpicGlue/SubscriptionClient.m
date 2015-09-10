@@ -11,6 +11,8 @@
 #import "APIError.h"
 #import "Settings.h"
 #import "Analytics.h"
+#import "SubscriptionList.h"
+#import "JSONResponse.h"
 
 
 @implementation SubscriptionClient {
@@ -34,18 +36,33 @@
 }
 
 - (void)getUserSubscriptions {
-    [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
-        NSMutableArray *items = [NSMutableArray array];
-//        for (NSDictionary *json in data) {
-//            [arr addObject:[Subscription fromJSON:[json objectForKey:@"subscription"]]];
+//    [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
+//        SubscriptionList *list = [[SubscriptionList alloc] init];
+//
+//        for (NSDictionary *dict in json.dict) {
+//            [list addService:[Service fromJSON:dict]];
 //        }
+//
+//        DDLogInfo(@"Added %d subs", [list count]);
+//        [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
+//    } onFailure:^(APIError *error) {
+//        DDLogInfo(@"failed %@", error.localizedDescription);
+//
+//    } notify:nil];
 
-        DDLogInfo(@"Added %d items", [items count]);
-        [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:items];
-    } onFailure:^(APIError *error) {
-        DDLogInfo(@"failed %@", error.localizedDescription);
+    NSString *filePath = [[NSBundle mainBundle] pathForResource:@"subscriptions" ofType:@"json"];
+    NSData *data = [NSData dataWithContentsOfFile:filePath];
+    NSArray *json = [NSJSONSerialization JSONObjectWithData:data options:kNilOptions error:nil];
 
-    } notify:nil];
+    SubscriptionList *list = [[SubscriptionList alloc] init];
+    for (NSDictionary *j in json) {
+        NSLog(@"%@", [Service fromJSON:j]);
+        
+        [list addService:[Service fromJSON:j]];
+    }
+
+    DDLogInfo(@"Added %d subs", [list count]);
+    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
 }
 
 - (void)getServices {

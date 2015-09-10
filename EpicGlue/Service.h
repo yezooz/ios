@@ -6,12 +6,17 @@
 #import <Foundation/Foundation.h>
 #import "ServiceCategory.h"
 
+@class SubscriptionList;
+
 @interface Service : NSObject
 
-@property(readonly) NSString *serviceId;
+@property(readonly) NSInteger *serviceId;
 @property(readonly) ServiceCategory *category;
+@property(readonly) NSArray *sources;
 @property(readonly) NSString *shortName;
+@property(readonly) NSString *name;
 @property(readonly) NSString *description;
+@property(readonly) NSString *icon;
 
 - (id)initWithJSON:(NSDictionary *)json;
 

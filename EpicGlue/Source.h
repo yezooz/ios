@@ -8,17 +8,16 @@
 
 @interface Source : NSObject
 
-@property(readonly) NSString *sourceId;
-@property(readonly) Service *service;
+@property(readonly) NSInteger *sourceId;
+@property(readonly) NSString *serviceName;
+@property(readonly) NSArray *subscriptions;
 @property(readonly) NSString *name;
 @property(readonly) NSString *description;
+@property(readonly) NSString *icon;
+@property(readonly) BOOL filterAllowed;
 @property(readonly) NSString *filter;
-@property(readonly) NSString *filterFieldName;
+@property(readonly) BOOL valueAllowed;
 @property(readonly) NSString *value;
-@property(readonly) NSString *valueFieldName;
-@property(readonly) BOOL isPerUser;
-@property(readonly) BOOL isActive;
-@property(readonly) BOOL isPublic;
 
 - (id)initWithJSON:(NSDictionary *)json;
 

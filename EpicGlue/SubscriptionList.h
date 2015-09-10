@@ -5,6 +5,17 @@
 
 #import <Foundation/Foundation.h>
 
+@class Service;
+
 
 @interface SubscriptionList : NSObject
+
+@property (atomic) NSMutableArray *list;
+
+- (Service *)serviceAtIndex:(NSInteger *)index;
+
+- (void)addService:(Service *)service;
+
+- (NSInteger *)count;
+
 @end

@@ -5,6 +5,8 @@
 
 #import "SubscriptionManager.h"
 #import "SubscriptionList.h"
+#import "Constants.h"
+#import "SubscriptionClient.h"
 
 
 @implementation SubscriptionManager {
@@ -25,4 +27,13 @@
 
     return _instance;
 }
+
+- (void)fetchPublic {
+    return [[SubscriptionClient instance] getServices];
+}
+
+- (void)fetchUsers{
+    return [[SubscriptionClient instance] getUserSubscriptions];
+}
+
 @end

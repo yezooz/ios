@@ -8,9 +8,11 @@
 
 #import <UIKit/UIKit.h>
 
+@class SubscriptionList;
+
 @interface RightMenuViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
-@property(nonatomic) NSArray *subscriptions;
+@property(nonatomic) SubscriptionList *subscriptions;
 
 - (void)setNotifications;
 

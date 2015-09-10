@@ -3,51 +3,45 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <Kiwi/KWValue.h>
 #import "Source.h"
+#import "SubscriptionList.h"
+#import "Subscription.h"
 
 
 @implementation Source {
-
 @private
-    Service *_service;
+    NSInteger *_sourceId;
+    NSString *_serviceName;
     NSString *_name;
     NSString *_description;
-    BOOL _isPerUser;
-    BOOL _isActive;
-    NSString *_sourceId;
-    NSString *_valueFieldName;
+    NSString *_icon;
+    BOOL _filterAllowed;
     NSString *_filter;
-    NSString *_filterFieldName;
+    BOOL _valueAllowed;
     NSString *_value;
-    BOOL _isPublic;
+    NSArray *_subscriptions;
 }
-@synthesize service = _service;
-@synthesize name = _name;
-@synthesize description = _description;
-@synthesize isPerUser = _isPerUser;
-@synthesize isActive = _isActive;
 
 @synthesize sourceId = _sourceId;
 
-@synthesize valueFieldName = _valueFieldName;
-@synthesize filter = _filter;
-@synthesize filterFieldName = _filterFieldName;
-@synthesize value = _value;
-@synthesize isPublic = _isPublic;
-
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _sourceId = [json objectForKey:@"id"];
-    _service = [Service fromJSON:[json objectForKey:@"service"]];
+    _sourceId = [[json objectForKey:@"id"] integerValue];
+    _serviceName = [json objectForKey:@"service_name"];
     _name = [json objectForKey:@"name"];
     _description = [json objectForKey:@"description"];
+    _icon = [json objectForKey:@"icon"];
+    _filterAllowed = (BOOL) [json objectForKey:@"filter_allowed"];
     _filter = [json objectForKey:@"filter"];
-    _filterFieldName = [json objectForKey:@"filter_field_name"];
     _value = [json objectForKey:@"value"];
-    _valueFieldName = [json objectForKey:@"value_field_name"];
-    _isPerUser = (BOOL) [json objectForKey:@"is_per_user"];
-    _isActive = (BOOL) [json objectForKey:@"is_active"];
-    _isPublic = (BOOL) [json objectForKey:@"is_public"];
+    _valueAllowed = (BOOL) [json objectForKey:@"value_allowed"];
+
+    NSMutableArray *subs = [[NSMutableArray alloc] init];
+    for (NSDictionary *sub in [json objectForKey:@"subscriptions"]) {
+        [subs addObject:[Subscription fromJSON:sub]];
+    }
+    _subscriptions = subs;
 
     return self;
 }
@@ -55,5 +49,6 @@
 + (Source *)fromJSON:(NSDictionary *)json {
     return [[Source alloc] initWithJSON:json];
 }
+
 
 @end

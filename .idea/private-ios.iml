@@ -153,6 +153,7 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/WebViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/WebViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/main.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/subscriptions.js" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlueTests/Info.plist" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/MHFacebookImageViewer.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/MHFacebookImageViewer.m" isTestSource="false" />

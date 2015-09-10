@@ -3,6 +3,7 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <Kiwi/KWValue.h>
 #import "ServiceCategory.h"
 
 
@@ -10,7 +11,8 @@
 
 @private
     NSString *_name;
-    NSString *_categoryId;
+    NSString *_icon;
+    NSInteger *_categoryId;
 }
 @synthesize name = _name;
 
@@ -18,8 +20,9 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _categoryId = [json objectForKey:@"id"];
+    _categoryId = [[json objectForKey:@"id"] integerValue];
     _name = [json objectForKey:@"name"];
+    _icon = [json objectForKey:@"icon"];
 
     return self;
 }

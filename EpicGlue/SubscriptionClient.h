@@ -7,6 +7,8 @@
 #import <Foundation/Foundation.h>
 #import "APIClient.h"
 
+@class SubscriptionList;
+
 
 @interface SubscriptionClient : APIClient
 + (SubscriptionClient *)instance;

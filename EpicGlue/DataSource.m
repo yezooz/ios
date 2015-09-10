@@ -57,7 +57,7 @@
 }
 
 - (void)addSubscription:(Subscription *)subscription {
-    [self.subscriptions addObject:subscription.subscriptionId];
+    [self.subscriptions addObject:[NSNumber numberWithInteger:subscription.subscriptionId]];
 }
 
 - (void)addSearchQuery:(NSString *)query {

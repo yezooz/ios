@@ -14,7 +14,8 @@
 
 + (SubscriptionManager *)instance;
 
-- (SubscriptionList *)getPublic;
-- (SubscriptionList *)getUsers;
+- (void)fetchPublic;
+
+- (void)fetchUsers;
 
 @end
