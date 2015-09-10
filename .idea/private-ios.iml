@@ -64,6 +64,10 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Location.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LogFormatter.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LogFormatter.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Media.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Media.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Notification.h" isTestSource="false" />
@@ -73,6 +77,11 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Plan.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PopViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PopViewController.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Request.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Response.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RightMenuViewCell.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RightMenuViewCell.m" isTestSource="false" />
@@ -92,10 +101,18 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Source.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/State.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/State.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Subscription.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Subscription.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionClient.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionClient.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionList.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionList.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionManager.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionManager.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SyncItemClient.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SyncItemClient.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SyncableItemList.h" isTestSource="false" />
@@ -119,6 +136,10 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Token.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UnsubscribeRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UnsubscribeRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UnsubscribeResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UnsubscribeResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/User.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/User.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UserManager.h" isTestSource="false" />
