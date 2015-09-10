@@ -11,7 +11,7 @@
 
 @interface Subscription : NSObject
 
-@property(readonly) NSInteger *subscriptionId;
+@property(readonly) NSNumber *subscriptionId;
 @property(readonly) NSString *icon;
 @property(readonly) BOOL filterAllowed;
 @property(readonly) NSString *filter;
@@ -19,7 +19,7 @@
 @property(readonly) NSString *value;
 @property(readonly) NSDate *lastRefreshAt;
 @property(readonly) NSString *status;
-@property(readonly) NSInteger *count;
+@property(readonly) NSNumber *count;
 @property(readonly) BOOL hasSubscribed;
 
 - (id)initWithJSON:(NSDictionary *)json;

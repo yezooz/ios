@@ -160,8 +160,8 @@
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
 
-        float imageHeight = item.imageLargeHeight;
-        float imageWidth = item.imageLargeWidth;
+        float imageHeight = [item.imageLargeHeight floatValue];
+        float imageWidth = [item.imageLargeWidth floatValue];
         constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
                                                              attribute:NSLayoutAttributeHeight
                                                              relatedBy:NSLayoutRelationEqual
@@ -190,8 +190,8 @@
 
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
 
-        float imageHeight = item.imageLargeHeight;
-        float imageWidth = item.imageLargeWidth;
+        float imageHeight = [item.imageLargeHeight floatValue];
+        float imageWidth = [item.imageLargeWidth floatValue];
         constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
                                                              attribute:NSLayoutAttributeHeight
                                                              relatedBy:NSLayoutRelationEqual

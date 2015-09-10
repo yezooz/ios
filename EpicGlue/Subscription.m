@@ -13,14 +13,14 @@
 @implementation Subscription {
 
 @private
-    NSInteger *_subscriptionId;
+    NSNumber *_subscriptionId;
     NSString *_filter;
     NSString *_value;
     NSDate *_lastRefreshAt;
     NSString *_status;
     BOOL _filterAllowed;
     BOOL _valueAllowed;
-    NSInteger *_count;
+    NSNumber *_count;
     BOOL _hasSubscribed;
     NSString *_icon;
 }
@@ -38,7 +38,7 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super self];
-    _subscriptionId = [[json objectForKey:@"id"] integerValue];
+    _subscriptionId = [json objectForKey:@"id"];
     _icon = [json objectForKey:@"icon"];
     _filter = [json objectForKey:@"filter"];
     _value = [json objectForKey:@"value"];

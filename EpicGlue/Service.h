@@ -10,7 +10,7 @@
 
 @interface Service : NSObject
 
-@property(readonly) NSInteger *serviceId;
+@property(readonly) NSNumber *serviceId;
 @property(readonly) ServiceCategory *category;
 @property(readonly) NSArray *sources;
 @property(readonly) NSString *shortName;

@@ -12,7 +12,7 @@
 @private
     NSString *_name;
     NSString *_icon;
-    NSInteger *_categoryId;
+    NSNumber *_categoryId;
 }
 @synthesize name = _name;
 
@@ -20,7 +20,7 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _categoryId = [[json objectForKey:@"id"] integerValue];
+    _categoryId = [json objectForKey:@"id"];
     _name = [json objectForKey:@"name"];
     _icon = [json objectForKey:@"icon"];
 

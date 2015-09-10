@@ -8,7 +8,7 @@
 
 @interface Source : NSObject
 
-@property(readonly) NSInteger *sourceId;
+@property(readonly) NSNumber *sourceId;
 @property(readonly) NSString *serviceName;
 @property(readonly) NSArray *subscriptions;
 @property(readonly) NSString *name;

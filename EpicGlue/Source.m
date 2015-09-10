@@ -11,7 +11,7 @@
 
 @implementation Source {
 @private
-    NSInteger *_sourceId;
+    NSNumber *_sourceId;
     NSString *_serviceName;
     NSString *_name;
     NSString *_description;
@@ -27,7 +27,7 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _sourceId = [[json objectForKey:@"id"] integerValue];
+    _sourceId = [json objectForKey:@"id"];
     _serviceName = [json objectForKey:@"service_name"];
     _name = [json objectForKey:@"name"];
     _description = [json objectForKey:@"description"];

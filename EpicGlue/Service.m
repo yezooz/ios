@@ -13,7 +13,7 @@
 @implementation Service {
 
 @private
-    NSInteger *_serviceId;
+    NSNumber *_serviceId;
     ServiceCategory *_category;
     NSArray *_sources;
     NSString *_shortName;
@@ -35,7 +35,7 @@
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _category = [ServiceCategory fromJSON:[json objectForKey:@"category"]];
-    _serviceId = [[json objectForKey:@"id"] integerValue];
+    _serviceId = (NSNumber *)[json objectForKey:@"id"];
     _shortName = [json objectForKey:@"short_name"];
     _name = [json objectForKey:@"name"];
     _description = [json objectForKey:@"description"];

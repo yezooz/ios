@@ -8,7 +8,7 @@
 
 @interface ServiceCategory : NSObject
 
-@property(readonly) NSInteger *categoryId;
+@property(readonly) NSNumber *categoryId;
 @property(readonly) NSString *name;
 @property(readonly) NSString *icon;
 

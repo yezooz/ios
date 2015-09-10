@@ -10,8 +10,8 @@
 
 @private
     NSString *_URL;
-    NSInteger _width;
-    NSInteger _height;
+    NSNumber *_width;
+    NSNumber *_height;
 }
 @synthesize URL = _URL;
 @synthesize width = _width;

@@ -9,7 +9,7 @@
 @interface Video : NSObject
 
 @property (readonly) NSString *URL;
-@property (readonly) NSInteger width;
-@property (readonly) NSInteger height;
+@property (readonly) NSNumber *width;
+@property (readonly) NSNumber *height;
 
 @end
