@@ -50,34 +50,10 @@
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
-    [[SubscriptionManager instance] fetchUsers];
-
-    // Request
-//    {
-//        NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:@"http://epic1:7000/subscriptions"]];
-//        request.HTTPMethod = @"GET";
-//
-//        [NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *connectionError) {
-//
-//            NSString* responseString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-//            DDLogInfo(@"dic- %@",responseString);
-//
-//            arrayData = [NSJSONSerialization JSONObjectWithData:data options:0 error:&connectionError];
-//            dictExpand = [[NSMutableDictionary alloc] init];
-//            int i;
-//
-//            for (i = 0; i < [arrayData count]; i++) {
-//                NSString *strName = [NSString stringWithFormat:@"%d", i];
-//                [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strName];
-//
-//            }
-//
-//            [self loadData];
-//        }];
-//    }
-
     // Do any additional setup after loading the view.
     [self setNotifications];
+
+    [[SubscriptionManager instance] fetchUsers];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -95,11 +71,12 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"SubscriptionsProcessedNotification");
+
                                                       SubscriptionList *list = notification.object;
                                                       self.subscriptions = list;
 
                                                       [self.tableView reloadData];
-                                                      DDLogInfo(@"data reloaded");
                                                   }];
 }
 
@@ -155,7 +132,7 @@
         }
     }
 
-    return (NSInteger *)total;
+    return (NSInteger)total;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -179,7 +156,14 @@
 
     cell.labelName.text = source.name;
     cell.labelCount.text = [NSString stringWithFormat:@"%d", subscription.count];
-    cell.labelDescription.text = source.description;
+
+    if (subscription.filterAllowed && subscription.valueAllowed) {
+        cell.labelDescription.text = [NSString stringWithFormat:@"%@ %@", subscription.filter, subscription.value];
+    } else if (subscription.filterAllowed) {
+        cell.labelDescription.text = subscription.filter;
+    } else if (subscription.valueAllowed) {
+        cell.labelDescription.text = subscription.value;
+    }
 
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     return cell;

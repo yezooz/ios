@@ -50,5 +50,4 @@
     return [[Source alloc] initWithJSON:json];
 }
 
-
 @end

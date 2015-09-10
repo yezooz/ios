@@ -6,6 +6,8 @@
 #import "SubscriptionList.h"
 #import "Subscription.h"
 #import "Service.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
 
 
 @implementation SubscriptionList {
@@ -15,7 +17,21 @@
 }
 @synthesize list = _list;
 
-- (Service *)serviceAtIndex:(NSInteger *)index {
+- (id)init {
+    self = [super init];
+    if (self) {
+        self.list = [NSMutableArray array];
+    }
+
+    return self;
+}
+
++ (instancetype)listWithList:(NSMutableArray *)list {
+    return [[self alloc] initWithList:list];
+}
+
+
+- (Service *)serviceAtIndex:(NSInteger)index {
     return [self.list objectAtIndex:index];
 }
 
@@ -23,7 +39,7 @@
     [self.list addObject:service];
 }
 
-- (NSInteger *)count {
+- (NSInteger)count {
     return [self.list count];
 }
 

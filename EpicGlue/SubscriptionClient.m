@@ -56,8 +56,6 @@
 
     SubscriptionList *list = [[SubscriptionList alloc] init];
     for (NSDictionary *j in json) {
-        NSLog(@"%@", [Service fromJSON:j]);
-        
         [list addService:[Service fromJSON:j]];
     }
 
