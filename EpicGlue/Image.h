@@ -8,8 +8,13 @@
 
 @interface Image : NSObject
 
+@property (readonly) NSString *sizeName;
 @property (readonly) NSString *URL;
 @property (readonly) NSNumber *width;
 @property (readonly) NSNumber *height;
+
+- (id)initWithJSON:(NSDictionary *)json;
+
++ (Image *)fromJSON:(NSDictionary *)j;
 
 @end

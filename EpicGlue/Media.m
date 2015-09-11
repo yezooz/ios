@@ -4,6 +4,8 @@
 //
 
 #import "Media.h"
+#import "Image.h"
+#import "Video.h"
 
 
 @implementation Media {
@@ -14,6 +16,35 @@
 }
 @synthesize images = _images;
 
+- (id)initWithJSON:(NSDictionary *)json {
+    self = [super init];
+
+    NSMutableArray *images = [NSMutableArray array];
+    for (NSDictionary *image in [json objectForKey:@"images"]) {
+        [images addObject:[Image fromJSON:image]];
+    }
+    _images = images;
+
+    NSMutableArray *videos = [NSMutableArray array];
+    for (NSDictionary *video in [json objectForKey:@"videos"]) {
+        [videos addObject:[Video fromJSON:video]];
+    }
+    _videos = videos;
+
+    return self;
+}
+
++ (Media *)fromJSON:(NSDictionary *)j {
+    return [[Media alloc] initWithJSON:j];
+}
+
+- (int)numberOfImages {
+    return [self.images count];
+}
+
+- (int)numberOfVideos {
+    return [self.videos count];
+}
 
 
 @end

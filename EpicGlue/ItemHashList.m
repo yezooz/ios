@@ -13,6 +13,15 @@
 }
 @synthesize array = _array;
 
+- (id)init {
+    self = [super init];
+    if (self) {
+        self.array = [NSMutableArray array];
+    }
+
+    return self;
+}
+
 - (void)addHash:(NSString *)hash {
     [self.array addObject:hash];
 }

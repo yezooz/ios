@@ -37,7 +37,7 @@
         ItemList *items = [[ItemList alloc] init];
         [items setItems:[[json getResponse] objectForKey:@"data"]];
 
-        if ([items count] == 0) {
+        if ([items isEqual:[NSNull null]] || [items count] == 0) {
             DDLogInfo(@"Nothing to add");
             return;
         }
@@ -45,13 +45,13 @@
         DDLogInfo(@"Added %d items", [items count]);
 
         if ([[URL absoluteString] rangeOfString:@"before:"].location != NSNotFound) {
-            [Analytics event:EventGetItems];
+            [Analytics event:EventGetNewerItems];
             [[NSNotificationCenter defaultCenter] postNotificationName:NewerItemsAvailableNotification object:items];
         } else if ([[URL absoluteString] rangeOfString:@"after:"].location != NSNotFound) {
             [Analytics event:EventGetOlderItems];
             [[NSNotificationCenter defaultCenter] postNotificationName:OlderItemsAvailableNotification object:items];
         } else {
-            [Analytics event:EventGetNewerItems];
+            [Analytics event:EventGetItems];
             [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:items];
         }
 

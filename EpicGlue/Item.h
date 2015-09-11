@@ -6,28 +6,14 @@
 #import <Foundation/Foundation.h>
 
 @class UIColor;
+@class Media;
 
 @interface Item : NSObject
 
 @property(readonly) NSString *itemId;
 @property(readonly) NSString *author;
-@property(readonly) NSString *authorImage;
-@property(readonly) NSString *authorImageLarge;
-@property(readonly) NSString *image;
-@property(readonly) NSNumber *imageWidth;
-@property(readonly) NSNumber *imageHeight;
-@property(readonly) NSString *imageSmall;
-@property(readonly) NSNumber *imageSmallWidth;
-@property(readonly) NSNumber *imageSmallHeight;
-@property(readonly) NSString *imageLarge;
-@property(readonly) NSNumber *imageLargeWidth;
-@property(readonly) NSNumber *imageLargeHeight;
-@property(readonly) NSString *video;
-@property(readonly) NSNumber *videoWidth;
-@property(readonly) NSNumber *videoHeight;
-@property(readonly) NSString *videoLarge;
-@property(readonly) NSNumber *videoLargeWidth;
-@property(readonly) NSNumber *videoLargeHeight;
+@property(readonly) Media *authorMedia;
+@property(readonly) Media *media;
 @property(readonly) NSString *itemType;
 @property(readonly) NSString *mediaType;
 @property(readonly) NSString *service;

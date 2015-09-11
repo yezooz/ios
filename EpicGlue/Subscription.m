@@ -45,7 +45,7 @@
     _filterAllowed = (BOOL) [json objectForKey:@"filter_allowed"];
     _valueAllowed = (BOOL) [json objectForKey:@"value_allowed"];
 //    _lastRefreshAt = [DateParser dateFromString:[json objectForKey:@"last_refresh_at"]];
-//    _count = [[json objectForKey:@"count"] integerValue];
+    _count = [json objectForKey:@"count"];
     _hasSubscribed = (BOOL) [json objectForKey:@"has_subscribed"];
 
     return self;

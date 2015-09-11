@@ -39,7 +39,7 @@
     [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
         SubscriptionList *list = [[SubscriptionList alloc] init];
 
-        for (NSDictionary *dict in json.dict) {
+        for (NSDictionary *dict in [json.dict objectForKey:@"data"]) {
             [list addService:[Service fromJSON:dict]];
         }
 
@@ -49,18 +49,6 @@
         DDLogInfo(@"failed %@", error.localizedDescription);
 
     } notify:nil];
-
-//    NSString *filePath = [[NSBundle mainBundle] pathForResource:@"subscriptions" ofType:@"json"];
-//    NSData *data = [NSData dataWithContentsOfFile:filePath];
-//    NSArray *json = [NSJSONSerialization JSONObjectWithData:data options:kNilOptions error:nil];
-
-//    SubscriptionList *list = [[SubscriptionList alloc] init];
-//    for (NSDictionary *j in json) {
-//        [list addService:[Service fromJSON:j]];
-//    }
-
-//    DDLogInfo(@"Added %d subs", [list count]);
-//    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
 }
 
 - (void)getServices {

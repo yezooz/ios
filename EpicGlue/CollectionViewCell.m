@@ -14,6 +14,8 @@
 #import "UIImageView+UIActivityIndicatorForSDWebImage.h"
 #import "UIImageView+XLProgressIndicator.h"
 #import "Settings.h"
+#import "Media.h"
+#import "Image.h"
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate> {
     NSURL *_url;
@@ -106,20 +108,26 @@
 - (void)setItem:(Item *)item {
     _item = item;
 
-//    DDLogInfo(@"Item URL- %@",item.url);
+    if (![item.title isEqual:[NSNull null]]) {
+        [self.labelTitle setText:item.title];
+    }
+
+    if (![item.description isEqual:[NSNull null]]) {
+        [self.labelDescription setText:item.description];
+    }
+    
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
-    [self.labelDescription setText:item.description];
-    [self.labelTitle setText:item.title];
+//    [self.labelDescription setText:item.description];
+//    [self.labelTitle setText:item.title];
     [self.labelUrl setText:item.url];
     strtitle = item.title;
     _url = [NSURL URLWithString:item.url];
-    // [self.labelLikeCount setText:[NSString stringWithFormat:@"%ld", (long) item.points]];
-    //[self.labelCommentCount setText:[NSString stringWithFormat:@"%ld", (long) item.comments]];
+    
     [self.labelDate setText:[item.createdAt dateTimeAgo]];
     strAvatarName = item.author;
     strServiceName = item.service;
 
-    if (item.title != nil) {
+    if (![item.title isEqual:[NSNull null]]) {
         NSString *strTitle = item.title;
         NSError *error = nil;
 
@@ -135,11 +143,11 @@
     }
 
     // Author Image
-    if (item.authorImage == nil) {
+    if (item.authorMedia == nil) {
         [self.imageAvatar setImage:[UIImage imageNamed:@"AuthorImage"]];
-    }
-    else {
-        NSURL *urlImage = [NSURL URLWithString:item.authorImage];
+    } else {
+        Image *img = item.authorMedia.images[0];
+        NSURL *urlImage = [NSURL URLWithString:img.URL];
 
         [self.imageAvatar setImageWithURL:urlImage completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageURL) {
         }     usingActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
@@ -152,16 +160,17 @@
     self.viewInternalContentView.layer.borderColor = [[Settings colorForServiceName:item.service] CGColor];
 
     // for Image URL and Video URL
-    if ([item.mediaType isEqualToString:@"video"]) {
-        NSURL *urlImage = [NSURL URLWithString:item.imageLarge];
+    if ([item.media numberOfVideos] > 0) {
+        Image *img = item.media.images[0];
+        NSURL *urlImage = [NSURL URLWithString:img.URL];
 
         // XlImageView
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
 
-        float imageHeight = [item.imageLargeHeight floatValue];
-        float imageWidth = [item.imageLargeWidth floatValue];
+        float imageHeight = [img.height floatValue];
+        float imageWidth = [img.width floatValue];
         constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
                                                              attribute:NSLayoutAttributeHeight
                                                              relatedBy:NSLayoutRelationEqual
@@ -174,8 +183,10 @@
         [self.viewImageContentView addConstraint:constraintAspectRatio];
         self.buttonPlayVideo.hidden = NO;
     }
-    else if (item.imageLarge != nil) {
-        NSURL *urlImage = [NSURL URLWithString:item.imageLarge];
+    else if ([item.media numberOfImages] > 0) {
+        Image *img = item.media.images[0];
+        NSURL *urlImage = [NSURL URLWithString:img.URL];
+
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
         [self.imageView setUserInteractionEnabled:YES];
 
@@ -184,25 +195,27 @@
         [self.imageView setupImageViewerWithCompletionOnOpen:^{
 //            DDLogInfo(@"OPEN");
 
-        }                                            onClose:^{
+        } onClose:^{
 //            DDLogInfo(@"Close");
         }];
 
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
-
-        float imageHeight = [item.imageLargeHeight floatValue];
-        float imageWidth = [item.imageLargeWidth floatValue];
-        constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
-                                                             attribute:NSLayoutAttributeHeight
-                                                             relatedBy:NSLayoutRelationEqual
-                                                                toItem:self.viewImageContentView
-                                                             attribute:NSLayoutAttributeWidth
-                                                            multiplier:imageHeight / imageWidth
-                                                              constant:0];
-
-        [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
-        [self.viewImageContentView addConstraint:constraintAspectRatio];
-        self.buttonPlayVideo.hidden = YES;
+        
+        if (img.height != nil && img.width != nil) {
+            float imageHeight = [img.height floatValue];
+            float imageWidth = [img.width floatValue];
+            constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
+                                                                 attribute:NSLayoutAttributeHeight
+                                                                 relatedBy:NSLayoutRelationEqual
+                                                                    toItem:self.viewImageContentView
+                                                                 attribute:NSLayoutAttributeWidth
+                                                                multiplier:imageHeight / imageWidth
+                                                                  constant:0];
+            
+            [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
+            [self.viewImageContentView addConstraint:constraintAspectRatio];
+            self.buttonPlayVideo.hidden = YES;
+        }
     }
     else {
         self.imageView.image = nil;

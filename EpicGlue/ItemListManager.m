@@ -78,6 +78,7 @@
 
 - (void)syncReadItems {
     if ([self.readItems count] == 0) {
+//        DDLogInfo(@"Nothing to sync");
         return;
     }
 
@@ -85,20 +86,20 @@
 
     NSArray *synced = [[self.readItems getList] copy];
 
-    [[SyncItemClient instance] sync:synced onSuccess:^() {
-        DDLogInfo(@"synced read items");
-
-        for (NSString *hash in synced) {
-            [self.dataSource removeItemHashFromBlacklist:hash];
-
-            [self.readItems removeHash:hash];
-        }
-
-        self.readItems = [[ItemHashList alloc] init];
-
-    } onFailure:^(APIError *error) {
-        DDLogInfo(@"failed to sync items");
-    } notify:nil];
+//    [[SyncItemClient instance] sync:self.readItems onSuccess:^() {
+//        DDLogInfo(@"synced read items");
+//
+//        for (NSString *hash in synced) {
+//            [self.dataSource removeItemHashFromBlacklist:hash];
+//
+//            [self.readItems removeHash:hash];
+//        }
+//
+//        self.readItems = [[ItemHashList alloc] init];
+//
+//    } onFailure:^(APIError *error) {
+//        DDLogInfo(@"failed to sync items");
+//    } notify:nil];
 }
 
 

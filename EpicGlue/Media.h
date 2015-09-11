@@ -11,4 +11,11 @@
 @property (readonly) NSArray *images;
 @property (readonly) NSArray *videos;
 
+- (id)initWithJSON:(NSDictionary *)json;
+
++ (Media *)fromJSON:(NSDictionary *)j;
+
+- (int)numberOfImages;
+- (int)numberOfVideos;
+
 @end

@@ -57,13 +57,13 @@
                                     <constraint firstAttribute="trailing" secondItem="7On-bU-spi" secondAttribute="trailing" id="pe2-9f-DEk"/>
                                 </constraints>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Epic Title" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bKx-wu-PBx" customClass="TTTAttributedLabel">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bKx-wu-PBx" customClass="TTTAttributedLabel">
                                 <rect key="frame" x="10" y="350" width="280" height="18"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                 <color key="textColor" white="0.25" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Lorem ipsum dolor sit er elit lamet" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Fh-pZ-gxV" customClass="TTTAttributedLabel">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Fh-pZ-gxV" customClass="TTTAttributedLabel">
                                 <rect key="frame" x="10" y="373" width="280" height="15"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                 <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
@@ -84,27 +84,7 @@
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kux-MF-RHP">
                                 <rect key="frame" x="10" y="426" width="175" height="20"/>
-                                <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1WF-UN-por">
-                                        <rect key="frame" x="0.0" y="0.0" width="50" height="25"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
-                                        <state key="normal">
-                                            <color key="titleColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <connections>
-                                            <action selector="buttonServiceName:" destination="gTV-IL-0wX" eventType="touchUpInside" id="War-sE-64K"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                <constraints>
-                                    <constraint firstItem="1WF-UN-por" firstAttribute="leading" secondItem="kux-MF-RHP" secondAttribute="leading" id="J5s-H3-AJA"/>
-                                    <constraint firstItem="1WF-UN-por" firstAttribute="top" secondItem="kux-MF-RHP" secondAttribute="top" id="Jx4-f9-5g4"/>
-                                    <constraint firstItem="1WF-UN-por" firstAttribute="top" secondItem="kux-MF-RHP" secondAttribute="top" id="cm4-IR-90e"/>
-                                    <constraint firstAttribute="bottom" secondItem="1WF-UN-por" secondAttribute="bottom" id="qGN-yK-jRh"/>
-                                    <constraint firstItem="1WF-UN-por" firstAttribute="leading" secondItem="kux-MF-RHP" secondAttribute="leading" id="zKA-kA-vtj"/>
-                                </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PXY-n1-2fL">
                                 <rect key="frame" x="232" y="426" width="58" height="25"/>
@@ -218,7 +198,6 @@
                 <outlet property="buttonArrow" destination="F7t-wW-U61" id="uR8-f8-Rvw"/>
                 <outlet property="buttonAvatarName" destination="g6g-kQ-Etd" id="aAH-DZ-qbk"/>
                 <outlet property="buttonPlayVideo" destination="AI6-0k-eqQ" id="W7y-dy-SYt"/>
-                <outlet property="buttonServiceImage" destination="1WF-UN-por" id="lO9-xt-4ny"/>
                 <outlet property="constraintAspectRatio" destination="Rfg-ih-PH2" id="t29-eW-0Po"/>
                 <outlet property="constraintDescriptionTop" destination="zg8-wl-oci" id="fF5-EQ-yYQ"/>
                 <outlet property="constraintTitleTop" destination="YPx-XK-zSq" id="hvh-hj-A17"/>

@@ -43,6 +43,9 @@
         _authors = [NSMutableArray array];
         _mediaTypes = [NSMutableArray array];
         _searchQueries = [NSMutableArray array];
+        
+        _before = nil;
+        _after = nil;
 
         _onlyRead = NO;
         _onlyNotRead = NO;
@@ -57,7 +60,7 @@
     [self addItemHash:item.itemId];
 }
 
-- (void) addItemHash:(NSString *)hash {
+- (void)addItemHash:(NSString *)hash {
     [self.itemIDs addObject:hash];
 }
 
@@ -65,11 +68,11 @@
     [self addItemHashToBlacklist:item.itemId];
 }
 
-- (void) addItemHashToBlacklist:(NSString *)hash {
+- (void)addItemHashToBlacklist:(NSString *)hash {
     [self.blacklistItemIDs addObject:hash];
 }
 
-- (void) removeItemHashFromBlacklist:(NSString *)hash {
+- (void)removeItemHashFromBlacklist:(NSString *)hash {
     [self.blacklistItemIDs removeObject:hash];
 }
 
@@ -78,7 +81,7 @@
 }
 
 - (void)addSubscription:(Subscription *)subscription {
-    [self.subscriptions addObject:[NSString stringWithFormat:@"%d", [subscription.subscriptionId integerValue]]];
+    [self.subscriptions addObject:[NSString stringWithFormat:@"%ld", (long)[subscription.subscriptionId integerValue]]];
 }
 
 - (void)addSearchQuery:(NSString *)query {
@@ -110,7 +113,7 @@
     }
     if ([self.services count] > 0) {
         DDLogInfo(@"Set Service");
-        [filters addObject:[NSString stringWithFormat:@"service:%@", [self.itemIDs componentsJoinedByString:@","]]];
+        [filters addObject:[NSString stringWithFormat:@"service:%@", [self.services componentsJoinedByString:@","]]];
     }
     if ([self.subscriptions count] > 0) {
         DDLogInfo(@"Set Subscription");
@@ -131,6 +134,14 @@
     if ([self.mediaTypes count] > 0) {
         DDLogInfo(@"Set Media Type");
         [filters addObject:[NSString stringWithFormat:@"media:%@", [self.mediaTypes componentsJoinedByString:@","]]];
+    }
+
+    if (self.before != nil) {
+        DDLogInfo(@"Set Before");
+        [filters addObject:[NSString stringWithFormat:@"before:%d", (int)[self.before timeIntervalSince1970]]];
+    } else if (self.after != nil) {
+        DDLogInfo(@"Set After");
+        [filters addObject:[NSString stringWithFormat:@"after:%d", (int)[self.after timeIntervalSince1970]]];
     }
 
     if (self.onlyRead) {

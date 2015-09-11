@@ -34,7 +34,7 @@
 {
     Payload *payload = [Payload instanceWith:@{@"items" : [[items getList] componentsJoinedByString:@","]}];
 
-    [self POST:[self buidURLWith:@"/item/read"] withPayload:payload onSuccess:success onFailure:failure notify:notification];
+    [self POST:[self buildURLWith:@"/items/read"] withPayload:payload onSuccess:success onFailure:failure notify:notification];
 }
 
 

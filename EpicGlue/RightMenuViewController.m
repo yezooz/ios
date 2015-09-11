@@ -100,12 +100,24 @@
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
-//    [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:[[arrayData objectAtIndex:section] valueForKey:@"icon"]]];
+    [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:service.icon]];
 
     [headerView setTag:section];
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
-    headerView.labelCount.text = @"100";
+    long total = 0;
+    for (Source *src in service.sources) {
+        for (Subscription *sub in src.subscriptions) {
+            total += [sub.count longValue];
+        }
+    }
+    
+    if (total > 1000) {
+        headerView.labelCount.text = @"999+";
+    } else {
+        headerView.labelCount.text = [NSString stringWithFormat:@"%ld", total];
+    }
+
     NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section];
     NSNumber *dictNumber = [dictExpand objectForKey:strSectionTag];
 
@@ -164,7 +176,11 @@
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"RightMenuViewCell"];
 
     cell.labelName.text = source.name;
-    cell.labelCount.text = [NSString stringWithFormat:@"%d", subscription.count];
+    if ([subscription.count intValue] > 1000) {
+        cell.labelCount.text = @"999+";
+    } else {
+        cell.labelCount.text = [NSString stringWithFormat:@"%@", subscription.count];
+    }
 
     if (subscription.filterAllowed && subscription.valueAllowed) {
         cell.labelDescription.text = [NSString stringWithFormat:@"%@ %@", subscription.filter, subscription.value];
@@ -196,11 +212,13 @@
     }
 
     DataSource *ds = [[DataSource alloc] init];
-    [ds setOnlyRead:YES];
+    [ds setOnlyNotRead:YES];
     [ds addSubscription:subscription];
 
+    UIView *view = [[[[[UIApplication sharedApplication] delegate] window] rootViewController] view];
+
     [[ItemListManager instance] setDataSource:ds];
-    [[ItemListManager instance] load];
+    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:view]];
 
     self.selected = indexPath;
 
@@ -229,7 +247,7 @@
     DDLogInfo(@"SELECTED %@", service.name);
 
     DataSource *ds = [[DataSource alloc] init];
-    [ds setOnlyRead:YES];
+    [ds setOnlyNotRead:YES];
     [ds addService:service];
 
     [[ItemListManager instance] setDataSource:ds];

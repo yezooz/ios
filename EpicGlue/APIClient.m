@@ -51,7 +51,7 @@
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
         manager.requestSerializer = [AFJSONRequestSerializer serializer];
         manager.requestSerializer.timeoutInterval = 10;
-        //[manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
+        [manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
 
         [manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
             if (success != nil) {
@@ -102,7 +102,8 @@
 
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
         manager.requestSerializer = [AFJSONRequestSerializer serializer];
-        //[manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
+        [manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
+    
         [manager POST:url parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
             if (success != nil) {
                 success(json);
@@ -126,7 +127,7 @@
         }];
 }
 
-- (NSURL *)buidURLWith:(NSString *)path {
+- (NSURL *)buildURLWith:(NSString *)path {
     return [NSURL URLWithString:[NSString stringWithFormat:@"%@%@", ApiServer, path]];
 }
 

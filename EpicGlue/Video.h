@@ -8,8 +8,13 @@
 
 @interface Video : NSObject
 
+@property (readonly) NSString *sizeName;
 @property (readonly) NSString *URL;
 @property (readonly) NSNumber *width;
 @property (readonly) NSNumber *height;
+
+- (id)initWithJSON:(NSDictionary *)json;
+
++ (Video *)fromJSON:(NSDictionary *)j;
 
 @end

@@ -22,6 +22,8 @@
 #import "ItemClient.h"
 #import "HUDNotification.h"
 #import "APIError.h"
+#import "Media.h"
+#import "Video.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     UISplitViewController *splitViewController;
@@ -186,7 +188,6 @@
     }];
 }
 
-
 - (void)syncReadItems {
     [[ItemListManager instance] syncReadItems];
 }
@@ -320,7 +321,9 @@
 
 - (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item {
     item = [[ItemListManager instance].currentItemList getItemAtIndex:cell.tag];
-    NSURL *urlVideo = [NSURL URLWithString:item.video];
+    Video *vid = item.media.videos[0];
+
+    NSURL *urlVideo = [NSURL URLWithString:vid.URL];
 
     UINavigationController *navcontroller = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
     NSArray *viewController = navcontroller.viewControllers;
@@ -453,6 +456,10 @@
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
+
+                                                      if ([itemList count] > 0) {
+                                                          [self scrollToTop];
+                                                      }
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:NewerItemsAvailableNotification
@@ -480,7 +487,8 @@
 
                                                       [refreshControl endRefreshing];
 
-                                                      [self reloadVisible];
+//                                                      [self reloadVisible];
+                                                      [self.collectionView reloadData];
                                                   }];
 
     // Enter Foreground Method

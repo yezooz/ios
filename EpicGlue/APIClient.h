@@ -36,6 +36,6 @@
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification;
 
-- (NSURL *)buidURLWith:(NSString *)path;
+- (NSURL *)buildURLWith:(NSString *)path;
 
 @end
