@@ -14,6 +14,10 @@
 
 @property(nonatomic) SubscriptionList *subscriptions;
 
+@property(nonatomic, copy) NSIndexPath *selected;
+
 - (void)setNotifications;
+
+- (void)sectionSelected:(UIGestureRecognizer *)gestureRecognizer;
 
 @end

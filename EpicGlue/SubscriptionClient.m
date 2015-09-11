@@ -36,20 +36,6 @@
 }
 
 - (void)getUserSubscriptions {
-//    [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
-//        SubscriptionList *list = [[SubscriptionList alloc] init];
-//
-//        for (NSDictionary *dict in json.dict) {
-//            [list addService:[Service fromJSON:dict]];
-//        }
-//
-//        DDLogInfo(@"Added %d subs", [list count]);
-//        [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
-//    } onFailure:^(APIError *error) {
-//        DDLogInfo(@"failed %@", error.localizedDescription);
-//
-//    } notify:nil];
-
     NSString *filePath = [[NSBundle mainBundle] pathForResource:@"subscriptions" ofType:@"json"];
     NSData *data = [NSData dataWithContentsOfFile:filePath];
     NSArray *json = [NSJSONSerialization JSONObjectWithData:data options:kNilOptions error:nil];

@@ -20,6 +20,7 @@
 + (ItemListManager *)instance;
 
 - (void)load;
+
 - (void)loadWithNotification:(id<Notification>)notification;
 
 - (void)loadEarlier;

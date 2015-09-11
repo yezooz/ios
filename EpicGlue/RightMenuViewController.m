@@ -41,11 +41,14 @@
 @implementation RightMenuViewController {
 @private
     SubscriptionList *_subscriptions;
+    NSIndexPath *_selected;
 }
 
 #pragma mark - ViewLifeCycle
 
 @synthesize subscriptions = _subscriptions;
+
+@synthesize selected = _selected;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -99,11 +102,14 @@
     headerView.labelName.text = service.name;
 //    [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:[[arrayData objectAtIndex:section] valueForKey:@"icon"]]];
 
+    [headerView setTag:section];
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+
     headerView.labelCount.text = @"100";
     NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section];
     NSNumber *dictNumber = [dictExpand objectForKey:strSectionTag];
 
-//    [headerView.buttonExpand.titleLabel setFont:[UIFont fontWithName:@"FontAwesome" size:20.0]];
+    [headerView.buttonExpand.titleLabel setFont:[UIFont fontWithName:@"FontAwesome" size:20.0]];
     bool selected = [dictNumber boolValue];
     if (selected) {
         headerView.buttonExpand.titleLabel.text = [NSString fontAwesomeIconStringForEnum:FAChevronUp];
@@ -168,7 +174,7 @@
         cell.labelDescription.text = subscription.value;
     }
 
-    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    cell.selectionStyle = UITableViewCellSelectionStyleGray;
     return cell;
 }
 
@@ -189,15 +195,14 @@
         }
     }
 
-//    DataSource *ds = [[DataSource alloc] init];
-//    [ds setOnlyRead:YES];
-//    [ds addSubscription:subscription];
+    DataSource *ds = [[DataSource alloc] init];
+    [ds setOnlyRead:YES];
+    [ds addSubscription:subscription];
 
-//    DDLogInfo(@"%@", [ds buildFilter]);
-
-
-    [[ItemListManager instance].dataSource addSubscription:subscription];
+    [[ItemListManager instance] setDataSource:ds];
     [[ItemListManager instance] load];
+
+    self.selected = indexPath;
 
     [self.slidingViewController resetTopViewAnimated:YES];
 }
@@ -212,6 +217,25 @@
 
 - (IBAction)SubscribeButton:(UIButton *)sender {
     DDLogInfo(@"SUBSCRIBE");
+}
+
+-(void)sectionSelected:(UIGestureRecognizer *)sender {
+    if (self.selected != nil) {
+        [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
+    }
+
+    Service *service = [self.subscriptions serviceAtIndex:sender.view.tag];
+
+    DDLogInfo(@"SELECTED %@", service.name);
+
+    DataSource *ds = [[DataSource alloc] init];
+    [ds setOnlyRead:YES];
+    [ds addService:service];
+
+    [[ItemListManager instance] setDataSource:ds];
+    [[ItemListManager instance] load];
+
+    [self.slidingViewController resetTopViewAnimated:YES];
 }
 
 #pragma mark - HeaderView Delegate
