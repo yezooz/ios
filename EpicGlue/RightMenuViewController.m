@@ -214,11 +214,9 @@
     DataSource *ds = [[DataSource alloc] init];
     [ds setOnlyNotRead:YES];
     [ds addSubscription:subscription];
-
-    UIView *view = [[[[[UIApplication sharedApplication] delegate] window] rootViewController] view];
-
+    
     [[ItemListManager instance] setDataSource:ds];
-    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:view]];
+    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
     self.selected = indexPath;
 

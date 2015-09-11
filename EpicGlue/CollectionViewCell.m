@@ -110,15 +110,17 @@
 
     if (![item.title isEqual:[NSNull null]]) {
         [self.labelTitle setText:item.title];
+    } else {
+        [self.labelTitle setText:@""];
     }
 
     if (![item.description isEqual:[NSNull null]]) {
         [self.labelDescription setText:item.description];
+    } else {
+        [self.labelDescription setText:@""];
     }
     
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
-//    [self.labelDescription setText:item.description];
-//    [self.labelTitle setText:item.title];
     [self.labelUrl setText:item.url];
     strtitle = item.title;
     _url = [NSURL URLWithString:item.url];
