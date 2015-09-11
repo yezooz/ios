@@ -36,17 +36,31 @@
 }
 
 - (void)getUserSubscriptions {
-    NSString *filePath = [[NSBundle mainBundle] pathForResource:@"subscriptions" ofType:@"json"];
-    NSData *data = [NSData dataWithContentsOfFile:filePath];
-    NSArray *json = [NSJSONSerialization JSONObjectWithData:data options:kNilOptions error:nil];
+    [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
+        SubscriptionList *list = [[SubscriptionList alloc] init];
 
-    SubscriptionList *list = [[SubscriptionList alloc] init];
-    for (NSDictionary *j in json) {
-        [list addService:[Service fromJSON:j]];
-    }
+        for (NSDictionary *dict in json.dict) {
+            [list addService:[Service fromJSON:dict]];
+        }
 
-    DDLogInfo(@"Added %d subs", [list count]);
-    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
+        DDLogInfo(@"Added %d subs", [list count]);
+        [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
+    } onFailure:^(APIError *error) {
+        DDLogInfo(@"failed %@", error.localizedDescription);
+
+    } notify:nil];
+
+//    NSString *filePath = [[NSBundle mainBundle] pathForResource:@"subscriptions" ofType:@"json"];
+//    NSData *data = [NSData dataWithContentsOfFile:filePath];
+//    NSArray *json = [NSJSONSerialization JSONObjectWithData:data options:kNilOptions error:nil];
+
+//    SubscriptionList *list = [[SubscriptionList alloc] init];
+//    for (NSDictionary *j in json) {
+//        [list addService:[Service fromJSON:j]];
+//    }
+
+//    DDLogInfo(@"Added %d subs", [list count]);
+//    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
 }
 
 - (void)getServices {
