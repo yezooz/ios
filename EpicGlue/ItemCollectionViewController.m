@@ -142,6 +142,8 @@
 }
 
 - (void)onTimer {
+    [self syncReadItems];
+
 //    [self loadLatest];
 }
 
