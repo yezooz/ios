@@ -152,7 +152,7 @@
 
     DDLogInfo(@"%@", [filters componentsJoinedByString:@"|"]);
     
-    return [filters componentsJoinedByString:@"|"];
+    return [filters componentsJoinedByString:@"%7C"];
 }
 
 @end
