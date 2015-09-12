@@ -9,6 +9,7 @@
 #import "DDLog.h"
 #import "Settings.h"
 #import "Payload.h"
+#import "DataSource.h"
 
 
 @implementation SyncItemClient {
@@ -32,9 +33,10 @@
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification
 {
-    Payload *payload = [Payload instanceWith:@{@"items" : [[items getList] componentsJoinedByString:@","]}];
+    DataSource *ds = [[DataSource alloc] init];
+    ds.itemIDs = [items getList];
 
-    [self POST:[self buildURLWith:@"/items/read"] withPayload:payload onSuccess:success onFailure:failure notify:notification];
+    [self POST:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items/read?q=%@", ApiServer, [ds buildFilter]]] withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 
 

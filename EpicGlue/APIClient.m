@@ -98,13 +98,15 @@
             [notification display];
         }
 
-    DDLogInfo(@"POST %@", [url absoluteString]);
+        DDLogInfo(@"POST %@", [url absoluteString]);
 
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-        manager.requestSerializer = [AFJSONRequestSerializer serializer];
+        if (payload != nil) {
+            manager.requestSerializer = [AFJSONRequestSerializer serializer];
+        }
         [manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
     
-        [manager POST:url parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
+        [manager POST:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
             if (success != nil) {
                 success(json);
             }
@@ -112,7 +114,7 @@
             if (notification != nil) {
                 [notification hide];
             }
-        } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        }                                     failure:^(AFHTTPRequestOperation *operation, NSError *error) {
             DDLogInfo(@"Error: %@", error);
 
             if (failure != nil) {

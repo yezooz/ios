@@ -15,6 +15,8 @@
 #import "ItemHashList.h"
 #import "SyncItemClient.h"
 #import "Notification.h"
+#import "Subscription.h"
+#import "Service.h"
 
 @implementation ItemListManager {
 
@@ -71,6 +73,7 @@
 
 - (void)addReadItem:(NSString *)hash {
     [self.readItems addHash:hash];
+
     [self.dataSource addItemHashToBlacklist:hash];
 
     [Analytics event:EventReadItem];
@@ -78,7 +81,7 @@
 
 - (void)syncReadItems {
     if ([self.readItems count] == 0) {
-//        DDLogInfo(@"Nothing to sync");
+//        DDLogDebug(@"Nothing to sync");
         return;
     }
 
@@ -86,21 +89,56 @@
 
     NSArray *synced = [[self.readItems getList] copy];
 
-//    [[SyncItemClient instance] sync:self.readItems onSuccess:^() {
-//        DDLogInfo(@"synced read items");
-//
-//        for (NSString *hash in synced) {
-//            [self.dataSource removeItemHashFromBlacklist:hash];
-//
-//            [self.readItems removeHash:hash];
-//        }
-//
-//        self.readItems = [[ItemHashList alloc] init];
-//
-//    } onFailure:^(APIError *error) {
-//        DDLogInfo(@"failed to sync items");
-//    } notify:nil];
+    [[SyncItemClient instance] sync:self.readItems onSuccess:^() {
+        DDLogInfo(@"synced read items");
+
+        for (NSString *hash in synced) {
+            [self.dataSource removeItemHashFromBlacklist:hash];
+
+            [self.readItems removeHash:hash];
+
+            DDLogInfo(@"removed from %@ blacklist", hash);
+        }
+
+        self.readItems = [[ItemHashList alloc] init];
+
+    } onFailure:^(APIError *error) {
+        DDLogInfo(@"failed to sync items");
+    } notify:nil];
 }
 
+- (void)setNewDataSource {
+    NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
+
+    DataSource *ds = [[DataSource alloc] init];
+    [ds setBlacklistItemIDs:currentBlacklist];
+    [ds setOnlyNotRead:YES];
+
+
+    [self setDataSource:ds];
+}
+
+
+- (void)setNewDataSourceWithSubscription:(Subscription *)subscription {
+    NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
+
+    DataSource *ds = [[DataSource alloc] init];
+    [ds setBlacklistItemIDs:currentBlacklist];
+    [ds setOnlyNotRead:YES];
+    [ds addSubscription:subscription];
+
+    [self setDataSource:ds];
+}
+
+- (void)setNewDataSourceWithService:(Service *)service {
+    NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
+
+    DataSource *ds = [[DataSource alloc] init];
+    [ds setBlacklistItemIDs:currentBlacklist];
+    [ds setOnlyNotRead:YES];
+    [ds addService:service];
+
+    [self setDataSource:ds];
+}
 
 @end

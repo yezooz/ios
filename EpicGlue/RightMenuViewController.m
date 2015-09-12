@@ -245,11 +245,7 @@
         }
     }
 
-    DataSource *ds = [[DataSource alloc] init];
-    [ds setOnlyNotRead:YES];
-    [ds addSubscription:subscription];
-    
-    [[ItemListManager instance] setDataSource:ds];
+    [[ItemListManager instance] setNewDataSourceWithSubscription:subscription];
     [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
     self.selected = indexPath;
@@ -277,10 +273,7 @@
     if (sender.view.tag == 0) {
         DDLogInfo(@"SELECTED Everything");
 
-        DataSource *ds = [[DataSource alloc] init];
-        [ds setOnlyNotRead:YES];
-
-        [[ItemListManager instance] setDataSource:ds];
+        [[ItemListManager instance] setNewDataSource];
         [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
         [self.slidingViewController resetTopViewAnimated:YES];
@@ -292,11 +285,7 @@
 
     DDLogInfo(@"SELECTED %@", service.name);
 
-    DataSource *ds = [[DataSource alloc] init];
-    [ds setOnlyNotRead:YES];
-    [ds addService:service];
-
-    [[ItemListManager instance] setDataSource:ds];
+    [[ItemListManager instance] setNewDataSourceWithService:service];
     [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
     [self.slidingViewController resetTopViewAnimated:YES];

@@ -10,6 +10,8 @@
 @class ItemHashList;
 @class DataSource;
 @protocol Notification;
+@class Subscription;
+@class Service;
 
 @interface ItemListManager : NSObject
 
@@ -30,5 +32,11 @@
 - (void)addReadItem:(NSString *)hash;
 
 - (void)syncReadItems;
+
+- (void)setNewDataSource;
+
+- (void)setNewDataSourceWithSubscription:(Subscription *)subscription;
+
+- (void)setNewDataSourceWithService:(Service *)service;
 
 @end
