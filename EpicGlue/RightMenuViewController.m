@@ -89,11 +89,40 @@
 #pragma mark - Section
 
 - (NSInteger *)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [self.subscriptions count];
+    return (int)[self.subscriptions count] + 1;
 }
 
 // HeaderView
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    if (section == 0) {
+        HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
+        headerView.delegate = self;
+        headerView.buttonExpand.tag = section;
+        headerView.labelName.text = @"Everything";
+        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
+
+        [headerView setTag:section];
+        [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+
+        long total = 0;
+        for (Service *service in self.subscriptions.list) {
+            for (Source *src in service.sources) {
+                for (Subscription *sub in src.subscriptions) {
+                    total += [sub.count longValue];
+                }
+            }
+        }
+        DDLogInfo(@"Everything = %d", total);
+
+        if (total > 1000) {
+            headerView.labelCount.text = @"999+";
+        } else {
+            headerView.labelCount.text = [NSString stringWithFormat:@"%ld", total];
+        }
+
+        return headerView;
+    }
+
     Service *service = [self.subscriptions serviceAtIndex:section];
 
     HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
@@ -111,6 +140,7 @@
             total += [sub.count longValue];
         }
     }
+    DDLogInfo(@"%@ = %d", service.name, total);
     
     if (total > 1000) {
         headerView.labelCount.text = @"999+";
@@ -118,7 +148,7 @@
         headerView.labelCount.text = [NSString stringWithFormat:@"%ld", total];
     }
 
-    NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section];
+    NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section - (NSInteger) 1];
     NSNumber *dictNumber = [dictExpand objectForKey:strSectionTag];
 
     [headerView.buttonExpand.titleLabel setFont:[UIFont fontWithName:@"FontAwesome" size:20.0]];
@@ -144,6 +174,10 @@
 #pragma mark - Cells
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger *)section {
+    if (section == 0) {
+        return (NSInteger) 0;
+    }
+
     Service *service = [self.subscriptions serviceAtIndex:section];
 
     int total = 0;
@@ -238,6 +272,20 @@
 -(void)sectionSelected:(UIGestureRecognizer *)sender {
     if (self.selected != nil) {
         [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
+    }
+
+    if (sender.view.tag == 0) {
+        DDLogInfo(@"SELECTED Everything");
+
+        DataSource *ds = [[DataSource alloc] init];
+        [ds setOnlyNotRead:YES];
+
+        [[ItemListManager instance] setDataSource:ds];
+        [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+
+        [self.slidingViewController resetTopViewAnimated:YES];
+
+        return;
     }
 
     Service *service = [self.subscriptions serviceAtIndex:sender.view.tag];

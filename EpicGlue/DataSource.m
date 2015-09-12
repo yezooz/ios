@@ -150,7 +150,7 @@
     }
     if (self.onlyNotRead) {
         DDLogInfo(@"Set NOT READ");
-        [filters addObject:@"not_read"];
+        [filters addObject:@"unread"];
     }
     if (self.onlyPinned) {
         DDLogInfo(@"Set PIN");
