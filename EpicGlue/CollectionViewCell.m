@@ -184,26 +184,26 @@
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
         [self.viewImageContentView addConstraint:constraintAspectRatio];
         self.buttonPlayVideo.hidden = NO;
-    }
-    else if ([item.media numberOfImages] > 0) {
+    } else if ([item.media numberOfImages] > 0) {
         Image *img = item.media.images[0];
-        NSURL *urlImage = [NSURL URLWithString:img.URL];
 
-        [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
-        [self.imageView setUserInteractionEnabled:YES];
+        if (img.height == nil || img.width == nil) {
+            self.imageView.image = nil;
+            [self.viewImageContentView removeConstraint:constraintAspectRatio];
+            [self.viewImageContentView addConstraint:constraintImageContainerZeroHeight];
+            self.buttonPlayVideo.hidden = YES;
+        } else {
+            NSURL *urlImage = [NSURL URLWithString:img.URL];
 
-        // MHFaceBook ImageView
-        [self.imageView setupImageViewer];
-        [self.imageView setupImageViewerWithCompletionOnOpen:^{
-//            DDLogInfo(@"OPEN");
+            [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
+            [self.imageView setUserInteractionEnabled:YES];
 
-        } onClose:^{
-//            DDLogInfo(@"Close");
-        }];
+            // MHFaceBook ImageView
+            [self.imageView setupImageViewer];
+            [self.imageView setupImageViewerWithCompletionOnOpen:^{} onClose:^{}];
 
-        [self.viewImageContentView removeConstraint:constraintAspectRatio];
-        
-        if (img.height != nil && img.width != nil) {
+            [self.viewImageContentView removeConstraint:constraintAspectRatio];
+
             float imageHeight = [img.height floatValue];
             float imageWidth = [img.width floatValue];
             constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
@@ -213,11 +213,12 @@
                                                                  attribute:NSLayoutAttributeWidth
                                                                 multiplier:imageHeight / imageWidth
                                                                   constant:0];
-            
+
             [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
             [self.viewImageContentView addConstraint:constraintAspectRatio];
-            self.buttonPlayVideo.hidden = YES;
         }
+
+        self.buttonPlayVideo.hidden = YES;
     }
     else {
         self.imageView.image = nil;
