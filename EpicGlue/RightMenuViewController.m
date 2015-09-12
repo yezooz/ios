@@ -249,7 +249,7 @@
     [ds addService:service];
 
     [[ItemListManager instance] setDataSource:ds];
-    [[ItemListManager instance] load];
+    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
     [self.slidingViewController resetTopViewAnimated:YES];
 }

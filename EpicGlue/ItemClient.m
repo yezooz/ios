@@ -37,12 +37,12 @@
         ItemList *items = [[ItemList alloc] init];
         [items setItems:[[json getResponse] objectForKey:@"data"]];
 
-        if ([items isEqual:[NSNull null]] || [items count] == 0) {
-            DDLogInfo(@"Nothing to add");
-            return;
-        }
-
-        DDLogInfo(@"Added %d items", [items count]);
+//        if ([items isEqual:[NSNull null]] || [items count] == 0) {
+//            DDLogInfo(@"Nothing to add");
+//            return;
+//        }
+//
+//        DDLogInfo(@"Added %d items", [items count]);
 
         if ([[URL absoluteString] rangeOfString:@"before:"].location != NSNotFound) {
             [Analytics event:EventGetNewerItems];
