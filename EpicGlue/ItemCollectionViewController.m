@@ -154,21 +154,11 @@
 }
 
 - (void)scrollToTop {
-    [self.collectionView scrollToItemAtIndexPath:[NSIndexPath indexPathForItem:0 inSection:0] atScrollPosition:UICollectionViewScrollPositionTop animated:YES];
+    [self.collectionView scrollToItemAtIndexPath:[NSIndexPath indexPathForItem:0 inSection:0] atScrollPosition:UICollectionViewScrollPositionTop animated:NO];
 }
 
 - (void)refresh {
     [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
-    
-//    [[ItemClient instance] getAll:^(ItemList *items) {
-//        if ([items count] == 0) {
-//            return;
-//        }
-//
-//        self.lastContentOffset = 0;
-//        [self scrollToTop];
-//        [self.collectionView reloadData];
-//    } onFailure:nil notify:];
 }
 
 - (void)loadLatest {
@@ -450,6 +440,8 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"NewItemsNotification");
 
+                                                      self.viewInTransition = YES;
+
                                                       ItemList *itemList = [notification object];
                                                       [[ItemListManager instance] setCurrentItemList:itemList];
 
@@ -460,6 +452,9 @@
                                                       if ([itemList count] > 0) {
                                                           [self scrollToTop];
                                                       }
+
+                                                      self.lastContentOffset = 0;
+                                                      self.viewInTransition = NO;
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:NewerItemsAvailableNotification
