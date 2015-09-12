@@ -129,7 +129,6 @@
 		EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */; };
 		EA320A7F1AA8D5C7008A3F02 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA320A7E1AA8D5C7008A3F02 /* StoreKit.framework */; };
 		EA544EE01AB45F0600B22EF6 /* ItemCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */; };
-		EAC2AA5A1BA1B217005C6D46 /* subscriptions.json in Resources */ = {isa = PBXBuildFile; fileRef = EAC2AA591BA1B217005C6D46 /* subscriptions.json */; };
 		EAD3ACE21B7EFB95007AF0AD /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */; };
 /* End PBXBuildFile section */
 
@@ -338,7 +337,6 @@
 		EA320A7E1AA8D5C7008A3F02 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemCollectionViewController.h; sourceTree = "<group>"; };
 		EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemCollectionViewController.m; sourceTree = "<group>"; };
-		EAC2AA591BA1B217005C6D46 /* subscriptions.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = subscriptions.json; sourceTree = "<group>"; };
 		EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -698,7 +696,6 @@
 				EA320A641AA8CB7C008A3F02 /* Images.xcassets */,
 				1CB75A771B5799110064A651 /* Main.storyboard */,
 				EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */,
-				EAC2AA591BA1B217005C6D46 /* subscriptions.json */,
 				EA320A5B1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld */,
 				EA320A541AA8CB7C008A3F02 /* Supporting Files */,
 				62DD2C09C941CAB54D565E49 /* Tasks */,
@@ -918,7 +915,6 @@
 				1CBA21801B678694004BB32B /* Done@2x.png in Resources */,
 				1C1674471B6A6BFF00C56305 /* OTMWebView.js in Resources */,
 				1CB75A791B5799110064A651 /* Main.storyboard in Resources */,
-				EAC2AA5A1BA1B217005C6D46 /* subscriptions.json in Resources */,
 				1CBA217F1B678694004BB32B /* Done.png in Resources */,
 				EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */,
 				1C1674461B6A6BFF00C56305 /* OTMWebView+ContextMenu.js in Resources */,

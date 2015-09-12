@@ -403,13 +403,13 @@
             DDLogInfo(@"PIN");
             break;
         case 1: {
-            UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
-            NSArray *viewController = navController.viewControllers;
+                UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
+                NSArray *viewController = navController.viewControllers;
 
-            WebViewController *webController = [viewController firstObject];
-            webController.webUrl = _url;
-            [self.navigationController presentViewController:navController animated:YES completion:nil];
-        }
+                WebViewController *webController = [viewController firstObject];
+                webController.webUrl = _url;
+                [self.navigationController presentViewController:navController animated:YES completion:nil];
+            }
             break;
         case 2: {
             DDLogInfo(@"Open URL");

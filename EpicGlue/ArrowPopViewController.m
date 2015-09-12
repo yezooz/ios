@@ -18,8 +18,8 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.arrayData = @[@"Pin", @"Open in Safari", @"Share"];
-    arrayImage = @[@"Pin", @"Safari", @"share1"];
+    self.arrayData = @[@"Pin", @"Open", @"Open in Safari", @"Share"];
+    arrayImage = @[@"Pin", @"Safari", @"Safari", @"share1"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
 }
 
