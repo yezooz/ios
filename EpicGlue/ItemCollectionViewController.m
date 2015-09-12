@@ -236,16 +236,16 @@
 
     // Shredding
     if (self.viewInTransition) {
-//        DDLogInfo(@"IGNORED [T]");
+        DDLogDebug(@"IGNORED [T]");
         return;
     }
 
     if (self.lastContentOffset > self.collectionView.contentOffset.y) {
-//        DDLogInfo(@"IGNORED [OFFSET]");
+        DDLogDebug(@"IGNORED [OFFSET]");
         return;
     }
 
-//    DDLogInfo(@"didEndDisplayingCell %ld", (long) indexPath.row);
+    DDLogDebug(@"didEndDisplayingCell %ld", (long) indexPath.row);
 
     Item *item = [[ItemListManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
     DDLogInfo(@"Read %@", item.itemId);
