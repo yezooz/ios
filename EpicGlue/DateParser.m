@@ -4,6 +4,8 @@
 //
 
 #import "DateParser.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
 
 
 @implementation DateParser {
@@ -22,6 +24,16 @@
     NSLocale *posix = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
     [formatter setLocale:posix];
     NSDate *date = [formatter dateFromString:dateString];
+
+    if (date == nil) {
+        [formatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ssZ"];
+        // Always use this locale when parsing fixed format date strings
+        NSLocale *posix = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
+        [formatter setLocale:posix];
+        NSDate *date = [formatter dateFromString:dateString];
+
+        return date;
+    }
 
     return date;
 }
