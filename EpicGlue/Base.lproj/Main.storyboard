@@ -31,7 +31,7 @@
                         <barButtonItem key="leftBarButtonItem" systemItem="refresh" id="SLI-c4-R0t">
                             <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
-                                <action selector="ButtonSearch:" destination="oZD-CW-XSU" id="TNK-iq-SM0"/>
+                                <action selector="markAllAsRead:" destination="oZD-CW-XSU" id="EfU-1Z-l5B"/>
                             </connections>
                         </barButtonItem>
                         <segmentedControl key="titleView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="iwo-pD-ASp">
@@ -181,7 +181,7 @@
                                         <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YX4-gN-ZkE">
+                                    <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YX4-gN-ZkE">
                                         <rect key="frame" x="62" y="144" width="120" height="30"/>
                                         <color key="backgroundColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                         <constraints>
@@ -416,7 +416,7 @@
                             </connections>
                         </barButtonItem>
                         <view key="titleView" contentMode="scaleToFill" id="QN4-V1-IdK">
-                            <rect key="frame" x="110" y="7" width="381" height="30"/>
+                            <rect key="frame" x="109.5" y="7" width="381" height="30"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qKp-Sy-T2i">

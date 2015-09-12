@@ -17,6 +17,7 @@
 #import "Notification.h"
 #import "Subscription.h"
 #import "Service.h"
+#import "HUDNotification.h"
 
 @implementation ItemListManager {
 
@@ -69,6 +70,18 @@
     [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
     [self.dataSource setBefore:nil];
     [self load];
+}
+
+- (void)readAll {
+    [[SyncItemClient instance] readAll:self.dataSource onSuccess:^() {
+        DDLogInfo(@"read all items");
+
+        self.readItems = [[ItemHashList alloc] init];
+
+        [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
+    } onFailure:^(APIError *error) {
+        DDLogInfo(@"failed to sync items");
+    } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 }
 
 - (void)addReadItem:(NSString *)hash {

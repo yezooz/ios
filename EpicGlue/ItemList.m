@@ -36,10 +36,18 @@
 }
 
 - (Item *)firstItem {
+    if ([self count] == 0) {
+        return nil;
+    }
+    
     return [self getItemAtIndex:0];
 }
 
 - (Item *)lastItem {
+    if ([self count] == 0) {
+        return nil;
+    }
+
     return [self getItemAtIndex:[self count] - 1];
 }
 

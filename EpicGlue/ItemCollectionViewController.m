@@ -538,6 +538,11 @@
 
     }
 }
+- (IBAction)markAllAsRead:(id)sender {
+    DDLogInfo(@"mark all");
+
+    [[ItemListManager instance] readAll];
+}
 
 - (IBAction)ButtonSearch:(UIBarButtonItem *)sender {
     [self hideSearchBar];

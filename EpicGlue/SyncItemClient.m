@@ -39,5 +39,11 @@
     [self POST:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items/read?q=%@", ApiServer, [ds buildFilter]]] withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 
+- (void)readAll:(DataSource *)ds
+      onSuccess:(void (^)())success
+      onFailure:(void (^)(APIError *error))failure
+         notify:(id <Notification>)notification {
+    [self POST:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items/read?q=%@", ApiServer, [ds buildFilter]]] withPayload:nil onSuccess:success onFailure:failure notify:notification];
+}
 
 @end

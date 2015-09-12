@@ -9,10 +9,12 @@
 #import "SyncableItemList.h"
 
 @class ItemHashList;
+@class DataSource;
 
 
 @interface SyncItemClient : APIClient <SyncableItemList>
 
 + (SyncItemClient *)instance;
 
+- (void)readAll:(DataSource *)ds onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification;
 @end

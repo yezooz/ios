@@ -29,6 +29,8 @@
 
 - (void)loadLater;
 
+- (void)readAll;
+
 - (void)addReadItem:(NSString *)hash;
 
 - (void)syncReadItems;
