@@ -6,6 +6,7 @@
 #import "Media.h"
 #import "Image.h"
 #import "Video.h"
+#import "Constants.h"
 
 
 @implementation Media {
@@ -44,6 +45,66 @@
 
 - (int)numberOfVideos {
     return [self.videos count];
+}
+
+- (Image *)largeImage {
+    for (Image *img in self.images) {
+        if ([img.sizeName isEqualToString:SizeNameLarge]) {
+            return img;
+        }
+    }
+
+    return [self mediumImage];
+}
+
+- (Image *)mediumImage {
+    for (Image *img in self.images) {
+        if ([img.sizeName isEqualToString:SizeNameMedium]) {
+            return img;
+        }
+    }
+
+    return [self smallImage];
+}
+
+- (Image *)smallImage {
+    for (Image *img in self.images) {
+        if ([img.sizeName isEqualToString:SizeNameSmall]) {
+            return img;
+        }
+    }
+
+    return nil;
+}
+
+- (Video *)largeVideo {
+    for (Video *vid in self.videos) {
+        if ([vid.sizeName isEqualToString:SizeNameLarge]) {
+            return vid;
+        }
+    }
+
+    return [self mediumVideo];
+}
+
+- (Video *)mediumVideo {
+    for (Video *vid in self.videos) {
+        if ([vid.sizeName isEqualToString:SizeNameMedium]) {
+            return vid;
+        }
+    }
+
+    return [self smallVideo];
+}
+
+- (Video *)smallVideo {
+    for (Video *vid in self.videos) {
+        if ([vid.sizeName isEqualToString:SizeNameSmall]) {
+            return vid;
+        }
+    }
+
+    return nil;
 }
 
 

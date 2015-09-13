@@ -311,7 +311,7 @@
 
 - (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item {
     item = [[ItemListManager instance].currentItemList getItemAtIndex:cell.tag];
-    Video *vid = item.media.videos[0];
+    Video *vid = [item.media largeVideo];
 
     NSURL *urlVideo = [NSURL URLWithString:vid.URL];
 

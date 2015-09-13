@@ -23,8 +23,6 @@
 
 }
 @property(strong, nonatomic) IBOutlet UIImageView *imageAvatar;
-
-
 @property(strong, nonatomic) IBOutlet UIView *viewImageContentView;
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UIButton *buttonAuthorImage;
@@ -148,7 +146,7 @@
     if (item.authorMedia == nil) {
         [self.imageAvatar setImage:[UIImage imageNamed:@"AuthorImage"]];
     } else {
-        Image *img = item.authorMedia.images[0];
+        Image *img = [item.authorMedia largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
 
         [self.imageAvatar setImageWithURL:urlImage completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageURL) {
@@ -163,7 +161,7 @@
 
     // for Image URL and Video URL
     if ([item.media numberOfVideos] > 0) {
-        Image *img = item.media.images[0];
+        Image *img = [item.media largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
 
         // XlImageView
@@ -185,7 +183,7 @@
         [self.viewImageContentView addConstraint:constraintAspectRatio];
         self.buttonPlayVideo.hidden = NO;
     } else if ([item.media numberOfImages] > 0) {
-        Image *img = item.media.images[0];
+        Image *img = [item.media largeImage];
 
         if (img.height == nil || img.width == nil) {
             self.imageView.image = nil;

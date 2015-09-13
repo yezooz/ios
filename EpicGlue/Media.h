@@ -5,6 +5,9 @@
 
 #import <Foundation/Foundation.h>
 
+@class Image;
+@class Video;
+
 
 @interface Media : NSObject
 
@@ -17,5 +20,13 @@
 
 - (int)numberOfImages;
 - (int)numberOfVideos;
+
+- (Image *)largeImage;
+- (Image *)mediumImage;
+- (Image *)smallImage;
+
+- (Video *)largeVideo;
+- (Video *)mediumVideo;
+- (Video *)smallVideo;
 
 @end
