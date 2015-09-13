@@ -61,6 +61,10 @@ NSString *const EventPurchaseCancel = @"Purchase Cancel";
 NSString *const EventPurchaseOpen = @"Purchase Open";
 NSString *const EventReachedEndOfStream = @"Reached End Of Stream";
 
+NSString *const SizeNameLarge = @"large";
+NSString *const SizeNameMedium = @"medium";
+NSString *const SizeNameSmall = @"small";
+
 @implementation Constants {
 
 }

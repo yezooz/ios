@@ -65,4 +65,8 @@ FOUNDATION_EXPORT NSString *const EventPurchaseCancel;
 FOUNDATION_EXPORT NSString *const EventPurchaseOpen;
 FOUNDATION_EXPORT NSString *const EventReachedEndOfStream;
 
+FOUNDATION_EXPORT NSString *const SizeNameLarge;
+FOUNDATION_EXPORT NSString *const SizeNameMedium;
+FOUNDATION_EXPORT NSString *const SizeNameSmall;
+
 @end
