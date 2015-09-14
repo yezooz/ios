@@ -190,11 +190,7 @@
             else {
                 UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
                 [popUp presentPopoverFromBarButtonItem:self.buttonSave permittedArrowDirections:UIPopoverArrowDirectionDown animated:YES];
-
-
             }
-
-
         }
         default:
             break;

@@ -12,8 +12,6 @@
 
 @protocol HeaderViewDelegate <NSObject>
 
-- (void)clickedCollapsedButton:(UIButton *)abutton;
-
 @end
 
 @interface HeaderView : UITableViewHeaderFooterView

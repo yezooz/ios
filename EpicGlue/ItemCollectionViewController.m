@@ -129,8 +129,7 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
 
-    [self.collectionViewLayout invalidateLayout];
-    [self.collectionView reloadData];
+//    [self.collectionViewLayout invalidateLayout];
 
     self.viewInTransition = FALSE;
 
@@ -167,7 +166,7 @@
 
     [refreshControl endRefreshing];
     [self.collectionView reloadData];
-    [self.collectionViewLayout invalidateLayout];
+//    [self.collectionViewLayout invalidateLayout];
 }
 
 - (void)reloadVisible {
@@ -325,7 +324,6 @@
 }
 
 - (void)clickedURLLink:(NSURL *)url title:(NSString *)title {
-
     UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
     NSArray *viewController = navController.viewControllers;
 
@@ -489,7 +487,7 @@
     // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:UIApplicationWillEnterForegroundNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
-//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidBecomeActiveNotification");
         self.viewInTransition = FALSE;

@@ -153,8 +153,7 @@
         }     usingActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
     }
 
-//    [self.buttonServiceImage setTitle:item.service forState:UIControlStateNormal];
-    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
+//    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
 
     self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service] CGColor];
     self.viewInternalContentView.layer.borderColor = [[Settings colorForServiceName:item.service] CGColor];

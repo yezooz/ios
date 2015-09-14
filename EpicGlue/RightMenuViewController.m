@@ -19,7 +19,6 @@
 #import "Service.h"
 #import "Source.h"
 #import "Subscription.h"
-#import "DataSource.h"
 #import "ItemListManager.h"
 #import "HUDNotification.h"
 
