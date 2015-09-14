@@ -143,7 +143,7 @@
     }
 
     // Author Image
-    if (item.authorMedia == nil) {
+    if ([item.authorMedia numberOfImages] == 0) {
         [self.imageAvatar setImage:[UIImage imageNamed:@"AuthorImage"]];
     } else {
         Image *img = [item.authorMedia largeImage];
