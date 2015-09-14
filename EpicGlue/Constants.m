@@ -7,6 +7,7 @@
 
 NSString *const ApiServer = @"http://46.4.68.112:7000";
 NSString *const AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
+NSString *const UserAgent = @"Epic Glue App";
 
 NSString *const Instagram = @"instagram";
 NSString *const Twitter = @"twitter";

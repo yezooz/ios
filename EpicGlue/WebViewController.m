@@ -14,6 +14,7 @@
 #import "PopViewController.h"
 #import "MBProgressHUD.h"
 #import "ArrowPopViewController.h"
+#import "Constants.h"
 
 @interface WebViewController () <OTMWebViewDelegate, WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate> {
     NSString *urlStr;
@@ -46,8 +47,12 @@
         self.webView.delegate = self;
         urlStr = [_webUrl absoluteString];
         labelTitleUrl.text = urlStr;
-        [self.webView sizeToFit];
         self.navigationItem.titleView = viewTitle;
+
+        [self.webView sizeToFit];
+        self.webView.scalesPageToFit = YES;
+        self.webView.userAgent = UserAgent;
+
         [self.webView loadRequest:[NSURLRequest requestWithURL:_webUrl]];
 
     }
@@ -99,7 +104,6 @@
     hud.labelText = @"Copied";
     [hud show:YES];
     [hud hide:YES afterDelay:3];
-
 }
 
 #pragma mark - Orientaions Method

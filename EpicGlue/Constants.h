@@ -11,6 +11,7 @@
 
 FOUNDATION_EXPORT NSString *const ApiServer;
 FOUNDATION_EXPORT NSString *const AnalyticsTokenAmplitude;
+FOUNDATION_EXPORT NSString *const UserAgent;
 
 FOUNDATION_EXPORT NSString *const Instagram;
 FOUNDATION_EXPORT NSString *const Twitter;
