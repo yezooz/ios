@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "D655C0F36BB86A026B49DB994FD8E2A5"
+               BlueprintIdentifier = "3D2C56F91877EF2C92A0A5FDC437E1D2"
                BuildableName = "libNSDate+TimeAgo.a"
                BlueprintName = "NSDate+TimeAgo"
                ReferencedContainer = "container:Pods.xcodeproj">

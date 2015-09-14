@@ -390,6 +390,7 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/Extensions/DDMultiFormatter.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/Extensions/DDMultiFormatter.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTConstants.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTConstants.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTError.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTError.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTTimePeriod.h" isTestSource="false" />

@@ -46,7 +46,7 @@ PODS:
     - CocoaLumberjack/Core
   - CocoaLumberjack/Extensions (2.0.1):
     - CocoaLumberjack/Default
-  - DateTools (1.6.1)
+  - DateTools (1.7.0)
   - ECSlidingViewController (2.0.3)
   - Kiwi (2.4.0)
   - MBProgressHUD (0.9.1)
@@ -89,7 +89,7 @@ SPEC CHECKSUMS:
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
   CocoaAsyncSocket: f5783bdedd232d91b89769bc4b5a1580aed518ad
   CocoaLumberjack: 019d1361244274a6138c788c6cb80baabc13fb8f
-  DateTools: 9bcc89e4f2f9004d8a7a2bd1b49269cf78968e65
+  DateTools: 53288ee8b905fdc75897a1e6b5cc0144b14cba60
   ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
   Kiwi: f49c9d54b28917df5928fe44968a39ed198cb8a8
   MBProgressHUD: c47f2c166c126cf2ce36498d80f33e754d4e93ad

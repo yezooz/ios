@@ -2,54 +2,72 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="">
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/FontAwesome/FAImageView.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/FontAwesome/FAImageView.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/FontAwesome/NSString+FontAwesome.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/FontAwesome/NSString+FontAwesome.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/FontAwesome/README.md" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/FontAwesome/Resources/FontAwesome.ttf" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/FontAwesome/UIFont+FontAwesome.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/FontAwesome/UIFont+FontAwesome.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/FontAwesome/FAImageView.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/FontAwesome/NSString+FontAwesome.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Private/FontAwesome/UIFont+FontAwesome.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/FontAwesome/FAImageView.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/FontAwesome/NSString+FontAwesome.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Headers/Public/FontAwesome/UIFont+FontAwesome.h" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/FontAwesome.xcscheme" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/FontAwesome/FontAwesome-Private.xcconfig" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/FontAwesome/FontAwesome-dummy.m" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/FontAwesome/FontAwesome-prefix.pch" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/Pods/Target Support Files/FontAwesome/FontAwesome.xcconfig" afterPath="" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/AppbotX/AppbotX-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/AppbotX/AppbotX-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/CocoaAsyncSocket/CocoaAsyncSocket-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/CocoaAsyncSocket/CocoaAsyncSocket-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/DateTools/DateTools-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/DateTools/DateTools-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Kiwi/Kiwi-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Kiwi/Kiwi-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/AFNetworking.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/AFNetworking.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Amplitude-iOS.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Amplitude-iOS.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/AppbotX.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/AppbotX.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/BlocksKit.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/BlocksKit.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/CocoaAsyncSocket.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/CocoaAsyncSocket.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/CocoaLumberjack.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/CocoaLumberjack.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTConstants.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTConstants.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTError.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTError.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTError.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTError.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriod.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriod.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriod.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriod.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodChain.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodChain.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodChain.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodChain.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ar.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ar.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/bg.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/bg.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ca.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ca.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/cs.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/cs.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/cy.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/cy.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/da.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/da.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/de.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/de.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/en.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/en.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/es.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/es.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/eu.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/eu.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/fi.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/fi.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/fr.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/fr.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/gre.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/gre.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/hr.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/hr.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/hu.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/hu.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/id.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/id.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/is.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/is.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/it.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/it.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ja.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ja.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/lv.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/lv.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/nb.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/nb.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/nl.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/nl.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pl.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pl.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pt-PT.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pt-PT.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pt.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pt.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ru.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ru.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/sv.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/sv.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/th.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/th.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/tr.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/tr.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/uk.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/uk.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/vi.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/vi.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/zh-Hans.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/zh-Hans.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/zh-Hant.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/zh-Hant.lproj/DateTools.strings" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/DateTools.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/DateTools.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/ECSlidingViewController.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/ECSlidingViewController.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Kiwi.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Kiwi.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/LICENSE" afterPath="$PROJECT_DIR$/Pods/DateTools/LICENSE" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/MBProgressHUD.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/MBProgressHUD.xcscheme" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Manifest.lock" afterPath="$PROJECT_DIR$/Pods/Manifest.lock" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/PaperTrailLumberjack/PaperTrailLumberjack-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/PaperTrailLumberjack/PaperTrailLumberjack-Private.xcconfig" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/NSDate+TimeAgo.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/NSDate+TimeAgo.xcscheme" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/PaperTrailLumberjack.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/PaperTrailLumberjack.xcscheme" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Podfile.lock" afterPath="$PROJECT_DIR$/Podfile.lock" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Podfile" afterPath="$PROJECT_DIR$/Podfile" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-resources.sh" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-resources.sh" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-Private.xcconfig" afterPath="$PROJECT_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-Private.xcconfig" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/WebViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/WebViewController.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/README.md" afterPath="$PROJECT_DIR$/Pods/DateTools/README.md" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/private-ios.iml" afterPath="$PROJECT_DIR$/.idea/private-ios.iml" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/project.pbxproj" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/xcschememanagement.plist" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/xcschememanagement.plist" />
     </list>
     <ignored path="private-ios.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -120,26 +138,17 @@
               <caret line="17" column="31" selection-start-line="17" selection-start-column="31" selection-end-line="17" selection-end-column="31" />
               <folding>
                 <element signature="e#1277#1320#0" expanded="true" />
+                <marker date="1442213085000" expanded="true" signature="8150:9096" placeholder="{...}" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="WebViewController.m" pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/WebViewController.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.26574802">
-              <caret line="9" column="9" selection-start-line="9" selection-start-column="9" selection-end-line="9" selection-end-column="9" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="Podfile" pinned="false" current-in-tab="false">
+      <file leaf-file-name="Podfile" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/Podfile">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="14" column="21" selection-start-line="14" selection-start-column="21" selection-end-line="14" selection-end-column="21" />
+            <state vertical-scroll-proportion="0.2952756">
+              <caret line="10" column="8" selection-start-line="10" selection-start-column="8" selection-end-line="10" selection-end-column="8" />
               <folding />
             </state>
           </provider>
@@ -935,14 +944,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/Podfile">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="14" column="21" selection-start-line="14" selection-start-column="21" selection-end-line="14" selection-end-column="21" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/ItemListManager.m">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
@@ -960,14 +961,25 @@
           <caret line="17" column="31" selection-start-line="17" selection-start-column="31" selection-end-line="17" selection-end-column="31" />
           <folding>
             <element signature="e#1277#1320#0" expanded="true" />
+            <marker date="1442213085000" expanded="true" signature="8150:9096" placeholder="{...}" />
           </folding>
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/WebViewController.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.26574802">
-          <caret line="9" column="9" selection-start-line="9" selection-start-column="9" selection-end-line="9" selection-end-column="9" />
+        <state vertical-scroll-proportion="0.47244096">
+          <caret line="16" column="0" selection-start-line="16" selection-start-column="0" selection-end-line="16" selection-end-column="0" />
+          <folding>
+            <element signature="e#146#185#0" expanded="false" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Podfile">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.2952756">
+          <caret line="10" column="8" selection-start-line="10" selection-start-column="8" selection-end-line="10" selection-end-column="8" />
           <folding />
         </state>
       </provider>
