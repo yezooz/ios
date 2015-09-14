@@ -4,6 +4,7 @@
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="7703"/>
         <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
     </dependencies>
     <scenes>
         <!--Item Collection View Controller-->
@@ -292,7 +293,7 @@
                                     <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 </view>
                                 <prototypes>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RightMenuViewCell" rowHeight="38" id="EWU-va-rZI" customClass="RightMenuViewCell">
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RightMenuWithDescriptionViewCell" rowHeight="38" id="EWU-va-rZI" customClass="RightMenuViewCell">
                                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="EWU-va-rZI" id="OIT-1g-U02">
@@ -344,6 +345,55 @@
                                             <outlet property="labelCount" destination="Ho5-sT-eSQ" id="GBT-t1-u8y"/>
                                             <outlet property="labelDescription" destination="DTh-1d-CyT" id="xnd-6e-LZj"/>
                                             <outlet property="labelName" destination="6Yd-jE-BgJ" id="Obg-Gp-gxl"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RightMenuViewCell" rowHeight="38" id="gmk-Kd-hkB" customClass="RightMenuViewCell">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="gmk-Kd-hkB" id="P2D-fL-nD6">
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="K5O-sX-3Nm">
+                                                    <rect key="frame" x="5" y="0.0" width="240" height="37"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Count" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YE3-xJ-xIA">
+                                                            <rect key="frame" x="200" y="3" width="40" height="32"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="40" id="j7C-qg-b08"/>
+                                                            </constraints>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" misplaced="YES" text="Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y0p-4K-5hZ">
+                                                            <rect key="frame" x="7" y="3" width="185" height="32"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                            <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.98668686220000001" green="0.98668686220000001" blue="0.98668686220000001" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <constraints>
+                                                        <constraint firstItem="Y0p-4K-5hZ" firstAttribute="top" secondItem="YE3-xJ-xIA" secondAttribute="top" id="1jQ-Qd-8xs"/>
+                                                        <constraint firstItem="YE3-xJ-xIA" firstAttribute="leading" secondItem="Y0p-4K-5hZ" secondAttribute="trailing" constant="8" symbolic="YES" id="6Jh-iC-ryX"/>
+                                                        <constraint firstItem="Y0p-4K-5hZ" firstAttribute="top" secondItem="K5O-sX-3Nm" secondAttribute="top" constant="3" id="EyZ-YU-xt1"/>
+                                                        <constraint firstItem="Y0p-4K-5hZ" firstAttribute="bottom" secondItem="YE3-xJ-xIA" secondAttribute="bottom" id="Feh-fY-PPb"/>
+                                                        <constraint firstItem="Y0p-4K-5hZ" firstAttribute="leading" secondItem="K5O-sX-3Nm" secondAttribute="leading" constant="7" id="Jj1-DZ-WMu"/>
+                                                        <constraint firstAttribute="bottom" secondItem="Y0p-4K-5hZ" secondAttribute="bottom" constant="2" id="Ree-RP-oCK"/>
+                                                        <constraint firstAttribute="trailing" secondItem="YE3-xJ-xIA" secondAttribute="trailing" id="vqk-eY-1Bj"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="K5O-sX-3Nm" firstAttribute="centerX" secondItem="P2D-fL-nD6" secondAttribute="centerX" id="6s5-mh-mTZ"/>
+                                                <constraint firstItem="K5O-sX-3Nm" firstAttribute="centerY" secondItem="P2D-fL-nD6" secondAttribute="centerY" id="agH-B4-Ttu"/>
+                                                <constraint firstItem="K5O-sX-3Nm" firstAttribute="top" secondItem="P2D-fL-nD6" secondAttribute="top" id="dQm-bd-3f4"/>
+                                                <constraint firstItem="K5O-sX-3Nm" firstAttribute="leading" secondItem="P2D-fL-nD6" secondAttribute="leadingMargin" constant="-10" id="wFO-qc-OQ4"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="labelCount" destination="YE3-xJ-xIA" id="Id1-w8-m2R"/>
+                                            <outlet property="labelName" destination="Y0p-4K-5hZ" id="xDA-ac-30q"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>

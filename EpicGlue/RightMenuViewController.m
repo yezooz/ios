@@ -190,8 +190,13 @@
             }
         }
     }
-
-    RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"RightMenuViewCell"];
+    
+    NSString *cellId = @"RightMenuViewCell";
+    if ([subscription.filter length] > 0 || [subscription.value length] > 0) {
+        cellId = @"RightMenuWithDescriptionViewCell";
+    }
+    
+    RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
 
     cell.labelName.text = source.name;
     if ([subscription.count intValue] > 1000) {
