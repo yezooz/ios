@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8C6585ED25B18171EA4DA97B26870CCE"
+               BlueprintIdentifier = "F133D08CD3E9C615C5301734A03CBC36"
                BuildableName = "libKiwi.a"
                BlueprintName = "Kiwi"
                ReferencedContainer = "container:Pods.xcodeproj">

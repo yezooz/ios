@@ -15,7 +15,6 @@
 #import "HeaderView.h"
 #import "UIImageView+AFNetworking.h"
 #import "Settings.h"
-#import "NSString+FontAwesome.h"
 #import "SubscriptionManager.h"
 #import "Service.h"
 #import "Source.h"
@@ -56,7 +55,6 @@
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
-    // Do any additional setup after loading the view.
     [self setNotifications];
 
     [[SubscriptionManager instance] fetchUsers];
@@ -149,21 +147,7 @@
     }
 
     NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section - (NSInteger) 1];
-    NSNumber *dictNumber = [dictExpand objectForKey:strSectionTag];
 
-    [headerView.buttonExpand.titleLabel setFont:[UIFont fontWithName:@"FontAwesome" size:20.0]];
-    bool selected = [dictNumber boolValue];
-    if (selected) {
-        headerView.buttonExpand.titleLabel.text = [NSString fontAwesomeIconStringForEnum:FAChevronUp];
-    }
-    else {
-        headerView.buttonExpand.titleLabel.text = [NSString fontAwesomeIconStringForEnum:FAChevronDown];
-    }
-
-    if (section == 0) {
-        headerView.buttonExpand.enabled = NO;
-        headerView.buttonExpand.titleLabel.text = [NSString fontAwesomeIconStringForEnum:FAChevronDown];
-    }
     return headerView;
 }
 
@@ -291,22 +275,4 @@
     [self.slidingViewController resetTopViewAnimated:YES];
 }
 
-#pragma mark - HeaderView Delegate
-
-- (void)clickedCollapsedButton:(UIButton *)abutton {
-    DDLogInfo(@"Collapsed");
-
-//    NSString *strsectionTag = [NSString stringWithFormat:@"%ld", (long) abutton.tag];
-//    NSNumber *dictNumber = [dictExpand objectForKey:strsectionTag];
-//    bool selected = [dictNumber boolValue];
-//
-//    if (selected) {
-//        [dictExpand setObject:[NSNumber numberWithBool:NO] forKey:strsectionTag];
-//    }
-//    else {
-//        [dictExpand setObject:[NSNumber numberWithBool:YES] forKey:strsectionTag];
-//    }
-//
-//    [self.tableView reloadSections:[NSIndexSet indexSetWithIndex:abutton.tag] withRowAnimation:UITableViewRowAnimationAutomatic];
-}
 @end

@@ -2,8 +2,6 @@
 platform :ios, '7.0'
 
 target 'EpicGlue' do
-  pod 'FontAwesome'
-  # pod 'AFNetworking', '~> 2.6.0'
   pod 'AFNetworking', '~> 2.5.4'
   pod 'ECSlidingViewController', '~> 2.0.3'
   pod 'MBProgressHUD', '~> 0.9'

@@ -48,7 +48,6 @@ PODS:
     - CocoaLumberjack/Default
   - DateTools (1.6.1)
   - ECSlidingViewController (2.0.3)
-  - FontAwesome (4.3.0)
   - Kiwi (2.4.0)
   - MBProgressHUD (0.9.1)
   - NSDate+TimeAgo (1.0.3)
@@ -67,7 +66,6 @@ DEPENDENCIES:
   - BlocksKit (~> 2.2.5)
   - DateTools
   - ECSlidingViewController (~> 2.0.3)
-  - FontAwesome
   - Kiwi
   - MBProgressHUD (~> 0.9)
   - NSDate+TimeAgo
@@ -93,7 +91,6 @@ SPEC CHECKSUMS:
   CocoaLumberjack: 019d1361244274a6138c788c6cb80baabc13fb8f
   DateTools: 9bcc89e4f2f9004d8a7a2bd1b49269cf78968e65
   ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
-  FontAwesome: 341b52261cad8254017da3ddfc01d67c87c0ca88
   Kiwi: f49c9d54b28917df5928fe44968a39ed198cb8a8
   MBProgressHUD: c47f2c166c126cf2ce36498d80f33e754d4e93ad
   NSDate+TimeAgo: 416f55d2696d3744c313091c5a9280d47f8238fe

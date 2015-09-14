@@ -60,13 +60,11 @@ install_resource()
 if [[ "$CONFIGURATION" == "Debug" ]]; then
   install_resource "AppbotX/Classes/AppbotX.bundle"
   install_resource "DateTools/DateTools/DateTools.bundle"
-  install_resource "FontAwesome/Resources/FontAwesome.ttf"
   install_resource "NSDate+TimeAgo/NSDateTimeAgo.bundle"
 fi
 if [[ "$CONFIGURATION" == "Release" ]]; then
   install_resource "AppbotX/Classes/AppbotX.bundle"
   install_resource "DateTools/DateTools/DateTools.bundle"
-  install_resource "FontAwesome/Resources/FontAwesome.ttf"
   install_resource "NSDate+TimeAgo/NSDateTimeAgo.bundle"
 fi
 

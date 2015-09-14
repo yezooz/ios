@@ -417,13 +417,6 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/ECSlidingViewController/ECSlidingViewController/ECSlidingViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/ECSlidingViewController/ECSlidingViewController/UIViewController+ECSlidingViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/ECSlidingViewController/ECSlidingViewController/UIViewController+ECSlidingViewController.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/FontAwesome/FAImageView.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/FontAwesome/FAImageView.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/FontAwesome/NSString+FontAwesome.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/FontAwesome/NSString+FontAwesome.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/FontAwesome/Resources/FontAwesome.ttf" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/FontAwesome/UIFont+FontAwesome.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/FontAwesome/UIFont+FontAwesome.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Config/KWAllTestsSuite.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Config/KWSuiteConfigurationBase.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Config/KWSuiteConfigurationBase.m" isTestSource="false" />
@@ -680,10 +673,6 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-prefix.pch" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/FontAwesome/FontAwesome-Private.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/FontAwesome/FontAwesome-dummy.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/FontAwesome/FontAwesome-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/FontAwesome/FontAwesome.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-prefix.pch" isTestSource="false" />
@@ -812,7 +801,6 @@
           <root url="file:///Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/6.1.0/include" />
           <root url="file:///Applications/Xcode.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer/Library/Frameworks/DTPerformanceSession.framework/Headers" />
           <root url="file:///Applications/Xcode.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer/Library/Frameworks/InterfaceBuilderKit.framework/Headers" />
-          <root url="file://$MODULE_DIR$/Pods/Headers/Private" />
           <root url="file://$MODULE_DIR$/Pods/Headers/Public" />
         </CLASSES>
         <SOURCES>
@@ -896,7 +884,6 @@
           <root url="file:///Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/6.1.0/include" />
           <root url="file:///Applications/Xcode.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer/Library/Frameworks/DTPerformanceSession.framework/Headers" />
           <root url="file:///Applications/Xcode.app/Contents/PlugIns/Xcode3Core.ideplugin/Contents/SharedSupport/Developer/Library/Frameworks/InterfaceBuilderKit.framework/Headers" />
-          <root url="file://$MODULE_DIR$/Pods/Headers/Private" />
           <root url="file://$MODULE_DIR$/Pods/Headers/Public" />
         </SOURCES>
       </library>
