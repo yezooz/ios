@@ -1,74 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="">
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/AFNetworking.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/AFNetworking.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Amplitude-iOS.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Amplitude-iOS.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/AppbotX.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/AppbotX.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/BlocksKit.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/BlocksKit.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/CocoaAsyncSocket.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/CocoaAsyncSocket.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/CocoaLumberjack.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/CocoaLumberjack.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTConstants.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTConstants.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTError.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTError.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTError.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTError.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriod.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriod.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriod.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriod.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodChain.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodChain.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodChain.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodChain.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ar.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ar.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/bg.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/bg.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ca.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ca.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/cs.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/cs.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/cy.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/cy.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/da.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/da.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/de.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/de.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/en.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/en.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/es.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/es.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/eu.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/eu.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/fi.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/fi.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/fr.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/fr.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/gre.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/gre.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/hr.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/hr.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/hu.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/hu.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/id.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/id.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/is.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/is.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/it.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/it.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ja.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ja.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/lv.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/lv.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/nb.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/nb.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/nl.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/nl.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pl.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pl.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pt-PT.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pt-PT.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pt.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/pt.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ru.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/ru.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/sv.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/sv.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/th.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/th.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/tr.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/tr.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/uk.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/uk.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/vi.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/vi.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/zh-Hans.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/zh-Hans.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/zh-Hant.lproj/DateTools.strings" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/DateTools.bundle/zh-Hant.lproj/DateTools.strings" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/DateTools.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/DateTools.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/ECSlidingViewController.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/ECSlidingViewController.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Kiwi.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/Kiwi.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/LICENSE" afterPath="$PROJECT_DIR$/Pods/DateTools/LICENSE" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/MBProgressHUD.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/MBProgressHUD.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Manifest.lock" afterPath="$PROJECT_DIR$/Pods/Manifest.lock" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.h" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.m" afterPath="$PROJECT_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/NSDate+TimeAgo.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/NSDate+TimeAgo.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/PaperTrailLumberjack.xcscheme" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/xcuserdata/marek.xcuserdatad/xcschemes/PaperTrailLumberjack.xcscheme" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Podfile.lock" afterPath="$PROJECT_DIR$/Podfile.lock" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/DateTools/README.md" afterPath="$PROJECT_DIR$/Pods/DateTools/README.md" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/private-ios.iml" afterPath="$PROJECT_DIR$/.idea/private-ios.iml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Pods/Pods.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/Pods/Pods.xcodeproj/project.pbxproj" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-    </list>
+    <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="" />
     <ignored path="private-ios.iws" />
     <ignored path=".idea/workspace.xml" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -87,74 +20,7 @@
     <favorites_list name="EpicGlue" />
   </component>
   <component name="FileEditorManager">
-    <leaf>
-      <file leaf-file-name="ItemHashList.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/ItemHashList.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="39" column="0" selection-start-line="39" selection-start-column="0" selection-end-line="39" selection-end-column="0" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="ItemClient.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/ItemClient.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="55" column="9" selection-start-line="55" selection-start-column="9" selection-end-line="55" selection-end-column="9" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="CollectionViewCell.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/CollectionViewCell.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="24" column="63" selection-start-line="24" selection-start-column="63" selection-end-line="24" selection-end-column="63" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="ItemListManager.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/ItemListManager.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="60" column="1" selection-start-line="60" selection-start-column="1" selection-end-line="60" selection-end-column="1" />
-              <folding>
-                <element signature="e#110#133#0" expanded="true" />
-                <element signature="e#618#665#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="RightMenuViewController.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/RightMenuViewController.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="17" column="31" selection-start-line="17" selection-start-column="31" selection-end-line="17" selection-end-column="31" />
-              <folding>
-                <element signature="e#1277#1320#0" expanded="true" />
-                <marker date="1442213085000" expanded="true" signature="8150:9096" placeholder="{...}" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="Podfile" pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/Podfile">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.2952756">
-              <caret line="10" column="8" selection-start-line="10" selection-start-column="8" selection-end-line="10" selection-end-column="8" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-    </leaf>
+    <leaf />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -555,7 +421,7 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="47" y="23" width="1233" height="777" extended-state="6" />
-    <editor active="true" />
+    <editor active="false" />
     <layout>
       <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.32577905" sideWeight="0.5" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Palette&#9;" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" weight="0.33" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
@@ -679,6 +545,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.44466403">
           <caret line="15" column="33" selection-start-line="15" selection-start-column="33" selection-end-line="15" selection-end-column="33" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -772,6 +639,9 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.56278026">
           <caret line="78" column="52" selection-start-line="78" selection-start-column="52" selection-end-line="78" selection-end-column="52" />
+          <folding>
+            <element signature="e#753#782#0" expanded="false" />
+          </folding>
         </state>
       </provider>
     </entry>
@@ -920,14 +790,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/CollectionViewCell.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="24" column="63" selection-start-line="24" selection-start-column="63" selection-end-line="24" selection-end-column="63" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/ItemClient.m">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
@@ -946,7 +808,7 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/ItemListManager.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
+        <state vertical-scroll-proportion="0.02952756">
           <caret line="60" column="1" selection-start-line="60" selection-start-column="1" selection-end-line="60" selection-end-column="1" />
           <folding>
             <element signature="e#110#133#0" expanded="true" />
@@ -957,11 +819,11 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/RightMenuViewController.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
+        <state vertical-scroll-proportion="0.37992126">
           <caret line="17" column="31" selection-start-line="17" selection-start-column="31" selection-end-line="17" selection-end-column="31" />
           <folding>
             <element signature="e#1277#1320#0" expanded="true" />
-            <marker date="1442213085000" expanded="true" signature="8150:9096" placeholder="{...}" />
+            <marker date="1442213085000" expanded="true" signature="-1:-1" placeholder="{...}" />
           </folding>
         </state>
       </provider>
@@ -980,6 +842,14 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.2952756">
           <caret line="10" column="8" selection-start-line="10" selection-start-column="8" selection-end-line="10" selection-end-column="8" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/CollectionViewCell.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.02952756">
+          <caret line="24" column="63" selection-start-line="24" selection-start-column="63" selection-end-line="24" selection-end-column="63" />
           <folding />
         </state>
       </provider>

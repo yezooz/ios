@@ -39,7 +39,7 @@
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <segments>
                                 <segment title="Unread"/>
-                                <segment title="Pinned"/>
+                                <segment title="" image="Pin"/>
                                 <segment title="" image="search"/>
                             </segments>
                             <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
@@ -282,7 +282,7 @@
                                     <rect key="frame" x="0.0" y="101" width="250" height="35"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                     <subviews>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Suggested" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="duX-wV-pY7">
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Feedback" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="duX-wV-pY7">
                                             <rect key="frame" x="15" y="6" width="190" height="21"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                             <color key="textColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
@@ -584,6 +584,7 @@
     </scenes>
     <resources>
         <image name="AuthorImage" width="278" height="278"/>
+        <image name="Pin" width="25" height="25"/>
         <image name="add" width="30" height="30"/>
         <image name="arrow_down" width="20" height="20"/>
         <image name="menu" width="30" height="30"/>
