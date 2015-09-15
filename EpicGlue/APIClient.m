@@ -51,7 +51,7 @@
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
         manager.requestSerializer = [AFJSONRequestSerializer serializer];
         manager.requestSerializer.timeoutInterval = 10;
-        [manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
+        [manager.requestSerializer setValue:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forHTTPHeaderField:@"Token"];
 
         [manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
             if (success != nil) {
@@ -101,10 +101,11 @@
         DDLogInfo(@"POST %@", [url absoluteString]);
 
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+    
         if (payload != nil) {
             manager.requestSerializer = [AFJSONRequestSerializer serializer];
         }
-        [manager.requestSerializer setValue:@"marek" forHTTPHeaderField:@"User"];
+        [manager.requestSerializer setValue:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forHTTPHeaderField:@"Token"];
     
         [manager POST:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
             if (success != nil) {
