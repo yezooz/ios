@@ -18,6 +18,7 @@ FOUNDATION_EXPORT NSString *const Twitter;
 FOUNDATION_EXPORT NSString *const ProductHunt;
 FOUNDATION_EXPORT NSString *const Kickstarter;
 FOUNDATION_EXPORT NSString *const HackerNews;
+FOUNDATION_EXPORT NSString *const Reddit;
 
 FOUNDATION_EXPORT NSString *const NewItemsNotification;
 FOUNDATION_EXPORT NSString *const NewerItemsAvailableNotification;

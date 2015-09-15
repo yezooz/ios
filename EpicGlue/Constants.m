@@ -14,6 +14,7 @@ NSString *const Twitter = @"twitter";
 NSString *const ProductHunt = @"product_hunt";
 NSString *const Kickstarter = @"kickstarter";
 NSString *const HackerNews = @"hacker_news";
+NSString *const Reddit = @"reddit";
 
 NSString *const NewItemsNotification = @"NewItemsNotification";
 NSString *const NewerItemsAvailableNotification = @"NewerItemsAvailableNotification";

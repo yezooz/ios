@@ -101,7 +101,7 @@
         DDLogInfo(@"POST %@", [url absoluteString]);
 
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-    
+
         if (payload != nil) {
             manager.requestSerializer = [AFJSONRequestSerializer serializer];
         }

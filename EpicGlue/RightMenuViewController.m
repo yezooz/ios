@@ -204,12 +204,14 @@
         cell.labelCount.text = [NSString stringWithFormat:@"%@", subscription.count];
     }
 
-    if (subscription.filterAllowed && subscription.valueAllowed) {
+    if ([subscription.filter length] > 0 && [subscription.value length] > 0) {
         cell.labelDescription.text = [NSString stringWithFormat:@"%@ %@", subscription.filter, subscription.value];
-    } else if (subscription.filterAllowed) {
+    } else if ([subscription.filter length] > 0) {
         cell.labelDescription.text = subscription.filter;
-    } else if (subscription.valueAllowed) {
+    } else if ([subscription.value length] > 0) {
         cell.labelDescription.text = subscription.value;
+    } else {
+        cell.labelDescription.text = @"";
     }
 
     cell.selectionStyle = UITableViewCellSelectionStyleGray;
