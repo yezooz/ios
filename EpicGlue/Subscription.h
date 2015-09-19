@@ -4,12 +4,13 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 @class Source;
 @class ServiceProfile;
 
 
-@interface Subscription : NSObject
+@interface Subscription : Model
 
 @property(readonly) NSNumber *subscriptionId;
 @property(readonly) NSString *icon;
@@ -21,8 +22,6 @@
 @property(readonly) NSString *status;
 @property(readonly) NSNumber *count;
 @property(readonly) BOOL hasSubscribed;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 + (Subscription *)fromJSON:(NSDictionary *)json;
 

@@ -4,9 +4,10 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 
-@interface Location : NSObject
+@interface Location : Model
 
 @property(readonly) float lat;
 @property(readonly) float lon;

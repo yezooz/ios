@@ -5,10 +5,11 @@
 
 #import <Foundation/Foundation.h>
 #import "ServiceCategory.h"
+#import "Model.h"
 
 @class SubscriptionList;
 
-@interface Service : NSObject
+@interface Service : Model
 
 @property(readonly) NSNumber *serviceId;
 @property(readonly) ServiceCategory *category;
@@ -17,8 +18,6 @@
 @property(readonly) NSString *name;
 @property(readonly) NSString *description;
 @property(readonly) NSString *icon;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 + (Service *)fromJSON:(NSDictionary *)json;
 

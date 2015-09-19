@@ -4,18 +4,17 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 @class Plan;
 
 
-@interface User : NSObject
+@interface User : Model
 
 @property(readonly) int userId;
 @property(readonly) NSString *username;
 @property(readonly) Plan *plan;
 @property(readonly) NSDate *createdAt;
 @property(readonly) NSDate *updatedAt;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 @end

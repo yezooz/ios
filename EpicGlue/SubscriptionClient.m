@@ -43,7 +43,7 @@
             [list addService:[Service fromJSON:dict]];
         }
 
-        DDLogInfo(@"Added %d subs", [list count]);
+        DDLogInfo(@"Added %ld subs", [list count]);
         [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);

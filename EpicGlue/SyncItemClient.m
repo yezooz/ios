@@ -34,7 +34,7 @@
       notify:(id <Notification>)notification
 {
     DataSource *ds = [[DataSource alloc] init];
-    ds.itemIDs = [items getList];
+    ds.itemIDs = [NSMutableArray arrayWithArray:[items getList]];
 
     [self POST:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items/read?q=%@", ApiServer, [ds buildFilter]]] withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }

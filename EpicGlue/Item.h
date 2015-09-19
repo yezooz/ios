@@ -4,11 +4,12 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 @class UIColor;
 @class Media;
 
-@interface Item : NSObject
+@interface Item : Model
 
 @property(readonly) NSString *itemId;
 @property(readonly) NSString *author;
@@ -33,8 +34,6 @@
 @property(readonly) NSDate *contentCreatedAt;
 @property(readonly) NSDate *createdAt;
 @property(readonly) NSDate *updatedAt;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 + (Item *)fromJSON:(NSDictionary *)json;
 

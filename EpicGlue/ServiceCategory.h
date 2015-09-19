@@ -4,15 +4,14 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 
-@interface ServiceCategory : NSObject
+@interface ServiceCategory : Model
 
 @property(readonly) NSNumber *categoryId;
 @property(readonly) NSString *name;
 @property(readonly) NSString *icon;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 + (ServiceCategory *)fromJSON:(NSDictionary *)json;
 

@@ -119,7 +119,7 @@
             DDLogInfo(@"Error: %@", error);
 
             if (failure != nil) {
-                failure(error);
+                failure((APIError *)error);
             }
 
             if (notification != nil) {

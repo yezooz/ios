@@ -6,7 +6,7 @@
 #import <Foundation/Foundation.h>
 #import "Service.h"
 
-@interface Source : NSObject
+@interface Source : Model
 
 @property(readonly) NSNumber *sourceId;
 @property(readonly) NSString *serviceName;
@@ -18,8 +18,6 @@
 @property(readonly) NSString *filter;
 @property(readonly) BOOL valueAllowed;
 @property(readonly) NSString *value;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 + (Source *)fromJSON:(NSDictionary *)json;
 

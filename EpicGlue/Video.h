@@ -4,16 +4,15 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 
-@interface Video : NSObject
+@interface Video : Model
 
 @property (readonly) NSString *sizeName;
 @property (readonly) NSString *URL;
 @property (readonly) NSNumber *width;
 @property (readonly) NSNumber *height;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 + (Video *)fromJSON:(NSDictionary *)j;
 

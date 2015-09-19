@@ -4,11 +4,12 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 @class ServiceProfile;
 
 
-@interface Token : NSObject
+@interface Token : Model
 
 @property(readonly) ServiceProfile *profile;
 @property(readonly) NSString *token;
@@ -18,7 +19,5 @@
 @property(readonly) BOOL isActive;
 @property(readonly) NSDate *createdAt;
 @property(readonly) NSDate *updatedAt;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 @end

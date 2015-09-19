@@ -21,4 +21,9 @@
 @synthesize plan = _plan;
 @synthesize createdAt = _createdAt;
 @synthesize updatedAt = _updatedAt;
+
+- (id)initWithJSON:(NSDictionary *)json {
+    return nil;
+}
+
 @end

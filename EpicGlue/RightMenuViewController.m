@@ -85,8 +85,8 @@
 
 #pragma mark - Section
 
-- (NSInteger *)numberOfSectionsInTableView:(UITableView *)tableView {
-    return (int)[self.subscriptions count] + 1;
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return [self.subscriptions count] + 1;
 }
 
 // HeaderView
@@ -109,7 +109,7 @@
                 }
             }
         }
-        DDLogInfo(@"Everything = %d", total);
+        DDLogInfo(@"Everything = %ld", total);
 
         if (total > 1000) {
             headerView.labelCount.text = @"999+";
@@ -137,7 +137,7 @@
             total += [sub.count longValue];
         }
     }
-    DDLogInfo(@"%@ = %d", service.name, total);
+    DDLogInfo(@"%@ = %ld", service.name, total);
     
     if (total > 1000) {
         headerView.labelCount.text = @"999+";
@@ -145,7 +145,7 @@
         headerView.labelCount.text = [NSString stringWithFormat:@"%ld", total];
     }
 
-    NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section - (NSInteger) 1];
+//    NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section - (NSInteger) 1];
 
     return headerView;
 }
@@ -156,7 +156,7 @@
 
 #pragma mark - Cells
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger *)section {
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (section == 0) {
         return (NSInteger) 0;
     }
@@ -165,9 +165,7 @@
 
     int total = 0;
     for (Source *source in service.sources) {
-        for (Subscription *subscription in source.subscriptions) {
-            total++;
-        }
+        total += [source.subscriptions count];
     }
 
     return (NSInteger)total;

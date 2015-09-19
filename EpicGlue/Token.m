@@ -27,4 +27,9 @@
 @synthesize isActive = _isActive;
 @synthesize createdAt = _createdAt;
 @synthesize updatedAt = _updatedAt;
+
+- (id)initWithJSON:(NSDictionary *)json {
+    return nil;
+}
+
 @end

@@ -25,6 +25,16 @@
 
 @synthesize sourceId = _sourceId;
 
+@synthesize serviceName = _serviceName;
+@synthesize subscriptions = _subscriptions;
+@synthesize name = _name;
+@synthesize description = _description;
+@synthesize icon = _icon;
+@synthesize filterAllowed = _filterAllowed;
+@synthesize filter = _filter;
+@synthesize valueAllowed = _valueAllowed;
+@synthesize value = _value;
+
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _sourceId = [json objectForKey:@"id"];

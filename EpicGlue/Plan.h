@@ -4,9 +4,10 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 
-@interface Plan : NSObject
+@interface Plan : Model
 
 @property(readonly) NSString *name;
 @property(readonly) int indexTTL;

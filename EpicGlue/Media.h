@@ -4,17 +4,16 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 @class Image;
 @class Video;
 
 
-@interface Media : NSObject
+@interface Media : Model
 
 @property (readonly) NSArray *images;
 @property (readonly) NSArray *videos;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 + (Media *)fromJSON:(NSDictionary *)j;
 

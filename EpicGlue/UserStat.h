@@ -4,12 +4,13 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 @class User;
 @class ServiceProfile;
 
 
-@interface UserStat : NSObject
+@interface UserStat : Model
 
 @property(readonly) User *user;
 @property(readonly) ServiceProfile *profile;
@@ -18,7 +19,5 @@
 @property(readonly) NSString *value;
 @property(readonly) NSDate *createdAt;
 @property(readonly) NSDate *updatedAt;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 @end

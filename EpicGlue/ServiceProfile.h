@@ -4,19 +4,18 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Model.h"
 
 @class Service;
 @class User;
 
 
-@interface ServiceProfile : NSObject
+@interface ServiceProfile : Model
 
 @property(readonly) User *user;
 @property(readonly) Service *service;
 @property(readonly) NSString *identifier;
 @property(readonly) NSString *friendlyName;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 + (ServiceProfile *)fromJSON:(NSDictionary *)json;
 
