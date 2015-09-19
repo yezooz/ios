@@ -170,11 +170,13 @@
 }
 
 - (void)reloadVisible {
-    [UIView animateWithDuration:0 animations:^{
-        [self.collectionView performBatchUpdates:^{
-            [self.collectionView reloadItemsAtIndexPaths:[self.collectionView visibleCells]];
-        } completion:nil];
-    }];
+//    [UIView animateWithDuration:0 animations:^{
+//        [self.collectionView performBatchUpdates:^{
+//            NSArray *cells = [self.collectionView visibleCells];
+//            
+//            [self.collectionView reloadItemsAtIndexPaths:];
+//        } completion:nil];
+//    }];
 }
 
 - (void)syncReadItems {
@@ -466,7 +468,7 @@
 
                                                       [refreshControl endRefreshing];
 
-                                                      [self reloadVisible];
+                                                      [self.collectionView reloadData];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:OlderItemsAvailableNotification
@@ -480,7 +482,6 @@
 
                                                       [refreshControl endRefreshing];
 
-//                                                      [self reloadVisible];
                                                       [self.collectionView reloadData];
                                                   }];
 
