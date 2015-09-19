@@ -106,11 +106,11 @@
     }
 
     // Refresh Control
-//    {
-//        refreshControl = [[UIRefreshControl alloc] init];
-//        [self.collectionView addSubview:refreshControl];
-//        [refreshControl addTarget:self action:@selector(loadLatest) forControlEvents:UIControlEventValueChanged];
-//    }
+    {
+        refreshControl = [[UIRefreshControl alloc] init];
+        [self.collectionView addSubview:refreshControl];
+        [refreshControl addTarget:self action:@selector(loadLatest) forControlEvents:UIControlEventValueChanged];
+    }
 
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
     
@@ -130,17 +130,11 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
 
-//    [self.collectionViewLayout invalidateLayout];
-
     self.viewInTransition = FALSE;
-
-//    DDLogInfo(@"viewDidAppear");
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
     self.viewInTransition = TRUE;
-
-//    DDLogInfo(@"viewWillDisappear");
 }
 
 - (void)onTimer {
@@ -202,10 +196,6 @@
     return cell;
 }
 
-- (void)collectionView:(UICollectionView *)collectionView willDisplayCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
-//    DDLogInfo(@"willDisplayCell %ld", (long)indexPath.row);
-}
-
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         // Load more if less then 30 items left
@@ -215,7 +205,7 @@
 
         // Shredding
         if (self.viewInTransition) {
-            DDLogDebug(@"IGNORED [T]");
+            DDLogDebug(@"IGNORED [TRANSITION]");
             return;
         }
 
@@ -224,7 +214,7 @@
             return;
         }
 
-        DDLogDebug(@"didEndDisplayingCell %ld", (long) indexPath.row);
+//        DDLogDebug(@"didEndDisplayingCell %ld", (long) indexPath.row);
 
         Item *item = [[ItemListManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
         DDLogInfo(@"Read %@", item.itemId);
@@ -274,7 +264,6 @@
 }
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
-
     //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
@@ -481,15 +470,24 @@
                                                   }];
 
     // Enter Foreground Method
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(refresh) name:UIApplicationWillEnterForegroundNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"UIApplicationWillEnterForegroundNotification");
+
+        self.viewInTransition = FALSE;
+    }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidBecomeActiveNotification");
+
+        [self refresh];
+        [self scrollToTop];
+
         self.viewInTransition = FALSE;
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidEnterBackgroundNotification");
+
         self.viewInTransition = TRUE;
     }];
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
