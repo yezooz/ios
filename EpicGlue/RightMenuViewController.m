@@ -66,7 +66,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"SubscriptionsProcessedNotification");
+                                                      DDLogInfo(SubscriptionsProcessedNotification);
 
                                                       SubscriptionList *list = notification.object;
                                                       self.subscriptions = list;
