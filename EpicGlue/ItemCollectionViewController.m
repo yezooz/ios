@@ -480,8 +480,11 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidBecomeActiveNotification");
 
-        [self refresh];
-        [self scrollToTop];
+
+        if ([[[ItemListManager instance] currentItemList] count] > 0) {
+            [self refresh];
+            [self scrollToTop];
+        }
 
         self.viewInTransition = FALSE;
     }];
