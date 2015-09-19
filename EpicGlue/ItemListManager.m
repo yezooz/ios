@@ -62,7 +62,7 @@
 
 - (void)loadEarlier {
     [self.dataSource setAfter:nil];
-    [self.dataSource setBefore:[[self.currentItemList lastItem] createdAt]];
+    [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
     [self load];
 }
 
