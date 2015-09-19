@@ -155,7 +155,6 @@
 //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
 
     self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service] CGColor];
-    self.viewInternalContentView.layer.borderColor = [[Settings colorForServiceName:item.service] CGColor];
 
     // for Image URL and Video URL
     if ([item.media numberOfVideos] > 0) {

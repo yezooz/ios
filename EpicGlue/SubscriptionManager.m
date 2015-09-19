@@ -7,14 +7,19 @@
 #import "SubscriptionList.h"
 #import "Constants.h"
 #import "SubscriptionClient.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
 
 
 @implementation SubscriptionManager {
 
 @private
-    SubscriptionList *_list;
+    SubscriptionList *_everythingList;
+    SubscriptionList *_usersList;
 }
-@synthesize list = _list;
+
+@synthesize everythingList = _everythingList;
+@synthesize usersList = _usersList;
 
 + (SubscriptionManager *)instance {
     static SubscriptionManager *_instance = nil;
@@ -22,18 +27,46 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
+            _instance.everythingList = [[SubscriptionList alloc] init];
+            _instance.usersList = [[SubscriptionList alloc] init];
+
+            [_instance setNotifications];
         }
     }
 
     return _instance;
 }
 
-- (void)fetchPublic {
-    return [[SubscriptionClient instance] getServices];
+- (void)setNotifications {
+    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(SubscriptionsProcessedNotification);
+
+                                                      self.usersList = notification.object;
+                                                  }];
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:ServicesProcessedNotification
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(ServicesProcessedNotification);
+
+                                                      self.everythingList = notification.object;
+                                                  }];
 }
 
-- (void)fetchUsers{
-    return [[SubscriptionClient instance] getUserSubscriptions];
+- (void)fetch {
+    [[SubscriptionClient instance] getLists];
+}
+
+- (SubscriptionList *)getAll {
+    return self.everythingList;
+}
+
+- (SubscriptionList *)getUsers {
+    return self.usersList;
 }
 
 @end

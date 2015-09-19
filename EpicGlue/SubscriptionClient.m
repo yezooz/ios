@@ -35,24 +35,36 @@
     return [self getURLWithSuffix:@"subscriptions"];
 }
 
-- (void)getUserSubscriptions {
+- (void)getLists {
     [self GET:[self getURL] onSuccess:^(JSONResponse *json) {
-        SubscriptionList *list = [[SubscriptionList alloc] init];
+        SubscriptionList *all = [[SubscriptionList alloc] init];
+        SubscriptionList *subscriptions = [[SubscriptionList alloc] init];
 
         for (NSDictionary *dict in [json.dict objectForKey:@"data"]) {
-            [list addService:[Service fromJSON:dict]];
+            Service *service = [Service fromJSON:dict];
+            BOOL isEmpty = NO;
+
+            DDLogInfo(@"Service: %@", service.shortName);
+
+            for (Source *source in [service sources]) {
+//                DDLogInfo(@"Source: %@", source.name);
+
+                if ([source.subscriptions count] == 0) {
+                    isEmpty = YES;
+                }
+            }
+
+            if (!isEmpty) {
+                [subscriptions addService:service];
+            }
+            [all addService:service];
         }
 
-        DDLogInfo(@"Added %ld subs", [list count]);
-        [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:list];
+        [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:subscriptions];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:all];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
-
     } notify:nil];
-}
-
-- (void)getServices {
-
 }
 
 @end

@@ -13,7 +13,6 @@
 @interface SubscriptionClient : APIClient
 + (SubscriptionClient *)instance;
 
-- (void)getUserSubscriptions;
-- (void)getServices;
+- (void)getLists;
 
 @end

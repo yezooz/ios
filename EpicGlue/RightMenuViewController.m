@@ -56,16 +56,16 @@
 
     [self setNotifications];
 
-    [[SubscriptionManager instance] fetchUsers];
+    [[SubscriptionManager instance] fetch];
 }
 
-- (void)viewWillAppear:(BOOL)animated {
-    [super viewWillAppear:animated];
-}
-
-- (void)viewDidAppear:(BOOL)animated {
-    [super viewDidAppear:animated];
-}
+//- (void)viewWillAppear:(BOOL)animated {
+//    [super viewWillAppear:animated];
+//}
+//
+//- (void)viewDidAppear:(BOOL)animated {
+//    [super viewDidAppear:animated];
+//}
 
 #pragma mark - Source
 

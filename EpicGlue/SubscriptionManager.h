@@ -10,12 +10,17 @@
 
 @interface SubscriptionManager : NSObject
 
-@property (atomic) SubscriptionList *list;
+@property (atomic) SubscriptionList *everythingList;
+@property (atomic) SubscriptionList *usersList;
 
 + (SubscriptionManager *)instance;
 
-- (void)fetchPublic;
+- (void)setNotifications;
 
-- (void)fetchUsers;
+- (void)fetch;
+
+- (SubscriptionList *)getAll;
+
+- (SubscriptionList *)getUsers;
 
 @end
