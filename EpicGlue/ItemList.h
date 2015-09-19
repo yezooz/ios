@@ -20,7 +20,7 @@
 
 - (NSArray *)getList;
 
-- (int)count;
+- (NSInteger)count;
 
 - (Item *)getItemAtIndex:(NSInteger)index;
 

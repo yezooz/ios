@@ -43,6 +43,8 @@
             [_instance.dataSource setOnlyNotRead:YES];
 
             _instance.readItems = [[ItemHashList alloc] init];
+
+            _instance.currentItemList = [[ItemList alloc] init];
         }
     }
 

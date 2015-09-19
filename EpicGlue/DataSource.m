@@ -105,60 +105,60 @@
     NSMutableArray *filters = [NSMutableArray array];
 
     if ([self.itemIDs count] > 0) {
-        DDLogDebug(@"Set ID");
+//        DDLogDebug(@"Set ID");
         [filters addObject:[NSString stringWithFormat:@"id:%@", [self.itemIDs componentsJoinedByString:@","]]];
     }
     if ([self.blacklistItemIDs count] > 0) {
-        DDLogDebug(@"Set BLACKLIST");
+//        DDLogDebug(@"Set BLACKLIST");
         [filters addObject:[NSString stringWithFormat:@"blacklist:%@", [self.blacklistItemIDs componentsJoinedByString:@","]]];
     }
     if ([self.services count] > 0) {
-        DDLogDebug(@"Set Service");
+//        DDLogDebug(@"Set Service");
         [filters addObject:[NSString stringWithFormat:@"service:%@", [self.services componentsJoinedByString:@","]]];
     }
     if ([self.subscriptions count] > 0) {
-        DDLogDebug(@"Set Subscription");
+//        DDLogDebug(@"Set Subscription");
         [filters addObject:[NSString stringWithFormat:@"sub:%@", [self.subscriptions componentsJoinedByString:@","]]];
     }
     if ([self.searchQueries count] > 0) {
-        DDLogDebug(@"Set Search");
+//        DDLogDebug(@"Set Search");
         [filters addObject:[NSString stringWithFormat:@"search:%@", [self.searchQueries componentsJoinedByString:@","]]];
     }
     if ([self.tags count] > 0) {
-        DDLogDebug(@"Set Tag");
+//        DDLogDebug(@"Set Tag");
         [filters addObject:[NSString stringWithFormat:@"tag:%@", [self.tags componentsJoinedByString:@","]]];
     }
     if ([self.authors count] > 0) {
-        DDLogDebug(@"Set Author");
+//        DDLogDebug(@"Set Author");
         [filters addObject:[NSString stringWithFormat:@"author:%@", [self.authors componentsJoinedByString:@","]]];
     }
     if ([self.mediaTypes count] > 0) {
-        DDLogDebug(@"Set Media Type");
+//        DDLogDebug(@"Set Media Type");
         [filters addObject:[NSString stringWithFormat:@"media:%@", [self.mediaTypes componentsJoinedByString:@","]]];
     }
 
     if (self.before != nil) {
-        DDLogDebug(@"Set Before");
+//        DDLogDebug(@"Set Before");
         [filters addObject:[NSString stringWithFormat:@"before:%d", (int)[self.before timeIntervalSince1970]]];
     } else if (self.after != nil) {
-        DDLogDebug(@"Set After");
+//        DDLogDebug(@"Set After");
         [filters addObject:[NSString stringWithFormat:@"after:%d", (int)[self.after timeIntervalSince1970]]];
     }
 
     if (self.onlyRead) {
-        DDLogDebug(@"Set READ");
+//        DDLogDebug(@"Set READ");
         [filters addObject:@"read"];
     }
     if (self.onlyNotRead) {
-        DDLogDebug(@"Set NOT READ");
+//        DDLogDebug(@"Set NOT READ");
         [filters addObject:@"unread"];
     }
     if (self.onlyPinned) {
-        DDLogDebug(@"Set PIN");
+//        DDLogDebug(@"Set PIN");
         [filters addObject:@"pinned"];
     }
     if (self.onlyNotPinned) {
-        DDLogDebug(@"Set NOT PIN");
+//        DDLogDebug(@"Set NOT PIN");
         [filters addObject:@"not_pinned"];
     }
 

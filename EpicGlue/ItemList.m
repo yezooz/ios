@@ -51,8 +51,8 @@
     return [self getItemAtIndex:[self count] - 1];
 }
 
-- (int)count {
-    return (int) [self.list count];
+- (NSInteger)count {
+    return [self.list count];
 }
 
 - (void)prependItems:(ItemList *)items {

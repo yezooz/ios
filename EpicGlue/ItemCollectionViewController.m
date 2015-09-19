@@ -183,7 +183,7 @@
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
     // Cell
-    CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
+    CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
 
     cell.item = [[ItemListManager instance].currentItemList getItemAtIndex:indexPath.item];
     cell.delegate = self;
@@ -330,7 +330,7 @@
 
 - (void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell {
     _url = urlcell;
-    ArrowPopViewController *arrowPopView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+    ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowPopView.delegate = self;
 
     arrowPopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 155);
