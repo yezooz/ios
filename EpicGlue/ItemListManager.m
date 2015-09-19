@@ -100,7 +100,7 @@
 
     DDLogInfo(@"syncing %@", [self.readItems getList]);
 
-    NSArray *synced = [[self.readItems getList] copy];
+    NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
 
     [[SyncItemClient instance] sync:self.readItems onSuccess:^() {
         DDLogInfo(@"synced read items");
