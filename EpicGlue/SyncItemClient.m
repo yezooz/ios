@@ -29,6 +29,13 @@
 }
 
 - (void)sync:(ItemHashList *)items
+     success:(void (^)(id json))success
+     failure:(void (^)(APIError *error))failure
+{
+    [self sync:items onSuccess:success onFailure:failure notify:nil];
+}
+
+- (void)sync:(ItemHashList *)items
    onSuccess:(void (^)())success
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification
