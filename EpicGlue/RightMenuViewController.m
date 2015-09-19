@@ -259,8 +259,6 @@
     }
 
     if (sender.view.tag == 0) {
-        DDLogInfo(@"SELECTED Everything");
-
         [[ItemListManager instance] setNewDataSource];
         [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
@@ -270,8 +268,6 @@
     }
 
     Service *service = [self.subscriptions serviceAtIndex:sender.view.tag];
-
-    DDLogInfo(@"SELECTED %@", service.name);
 
     [[ItemListManager instance] setNewDataSourceWithService:service];
     [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];

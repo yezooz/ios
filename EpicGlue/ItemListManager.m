@@ -1,3 +1,4 @@
+// Class managing item lists and synchronizing them with the server
 //
 // Created by Marek Mikuliszyn on 22/06/15.
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
@@ -61,15 +62,19 @@
 }
 
 - (void)loadEarlier {
-    [self.dataSource setAfter:nil];
-    [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
-    [self load];
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        [self.dataSource setAfter:nil];
+        [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
+        [self load];
+    });
 }
 
 - (void)loadLater {
-    [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
-    [self.dataSource setBefore:nil];
-    [self load];
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
+        [self.dataSource setBefore:nil];
+        [self load];
+    });
 }
 
 - (void)readAll {
@@ -79,6 +84,7 @@
         self.readItems = [[ItemHashList alloc] init];
 
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
+        [Analytics event:EventReadAll];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed to sync items");
     } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
@@ -88,51 +94,54 @@
     [self.readItems addHash:hash];
 
     [self.dataSource addItemHashToBlacklist:hash];
-
-    [Analytics event:EventReadItem];
 }
 
 - (void)syncReadItems {
-    if ([self.readItems count] == 0) {
-//        DDLogDebug(@"Nothing to sync");
-        return;
-    }
-
-    DDLogInfo(@"syncing %@", [self.readItems getList]);
-
-    NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
-
-    [[SyncItemClient instance] sync:self.readItems onSuccess:^() {
-        DDLogInfo(@"synced read items");
-
-        for (NSString *hash in synced) {
-            [self.dataSource removeItemHashFromBlacklist:hash];
-
-            [self.readItems removeHash:hash];
-
-            DDLogInfo(@"removed from %@ blacklist", hash);
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        if ([self.readItems count] == 0) {
+            return;
         }
 
-        self.readItems = [[ItemHashList alloc] init];
+        DDLogInfo(@"syncing %@", [self.readItems getList]);
 
-    } onFailure:^(APIError *error) {
-        DDLogInfo(@"failed to sync items");
-    } notify:nil];
+        NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
+
+        [[SyncItemClient instance] sync:self.readItems onSuccess:^() {
+            DDLogInfo(@"synced read items");
+
+            for (NSString *hash in synced) {
+                [self.dataSource removeItemHashFromBlacklist:hash];
+
+                [self.readItems removeHash:hash];
+
+                DDLogInfo(@"removed from %@ blacklist", hash);
+            }
+
+            self.readItems = [[ItemHashList alloc] init];
+
+            [Analytics event:EventReadItem];
+
+        } onFailure:^(APIError *error) {
+            DDLogInfo(@"failed to sync items");
+        } notify:nil];
+    });
 }
 
+// TODO: simplify 3 methods below
+
 - (void)setNewDataSource {
+    // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
     DataSource *ds = [[DataSource alloc] init];
     [ds setBlacklistItemIDs:currentBlacklist];
     [ds setOnlyNotRead:YES];
 
-
     [self setDataSource:ds];
 }
 
-
 - (void)setNewDataSourceWithSubscription:(Subscription *)subscription {
+    // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
     DataSource *ds = [[DataSource alloc] init];
@@ -144,6 +153,7 @@
 }
 
 - (void)setNewDataSourceWithService:(Service *)service {
+    // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
     DataSource *ds = [[DataSource alloc] init];

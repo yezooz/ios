@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="7706" systemVersion="14F27" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="8191" systemVersion="14F27" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="7703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="8154"/>
         <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
     </dependencies>
     <objects>
@@ -82,10 +82,6 @@
                                     <constraint firstAttribute="height" constant="1" id="Yo1-e4-aHg"/>
                                 </constraints>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kux-MF-RHP">
-                                <rect key="frame" x="10" y="426" width="175" height="20"/>
-                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                            </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PXY-n1-2fL">
                                 <rect key="frame" x="232" y="426" width="58" height="25"/>
                                 <subviews>
@@ -151,12 +147,10 @@
                             <constraint firstItem="P7b-rp-231" firstAttribute="leading" secondItem="KMe-zL-iKX" secondAttribute="leading" id="O4X-P6-dEA"/>
                             <constraint firstAttribute="bottom" secondItem="PXY-n1-2fL" secondAttribute="bottom" constant="6" id="RWp-ak-UTY"/>
                             <constraint firstItem="PXY-n1-2fL" firstAttribute="trailing" secondItem="NNZ-T6-fKk" secondAttribute="trailing" id="Ssk-4V-Nrs"/>
-                            <constraint firstItem="kux-MF-RHP" firstAttribute="top" secondItem="NNZ-T6-fKk" secondAttribute="bottom" constant="5" id="VbY-c9-RXy"/>
                             <constraint firstItem="F7t-wW-U61" firstAttribute="top" secondItem="dbP-Ba-yNh" secondAttribute="top" id="Wjl-B7-iXN"/>
                             <constraint firstItem="bKx-wu-PBx" firstAttribute="top" secondItem="GYM-AT-V8u" secondAttribute="bottom" constant="5" id="YPx-XK-zSq"/>
                             <constraint firstItem="dbP-Ba-yNh" firstAttribute="leading" secondItem="2Fh-pZ-gxV" secondAttribute="leading" id="Z3u-Qd-hXe"/>
                             <constraint firstItem="dbP-Ba-yNh" firstAttribute="top" secondItem="F7t-wW-U61" secondAttribute="top" id="bkd-He-yBf"/>
-                            <constraint firstItem="kux-MF-RHP" firstAttribute="leading" secondItem="jTR-3s-WJz" secondAttribute="leading" constant="10" id="fXm-KP-uCo"/>
                             <constraint firstItem="KMe-zL-iKX" firstAttribute="centerY" secondItem="g6g-kQ-Etd" secondAttribute="centerY" id="iye-PO-5Wl"/>
                             <constraint firstItem="g6g-kQ-Etd" firstAttribute="leading" secondItem="KMe-zL-iKX" secondAttribute="trailing" constant="5" id="jPe-aL-chX"/>
                             <constraint firstItem="NNZ-T6-fKk" firstAttribute="top" secondItem="P7b-rp-231" secondAttribute="bottom" constant="5" id="jrP-Re-blR"/>
@@ -166,8 +160,6 @@
                             <constraint firstItem="dbP-Ba-yNh" firstAttribute="trailing" secondItem="KMe-zL-iKX" secondAttribute="trailing" id="nbR-9q-uho"/>
                             <constraint firstItem="PXY-n1-2fL" firstAttribute="top" secondItem="NNZ-T6-fKk" secondAttribute="bottom" constant="5" id="qmE-zw-1JQ"/>
                             <constraint firstAttribute="bottom" secondItem="PXY-n1-2fL" secondAttribute="bottom" constant="6" id="s2U-li-4Vp"/>
-                            <constraint firstItem="KMe-zL-iKX" firstAttribute="leading" secondItem="kux-MF-RHP" secondAttribute="leading" id="tNs-Ke-fz1"/>
-                            <constraint firstAttribute="bottom" secondItem="kux-MF-RHP" secondAttribute="bottom" constant="5" id="yaC-iD-3XS"/>
                             <constraint firstItem="NNZ-T6-fKk" firstAttribute="top" secondItem="2Fh-pZ-gxV" secondAttribute="bottom" constant="5" id="yg9-GJ-kA2"/>
                             <constraint firstItem="2Fh-pZ-gxV" firstAttribute="top" secondItem="bKx-wu-PBx" secondAttribute="bottom" constant="5" id="zg8-wl-oci"/>
                         </constraints>

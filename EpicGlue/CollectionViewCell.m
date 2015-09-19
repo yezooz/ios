@@ -30,8 +30,7 @@
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelDescription;
 @property(strong, nonatomic) IBOutlet UILabel *labelDate;
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelTitle;
-@property(strong, nonatomic) IBOutlet UILabel *labelLikeCount;
-@property(strong, nonatomic) IBOutlet UILabel *labelCommentCount;
+
 
 - (IBAction)videoPlaybutton:(UIButton *)sender;
 
@@ -117,7 +116,7 @@
     } else {
         [self.labelDescription setText:@""];
     }
-    
+
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
     [self.labelUrl setText:item.url];
     strtitle = item.title;

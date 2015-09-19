@@ -27,8 +27,6 @@
 
 - (void)loadLatest;
 
-- (void)reloadVisible;
-
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentTitle;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMagnifying;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMenu;

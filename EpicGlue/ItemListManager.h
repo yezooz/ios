@@ -17,7 +17,9 @@
 
 @property(atomic) DataSource *dataSource;
 @property(atomic) ItemList *currentItemList;
+// Items not synced yet
 @property(atomic) ItemHashList *readItems;
+// All read items in current view, used to prevent backend propagation errors
 
 + (ItemListManager *)instance;
 

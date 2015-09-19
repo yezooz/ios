@@ -24,6 +24,7 @@
 #import "APIError.h"
 #import "Media.h"
 #import "Video.h"
+#import "Analytics.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     UISplitViewController *splitViewController;
@@ -105,11 +106,11 @@
     }
 
     // Refresh Control
-    {
-        refreshControl = [[UIRefreshControl alloc] init];
-        [self.collectionView addSubview:refreshControl];
-        [refreshControl addTarget:self action:@selector(loadLatest) forControlEvents:UIControlEventValueChanged];
-    }
+//    {
+//        refreshControl = [[UIRefreshControl alloc] init];
+//        [self.collectionView addSubview:refreshControl];
+//        [refreshControl addTarget:self action:@selector(loadLatest) forControlEvents:UIControlEventValueChanged];
+//    }
 
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
     
@@ -163,20 +164,6 @@
 - (void)loadLatest {
     [refreshControl beginRefreshing];
     [[ItemListManager instance] loadEarlier];
-
-    [refreshControl endRefreshing];
-    [self.collectionView reloadData];
-//    [self.collectionViewLayout invalidateLayout];
-}
-
-- (void)reloadVisible {
-//    [UIView animateWithDuration:0 animations:^{
-//        [self.collectionView performBatchUpdates:^{
-//            NSArray *cells = [self.collectionView visibleCells];
-//            
-//            [self.collectionView reloadItemsAtIndexPaths:];
-//        } completion:nil];
-//    }];
 }
 
 - (void)syncReadItems {
@@ -220,27 +207,29 @@
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
-    // Load more if less then 30 items left
-    if ([[ItemListManager instance].currentItemList count] - 30 == (int) indexPath.row) {
-        [[ItemListManager instance] loadLater];
-    }
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        // Load more if less then 30 items left
+        if ([[ItemListManager instance].currentItemList count] - 30 == (int) indexPath.row) {
+            [[ItemListManager instance] loadLater];
+        }
 
-    // Shredding
-    if (self.viewInTransition) {
-        DDLogDebug(@"IGNORED [T]");
-        return;
-    }
+        // Shredding
+        if (self.viewInTransition) {
+            DDLogDebug(@"IGNORED [T]");
+            return;
+        }
 
-    if (self.lastContentOffset > self.collectionView.contentOffset.y) {
-        DDLogDebug(@"IGNORED [OFFSET]");
-        return;
-    }
+        if (self.lastContentOffset > self.collectionView.contentOffset.y) {
+            DDLogDebug(@"IGNORED [OFFSET]");
+            return;
+        }
 
-    DDLogDebug(@"didEndDisplayingCell %ld", (long) indexPath.row);
+        DDLogDebug(@"didEndDisplayingCell %ld", (long) indexPath.row);
 
-    Item *item = [[ItemListManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
-    DDLogInfo(@"Read %@", item.itemId);
-    [[ItemListManager instance] addReadItem:item.itemId];
+        Item *item = [[ItemListManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
+        DDLogInfo(@"Read %@", item.itemId);
+        [[ItemListManager instance] addReadItem:item.itemId];
+    });
 }
 
 - (CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section {
@@ -438,7 +427,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"NewItemsNotification");
+                                                      DDLogInfo(NewItemsNotification);
 
                                                       self.viewInTransition = YES;
 
@@ -455,13 +444,15 @@
 
                                                       self.lastContentOffset = 0;
                                                       self.viewInTransition = NO;
+
+                                                      [Analytics event:EventGetItems];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:NewerItemsAvailableNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"NewerItemsAvailableNotification");
+                                                      DDLogInfo(NewerItemsAvailableNotification);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemListManager instance].currentItemList prependItems:itemList];
@@ -469,13 +460,15 @@
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
+
+                                                      [Analytics event:EventGetNewerItems];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:OlderItemsAvailableNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"OlderItemsAvailableNotification");
+                                                      DDLogInfo(OlderItemsAvailableNotification);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemListManager instance].currentItemList appendItems:itemList];
@@ -483,6 +476,8 @@
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
+
+                                                      [Analytics event:EventGetOlderItems];
                                                   }];
 
     // Enter Foreground Method
