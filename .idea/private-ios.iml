@@ -144,6 +144,8 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UnsubscribeResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/User.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/User.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UserClient.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UserClient.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UserManager.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UserManager.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/UserSocialProfile.h" isTestSource="false" />

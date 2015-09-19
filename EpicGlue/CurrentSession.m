@@ -24,8 +24,8 @@
         if (_instance == nil) {
             _instance = [[self alloc] init];
             _instance.states = @{
-                    CurrentSubscriptionStateKey : [CurrentSubscriptionState stateWithKey:CurrentSubscriptionStateKey],
-                    CurrentServiceStateKey : [CurrentServiceState stateWithKey:CurrentServiceStateKey],
+                CurrentSubscriptionStateKey: [CurrentSubscriptionState stateWithKey:CurrentSubscriptionStateKey],
+                CurrentServiceStateKey: [CurrentServiceState stateWithKey:CurrentServiceStateKey],
             };
         }
     }

@@ -5,6 +5,12 @@
 
 #import <Foundation/Foundation.h>
 
+@class User;
 
 @interface UserManager : NSObject
+
+@property (nonatomic) User *user;
+
++ (UserManager *)instance;
+
 @end

@@ -15,6 +15,5 @@
 
 - (void)getUserSubscriptions;
 - (void)getServices;
-- (NSURL *)getURL;
 
 @end

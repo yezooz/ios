@@ -16,5 +16,7 @@
 
 + (SyncItemClient *)instance;
 
+- (NSURL *)getURLWithDS:(DataSource *)ds;
+
 - (void)readAll:(DataSource *)ds onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification;
 @end

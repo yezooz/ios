@@ -16,6 +16,9 @@
 @interface APIClient : NSObject
 + (APIClient *)instance;
 
+- (NSURL *)getURL;
+- (NSURL *)getURLWithSuffix:(NSString *)suffix;
+
 - (void)GET:(NSURL *)url
   onSuccess:(void (^)(JSONResponse *json))success
   onFailure:(void (^)(APIError *error))failure;

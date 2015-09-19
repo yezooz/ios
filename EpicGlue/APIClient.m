@@ -31,6 +31,14 @@
     return _instance;
 }
 
+- (NSURL *)getURL {
+    return nil;
+}
+
+- (NSURL *)getURLWithSuffix:(NSString *)suffix {
+    return [NSURL URLWithString:[NSString stringWithFormat:@"%@/%@", ApiServer, suffix]];
+}
+
 - (void)GET:(NSURL *)url
   onSuccess:(void (^)(JSONResponse *json))success
   onFailure:(void (^)(APIError *error))failure {

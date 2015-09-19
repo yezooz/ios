@@ -29,6 +29,10 @@
     return _instance;
 }
 
+- (NSURL *)getURLWithDS:(DataSource *)ds {
+    return [self getURLWithSuffix:[NSString stringWithFormat:@"items/read?q=%@", [ds buildFilter]]];
+}
+
 - (void)sync:(ItemHashList *)items
      success:(void (^)(id json))success
      failure:(void (^)(APIError *error))failure
@@ -44,14 +48,14 @@
     DataSource *ds = [[DataSource alloc] init];
     ds.itemIDs = [NSMutableArray arrayWithArray:[items getList]];
 
-    [self POST:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items/read?q=%@", ApiServer, [ds buildFilter]]] withPayload:nil onSuccess:success onFailure:failure notify:notification];
+    [self POST:[self getURLWithDS:ds] withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 
 - (void)readAll:(DataSource *)ds
       onSuccess:(void (^)())success
       onFailure:(void (^)(APIError *error))failure
          notify:(id <Notification>)notification {
-    [self POST:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items/read?q=%@", ApiServer, [ds buildFilter]]] withPayload:nil onSuccess:success onFailure:failure notify:notification];
+    [self POST:[self getURLWithDS:ds] withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 
 @end

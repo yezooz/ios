@@ -32,7 +32,7 @@
 }
 
 - (NSURL *)getURL {
-    return [NSURL URLWithString:[NSString stringWithFormat:@"%@/%@", ApiServer, @"subscriptions"]];
+    return [self getURLWithSuffix:@"subscriptions"];
 }
 
 - (void)getUserSubscriptions {
