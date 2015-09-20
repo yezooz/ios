@@ -54,8 +54,8 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemHashList.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemList.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemList.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemListManager.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemListManager.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemManager.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemManager.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemSyncError.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ItemSyncError.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/JSONResponse.h" isTestSource="false" />

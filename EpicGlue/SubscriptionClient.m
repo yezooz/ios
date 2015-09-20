@@ -60,8 +60,8 @@
             [all addService:service];
         }
 
-        [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:subscriptions];
-        [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:all];
+        [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsDownloadedNotification object:subscriptions];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ServicesDownloadedNotification object:all];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
     } notify:nil];

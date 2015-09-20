@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@class ItemListManager;
+@class ItemManager;
 
 @interface ItemCollectionViewController : UICollectionViewController <UICollectionViewDataSource, UICollectionViewDelegateFlowLayout, UISearchBarDelegate>
 

@@ -6,7 +6,7 @@
 
 #import <UIKit/UIKit.h>
 #import <CocoaLumberjack/DDLogMacros.h>
-#import "ItemListManager.h"
+#import "ItemManager.h"
 #import "ItemList.h"
 #import "Item.h"
 #import "Settings.h"
@@ -20,7 +20,7 @@
 #import "Service.h"
 #import "HUDNotification.h"
 
-@implementation ItemListManager {
+@implementation ItemManager {
 
 @private
     ItemList *_currentItemList;
@@ -32,8 +32,8 @@
 @synthesize readItems = _readItems;
 @synthesize dataSource = _dataSource;
 
-+ (ItemListManager *)instance {
-    static ItemListManager *_instance = nil;
++ (ItemManager *)instance {
+    static ItemManager *_instance = nil;
 
     @synchronized (self) {
         if (_instance == nil) {

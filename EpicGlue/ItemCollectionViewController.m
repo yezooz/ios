@@ -9,7 +9,7 @@
 #import <CocoaLumberjack/DDLogMacros.h>
 #import "ItemCollectionViewController.h"
 #import "ItemList.h"
-#import "ItemListManager.h"
+#import "ItemManager.h"
 #import "CollectionViewCell.h"
 #import "Settings.h"
 #import "WebViewController.h"
@@ -105,7 +105,7 @@
 
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
     
-    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
+    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
 
     [self setNotifications];
 
@@ -143,16 +143,16 @@
 }
 
 - (void)refresh {
-    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
+    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
 }
 
 - (void)loadLatest {
     [refreshControl beginRefreshing];
-    [[ItemListManager instance] loadEarlier];
+    [[ItemManager instance] loadEarlier];
 }
 
 - (void)syncReadItems {
-    [[ItemListManager instance] syncReadItems];
+    [[ItemManager instance] syncReadItems];
 }
 
 #pragma mark <UICollectionViewDataSource>
@@ -162,9 +162,9 @@
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-    DDLogInfo(@"%d elements", [[[ItemListManager instance] currentItemList] count]);
+    DDLogInfo(@"%d elements", [[[ItemManager instance] currentItemList] count]);
 
-    return [[[ItemListManager instance] currentItemList] count];
+    return [[[ItemManager instance] currentItemList] count];
 }
 
 - (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section {
@@ -176,7 +176,7 @@
     // Cell
     CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
 
-    cell.item = [[ItemListManager instance].currentItemList getItemAtIndex:indexPath.item];
+    cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
     cell.delegate = self;
     cell.tag = indexPath.item;
     cell.buttonPlayVideo.tag = indexPath.item;
@@ -190,8 +190,8 @@
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         // Load more if less then 30 items left
-        if ([[ItemListManager instance].currentItemList count] - 30 == (int) indexPath.row) {
-            [[ItemListManager instance] loadLater];
+        if ([[ItemManager instance].currentItemList count] - 30 == (int) indexPath.row) {
+            [[ItemManager instance] loadLater];
         }
 
         // Shredding
@@ -207,9 +207,9 @@
 
 //        DDLogDebug(@"didEndDisplayingCell %ld", (long) indexPath.row);
 
-        Item *item = [[ItemListManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
+        Item *item = [[ItemManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
         DDLogInfo(@"Read %@", item.itemId);
-        [[ItemListManager instance] addReadItem:item.itemId];
+        [[ItemManager instance] addReadItem:item.itemId];
     });
 }
 
@@ -245,7 +245,7 @@
         }
     }
 
-    cell.item = [[ItemListManager instance].currentItemList getItemAtIndex:indexPath.item];
+    cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
 
     [cell.viewInternalContentView setNeedsLayout];
     [cell setNeedsLayout];
@@ -280,7 +280,7 @@
 #pragma mark - CollectionViewDelegate Method
 
 - (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item {
-    item = [[ItemListManager instance].currentItemList getItemAtIndex:cell.tag];
+    item = [[ItemManager instance].currentItemList getItemAtIndex:cell.tag];
     Video *vid = [item.media largeVideo];
 
     NSURL *urlVideo = [NSURL URLWithString:vid.URL];
@@ -411,7 +411,7 @@
                                                       self.viewInTransition = YES;
 
                                                       ItemList *itemList = [notification object];
-                                                      [[ItemListManager instance] setCurrentItemList:itemList];
+                                                      [[ItemManager instance] setCurrentItemList:itemList];
 
                                                       [refreshControl endRefreshing];
 
@@ -432,7 +432,7 @@
                                                       DDLogInfo(NewerItemsAvailableNotification);
 
                                                       ItemList *itemList = [notification object];
-                                                      [[ItemListManager instance].currentItemList prependItems:itemList];
+                                                      [[ItemManager instance].currentItemList prependItems:itemList];
 
                                                       [refreshControl endRefreshing];
 
@@ -446,7 +446,7 @@
                                                       DDLogInfo(OlderItemsAvailableNotification);
 
                                                       ItemList *itemList = [notification object];
-                                                      [[ItemListManager instance].currentItemList appendItems:itemList];
+                                                      [[ItemManager instance].currentItemList appendItems:itemList];
 
                                                       [refreshControl endRefreshing];
 
@@ -464,7 +464,7 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidBecomeActiveNotification");
 
-        if ([[[ItemListManager instance] currentItemList] count] > 0) {
+        if ([[[ItemManager instance] currentItemList] count] > 0) {
             [self refresh];
             [self scrollToTop];
         }
@@ -502,7 +502,7 @@
     }
 }
 - (IBAction)markAllAsRead:(id)sender {
-    [[ItemListManager instance] readAll];
+    [[ItemManager instance] readAll];
 }
 
 - (IBAction)ButtonSearch:(UIBarButtonItem *)sender {

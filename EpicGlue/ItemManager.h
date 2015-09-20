@@ -13,7 +13,7 @@
 @class Subscription;
 @class Service;
 
-@interface ItemListManager : NSObject
+@interface ItemManager : NSObject
 
 @property(atomic) DataSource *dataSource;
 @property(atomic) ItemList *currentItemList;
@@ -21,7 +21,7 @@
 @property(atomic) ItemHashList *readItems;
 // All read items in current view, used to prevent backend propagation errors
 
-+ (ItemListManager *)instance;
++ (ItemManager *)instance;
 
 - (void)load;
 

@@ -19,7 +19,7 @@
 #import "Service.h"
 #import "Source.h"
 #import "Subscription.h"
-#import "ItemListManager.h"
+#import "ItemManager.h"
 #import "HUDNotification.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
@@ -216,8 +216,8 @@
         }
     }
 
-    [[ItemListManager instance] setNewDataSourceWithSubscription:subscription];
-    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    [[ItemManager instance] setNewDataSourceWithSubscription:subscription];
+    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
     self.selected = indexPath;
 
@@ -242,8 +242,8 @@
     }
 
     if (sender.view.tag == 0) {
-        [[ItemListManager instance] setNewDataSource];
-        [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+        [[ItemManager instance] setNewDataSource];
+        [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
         [self.slidingViewController resetTopViewAnimated:YES];
 
@@ -252,8 +252,8 @@
 
     Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:sender.view.tag];
 
-    [[ItemListManager instance] setNewDataSourceWithService:service];
-    [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    [[ItemManager instance] setNewDataSourceWithService:service];
+    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
     [self.slidingViewController resetTopViewAnimated:YES];
 }

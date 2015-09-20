@@ -38,22 +38,26 @@
 }
 
 - (void)setNotifications {
-    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsDownloadedNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(SubscriptionsProcessedNotification);
+                                                      DDLogInfo(SubscriptionsDownloadedNotification);
 
                                                       self.usersList = (SubscriptionList *) notification.object;
+
+                                                      [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:self.usersList];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ServicesProcessedNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ServicesDownloadedNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(ServicesProcessedNotification);
+                                                      DDLogInfo(ServicesDownloadedNotification);
 
                                                       self.everythingList = (SubscriptionList *) notification.object;
+
+                                                      [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:self.usersList];
                                                   }];
 }
 
