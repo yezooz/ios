@@ -44,7 +44,7 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(SubscriptionsProcessedNotification);
 
-                                                      self.usersList = notification.object;
+                                                      self.usersList = (SubscriptionList *) notification.object;
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:ServicesProcessedNotification
@@ -53,20 +53,12 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(ServicesProcessedNotification);
 
-                                                      self.everythingList = notification.object;
+                                                      self.everythingList = (SubscriptionList *) notification.object;
                                                   }];
 }
 
 - (void)fetch {
     [[SubscriptionClient instance] getLists];
-}
-
-- (SubscriptionList *)getAll {
-    return self.everythingList;
-}
-
-- (SubscriptionList *)getUsers {
-    return self.usersList;
 }
 
 @end

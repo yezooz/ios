@@ -23,7 +23,7 @@
 #import "HUDNotification.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
-    NSMutableDictionary *dictExpand;
+
 }
 
 @property(strong, nonatomic) IBOutlet UIImageView *imageAvatar;
@@ -38,13 +38,10 @@
 
 @implementation RightMenuViewController {
 @private
-    SubscriptionList *_subscriptions;
     NSIndexPath *_selected;
 }
 
 #pragma mark - ViewLifeCycle
-
-@synthesize subscriptions = _subscriptions;
 
 @synthesize selected = _selected;
 
@@ -68,9 +65,6 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(SubscriptionsProcessedNotification);
 
-                                                      SubscriptionList *list = notification.object;
-                                                      self.subscriptions = list;
-
                                                       [self.tableView reloadData];
                                                   }];
 }
@@ -78,7 +72,7 @@
 #pragma mark - Section
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [self.subscriptions count] + 1;
+    return [[[SubscriptionManager instance] usersList] count] + 1;
 }
 
 // HeaderView
@@ -93,8 +87,9 @@
         [headerView setTag:section];
         [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
+        // TODO: Move to SubscriptionList or SubscriptionManager
         long total = 0;
-        for (Service *service in self.subscriptions.list) {
+        for (Service *service in [[SubscriptionManager instance] usersList].list) {
             for (Source *src in service.sources) {
                 for (Subscription *sub in src.subscriptions) {
                     total += [sub.count longValue];
@@ -112,7 +107,7 @@
         return headerView;
     }
 
-    Service *service = [self.subscriptions serviceAtIndex:section];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section];
 
     HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
     headerView.delegate = self;
@@ -137,8 +132,6 @@
         headerView.labelCount.text = [NSString stringWithFormat:@"%ld", total];
     }
 
-//    NSString *strSectionTag = [NSString stringWithFormat:@"%ld", (long) section - (NSInteger) 1];
-
     return headerView;
 }
 
@@ -153,7 +146,7 @@
         return (NSInteger) 0;
     }
 
-    Service *service = [self.subscriptions serviceAtIndex:section];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section];
 
     int total = 0;
     for (Source *source in service.sources) {
@@ -164,7 +157,7 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Service *service = [self.subscriptions serviceAtIndex:indexPath.section];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section];
 
     Source *source = nil;
     Subscription *subscription = nil;
@@ -209,15 +202,13 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    Service *service = [self.subscriptions serviceAtIndex:indexPath.section];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section];
 
-    Source *source = nil;
     Subscription *subscription = nil;
     int total = 0;
     for (Source *src in service.sources) {
         for (Subscription *sub in src.subscriptions) {
             if (total++ == indexPath.row) {
-                source = src;
                 subscription = sub;
 
                 break;
@@ -259,7 +250,7 @@
         return;
     }
 
-    Service *service = [self.subscriptions serviceAtIndex:sender.view.tag];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:sender.view.tag];
 
     [[ItemListManager instance] setNewDataSourceWithService:service];
     [[ItemListManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];

@@ -13,29 +13,20 @@
 #import "CollectionViewCell.h"
 #import "Settings.h"
 #import "WebViewController.h"
-#import "RightMenuViewController.h"
 #import "ECSlidingViewController.h"
 #import "UIViewController+ECSlidingViewController.h"
 #import "AppDelegate.h"
 #import "WYPopoverController.h"
 #import "ArrowPopViewController.h"
-#import "ItemClient.h"
 #import "HUDNotification.h"
-#import "APIError.h"
 #import "Media.h"
 #import "Video.h"
-#import "Analytics.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     UISplitViewController *splitViewController;
-    ItemCollectionViewController *itemCollectionviewController;
-    RightMenuViewController *rightViewController;
     AppDelegate *appdelegate;
-    ItemCollectionViewController *itemCollectionView;
     WYPopoverController *popOver;
 
-    UISwipeGestureRecognizer *swipeGestureRight;
-    UISwipeGestureRecognizer *swipeGestureLeft;
     UISearchBar *searchBar;
     UIView *viewSearch;
     UIRefreshControl *refreshControl;
@@ -408,7 +399,6 @@
     [popOver dismissPopoverAnimated:YES];
 }
 
-
 #pragma mark - Notifications
 
 - (void)setNotifications {
@@ -433,8 +423,6 @@
 
                                                       self.lastContentOffset = 0;
                                                       self.viewInTransition = NO;
-
-                                                      [Analytics event:EventGetItems];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:NewerItemsAvailableNotification
@@ -449,8 +437,6 @@
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
-
-                                                      [Analytics event:EventGetNewerItems];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:OlderItemsAvailableNotification
@@ -465,8 +451,6 @@
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
-
-                                                      [Analytics event:EventGetOlderItems];
                                                   }];
 
     // Enter Foreground Method
@@ -480,7 +464,6 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"DidBecomeActiveNotification");
 
-
         if ([[[ItemListManager instance] currentItemList] count] > 0) {
             [self refresh];
             [self scrollToTop];
@@ -492,21 +475,6 @@
         DDLogInfo(@"DidEnterBackgroundNotification");
 
         self.viewInTransition = TRUE;
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"DidFinishLaunchingNotification");
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationSignificantTimeChangeNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"SignificantTimeChangeNotification");
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"WillEnterForegroundNotification");
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"WillResignActiveNotification");
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillTerminateNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"WillTerminateNotification");
     }];
 }
 
@@ -534,8 +502,6 @@
     }
 }
 - (IBAction)markAllAsRead:(id)sender {
-    DDLogInfo(@"mark all");
-
     [[ItemListManager instance] readAll];
 }
 
@@ -559,8 +525,6 @@
     [UIView animateWithDuration:0.3 animations:^{
         viewSearch.hidden = YES;
         self.segmentTitle.hidden = NO;
-
-
     }];
 }
 
@@ -574,7 +538,6 @@
 
 - (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar {
     [searchBar setShowsCancelButton:YES animated:YES];
-
 }
 
 - (void)searchBarTextDidEndEditing:(UISearchBar *)searchBar {
@@ -585,6 +548,5 @@
     [self hideSearchBar];
     [searchBar resignFirstResponder];
 }
-
 
 @end

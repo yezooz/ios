@@ -10,7 +10,6 @@
 #import "Settings.h"
 #import "JSONResponse.h"
 #import "Analytics.h"
-#import "Item.h"
 
 
 @implementation ItemClient {
@@ -39,10 +38,13 @@
 
         if ([[URL absoluteString] rangeOfString:@"before:"].location != NSNotFound) {
             [[NSNotificationCenter defaultCenter] postNotificationName:NewerItemsAvailableNotification object:items];
+            [Analytics event:EventGetNewerItems];
         } else if ([[URL absoluteString] rangeOfString:@"after:"].location != NSNotFound) {
             [[NSNotificationCenter defaultCenter] postNotificationName:OlderItemsAvailableNotification object:items];
+            [Analytics event:EventGetOlderItems];
         } else {
             [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:items];
+            [Analytics event:EventGetItems];
         }
 
         if (success != nil) {

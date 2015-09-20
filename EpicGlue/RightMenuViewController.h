@@ -12,8 +12,6 @@
 
 @interface RightMenuViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
-@property(nonatomic) SubscriptionList *subscriptions;
-
 @property(nonatomic, copy) NSIndexPath *selected;
 
 - (void)setNotifications;

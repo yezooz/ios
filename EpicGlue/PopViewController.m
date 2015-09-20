@@ -32,11 +32,9 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     static NSString *cellId = @"CopyableCell";
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
-//    [cell setIndexPath:indexPath];
-//    [cell setDelegate:self];
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     cell.accessoryType = UITableViewCellAccessoryNone;
-    cell.textLabel.text = [self.tableData objectAtIndex:indexPath.row];
+    cell.textLabel.text = self.tableData[(NSUInteger) indexPath.row];
 
     return cell;
 }
@@ -44,10 +42,9 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [self.tablePop selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
 
-    [UIPasteboard generalPasteboard].string = [self.tableData objectAtIndex:indexPath.row];
+    [UIPasteboard generalPasteboard].string = self.tableData[(NSUInteger) indexPath.row];
     if (self.delegate != Nil && [self.delegate respondsToSelector:@selector(popviewController)]) {
         [self.delegate popviewController];
-
     }
 }
 

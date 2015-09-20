@@ -81,8 +81,6 @@
 
 - (void)readAll {
     [[SyncItemClient instance] readAll:self.dataSource onSuccess:^() {
-        DDLogInfo(@"read all items");
-
         self.readItems = [[ItemHashList alloc] init];
 
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];

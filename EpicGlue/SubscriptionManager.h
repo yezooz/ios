@@ -19,8 +19,4 @@
 
 - (void)fetch;
 
-- (SubscriptionList *)getAll;
-
-- (SubscriptionList *)getUsers;
-
 @end
