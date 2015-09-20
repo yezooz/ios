@@ -11,13 +11,19 @@
 @protocol Response;
 @protocol Notification;
 @class JSONResponse;
+@class AFHTTPRequestOperationManager;
 
 
 @interface APIClient : NSObject
+
+@property(atomic) AFHTTPRequestOperationManager *manager;
+
 + (APIClient *)instance;
 
 - (NSURL *)getURL;
 - (NSURL *)getURLWithSuffix:(NSString *)suffix;
+
+- (AFHTTPRequestOperationManager *)newManager;
 
 - (void)GET:(NSURL *)url
   onSuccess:(void (^)(JSONResponse *json))success

@@ -4,6 +4,7 @@
 //
 
 #import <CocoaLumberjack/DDLogMacros.h>
+#import <AFNetworking/AFHTTPRequestOperationManager.h>
 #import "APIClient.h"
 #import "APIError.h"
 #import "Payload.h"
@@ -20,7 +21,11 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
 
 @implementation APIClient {
 
+@private
+    AFHTTPRequestOperationManager *_manager;
 }
+@synthesize manager = _manager;
+
 + (APIClient *)instance {
     static APIClient *_instance = nil;
 
@@ -31,6 +36,15 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
     }
 
     return _instance;
+}
+
+- (AFHTTPRequestOperationManager *)newManager {
+    _manager = [AFHTTPRequestOperationManager manager];
+    _manager.requestSerializer = [AFJSONRequestSerializer serializer];
+    _manager.requestSerializer.timeoutInterval = 10;
+    [_manager.requestSerializer setValue:TOKEN forHTTPHeaderField:@"Token"];
+
+    return _manager;
 }
 
 - (NSURL *)getURL {
@@ -58,12 +72,8 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
 
         DDLogInfo(@"GET %@", [url absoluteString]);
 
-        AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-        manager.requestSerializer = [AFJSONRequestSerializer serializer];
-        manager.requestSerializer.timeoutInterval = 10;
-        [manager.requestSerializer setValue:TOKEN forHTTPHeaderField:@"Token"];
-
-        [manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
+        [self newManager];
+        [self.manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
             if (success != nil) {
                 JSONResponse *response = nil;
                 if ([json isKindOfClass:[NSDictionary class]]) {
@@ -110,14 +120,12 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
 
         DDLogInfo(@"POST %@", [url absoluteString]);
 
-        AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-
+        [self newManager];
         if (payload != nil) {
-            manager.requestSerializer = [AFJSONRequestSerializer serializer];
+            self.manager.requestSerializer = [AFJSONRequestSerializer serializer];
         }
-        [manager.requestSerializer setValue:TOKEN forHTTPHeaderField:@"Token"];
-    
-        [manager POST:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
+
+        [self.manager POST:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
             if (success != nil) {
                 success(json);
             }
