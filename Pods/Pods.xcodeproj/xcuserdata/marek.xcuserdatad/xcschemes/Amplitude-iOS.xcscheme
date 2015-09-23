@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3F0CB5F1D68D2880BDD6F43572EFA55E"
+               BlueprintIdentifier = "D0BFBF81C55C08C79C7173CC7BAD1AAE"
                BuildableName = "libAmplitude-iOS.a"
                BlueprintName = "Amplitude-iOS"
                ReferencedContainer = "container:Pods.xcodeproj">

@@ -62,8 +62,6 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/JSONResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Location.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Location.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LogFormatter.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LogFormatter.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginRequest.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginRequest.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.h" isTestSource="false" />
@@ -361,15 +359,6 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/BlocksKit/BlocksKit/UIKit/UIView+BlocksKit.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/BlocksKit/BlocksKit/UIKit/UIWebView+BlocksKit.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/BlocksKit/BlocksKit/UIKit/UIWebView+BlocksKit.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/CocoaAsyncSocket.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/GCD/GCDAsyncSocket.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/GCD/GCDAsyncSocket.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/GCD/GCDAsyncUdpSocket.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/GCD/GCDAsyncUdpSocket.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/RunLoop/AsyncSocket.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/RunLoop/AsyncSocket.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/RunLoop/AsyncUdpSocket.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaAsyncSocket/Source/RunLoop/AsyncUdpSocket.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/CocoaLumberjack.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDASLLogCapture.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDASLLogCapture.m" isTestSource="false" />
@@ -611,10 +600,6 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/NSDate+TimeAgo/NSDate+TimeAgo.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/NSDate+TimeAgo/NSDate+TimeAgo.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/NSDate+TimeAgo/NSDateTimeAgo.bundle" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/PaperTrailLumberjack/Classes/RMPaperTrailLogger.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/PaperTrailLumberjack/Classes/RMPaperTrailLogger.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/PaperTrailLumberjack/Classes/RMSyslogFormatter.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/PaperTrailLumberjack/Classes/RMSyslogFormatter.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/SDWebImage/SDWebImage/NSData+ImageContentType.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/SDWebImage/SDWebImage/NSData+ImageContentType.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/SDWebImage/SDWebImage/SDImageCache.h" isTestSource="false" />
@@ -662,10 +647,6 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-prefix.pch" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaAsyncSocket/CocoaAsyncSocket-Private.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaAsyncSocket/CocoaAsyncSocket-dummy.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaAsyncSocket/CocoaAsyncSocket-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaAsyncSocket/CocoaAsyncSocket.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-prefix.pch" isTestSource="false" />
@@ -690,10 +671,6 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-prefix.pch" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/PaperTrailLumberjack/PaperTrailLumberjack-Private.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/PaperTrailLumberjack/PaperTrailLumberjack-dummy.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/PaperTrailLumberjack/PaperTrailLumberjack-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/PaperTrailLumberjack/PaperTrailLumberjack.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-dummy.m" isTestSource="false" />

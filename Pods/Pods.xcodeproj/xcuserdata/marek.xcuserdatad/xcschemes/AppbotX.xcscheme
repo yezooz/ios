@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BDF2AD1CBC8462A253C0FF893E4C857C"
+               BlueprintIdentifier = "F88D83FBA2E9977C7877C5BCB8CC90FD"
                BuildableName = "libAppbotX.a"
                BlueprintName = "AppbotX"
                ReferencedContainer = "container:Pods.xcodeproj">

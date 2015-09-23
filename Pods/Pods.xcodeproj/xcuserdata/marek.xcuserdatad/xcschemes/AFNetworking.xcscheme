@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "5A13295154BDEDF5B546F38C3D944067"
+               BlueprintIdentifier = "C4B5DA1F9B9B6EC7E7969357AF5F7564"
                BuildableName = "libAFNetworking.a"
                BlueprintName = "AFNetworking"
                ReferencedContainer = "container:Pods.xcodeproj">

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "EFD4A1AD942F9B0D03B4EB77128FD053"
+               BlueprintIdentifier = "18DD6DB55F02BF157CDCA6F4166DB291"
                BuildableName = "libDateTools.a"
                BlueprintName = "DateTools"
                ReferencedContainer = "container:Pods.xcodeproj">

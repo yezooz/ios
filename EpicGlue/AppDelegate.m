@@ -6,13 +6,15 @@
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/CocoaLumberjack.h>
+#import <ECSlidingViewController/ECSlidingViewController.h>
 #import "AppDelegate.h"
 #import "RightMenuViewController.h"
 #import "Settings.h"
-#import "RMPaperTrailLogger.h"
 #import "Amplitude.h"
 #import "Analytics.h"
-#import <ECSlidingViewController/ECSlidingViewController.h>
+#import "DDASLLogger.h"
+#import "DDTTYLogger.h"
 
 @interface AppDelegate ()
 
@@ -49,14 +51,8 @@
     // Amplitude
     [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:@"marek"];
 
-    // Papertrail
-    RMPaperTrailLogger *paperTrailLogger = [RMPaperTrailLogger sharedInstance];
-    paperTrailLogger.host = @"logs3.papertrailapp.com"; //Your host here
-    paperTrailLogger.port = 33392; //Your port number here
-//    paperTrailLogger.logFormatter = [[LogFormatter alloc] init];
     [DDLog addLogger:[DDASLLogger sharedInstance]];
     [DDLog addLogger:[DDTTYLogger sharedInstance]];
-    [DDLog addLogger:paperTrailLogger];
 
     [Analytics event:EventAppOpen];
 

@@ -1,4 +1,3 @@
-# Uncomment this line to define a global platform for your project
 platform :ios, '7.0'
 
 target 'EpicGlue' do
@@ -11,7 +10,7 @@ target 'EpicGlue' do
   pod 'DateTools'
   pod 'NSDate+TimeAgo'
   pod 'TTTAttributedLabel'
-  pod 'PaperTrailLumberjack'
+  pod 'CocoaLumberjack'
   pod 'Amplitude-iOS'
 end
 
