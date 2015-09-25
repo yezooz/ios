@@ -28,6 +28,10 @@
 }
 
 - (Item *)getItemAtIndex:(NSInteger)index {
+    if ([self.list count] <= index) {
+        return [[Item alloc] init];
+    }
+    
     return [Item fromJSON:[self.list objectAtIndex:index]];
 }
 

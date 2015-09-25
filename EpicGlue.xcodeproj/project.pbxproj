@@ -328,13 +328,13 @@
 		C0E0B8571B4CCD2F00279581 /* CollectionViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CollectionViewCell.xib; sourceTree = "<group>"; };
 		D7D81AB88A6020384168C004 /* libPods-EpicGlueTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-EpicGlueTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D8E90E7D6185131E2C221DF0 /* Pods-EpicGlue.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlue.debug.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig"; sourceTree = "<group>"; };
-		EA320A511AA8CB7C008A3F02 /* EpicGlue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EpicGlue.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA320A511AA8CB7C008A3F02 /* Epic Glue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Epic Glue.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA320A551AA8CB7C008A3F02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EA320A561AA8CB7C008A3F02 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		EA320A5C1AA8CB7C008A3F02 /* EpicGlue.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = EpicGlue.xcdatamodel; sourceTree = "<group>"; };
 		EA320A641AA8CB7C008A3F02 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		EA320A671AA8CB7C008A3F02 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
-		EA320A6D1AA8CB7C008A3F02 /* EpicGlueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EpicGlueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA320A6D1AA8CB7C008A3F02 /* EpicGlue.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EpicGlue.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA320A721AA8CB7C008A3F02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = EpicGlue.entitlements; sourceTree = "<group>"; };
 		EA320A7E1AA8D5C7008A3F02 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -701,8 +701,8 @@
 		EA320A521AA8CB7C008A3F02 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				EA320A511AA8CB7C008A3F02 /* EpicGlue.app */,
-				EA320A6D1AA8CB7C008A3F02 /* EpicGlueTests.xctest */,
+				EA320A511AA8CB7C008A3F02 /* Epic Glue.app */,
+				EA320A6D1AA8CB7C008A3F02 /* EpicGlue.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -855,7 +855,7 @@
 			);
 			name = EpicGlue;
 			productName = EpicGlue;
-			productReference = EA320A511AA8CB7C008A3F02 /* EpicGlue.app */;
+			productReference = EA320A511AA8CB7C008A3F02 /* Epic Glue.app */;
 			productType = "com.apple.product-type.application";
 		};
 		EA320A6C1AA8CB7C008A3F02 /* EpicGlueTests */ = {
@@ -875,7 +875,7 @@
 			);
 			name = EpicGlueTests;
 			productName = EpicGlueTests;
-			productReference = EA320A6D1AA8CB7C008A3F02 /* EpicGlueTests.xctest */;
+			productReference = EA320A6D1AA8CB7C008A3F02 /* EpicGlue.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -1263,7 +1263,7 @@
 				INFOPLIST_FILE = EpicGlue/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = "Epic Glue";
 				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = "\"${PROJECT_DIR}/Pods\"/**";
 			};
@@ -1280,7 +1280,7 @@
 				INFOPLIST_FILE = EpicGlue/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = "Epic Glue";
 				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = "\"${PROJECT_DIR}/Pods\"/**";
 			};
@@ -1307,7 +1307,7 @@
 					"$(inherited)",
 					"-ObjC",
 				);
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = EpicGlue;
 				PROVISIONING_PROFILE = "";
 				TEST_HOST = "$(BUNDLE_LOADER)";
 			};
@@ -1330,7 +1330,7 @@
 					"$(inherited)",
 					"-ObjC",
 				);
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = EpicGlue;
 				PROVISIONING_PROFILE = "";
 				TEST_HOST = "$(BUNDLE_LOADER)";
 			};

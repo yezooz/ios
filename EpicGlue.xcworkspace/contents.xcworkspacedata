@@ -2,7 +2,7 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "group:EpicGlue.xcodeproj">
+      location = "group:/Users/marek/Documents/private-ios/EpicGlue.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:Pods/Pods.xcodeproj">

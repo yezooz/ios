@@ -82,7 +82,6 @@
 - (void)readAll {
     [[SyncItemClient instance] readAll:self.dataSource onSuccess:^() {
         self.readItems = [[ItemHashList alloc] init];
-        self.currentItemList = [[ItemList alloc] init];
 
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
         [Analytics event:EventReadAll];
@@ -92,6 +91,10 @@
 }
 
 - (void)addReadItem:(NSString *)hash {
+    if (hash == nil) {
+        return;
+    }
+    
     [self.readItems addHash:hash];
 
     [self.dataSource addItemHashToBlacklist:hash];
