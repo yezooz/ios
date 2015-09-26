@@ -14,6 +14,8 @@ FOUNDATION_EXPORT NSString *const ApiVersion;
 FOUNDATION_EXPORT NSString *const AnalyticsTokenAmplitude;
 FOUNDATION_EXPORT NSString *const UserAgent;
 
+FOUNDATION_EXPORT int const LoadMoreWhenLessThan;
+
 FOUNDATION_EXPORT NSString *const Instagram;
 FOUNDATION_EXPORT NSString *const Twitter;
 FOUNDATION_EXPORT NSString *const ProductHunt;

@@ -92,8 +92,6 @@
                         change:(NSDictionary *)change
                        context:(void *)context {
     if ([keyPath isEqualToString:@"value"]) {
-//        DDLogInfo(@"subscription|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
-
         NSNumber *old = @0;
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
             old = (NSNumber *) change[NSKeyValueChangeOldKey];
@@ -105,10 +103,8 @@
         }
 
         if ([self.counter.value longValue] == 0) {
-            DDLogInfo(@"everything.value = %ld", [new longValue]);
             self.counter.value = @([new longValue]);
         } else {
-            DDLogInfo(@"everything.value = %ld + (%ld - %ld)", [self.counter.value longValue], [new longValue], [old longValue]);
             self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
         }
     }
@@ -131,8 +127,6 @@
                 for (Subscription *subscription in source.subscriptions) {
                     if ([[subscription.subscriptionId stringValue] isEqualToString:key]) {
                         if (![subscription.counter.value isEqualToNumber:value]) {
-//                            DDLogInfo(@"Rebuilding %@.%@.%@ as %ld != %ld", service.shortName, source.name, subscription.value, [subscription.counter.value longValue], [value longValue]);
-
                             subscription.counter.value = value;
                             hasUpdated = YES;
                         }

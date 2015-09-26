@@ -85,9 +85,9 @@
 
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
         [Analytics event:EventReadAll];
-    }                        onFailure:^(APIError *error) {
+    } onFailure:^(APIError *error) {
         DDLogInfo(@"failed to sync items");
-    }                           notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 }
 
 - (void)addReadItem:(NSString *)hash {
@@ -125,9 +125,9 @@
 
             [Analytics event:EventReadItem];
 
-        }                     onFailure:^(APIError *error) {
+        } onFailure:^(APIError *error) {
             DDLogInfo(@"failed to sync items");
-        }                        notify:nil];
+        } notify:nil];
     });
 }
 

@@ -11,6 +11,8 @@ NSString *const ApiVersion = @"v1";
 NSString *const AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
 NSString *const UserAgent = @"Epic Glue App";
 
+int const LoadMoreWhenLessThan = 30;
+
 NSString *const Instagram = @"instagram";
 NSString *const Twitter = @"twitter";
 NSString *const ProductHunt = @"product_hunt";

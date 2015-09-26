@@ -192,25 +192,25 @@
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         // Load more if less then 30 items left
-        if ([[ItemManager instance].currentItemList count] - 30 == (int) indexPath.row) {
+        if ([[ItemManager instance].currentItemList count] - LoadMoreWhenLessThan == (int) indexPath.row) {
             [[ItemManager instance] loadLater];
         }
 
         // Shredding
         if (self.viewInTransition) {
-            DDLogDebug(@"IGNORED [TRANSITION]");
+//            DDLogDebug(@"IGNORED [TRANSITION]");
             return;
         }
 
         if (self.lastContentOffset > self.collectionView.contentOffset.y) {
-            DDLogDebug(@"IGNORED [OFFSET]");
+//            DDLogDebug(@"IGNORED [OFFSET]");
             return;
         }
 
-//        DDLogDebug(@"didEndDisplayingCell %ld", (long) indexPath.row);
-
         Item *item = [[ItemManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
-        DDLogInfo(@"Read %@", item.itemId);
+
+//        DDLogInfo(@"Read %@", item.itemId);
+
         [[ItemManager instance] addReadItem:item.itemId];
     });
 }
