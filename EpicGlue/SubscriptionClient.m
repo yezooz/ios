@@ -34,7 +34,7 @@
 }
 
 - (void)getLists {
-    [self   GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
+    [self GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseSubscriptions:json.dict];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
@@ -42,7 +42,7 @@
 }
 
 - (void)getCounters {
-    [self   GET:[self getURLWithSuffix:@"subscriptions/count"] onSuccess:^(JSONResponse *json) {
+    [self GET:[self getURLWithSuffix:@"subscriptions/count"] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseCounters:json.dict];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);

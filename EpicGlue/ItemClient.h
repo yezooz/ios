@@ -14,7 +14,7 @@
 
 + (ItemClient *)instance;
 
-- (void)getItems:(NSURL *)URL
+- (void)getItems:(NSString *)query
        onSuccess:(void (^)(ItemList *items))success
        onFailure:(void (^)(APIError *error))failure
           notify:(id <Notification>)notification;

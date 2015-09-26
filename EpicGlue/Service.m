@@ -67,8 +67,6 @@
                         change:(NSDictionary *)change
                        context:(void *)context {
     if ([keyPath isEqualToString:@"value"]) {
-        DDLogInfo(@"service|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
-
         NSNumber *old = @0;
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
             old = (NSNumber *) change[NSKeyValueChangeOldKey];
@@ -78,6 +76,8 @@
         if ([old longValue] == [new longValue]) {
             return;
         }
+
+//        DDLogInfo(@"service|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
 
         if ([self.counter.value longValue] == 0) {
 //            DDLogInfo(@"%@.value = %ld", self.shortName, [new longValue]);

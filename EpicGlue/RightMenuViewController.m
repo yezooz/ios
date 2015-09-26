@@ -109,7 +109,7 @@
     [headerView setTag:section];
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
-    DDLogInfo(@"%@ = %ld", service.name, [service.counter.value longValue]);
+//    DDLogInfo(@"%@ = %ld", service.name, [service.counter.value longValue]);
 
     if ([service.counter.value longValue] > 1000) {
         headerView.labelCount.text = @"999+";

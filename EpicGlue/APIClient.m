@@ -50,7 +50,7 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
 }
 
 - (NSURL *)getURLWithSuffix:(NSString *)suffix {
-    return [NSURL URLWithString:[NSString stringWithFormat:@"%@/%@", ApiServer, suffix]];
+    return [NSURL URLWithString:[NSString stringWithFormat:@"%@/%@/%@", ApiServer, ApiVersion, suffix]];
 }
 
 - (void)GET:(NSURL *)url

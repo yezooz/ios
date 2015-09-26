@@ -122,10 +122,21 @@
 - (void)parseCounters:(NSDictionary *)json {
     // TODO: if updated any counter, reload visible part of right-hand menu
 
-    for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
-        for (Source *source in service.sources) {
-            for (Subscription *subscription in source.subscriptions) {
-//                if ([subscription.subscriptionId isEqualToNumber:])
+    for (NSNumber *key in [json allKeys]) {
+        NSNumber *value = [json objectForKey:key];
+
+        for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
+            for (Source *source in service.sources) {
+                for (Subscription *subscription in source.subscriptions) {
+                    if ([[subscription.subscriptionId stringValue] isEqualToString:key]) {
+                        if (![subscription.counter.value isEqualToNumber:value]) {
+                            DDLogInfo(@"Rebuilding %@.%@.%@ as %ld != %ld", service.shortName, source.name, subscription.value, [subscription.counter.value longValue], [value longValue]);
+                            subscription.counter.value = value;
+                        }
+
+                        break;
+                    }
+                }
             }
         }
     }
