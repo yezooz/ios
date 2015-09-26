@@ -7,5 +7,5 @@
 #import "Request.h"
 
 
-@interface LoginRequest : NSObject<Request>
+@interface LoginRequest : NSObject <Request>
 @end

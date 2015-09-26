@@ -62,9 +62,9 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _itemId = [json objectForKey:@"id"];
-    _author = [json objectForKey:@"author"];
-    _itemType = [json objectForKey:@"item_type"];
+    _itemId = json[@"id"];
+    _author = json[@"author"];
+    _itemType = json[@"item_type"];
     _mediaType = [json objectForKey:@"media_type"];
     _service = [[json objectForKey:@"service"] objectForKey:@"short_name"];
     _title = [json objectForKey:@"title"];

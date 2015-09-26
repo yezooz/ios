@@ -7,5 +7,5 @@
 #import "Response.h"
 
 
-@interface SubscribeResponse : NSObject<Response>
+@interface SubscribeResponse : NSObject <Response>
 @end

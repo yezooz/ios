@@ -5,9 +5,6 @@
 
 #import <Kiwi/KWValue.h>
 #import "Subscription.h"
-#import "Source.h"
-#import "ServiceProfile.h"
-#import "DateParser.h"
 #import "Counter.h"
 
 
@@ -33,14 +30,14 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super self];
-    _subscriptionId = [json objectForKey:@"id"];
-    _icon = [json objectForKey:@"icon"];
-    _value = [json objectForKey:@"value"];
+    _subscriptionId = json[@"id"];
+    _icon = json[@"icon"];
+    _value = json[@"value"];
 //    _lastRefreshAt = [DateParser dateFromString:[json objectForKey:@"last_refresh_at"]];
-    _hasSubscribed = (BOOL) [json objectForKey:@"has_subscribed"];
+    _hasSubscribed = (BOOL) json[@"has_subscribed"];
 
     // Assigned to 0 to trigger KV observer later
-    _counter = [[Counter alloc] initWithValue:[NSNumber numberWithInt:0]];
+    _counter = [[Counter alloc] initWithValue:@0];
 
     return self;
 }

@@ -7,8 +7,8 @@
 #import "Request.h"
 
 
-@interface UnsubscribeRequest : NSObject<Request>
+@interface UnsubscribeRequest : NSObject <Request>
 
-@property (nonatomic) NSNumber *userSubId;
+@property(nonatomic) NSNumber *userSubId;
 
 @end

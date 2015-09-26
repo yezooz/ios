@@ -22,10 +22,10 @@
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
-    _sizeName = [json objectForKey:@"size_name"];
-    _URL = [json objectForKey:@"url"];
-    _width = [json objectForKey:@"width"];
-    _height = [json objectForKey:@"height"];
+    _sizeName = json[@"size_name"];
+    _URL = json[@"url"];
+    _width = json[@"width"];
+    _height = json[@"height"];
 
     return self;
 }

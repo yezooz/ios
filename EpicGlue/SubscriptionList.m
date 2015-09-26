@@ -6,8 +6,6 @@
 #import "SubscriptionList.h"
 #import "Subscription.h"
 #import "Service.h"
-#import "DDLogMacros.h"
-#import "Settings.h"
 
 
 @implementation SubscriptionList {
@@ -27,7 +25,7 @@
 }
 
 - (Service *)serviceAtIndex:(NSInteger)index {
-    return [self.list objectAtIndex:(int)index-1];
+    return self.list[(NSUInteger) ((int) index - 1)];
 }
 
 - (void)addService:(Service *)service {

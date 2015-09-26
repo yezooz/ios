@@ -32,7 +32,7 @@
        onSuccess:(void (^)(ItemList *items))success
        onFailure:(void (^)(APIError *error))failure
           notify:(id <Notification>)notification {
-    [self GET:URL onSuccess:^(JSONResponse *json) {
+    [self   GET:URL onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
         [items setItems:[[json getResponse] objectForKey:@"data"]];
 
@@ -57,7 +57,7 @@
             failure(error);
         }
 
-    } notify:notification];
+    }    notify:notification];
 }
 
 

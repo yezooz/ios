@@ -8,7 +8,7 @@
 
 @interface Counter : NSObject
 
-@property (atomic) NSNumber *value;
+@property(atomic) NSNumber *value;
 
 - (instancetype)initWithValue:(NSNumber *)value;
 

@@ -9,7 +9,7 @@
 
 @interface UserManager : NSObject
 
-@property (nonatomic) User *user;
+@property(nonatomic) User *user;
 
 + (UserManager *)instance;
 

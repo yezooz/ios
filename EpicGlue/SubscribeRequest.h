@@ -10,11 +10,11 @@
 @class ServiceProfile;
 
 
-@interface SubscribeRequest : NSObject<Request>
+@interface SubscribeRequest : NSObject <Request>
 
-@property (nonatomic) Source *source;
-@property (nonatomic) ServiceProfile *profile;
-@property (nonatomic) NSString *filter;
-@property (nonatomic) NSString *value;
+@property(nonatomic) Source *source;
+@property(nonatomic) ServiceProfile *profile;
+@property(nonatomic) NSString *filter;
+@property(nonatomic) NSString *value;
 
 @end

@@ -80,7 +80,7 @@
 // HeaderView
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     if (section == 0) {
-        HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
+        HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
         headerView.delegate = self;
         headerView.buttonExpand.tag = section;
         headerView.labelName.text = @"Everything";
@@ -100,7 +100,7 @@
 
     Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section];
 
-    HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
+    HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
@@ -110,7 +110,7 @@
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
     DDLogInfo(@"%@ = %ld", service.name, [service.counter.value longValue]);
-    
+
     if ([service.counter.value longValue] > 1000) {
         headerView.labelCount.text = @"999+";
     } else {
@@ -138,7 +138,7 @@
         total += [source.subscriptions count];
     }
 
-    return (NSInteger)total;
+    return (NSInteger) total;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -157,13 +157,13 @@
             }
         }
     }
-    
+
     NSString *cellId = @"RightMenuViewCell";
     if ([subscription.value length] > 0) {
         cellId = @"RightMenuWithDescriptionViewCell";
     }
-    
-    RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
+
+    RightMenuViewCell *cell = (RightMenuViewCell *) [tableView dequeueReusableCellWithIdentifier:cellId];
 
     cell.labelName.text = source.name;
     if ([subscription.counter.value longValue] > 1000) {
@@ -217,7 +217,7 @@
     DDLogInfo(@"SUBSCRIBE");
 }
 
--(void)sectionSelected:(UIGestureRecognizer *)sender {
+- (void)sectionSelected:(UIGestureRecognizer *)sender {
     if (self.selected != nil) {
         [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
     }

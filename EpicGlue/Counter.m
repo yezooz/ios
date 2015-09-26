@@ -19,7 +19,7 @@
 }
 
 + (instancetype)counterWithValue:(NSNumber *)value {
- return [[self alloc] initWithValue:value];
+    return [[self alloc] initWithValue:value];
 }
 
 @end

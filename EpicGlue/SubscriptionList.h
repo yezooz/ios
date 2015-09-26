@@ -10,7 +10,7 @@
 
 @interface SubscriptionList : NSObject
 
-@property (atomic) NSMutableArray *list;
+@property(atomic) NSMutableArray *list;
 
 //@property (atomic) NSNumber *count;
 

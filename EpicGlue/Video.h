@@ -9,10 +9,10 @@
 
 @interface Video : Model
 
-@property (readonly) NSString *sizeName;
-@property (readonly) NSString *URL;
-@property (readonly) NSNumber *width;
-@property (readonly) NSNumber *height;
+@property(readonly) NSString *sizeName;
+@property(readonly) NSString *URL;
+@property(readonly) NSNumber *width;
+@property(readonly) NSNumber *height;
 
 + (Video *)fromJSON:(NSDictionary *)j;
 

@@ -20,7 +20,7 @@
 @property(readonly) NSString *description;
 @property(readonly) NSString *icon;
 
-@property (atomic) Counter *counter;
+@property(atomic) Counter *counter;
 
 + (Service *)fromJSON:(NSDictionary *)json;
 

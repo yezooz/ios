@@ -20,9 +20,9 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _categoryId = [json objectForKey:@"id"];
-    _name = [json objectForKey:@"name"];
-    _icon = [json objectForKey:@"icon"];
+    _categoryId = json[@"id"];
+    _name = json[@"name"];
+    _icon = json[@"icon"];
 
     return self;
 }

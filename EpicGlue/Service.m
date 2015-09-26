@@ -7,7 +7,6 @@
 #import <Kiwi/KWValue.h>
 #import "Service.h"
 #import "Source.h"
-#import "SubscriptionList.h"
 #import "Counter.h"
 #import "DDLogMacros.h"
 #import "Settings.h"
@@ -38,17 +37,17 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _category = [ServiceCategory fromJSON:[json objectForKey:@"category"]];
-    _serviceId = (NSNumber *)[json objectForKey:@"id"];
-    _shortName = [json objectForKey:@"short_name"];
-    _name = [json objectForKey:@"name"];
-    _description = [json objectForKey:@"description"];
-    _icon = [json objectForKey:@"icon"];
+    _category = [ServiceCategory fromJSON:json[@"category"]];
+    _serviceId = (NSNumber *) json[@"id"];
+    _shortName = json[@"short_name"];
+    _name = json[@"name"];
+    _description = json[@"description"];
+    _icon = json[@"icon"];
 
-    _counter = [[Counter alloc] initWithValue:[NSNumber numberWithInt:0]];
+    _counter = [[Counter alloc] initWithValue:@0];
 
     NSMutableArray *sources = [NSMutableArray array];
-    for (NSDictionary *serviceJSON in [json objectForKey:@"sources"]) {
+    for (NSDictionary *serviceJSON in json[@"sources"]) {
         Source *source = [Source fromJSON:serviceJSON];
         [source.counter addObserver:self forKeyPath:@"value" options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld context:nil];
 
@@ -70,11 +69,11 @@
     if ([keyPath isEqualToString:@"value"]) {
         DDLogInfo(@"service|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
 
-        NSNumber *old = [NSNumber numberWithInt:0];
+        NSNumber *old = @0;
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
-            old = (NSNumber *)change[NSKeyValueChangeOldKey];
+            old = (NSNumber *) change[NSKeyValueChangeOldKey];
         }
-        NSNumber *new = (NSNumber *)change[NSKeyValueChangeNewKey];
+        NSNumber *new = (NSNumber *) change[NSKeyValueChangeNewKey];
 
         if ([old longValue] == [new longValue]) {
             return;

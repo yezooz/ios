@@ -4,8 +4,6 @@
 //
 
 #import "DateParser.h"
-#import "DDLogMacros.h"
-#import "Settings.h"
 
 
 @implementation DateParser {

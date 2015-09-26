@@ -6,9 +6,6 @@
 
 #import "SyncItemClient.h"
 #import "ItemHashList.h"
-#import "DDLegacyMacros.h"
-#import "DDLog.h"
-#import "Settings.h"
 #import "Payload.h"
 #import "DataSource.h"
 
@@ -35,16 +32,14 @@
 
 - (void)sync:(ItemHashList *)items
      success:(void (^)(id json))success
-     failure:(void (^)(APIError *error))failure
-{
+     failure:(void (^)(APIError *error))failure {
     [self sync:items onSuccess:success onFailure:failure notify:nil];
 }
 
 - (void)sync:(ItemHashList *)items
    onSuccess:(void (^)())success
    onFailure:(void (^)(APIError *error))failure
-      notify:(id <Notification>)notification
-{
+      notify:(id <Notification>)notification {
     DataSource *ds = [[DataSource alloc] init];
     ds.itemIDs = [NSMutableArray arrayWithArray:[items getList]];
 

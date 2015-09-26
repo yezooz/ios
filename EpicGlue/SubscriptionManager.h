@@ -11,19 +11,21 @@
 
 @interface SubscriptionManager : NSObject
 
-@property (atomic) SubscriptionList *everythingList;
-@property (atomic) SubscriptionList *usersList;
+@property(atomic) SubscriptionList *everythingList;
+@property(atomic) SubscriptionList *usersList;
 
-@property (atomic) Counter *counter;
+@property(atomic) Counter *counter;
 
 + (SubscriptionManager *)instance;
 
 - (void)fetch;
+
 - (void)parseSubscriptions:(NSDictionary *)json;
 
 - (void)setNotifications;
 
 - (void)fetchCounters;
+
 - (void)parseCounters:(NSDictionary *)json;
 
 @end

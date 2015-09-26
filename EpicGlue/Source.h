@@ -19,7 +19,7 @@
 @property(readonly) BOOL valueAllowed;
 @property(readonly) NSString *value;
 
-@property (atomic) Counter *counter;
+@property(atomic) Counter *counter;
 
 + (Source *)fromJSON:(NSDictionary *)json;
 

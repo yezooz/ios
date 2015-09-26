@@ -7,8 +7,6 @@
 #import "Source.h"
 #import "Subscription.h"
 #import "Counter.h"
-#import "DDLogMacros.h"
-#import "Settings.h"
 
 
 @implementation Source {
@@ -39,23 +37,23 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _sourceId = [json objectForKey:@"id"];
-    _serviceName = [json objectForKey:@"service_name"];
-    _name = [json objectForKey:@"name"];
-    _description = [json objectForKey:@"description"];
-    _icon = [json objectForKey:@"icon"];
-    _value = [json objectForKey:@"value"];
-    _valueAllowed = (BOOL) [json objectForKey:@"value_allowed"];
+    _sourceId = json[@"id"];
+    _serviceName = json[@"service_name"];
+    _name = json[@"name"];
+    _description = json[@"description"];
+    _icon = json[@"icon"];
+    _value = json[@"value"];
+    _valueAllowed = (BOOL) json[@"value_allowed"];
 
-    _counter = [[Counter alloc] initWithValue:[NSNumber numberWithInt:0]];
+    _counter = [[Counter alloc] initWithValue:@0];
 
     NSMutableArray *subs = [[NSMutableArray alloc] init];
-    for (NSDictionary *subDict in [json objectForKey:@"subscriptions"]) {
+    for (NSDictionary *subDict in json[@"subscriptions"]) {
         Subscription *s = [Subscription fromJSON:subDict];
 
         [s.counter addObserver:self forKeyPath:@"value" options:NSKeyValueObservingOptionNew context:nil];
 
-        s.counter.value = [subDict objectForKey:@"count"];
+        s.counter.value = subDict[@"count"];
         [subs addObject:s];
     }
     _subscriptions = subs;
@@ -74,7 +72,7 @@
     if ([keyPath isEqualToString:@"value"]) {
 //        DDLogInfo(@"source|changed to %@", change[NSKeyValueChangeNewKey]);
 
-        self.counter.value = (NSNumber *)change[NSKeyValueChangeNewKey];
+        self.counter.value = (NSNumber *) change[NSKeyValueChangeNewKey];
     }
 }
 

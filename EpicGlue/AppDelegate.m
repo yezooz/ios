@@ -13,8 +13,6 @@
 #import "Settings.h"
 #import "Amplitude.h"
 #import "Analytics.h"
-#import "DDASLLogger.h"
-#import "DDTTYLogger.h"
 
 @interface AppDelegate ()
 

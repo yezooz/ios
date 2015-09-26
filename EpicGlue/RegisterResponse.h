@@ -7,5 +7,5 @@
 #import "Response.h"
 
 
-@interface RegisterResponse : NSObject<Response>
+@interface RegisterResponse : NSObject <Response>
 @end

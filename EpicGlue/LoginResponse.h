@@ -7,5 +7,5 @@
 #import "Response.h"
 
 
-@interface LoginResponse : NSObject<Response>
+@interface LoginResponse : NSObject <Response>
 @end

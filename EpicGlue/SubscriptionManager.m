@@ -52,7 +52,7 @@
 }
 
 - (void)parseSubscriptions:(NSDictionary *)json {
-    for (NSDictionary *dict in [json objectForKey:@"data"]) {
+    for (NSDictionary *dict in json[@"data"]) {
         Service *service = [Service fromJSON:dict];
         BOOL isEmpty = NO;
 
@@ -95,9 +95,9 @@
 
         NSNumber *old = @0;
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
-            old = (NSNumber *)change[NSKeyValueChangeOldKey];
+            old = (NSNumber *) change[NSKeyValueChangeOldKey];
         }
-        NSNumber *new = (NSNumber *)change[NSKeyValueChangeNewKey];
+        NSNumber *new = (NSNumber *) change[NSKeyValueChangeNewKey];
 
         if ([old longValue] == [new longValue]) {
             return;

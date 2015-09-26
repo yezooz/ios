@@ -42,7 +42,7 @@
     if ([self count] == 0) {
         return nil;
     }
-    
+
     return [self getItemAtIndex:0];
 }
 

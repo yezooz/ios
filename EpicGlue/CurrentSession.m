@@ -24,8 +24,8 @@
         if (_instance == nil) {
             _instance = [[self alloc] init];
             _instance.states = @{
-                CurrentSubscriptionStateKey: [CurrentSubscriptionState stateWithKey:CurrentSubscriptionStateKey],
-                CurrentServiceStateKey: [CurrentServiceState stateWithKey:CurrentServiceStateKey],
+                    CurrentSubscriptionStateKey : [CurrentSubscriptionState stateWithKey:CurrentSubscriptionStateKey],
+                    CurrentServiceStateKey : [CurrentServiceState stateWithKey:CurrentServiceStateKey],
             };
         }
     }
@@ -34,11 +34,11 @@
 }
 
 - (CurrentSubscriptionState *)getSubscriptionState {
-    return [self.states objectForKey:CurrentSubscriptionStateKey];
+    return self.states[CurrentSubscriptionStateKey];
 }
 
 - (CurrentServiceState *)getServiceState {
-    return [self.states objectForKey:CurrentServiceStateKey];
+    return self.states[CurrentServiceStateKey];
 }
 
 @end

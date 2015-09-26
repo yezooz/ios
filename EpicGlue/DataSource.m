@@ -44,7 +44,7 @@
         _authors = [NSMutableArray array];
         _mediaTypes = [NSMutableArray array];
         _searchQueries = [NSMutableArray array];
-        
+
         _before = nil;
         _after = nil;
 
@@ -82,7 +82,7 @@
 }
 
 - (void)addSubscription:(Subscription *)subscription {
-    [self.subscriptions addObject:[NSString stringWithFormat:@"%ld", (long)[subscription.subscriptionId integerValue]]];
+    [self.subscriptions addObject:[NSString stringWithFormat:@"%ld", (long) [subscription.subscriptionId integerValue]]];
 }
 
 - (void)addSearchQuery:(NSString *)query {
@@ -139,10 +139,10 @@
 
     if (self.before != nil) {
 //        DDLogDebug(@"Set Before");
-        [filters addObject:[NSString stringWithFormat:@"before:%d", (int)[self.before timeIntervalSince1970]]];
+        [filters addObject:[NSString stringWithFormat:@"before:%d", (int) [self.before timeIntervalSince1970]]];
     } else if (self.after != nil) {
 //        DDLogDebug(@"Set After");
-        [filters addObject:[NSString stringWithFormat:@"after:%d", (int)[self.after timeIntervalSince1970]]];
+        [filters addObject:[NSString stringWithFormat:@"after:%d", (int) [self.after timeIntervalSince1970]]];
     }
 
     if (self.onlyRead) {
@@ -163,7 +163,7 @@
     }
 
     DDLogInfo(@"%@", [filters componentsJoinedByString:@"|"]);
-    
+
     return [filters componentsJoinedByString:@"%7C"];
 }
 

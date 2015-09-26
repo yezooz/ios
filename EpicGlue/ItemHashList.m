@@ -39,7 +39,7 @@
 }
 
 - (int)count {
-    return (int)[self.array count];
+    return (int) [self.array count];
 }
 
 

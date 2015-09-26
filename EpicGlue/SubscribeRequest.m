@@ -22,11 +22,8 @@
 @synthesize value = _value;
 
 - (BOOL)validate {
-    if (self.source == nil) {
-        return NO;
-    }
+    return self.source != nil;
 
-    return YES;
 }
 
 @end

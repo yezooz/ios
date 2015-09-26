@@ -9,10 +9,10 @@
 
 @interface Image : Model
 
-@property (readonly) NSString *sizeName;
-@property (readonly) NSString *URL;
-@property (readonly) NSNumber *width;
-@property (readonly) NSNumber *height;
+@property(readonly) NSString *sizeName;
+@property(readonly) NSString *URL;
+@property(readonly) NSNumber *width;
+@property(readonly) NSNumber *height;
 
 + (Image *)fromJSON:(NSDictionary *)j;
 

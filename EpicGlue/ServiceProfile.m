@@ -23,8 +23,8 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _identifier = [json objectForKey:@"identifier"];
-    _friendlyName = [json objectForKey:@"friendly_name"];
+    _identifier = json[@"identifier"];
+    _friendlyName = json[@"friendly_name"];
 
     return self;
 }

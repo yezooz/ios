@@ -111,7 +111,7 @@
 #pragma mark - Done Actions
 
 - (IBAction)buttonDone:(UIBarButtonItem *)sender {
-    ArrowPopViewController *arrowpopView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+    ArrowPopViewController *arrowpopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowpopView.delegate = self;
 
     arrowpopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 117);
@@ -139,7 +139,7 @@
 #pragma mark - Label Action
 
 - (void)labelAction {
-    popOverView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([PopViewController class])];
+    popOverView = (PopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([PopViewController class])];
 
     popOverView.delegate = self;
     popOverView.tableData = [urlStr componentsSeparatedByString:@""];
@@ -199,8 +199,7 @@
     [popover dismissPopoverAnimated:YES];
 }
 
--(void)viewWillDisappear:(BOOL)animated
-{
+- (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
 
     [self.webView loadHTMLString:nil baseURL:nil];

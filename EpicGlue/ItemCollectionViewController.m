@@ -21,12 +21,6 @@
 #import "HUDNotification.h"
 #import "Media.h"
 #import "Video.h"
-#import "SubscriptionManager.h"
-#import "SubscriptionList.h"
-#import "Service.h"
-#import "Source.h"
-#import "Subscription.h"
-#import "Counter.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     UISplitViewController *splitViewController;
@@ -110,16 +104,16 @@
     }
 
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
-    
+
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
 
     [self setNotifications];
 
     self.timer = [NSTimer scheduledTimerWithTimeInterval:15
-                                                      target:self
+                                                  target:self
                                                 selector:@selector(onTimer)
-                                                    userInfo:nil
-                                                     repeats:YES
+                                                userInfo:nil
+                                                 repeats:YES
     ];
 };
 
@@ -378,13 +372,13 @@
             DDLogInfo(@"PIN");
             break;
         case 1: {
-                UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
-                NSArray *viewController = navController.viewControllers;
+            UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
+            NSArray *viewController = navController.viewControllers;
 
-                WebViewController *webController = [viewController firstObject];
-                webController.webUrl = _url;
-                [self.navigationController presentViewController:navController animated:YES completion:nil];
-            }
+            WebViewController *webController = [viewController firstObject];
+            webController.webUrl = _url;
+            [self.navigationController presentViewController:navController animated:YES completion:nil];
+        }
             break;
         case 2: {
             DDLogInfo(@"Open URL");
@@ -517,6 +511,7 @@
 
     }
 }
+
 - (IBAction)markAllAsRead:(id)sender {
     [[ItemManager instance] readAll];
 }

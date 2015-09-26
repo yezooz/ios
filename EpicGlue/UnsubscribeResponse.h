@@ -7,6 +7,6 @@
 #import "Response.h"
 
 
-@interface UnsubscribeResponse : NSObject<Response>
+@interface UnsubscribeResponse : NSObject <Response>
 
 @end

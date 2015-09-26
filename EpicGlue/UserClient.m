@@ -4,7 +4,6 @@
 //
 
 #import "UserClient.h"
-#import "Constants.h"
 
 
 @implementation UserClient {

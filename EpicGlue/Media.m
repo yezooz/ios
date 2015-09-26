@@ -21,13 +21,13 @@
     self = [super init];
 
     NSMutableArray *images = [NSMutableArray array];
-    for (NSDictionary *image in [json objectForKey:@"images"]) {
+    for (NSDictionary *image in json[@"images"]) {
         [images addObject:[Image fromJSON:image]];
     }
     _images = images;
 
     NSMutableArray *videos = [NSMutableArray array];
-    for (NSDictionary *video in [json objectForKey:@"videos"]) {
+    for (NSDictionary *video in json[@"videos"]) {
         [videos addObject:[Video fromJSON:video]];
     }
     _videos = videos;

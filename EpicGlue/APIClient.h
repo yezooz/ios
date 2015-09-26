@@ -21,6 +21,7 @@
 + (APIClient *)instance;
 
 - (NSURL *)getURL;
+
 - (NSURL *)getURLWithSuffix:(NSString *)suffix;
 
 - (AFHTTPRequestOperationManager *)newManager;

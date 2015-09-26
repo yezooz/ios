@@ -59,7 +59,7 @@
     [[ItemClient instance] getItems:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items?q=%@", ApiServer, [self.dataSource buildFilter]]] onSuccess:nil onFailure:nil notify:nil];
 }
 
-- (void)loadWithNotification:(id<Notification>)notification; {
+- (void)loadWithNotification:(id <Notification>)notification; {
     [[ItemClient instance] getItems:[NSURL URLWithString:[NSString stringWithFormat:@"%@/items?q=%@", ApiServer, [self.dataSource buildFilter]]] onSuccess:nil onFailure:nil notify:notification];
 }
 
@@ -85,9 +85,9 @@
 
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
         [Analytics event:EventReadAll];
-    } onFailure:^(APIError *error) {
+    }                        onFailure:^(APIError *error) {
         DDLogInfo(@"failed to sync items");
-    } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    }                           notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 }
 
 - (void)addReadItem:(NSString *)hash {
@@ -125,9 +125,9 @@
 
             [Analytics event:EventReadItem];
 
-        } onFailure:^(APIError *error) {
+        }                     onFailure:^(APIError *error) {
             DDLogInfo(@"failed to sync items");
-        } notify:nil];
+        }                        notify:nil];
     });
 }
 

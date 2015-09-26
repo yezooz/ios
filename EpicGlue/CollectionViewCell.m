@@ -20,8 +20,8 @@
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate> {
     NSURL *_url;
     NSString *strtitle, *strServiceName, *strAvatarName;
-
 }
+
 @property(strong, nonatomic) IBOutlet UIImageView *imageAvatar;
 @property(strong, nonatomic) IBOutlet UIView *viewImageContentView;
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
@@ -70,9 +70,9 @@
 
     // For LabeDescription
     NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
-    [linkattributedDesc setObject:[UIColor colorWithRed:0.0 green:122.0 / 255.0 blue:1.0 alpha:1] forKey:(NSString *) kCTForegroundColorAttributeName];
-    [linkattributedDesc setObject:[NSNumber numberWithBool:YES] forKey:(NSString *) kCTUnderlineStyleAttributeName];
-    [linkattributedDesc setObject:[UIFont boldSystemFontOfSize:12] forKey:(NSString *) kCTFontAttributeName];
+    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+    linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
 
     self.labelDescription.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelDescription.delegate = self;
@@ -80,9 +80,9 @@
 
     // For LabelTitle
     NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
-    [linkattributedTitle setObject:[UIColor colorWithRed:0.0 green:122.0 / 255.0 blue:1.0 alpha:1] forKey:(NSString *) kCTForegroundColorAttributeName];
-    [linkattributedTitle setObject:[NSNumber numberWithBool:YES] forKey:(NSString *) kCTUnderlineStyleAttributeName];
-    [linkattributedTitle setObject:[UIFont boldSystemFontOfSize:15] forKey:(NSString *) kCTFontAttributeName];
+    linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+    linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+    linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
 
     self.labelTitle.linkAttributes = linkattributedTitle;
     self.labelTitle.enabledTextCheckingTypes = NSTextCheckingTypeLink;
@@ -92,9 +92,9 @@
 
     // For LabelTitle
     NSMutableDictionary *linkattributedUrl = [NSMutableDictionary dictionary];
-    [linkattributedUrl setObject:[UIColor colorWithRed:0.0 green:122.0 / 255.0 blue:1.0 alpha:1] forKey:(NSString *) kCTForegroundColorAttributeName];
-    [linkattributedUrl setObject:[NSNumber numberWithBool:YES] forKey:(NSString *) kCTUnderlineStyleAttributeName];
-    [linkattributedUrl setObject:[UIFont boldSystemFontOfSize:15] forKey:(NSString *) kCTFontAttributeName];
+    linkattributedUrl[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+    linkattributedUrl[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+    linkattributedUrl[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
 
     self.labelUrl.linkAttributes = linkattributedUrl;
     self.labelUrl.enabledTextCheckingTypes = NSTextCheckingTypeLink;
@@ -121,7 +121,7 @@
     [self.labelUrl setText:item.url];
     strtitle = item.title;
     _url = [NSURL URLWithString:item.url];
-    
+
     [self.labelDate setText:[item.createdAt dateTimeAgo]];
     strAvatarName = item.author;
     strServiceName = item.service;
@@ -134,9 +134,9 @@
         NSArray *matches = [mentionExpression matchesInString:strTitle options:0 range:NSMakeRange(0, [strTitle length])];
 
         for (NSTextCheckingResult *match in matches) {
-            NSArray *keys = [[NSArray alloc] initWithObjects:(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName, nil];
-            NSArray *objects = [[NSArray alloc] initWithObjects:[UIColor redColor], [NSNumber numberWithInt:kCTUnderlineStyleNone], nil];
-            NSDictionary *linkAttributes = [[NSDictionary alloc] initWithObjects:objects forKeys:keys];
+            NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
+            NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
+            NSDictionary *linkAttributes = @{keys : objects};
             [self.labelTitle addLinkWithTextCheckingResult:match attributes:linkAttributes];
         }
     }
@@ -195,7 +195,9 @@
 
             // MHFaceBook ImageView
             [self.imageView setupImageViewer];
-            [self.imageView setupImageViewerWithCompletionOnOpen:^{} onClose:^{}];
+            [self.imageView setupImageViewerWithCompletionOnOpen:^{
+            }                                            onClose:^{
+            }];
 
             [self.viewImageContentView removeConstraint:constraintAspectRatio];
 
@@ -274,6 +276,18 @@ didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result {
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedServiceName:)]) {
         [self.delegate clickedServiceName:strServiceName];
     }
+}
+
+- (NSInteger)numberImagesForImageViewer:(MHFacebookImageViewer *)imageViewer {
+    return 0;
+}
+
+- (NSURL *)imageURLAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer {
+    return nil;
+}
+
+- (UIImage *)imageDefaultAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer {
+    return nil;
 }
 
 
