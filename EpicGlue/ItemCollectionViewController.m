@@ -136,14 +136,16 @@
 - (void)onTimer {
     [self syncReadItems];
 
-    for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
-        for (Source *source in service.sources) {
-            for (Subscription *subscription in source.subscriptions) {
-                subscription.counter.value = [NSNumber numberWithInt:100];
-            }
-        }
-    }
-    NSLog(@"values set");
+//    for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
+//        for (Source *source in service.sources) {
+//            for (Subscription *subscription in source.subscriptions) {
+//                subscription.counter.value = [NSNumber numberWithInt:100];
+//            }
+//        }
+//    }
+//    NSLog(@"values set");
+
+//    [[SubscriptionManager instance] fetchCounters];
 
 //    [self loadLatest];
 }
