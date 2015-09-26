@@ -64,22 +64,23 @@
             [all addService:service];
         }
 
-        int total = 0;
+        long total = 0;
         for (Service *service in subscriptions.list) {
-            int serviceTotal = 0;
+            long serviceTotal = 0;
             for (Source *src in service.sources) {
-                int sourceTotal = 0;
+                long sourceTotal = 0;
                 for (Subscription *sub in src.subscriptions) {
-                    int v = [sub.counter.value longValue];
+                    long v = [sub.counter.value longValue];
 
                     sourceTotal += v;
                     serviceTotal += v;
                     total += v;
                 }
-                src.counter.value = [NSNumber numberWithInt:serviceTotal];
+                src.counter.value = @(sourceTotal);
             }
-            service.counter.value = [NSNumber numberWithInt:serviceTotal];
+            service.counter.value = @(serviceTotal);
         }
+        self.counter.value = @(total);
 
         [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsDownloadedNotification object:subscriptions];
         [[NSNotificationCenter defaultCenter] postNotificationName:ServicesDownloadedNotification object:all];
@@ -93,7 +94,7 @@
                         change:(NSDictionary *)change
                        context:(void *)context {
     if ([keyPath isEqualToString:@"value"]) {
-        NSLog(@"subscription|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
+        DDLogInfo(@"subscription|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
 
         NSNumber *old = [NSNumber numberWithInt:0];
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
@@ -101,7 +102,17 @@
         }
         NSNumber *new = (NSNumber *)change[NSKeyValueChangeNewKey];
 
-        self.counter.value = @([self.counter.value intValue] + ([new intValue] - [old intValue]));
+        if ([old longValue] == [new longValue]) {
+            return;
+        }
+
+        if ([self.counter.value longValue] == 0) {
+//            DDLogInfo(@"everything.value = %ld", [new longValue]);
+            self.counter.value = @([new longValue]);
+        } else {
+//            DDLogInfo(@"everything.value = %ld + (%ld - %ld)", [self.counter.value longValue], [new longValue], [old longValue]);
+            self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
+        }
     }
 }
 

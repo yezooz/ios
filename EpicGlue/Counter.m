@@ -22,12 +22,4 @@
  return [[self alloc] initWithValue:value];
 }
 
-- (NSNumber *)get {
-    return self.value;
-}
-
-- (void)set:(NSNumber *)v {
-
-}
-
 @end

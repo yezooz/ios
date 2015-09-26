@@ -14,8 +14,4 @@
 
 + (instancetype)counterWithValue:(NSNumber *)value;
 
-- (NSNumber *)get;
-
-- (void)set:(NSNumber *)v;
-
 @end

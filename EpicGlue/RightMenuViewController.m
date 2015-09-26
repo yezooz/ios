@@ -92,7 +92,7 @@
         if ([[[[SubscriptionClient instance] counter] value] longValue] > 1000) {
             headerView.labelCount.text = @"999+";
         } else {
-            headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [[[[SubscriptionClient instance] counter] value] longValue]];
+            headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [[SubscriptionClient instance].counter.value longValue]];
         }
 
         return headerView;
@@ -109,7 +109,7 @@
     [headerView setTag:section];
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
-    DDLogInfo(@"%@ = %ld", service.name, service.counter.value);
+    DDLogInfo(@"%@ = %ld", service.name, [service.counter.value longValue]);
     
     if ([service.counter.value longValue] > 1000) {
         headerView.labelCount.text = @"999+";
@@ -166,10 +166,10 @@
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
 
     cell.labelName.text = source.name;
-    if ([[subscription.counter get] intValue] > 1000) {
+    if ([subscription.counter.value longValue] > 1000) {
         cell.labelCount.text = @"999+";
     } else {
-        cell.labelCount.text = [NSString stringWithFormat:@"%@", [subscription.counter get]];
+        cell.labelCount.text = [NSString stringWithFormat:@"%ld", [subscription.counter.value longValue]];
     }
 
     if ([subscription.value length] > 0) {

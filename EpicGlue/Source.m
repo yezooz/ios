@@ -7,6 +7,8 @@
 #import "Source.h"
 #import "Subscription.h"
 #import "Counter.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
 
 
 @implementation Source {
@@ -70,7 +72,7 @@
                         change:(NSDictionary *)change
                        context:(void *)context {
     if ([keyPath isEqualToString:@"value"]) {
-        NSLog(@"source|changed to %@", change[NSKeyValueChangeNewKey]);
+//        DDLogInfo(@"source|changed to %@", change[NSKeyValueChangeNewKey]);
 
         self.counter.value = (NSNumber *)change[NSKeyValueChangeNewKey];
     }

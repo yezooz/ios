@@ -9,6 +9,8 @@
 #import "Source.h"
 #import "SubscriptionList.h"
 #import "Counter.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
 
 
 @implementation Service {
@@ -66,7 +68,7 @@
                         change:(NSDictionary *)change
                        context:(void *)context {
     if ([keyPath isEqualToString:@"value"]) {
-        NSLog(@"service|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
+        DDLogInfo(@"service|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
 
         NSNumber *old = [NSNumber numberWithInt:0];
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
@@ -74,7 +76,17 @@
         }
         NSNumber *new = (NSNumber *)change[NSKeyValueChangeNewKey];
 
-        self.counter.value = @([self.counter.value intValue] + ([new intValue] - [old intValue]));
+        if ([old longValue] == [new longValue]) {
+            return;
+        }
+
+        if ([self.counter.value longValue] == 0) {
+//            DDLogInfo(@"%@.value = %ld", self.shortName, [new longValue]);
+            self.counter.value = @([new longValue]);
+        } else {
+//            DDLogInfo(@"%@.value = %ld + (%ld - %ld)", self.shortName, [self.counter.value longValue], [new longValue], [old longValue]);
+            self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
+        }
     }
 }
 
