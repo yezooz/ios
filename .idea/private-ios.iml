@@ -19,6 +19,8 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CollectionViewCell.xib" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Constants.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Constants.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Counter.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Counter.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentServiceState.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentServiceState.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentSession.h" isTestSource="false" />

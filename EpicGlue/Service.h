@@ -8,6 +8,7 @@
 #import "Model.h"
 
 @class SubscriptionList;
+@class Counter;
 
 @interface Service : Model
 
@@ -18,6 +19,8 @@
 @property(readonly) NSString *name;
 @property(readonly) NSString *description;
 @property(readonly) NSString *icon;
+
+@property (atomic) Counter *counter;
 
 + (Service *)fromJSON:(NSDictionary *)json;
 

@@ -8,20 +8,19 @@
 
 @class Source;
 @class ServiceProfile;
+@class Counter;
 
 
 @interface Subscription : Model
 
 @property(readonly) NSNumber *subscriptionId;
 @property(readonly) NSString *icon;
-@property(readonly) BOOL filterAllowed;
-@property(readonly) NSString *filter;
-@property(readonly) BOOL valueAllowed;
 @property(readonly) NSString *value;
 @property(readonly) NSDate *lastRefreshAt;
 @property(readonly) NSString *status;
-@property(readonly) NSNumber *count;
 @property(readonly) BOOL hasSubscribed;
+
+@property(atomic) Counter *counter;
 
 + (Subscription *)fromJSON:(NSDictionary *)json;
 

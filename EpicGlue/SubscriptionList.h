@@ -12,6 +12,8 @@
 
 @property (atomic) NSMutableArray *list;
 
+//@property (atomic) NSNumber *count;
+
 - (Service *)serviceAtIndex:(NSInteger)index;
 
 - (void)addService:(Service *)service;

@@ -8,6 +8,7 @@
 #import "Service.h"
 #import "Source.h"
 #import "SubscriptionList.h"
+#import "Counter.h"
 
 
 @implementation Service {
@@ -20,17 +21,18 @@
     NSString *_name;
     NSString *_description;
     NSString *_icon;
-    NSArray *_subscriptions;
+    Counter *_counter;
 }
 
 @synthesize serviceId = _serviceId;
 @synthesize shortName = _shortName;
 @synthesize description = _description;
 @synthesize category = _category;
-
 @synthesize sources = _sources;
 @synthesize name = _name;
 @synthesize icon = _icon;
+
+@synthesize counter = _counter;
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
@@ -41,9 +43,13 @@
     _description = [json objectForKey:@"description"];
     _icon = [json objectForKey:@"icon"];
 
+    _counter = [[Counter alloc] initWithValue:[NSNumber numberWithInt:0]];
+
     NSMutableArray *sources = [NSMutableArray array];
     for (NSDictionary *serviceJSON in [json objectForKey:@"sources"]) {
         Source *source = [Source fromJSON:serviceJSON];
+        [source.counter addObserver:self forKeyPath:@"value" options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld context:nil];
+
         [sources addObject:source];
     }
     _sources = sources;
@@ -53,6 +59,23 @@
 
 + (Service *)fromJSON:(NSDictionary *)json {
     return [[Service alloc] initWithJSON:json];
+}
+
+- (void)observeValueForKeyPath:(NSString *)keyPath
+                      ofObject:(id)object
+                        change:(NSDictionary *)change
+                       context:(void *)context {
+    if ([keyPath isEqualToString:@"value"]) {
+        NSLog(@"service|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
+
+        NSNumber *old = [NSNumber numberWithInt:0];
+        if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
+            old = (NSNumber *)change[NSKeyValueChangeOldKey];
+        }
+        NSNumber *new = (NSNumber *)change[NSKeyValueChangeNewKey];
+
+        self.counter.value = @([self.counter.value intValue] + ([new intValue] - [old intValue]));
+    }
 }
 
 @end

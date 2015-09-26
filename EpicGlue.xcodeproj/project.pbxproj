@@ -105,6 +105,7 @@
 		62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A2ADDEC786B8BFA609 /* HUDErrorNotification.m */; };
 		62DD2DB1FF40D2D66E798A2B /* SubscribeRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2EA3239784831A1B4ECB /* SubscribeRequest.m */; };
 		62DD2DB6B214ABCDE6986AE0 /* SearchForNewerItemsTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21A7EE6F708BB79342CA /* SearchForNewerItemsTask.m */; };
+		62DD2DBED92342A509605459 /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2D3406B6150932494FD4 /* Counter.m */; };
 		62DD2E32B02E5A2A3EAFA3F9 /* CurrentServiceState.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD233BCC26DDF81F1ACA0A /* CurrentServiceState.m */; };
 		62DD2E43AA587F7F15D15B53 /* TaskQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28F47A9A6BA282A9CC6B /* TaskQueue.m */; };
 		62DD2E5443EC28C686B69E5E /* UserSocialProfile.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AA7C439FAC75862C447 /* UserSocialProfile.m */; };
@@ -244,6 +245,7 @@
 		62DD25968FEDA5EEAAED8943 /* Location.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Location.h; sourceTree = "<group>"; };
 		62DD25A95D0E2B3F8538AFAB /* Model.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Model.h; sourceTree = "<group>"; };
 		62DD25AC9C077A0D82B6C60D /* ItemHashList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemHashList.h; sourceTree = "<group>"; };
+		62DD25BBB16C3B4805CABC22 /* Counter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Counter.h; sourceTree = "<group>"; };
 		62DD25BECAF1725D1D163596 /* LoadOlderItemsTask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoadOlderItemsTask.m; sourceTree = "<group>"; };
 		62DD25D44366DB7E88594E3B /* Source.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Source.m; sourceTree = "<group>"; };
 		62DD25EA6D9F5D4E6F090194 /* SubscriptionClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionClient.m; sourceTree = "<group>"; };
@@ -306,6 +308,7 @@
 		62DD2C9FF3562247A5CB63F2 /* SubscribeRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscribeRequest.h; sourceTree = "<group>"; };
 		62DD2CD1E5D3E8286B7CD19B /* UserStat.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserStat.m; sourceTree = "<group>"; };
 		62DD2CD6655B7BF63C8C8748 /* APIRequestTask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = APIRequestTask.m; sourceTree = "<group>"; };
+		62DD2D3406B6150932494FD4 /* Counter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Counter.m; sourceTree = "<group>"; };
 		62DD2D5B38A068979E7DC7AC /* SearchForNewerItemsTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SearchForNewerItemsTask.h; sourceTree = "<group>"; };
 		62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SyncItemClient.m; sourceTree = "<group>"; };
 		62DD2DCCDD306D08322385C0 /* CurrentSubscriptionState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CurrentSubscriptionState.h; sourceTree = "<group>"; };
@@ -623,6 +626,8 @@
 				62DD2FC8304A79893525F37C /* SubscriptionList.m */,
 				62DD24E694F8B47EF596CA59 /* SubscriptionList.h */,
 				62DD20BC50E12DF50E054EEF /* comms */,
+				62DD25BBB16C3B4805CABC22 /* Counter.h */,
+				62DD2D3406B6150932494FD4 /* Counter.m */,
 			);
 			name = SubscriptionManager;
 			sourceTree = "<group>";
@@ -1107,6 +1112,7 @@
 				62DD26FAB2EE37913B96E650 /* SubscribeResponse.m in Sources */,
 				62DD249DBCAFEB1722423BAF /* UnsubscribeResponse.m in Sources */,
 				62DD23B2F6931F9AA5210D6F /* UnsubscribeRequest.m in Sources */,
+				62DD2DBED92342A509605459 /* Counter.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

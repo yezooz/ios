@@ -21,6 +21,8 @@
 #import "Subscription.h"
 #import "ItemManager.h"
 #import "HUDNotification.h"
+#import "Counter.h"
+#import "SubscriptionClient.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
 
@@ -87,21 +89,10 @@
         [headerView setTag:section];
         [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
-        // TODO: Move to SubscriptionList or SubscriptionManager
-        long total = 0;
-        for (Service *service in [[SubscriptionManager instance] usersList].list) {
-            for (Source *src in service.sources) {
-                for (Subscription *sub in src.subscriptions) {
-                    total += [sub.count longValue];
-                }
-            }
-        }
-        DDLogInfo(@"Everything = %ld", total);
-
-        if (total > 1000) {
+        if ([[[[SubscriptionClient instance] counter] value] longValue] > 1000) {
             headerView.labelCount.text = @"999+";
         } else {
-            headerView.labelCount.text = [NSString stringWithFormat:@"%ld", total];
+            headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [[[[SubscriptionClient instance] counter] value] longValue]];
         }
 
         return headerView;
@@ -118,18 +109,12 @@
     [headerView setTag:section];
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
-    long total = 0;
-    for (Source *src in service.sources) {
-        for (Subscription *sub in src.subscriptions) {
-            total += [sub.count longValue];
-        }
-    }
-    DDLogInfo(@"%@ = %ld", service.name, total);
+    DDLogInfo(@"%@ = %ld", service.name, service.counter.value);
     
-    if (total > 1000) {
+    if ([service.counter.value longValue] > 1000) {
         headerView.labelCount.text = @"999+";
     } else {
-        headerView.labelCount.text = [NSString stringWithFormat:@"%ld", total];
+        headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [service.counter.value longValue]];
     }
 
     return headerView;
@@ -174,24 +159,20 @@
     }
     
     NSString *cellId = @"RightMenuViewCell";
-    if ([subscription.filter length] > 0 || [subscription.value length] > 0) {
+    if ([subscription.value length] > 0) {
         cellId = @"RightMenuWithDescriptionViewCell";
     }
     
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
 
     cell.labelName.text = source.name;
-    if ([subscription.count intValue] > 1000) {
+    if ([[subscription.counter get] intValue] > 1000) {
         cell.labelCount.text = @"999+";
     } else {
-        cell.labelCount.text = [NSString stringWithFormat:@"%@", subscription.count];
+        cell.labelCount.text = [NSString stringWithFormat:@"%@", [subscription.counter get]];
     }
 
-    if ([subscription.filter length] > 0 && [subscription.value length] > 0) {
-        cell.labelDescription.text = [NSString stringWithFormat:@"%@ %@", subscription.filter, subscription.value];
-    } else if ([subscription.filter length] > 0) {
-        cell.labelDescription.text = subscription.filter;
-    } else if ([subscription.value length] > 0) {
+    if ([subscription.value length] > 0) {
         cell.labelDescription.text = subscription.value;
     } else {
         cell.labelDescription.text = @"";

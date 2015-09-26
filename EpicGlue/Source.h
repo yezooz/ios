@@ -6,6 +6,8 @@
 #import <Foundation/Foundation.h>
 #import "Service.h"
 
+@class Counter;
+
 @interface Source : Model
 
 @property(readonly) NSNumber *sourceId;
@@ -14,10 +16,10 @@
 @property(readonly) NSString *name;
 @property(readonly) NSString *description;
 @property(readonly) NSString *icon;
-@property(readonly) BOOL filterAllowed;
-@property(readonly) NSString *filter;
 @property(readonly) BOOL valueAllowed;
 @property(readonly) NSString *value;
+
+@property (atomic) Counter *counter;
 
 + (Source *)fromJSON:(NSDictionary *)json;
 

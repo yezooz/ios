@@ -21,6 +21,12 @@
 #import "HUDNotification.h"
 #import "Media.h"
 #import "Video.h"
+#import "SubscriptionManager.h"
+#import "SubscriptionList.h"
+#import "Service.h"
+#import "Source.h"
+#import "Subscription.h"
+#import "Counter.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     UISplitViewController *splitViewController;
@@ -109,7 +115,6 @@
 
     [self setNotifications];
 
-//    CRON
     self.timer = [NSTimer scheduledTimerWithTimeInterval:15
                                                       target:self
                                                 selector:@selector(onTimer)
@@ -130,6 +135,15 @@
 
 - (void)onTimer {
     [self syncReadItems];
+
+    for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
+        for (Source *source in service.sources) {
+            for (Subscription *subscription in source.subscriptions) {
+                subscription.counter.value = [NSNumber numberWithInt:100];
+            }
+        }
+    }
+    NSLog(@"values set");
 
 //    [self loadLatest];
 }
