@@ -22,8 +22,6 @@
 
 - (void)parseSubscriptions:(NSDictionary *)json;
 
-- (void)setNotifications;
-
 - (void)fetchCounters;
 
 - (void)parseCounters:(NSDictionary *)json;

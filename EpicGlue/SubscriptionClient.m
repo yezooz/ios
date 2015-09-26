@@ -15,10 +15,8 @@
 @implementation SubscriptionClient {
 
 @private
-    Counter *_counter;
-}
 
-@synthesize counter = _counter;
+}
 
 + (SubscriptionClient *)instance {
     static SubscriptionClient *_instance = nil;
@@ -26,7 +24,6 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
-            _instance.counter = [[Counter alloc] initWithValue:0];
         }
     }
 

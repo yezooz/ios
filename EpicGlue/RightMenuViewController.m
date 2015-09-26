@@ -69,6 +69,15 @@
 
                                                       [self.tableView reloadData];
                                                   }];
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:CountersUpdatedNotification
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(CountersUpdatedNotification);
+
+                                                      [self.tableView reloadData];
+                                                  }];
 }
 
 #pragma mark - Section
@@ -89,10 +98,12 @@
         [headerView setTag:section];
         [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
-        if ([[[[SubscriptionClient instance] counter] value] longValue] > 1000) {
+        DDLogInfo(@"total = %ld", [[SubscriptionManager instance].counter.value longValue]);
+
+        if ([[SubscriptionManager instance].counter.value longValue] >= 1000) {
             headerView.labelCount.text = @"999+";
         } else {
-            headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [[SubscriptionClient instance].counter.value longValue]];
+            headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [[SubscriptionManager instance].counter.value longValue]];
         }
 
         return headerView;
@@ -111,7 +122,7 @@
 
 //    DDLogInfo(@"%@ = %ld", service.name, [service.counter.value longValue]);
 
-    if ([service.counter.value longValue] > 1000) {
+    if ([service.counter.value longValue] >= 1000) {
         headerView.labelCount.text = @"999+";
     } else {
         headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [service.counter.value longValue]];

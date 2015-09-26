@@ -37,8 +37,6 @@
             _instance.everythingList = [[SubscriptionList alloc] init];
             _instance.usersList = [[SubscriptionList alloc] init];
             _instance.counter = [[Counter alloc] initWithValue:@0];
-
-            [_instance setNotifications];
         }
     }
 
@@ -77,13 +75,16 @@
             for (Subscription *sub in src.subscriptions) {
                 sourceTotal += [sub.counter.value longValue];
             }
-            serviceTotal += sourceTotal;
             src.counter.value = @(sourceTotal);
+            serviceTotal += sourceTotal;
         }
-        total += serviceTotal;
         service.counter.value = @(serviceTotal);
+        total += serviceTotal;
     }
     self.counter.value = @(total);
+
+    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:self.usersList];
+    [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:self.everythingList];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath
@@ -104,10 +105,10 @@
         }
 
         if ([self.counter.value longValue] == 0) {
-//            DDLogInfo(@"everything.value = %ld", [new longValue]);
+            DDLogInfo(@"everything.value = %ld", [new longValue]);
             self.counter.value = @([new longValue]);
         } else {
-//            DDLogInfo(@"everything.value = %ld + (%ld - %ld)", [self.counter.value longValue], [new longValue], [old longValue]);
+            DDLogInfo(@"everything.value = %ld + (%ld - %ld)", [self.counter.value longValue], [new longValue], [old longValue]);
             self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
         }
     }
@@ -120,7 +121,7 @@
 }
 
 - (void)parseCounters:(NSDictionary *)json {
-    // TODO: if updated any counter, reload visible part of right-hand menu
+    BOOL hasUpdated = NO;
 
     for (NSNumber *key in [json allKeys]) {
         NSNumber *value = [json objectForKey:key];
@@ -130,8 +131,10 @@
                 for (Subscription *subscription in source.subscriptions) {
                     if ([[subscription.subscriptionId stringValue] isEqualToString:key]) {
                         if (![subscription.counter.value isEqualToNumber:value]) {
-                            DDLogInfo(@"Rebuilding %@.%@.%@ as %ld != %ld", service.shortName, source.name, subscription.value, [subscription.counter.value longValue], [value longValue]);
+//                            DDLogInfo(@"Rebuilding %@.%@.%@ as %ld != %ld", service.shortName, source.name, subscription.value, [subscription.counter.value longValue], [value longValue]);
+
                             subscription.counter.value = value;
+                            hasUpdated = YES;
                         }
 
                         break;
@@ -140,32 +143,10 @@
             }
         }
     }
-}
 
-#pragma mark Notifications
-
-- (void)setNotifications {
-    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsDownloadedNotification
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", SubscriptionsDownloadedNotification);
-
-                                                      self.usersList = (SubscriptionList *) notification.object;
-
-                                                      [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:self.usersList];
-                                                  }];
-
-    [[NSNotificationCenter defaultCenter] addObserverForName:ServicesDownloadedNotification
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ServicesDownloadedNotification);
-
-                                                      self.everythingList = (SubscriptionList *) notification.object;
-
-                                                      [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:self.usersList];
-                                                  }];
+    if (hasUpdated) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:CountersUpdatedNotification object:nil];
+    }
 }
 
 @end

@@ -24,9 +24,8 @@ NSString *const OlderItemsAvailableNotification = @"OlderItemsAvailableNotificat
 NSString *const ShredItemNotification = @"ShredItemNotification";
 NSString *const PinItemNotification = @"PinItemNotification";
 NSString *const SubscriptionsProcessedNotification = @"SubscriptionsProcessedNotification";
-NSString *const SubscriptionsDownloadedNotification = @"SubscriptionsDownloadedNotification";
-NSString *const ServicesDownloadedNotification = @"ServicesDownloadedNotification";
 NSString *const ServicesProcessedNotification = @"ServicesProcessedNotification";
+NSString *const CountersUpdatedNotification = @"CountersUpdatedNotification";
 
 NSString *const CurrentSubscriptionStateKey = @"CurrentSubscriptionStateKey";
 NSString *const CurrentServiceStateKey = @"CurrentServiceState";

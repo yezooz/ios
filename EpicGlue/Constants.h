@@ -26,10 +26,9 @@ FOUNDATION_EXPORT NSString *const NewerItemsAvailableNotification;
 FOUNDATION_EXPORT NSString *const OlderItemsAvailableNotification;
 FOUNDATION_EXPORT NSString *const ShredItemNotification;
 FOUNDATION_EXPORT NSString *const PinItemNotification;
-FOUNDATION_EXPORT NSString *const SubscriptionsDownloadedNotification;
 FOUNDATION_EXPORT NSString *const SubscriptionsProcessedNotification;
-FOUNDATION_EXPORT NSString *const ServicesDownloadedNotification;
 FOUNDATION_EXPORT NSString *const ServicesProcessedNotification;
+FOUNDATION_EXPORT NSString *const CountersUpdatedNotification;
 
 FOUNDATION_EXPORT NSString *const CurrentSubscriptionStateKey;
 FOUNDATION_EXPORT NSString *const CurrentServiceStateKey;

@@ -13,8 +13,6 @@
 
 @interface SubscriptionClient : APIClient
 
-@property(atomic) Counter *counter;
-
 + (SubscriptionClient *)instance;
 
 - (void)getLists;
