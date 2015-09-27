@@ -10,6 +10,8 @@
 #import "Settings.h"
 #import "JSONResponse.h"
 #import "Analytics.h"
+#import "DataSource.h"
+#import "Item.h"
 
 
 @implementation ItemClient {
@@ -59,6 +61,5 @@
 
     }    notify:notification];
 }
-
 
 @end

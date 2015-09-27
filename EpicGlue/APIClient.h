@@ -46,6 +46,17 @@
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification;
 
+- (void)DELETE:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure;
+
+- (void)DELETE:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id <Notification>)notification;
+
 - (NSURL *)buildURLWith:(NSString *)path;
 
 @end

@@ -30,11 +30,14 @@
     ItemList *_currentItemList;
     ItemHashList *_readItems;
     DataSource *_dataSource;
+    NSString *_selectedTab;
 }
 
 @synthesize currentItemList = _currentItemList;
 @synthesize readItems = _readItems;
 @synthesize dataSource = _dataSource;
+
+@synthesize selectedTab = _selectedTab;
 
 + (ItemManager *)instance {
     static ItemManager *_instance = nil;
@@ -49,6 +52,8 @@
             _instance.readItems = [[ItemHashList alloc] init];
 
             _instance.currentItemList = [[ItemList alloc] init];
+
+            _instance.selectedTab = TabUnread;
         }
     }
 
@@ -94,6 +99,22 @@
     } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 }
 
+- (void)pinItem:(Item *)item {
+    [[SyncItemClient instance] pinItem:item onSuccess:^() {
+        [Analytics event:EventPinItem];
+    } onFailure:^(APIError *error) {
+        DDLogInfo(@"failed to pin item");
+    } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+}
+
+- (void)unpinItem:(Item *)item {
+    [[SyncItemClient instance] unpinItem:item onSuccess:^() {
+        [Analytics event:EventUnpinItem];
+    } onFailure:^(APIError *error) {
+        DDLogInfo(@"failed to pin item");
+    } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+}
+
 - (void)addReadItem:(Item *)item {
     if (item == nil) {
         return;
@@ -132,8 +153,6 @@
             return;
         }
 
-//        DDLogInfo(@"syncing %@", [self.readItems getList]);
-
         NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
 
         [[SyncItemClient instance] sync:self.readItems onSuccess:^() {
@@ -165,7 +184,16 @@
 
     DataSource *ds = [[DataSource alloc] init];
     [ds setBlacklistItemIDs:currentBlacklist];
-    [ds setOnlyNotRead:YES];
+    if ([self.selectedTab isEqualToString:TabUnread]) {
+        [ds setOnlyNotRead:YES];
+        [ds setOnlyPinned:NO];
+    } else if ([self.selectedTab isEqualToString:TabPin]) {
+        [ds setOnlyNotRead:NO];
+        [ds setOnlyPinned:YES];
+    } else {
+        [ds setOnlyNotRead:NO];
+        [ds setOnlyPinned:NO];
+    }
 
     [self setDataSource:ds];
 }
@@ -176,7 +204,16 @@
 
     DataSource *ds = [[DataSource alloc] init];
     [ds setBlacklistItemIDs:currentBlacklist];
-    [ds setOnlyNotRead:YES];
+    if ([self.selectedTab isEqualToString:TabUnread]) {
+        [ds setOnlyNotRead:YES];
+        [ds setOnlyPinned:NO];
+    } else if ([self.selectedTab isEqualToString:TabPin]) {
+        [ds setOnlyNotRead:NO];
+        [ds setOnlyPinned:YES];
+    } else {
+        [ds setOnlyNotRead:NO];
+        [ds setOnlyPinned:NO];
+    }
     [ds addSubscription:subscription];
 
     [self setDataSource:ds];
@@ -188,10 +225,34 @@
 
     DataSource *ds = [[DataSource alloc] init];
     [ds setBlacklistItemIDs:currentBlacklist];
-    [ds setOnlyNotRead:YES];
+    if ([self.selectedTab isEqualToString:TabUnread]) {
+        [ds setOnlyNotRead:YES];
+        [ds setOnlyPinned:NO];
+    } else if ([self.selectedTab isEqualToString:TabPin]) {
+        [ds setOnlyNotRead:NO];
+        [ds setOnlyPinned:YES];
+    } else {
+        [ds setOnlyNotRead:NO];
+        [ds setOnlyPinned:NO];
+    }
     [ds addService:service];
 
     [self setDataSource:ds];
+}
+
+- (void)setSelectedTab:(NSString *)selectedTab {
+    _selectedTab = selectedTab;
+
+    if ([selectedTab isEqualToString:TabUnread]) {
+        [self.dataSource setOnlyNotRead:YES];
+        [self.dataSource setOnlyPinned:NO];
+    } else if ([selectedTab isEqualToString:TabPin]){
+        [self.dataSource setOnlyNotRead:NO];
+        [self.dataSource setOnlyPinned:YES];
+    } else {
+        [self.dataSource setOnlyNotRead:NO];
+        [self.dataSource setOnlyPinned:NO];
+    }
 }
 
 @end

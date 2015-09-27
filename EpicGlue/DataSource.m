@@ -155,11 +155,11 @@
     }
     if (self.onlyPinned) {
 //        DDLogDebug(@"Set PIN");
-        [filters addObject:@"pinned"];
+        [filters addObject:@"pin"];
     }
     if (self.onlyNotPinned) {
 //        DDLogDebug(@"Set NOT PIN");
-        [filters addObject:@"not_pinned"];
+        [filters addObject:@"not_pin"];
     }
 
     DDLogInfo(@"%@", [filters componentsJoinedByString:@"|"]);

@@ -75,4 +75,8 @@ FOUNDATION_EXPORT NSString *const SizeNameLarge;
 FOUNDATION_EXPORT NSString *const SizeNameMedium;
 FOUNDATION_EXPORT NSString *const SizeNameSmall;
 
+FOUNDATION_EXPORT NSString *const TabUnread;
+FOUNDATION_EXPORT NSString *const TabPin;
+FOUNDATION_EXPORT NSString *const TabSearch;
+
 @end

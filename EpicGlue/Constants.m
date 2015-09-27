@@ -72,6 +72,10 @@ NSString *const SizeNameLarge = @"large";
 NSString *const SizeNameMedium = @"medium";
 NSString *const SizeNameSmall = @"small";
 
+NSString *const TabUnread = @"unread";
+NSString *const TabPin = @"pin";
+NSString *const TabSearch = @"search";
+
 @implementation Constants {
 
 }

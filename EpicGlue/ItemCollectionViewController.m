@@ -356,8 +356,20 @@
 
 - (void)clickedSelectedIndex:(NSInteger)index {
     switch (index) {
-        case 0:
-            DDLogInfo(@"PIN");
+        case 0: {
+            if ([[[ItemManager instance] selectedTab] isEqualToString:TabPin]) {
+                DDLogInfo(@"UNPIN");
+
+                Item *item = [[[ItemManager instance] currentItemList] getItemAtIndex:index];
+                [[ItemManager instance] unpinItem:item];
+
+            } else {
+                DDLogInfo(@"PIN");
+
+                Item *item = [[[ItemManager instance] currentItemList] getItemAtIndex:index];
+                [[ItemManager instance] pinItem:item];
+            }
+        }
             break;
         case 1: {
             UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
@@ -490,14 +502,22 @@
 #pragma mark - Actions
 
 - (IBAction)segmentTitle:(UISegmentedControl *)sender {
-    if (self.segmentTitle.selectedSegmentIndex == 2) {
-        [self setShowSearchBar];
-    }
-    else {
-        [self scrollToTop];
+    if (self.segmentTitle.selectedSegmentIndex == 0) {
         [self hideSearchBar];
 
+        [ItemManager instance].selectedTab = TabUnread;
     }
+    else if (self.segmentTitle.selectedSegmentIndex == 1) {
+        [self hideSearchBar];
+
+        [ItemManager instance].selectedTab = TabPin;
+    } else {
+        [self setShowSearchBar];
+
+        [ItemManager instance].selectedTab = TabSearch;
+    }
+
+    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 }
 
 - (IBAction)markAllAsRead:(id)sender {

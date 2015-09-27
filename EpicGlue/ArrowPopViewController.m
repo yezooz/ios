@@ -8,6 +8,8 @@
 
 #import "ArrowPopViewController.h"
 #import "RightMenuViewCell.h"
+#import "Constants.h"
+#import "ItemManager.h"
 
 @interface ArrowPopViewController () {
     NSArray *arrayImage;
@@ -18,7 +20,12 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.arrayData = @[@"Pin", @"Open", @"Open in Safari", @"Share"];
+
+    if ([[[ItemManager instance] selectedTab] isEqualToString:TabPin]) {
+        self.arrayData = @[@"Unpin", @"Open", @"Open in Safari", @"Share"];
+    } else {
+        self.arrayData = @[@"Pin", @"Open", @"Open in Safari", @"Share"];
+    }
     arrayImage = @[@"Pin", @"earthmap", @"Safari", @"share1"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
 }

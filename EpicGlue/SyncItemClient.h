@@ -7,6 +7,7 @@
 #import <Foundation/Foundation.h>
 #import "APIClient.h"
 #import "SyncableItemList.h"
+#import "Item.h"
 
 @class ItemHashList;
 @class DataSource;
@@ -19,4 +20,9 @@
 - (NSURL *)getURLWithDS:(DataSource *)ds;
 
 - (void)readAll:(DataSource *)ds onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification;
+
+- (void)pinItem:(Item *)item onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification;
+
+- (void)unpinItem:(Item *)item onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification;
+
 @end

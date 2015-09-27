@@ -146,6 +146,53 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
     }];
 }
 
+- (void)DELETE:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure {
+    [self DELETE:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
+}
+
+- (void)DELETE:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id <Notification>)notification {
+
+    if (notification != nil) {
+        [notification display];
+    }
+
+    DDLogInfo(@"DELETE %@", [url absoluteString]);
+
+    [self newManager];
+    if (payload != nil) {
+        self.manager.requestSerializer = [AFJSONRequestSerializer serializer];
+    }
+
+    [self.manager DELETE:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
+        if (success != nil) {
+            success(json);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+    }          failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        DDLogInfo(@"Error: %@", error);
+
+        if (failure != nil) {
+            failure((APIError *) error);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+
+        [Analytics event:EventAPIFail];
+    }];
+}
+
 - (NSURL *)buildURLWith:(NSString *)path {
     return [NSURL URLWithString:[NSString stringWithFormat:@"%@%@", ApiServer, path]];
 }

@@ -22,6 +22,8 @@
 @property(atomic) ItemHashList *readItems;
 // All read items in current view, used to prevent backend propagation errors
 
+@property(nonatomic) NSString *selectedTab;
+
 + (ItemManager *)instance;
 
 - (void)load;
@@ -33,6 +35,10 @@
 - (void)loadLater;
 
 - (void)readAll;
+
+- (void)pinItem:(Item *)item;
+
+- (void)unpinItem:(Item *)item;
 
 - (void)addReadItem:(Item *)item;
 
