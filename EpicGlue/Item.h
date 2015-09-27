@@ -31,6 +31,7 @@
 @property(readonly) NSString *locationName;
 @property(readonly) NSNumber *points;
 @property(readonly) NSNumber *comments;
+@property(readonly) NSArray *subs;
 @property(readonly) NSDate *contentCreatedAt;
 @property(readonly) NSDate *createdAt;
 @property(readonly) NSDate *updatedAt;

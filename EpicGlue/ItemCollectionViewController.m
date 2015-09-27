@@ -132,8 +132,6 @@
     [self syncReadItems];
 
     [[SubscriptionManager instance] fetchCounters];
-
-//    [self loadLatest];
 }
 
 - (void)dealloc {
@@ -164,8 +162,6 @@
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-    DDLogInfo(@"%d elements", [[[ItemManager instance] currentItemList] count]);
-
     return [[[ItemManager instance] currentItemList] count];
 }
 
@@ -191,7 +187,7 @@
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        // Load more if less then 30 items left
+        // Load more if less then X items left
         if ([[ItemManager instance].currentItemList count] - LoadMoreWhenLessThan == (int) indexPath.row) {
             [[ItemManager instance] loadLater];
         }
@@ -211,7 +207,7 @@
 
 //        DDLogInfo(@"Read %@", item.itemId);
 
-        [[ItemManager instance] addReadItem:item.itemId];
+        [[ItemManager instance] addReadItem:item];
     });
 }
 
@@ -408,7 +404,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(NewItemsNotification);
+                                                      DDLogInfo(@"%@", NewItemsNotification);
 
                                                       self.viewInTransition = YES;
 
@@ -431,7 +427,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(NewerItemsAvailableNotification);
+                                                      DDLogInfo(@"%@", NewerItemsAvailableNotification);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance].currentItemList prependItems:itemList];
@@ -445,7 +441,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(OlderItemsAvailableNotification);
+                                                      DDLogInfo(@"%@", OlderItemsAvailableNotification);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance].currentItemList appendItems:itemList];

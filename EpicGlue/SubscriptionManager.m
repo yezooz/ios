@@ -120,7 +120,7 @@
     BOOL hasUpdated = NO;
 
     for (NSNumber *key in [json allKeys]) {
-        NSNumber *value = [json objectForKey:key];
+        NSNumber *value = json[key];
 
         for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
             for (Source *source in service.sources) {

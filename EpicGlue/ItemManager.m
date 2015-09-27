@@ -19,6 +19,10 @@
 #import "Subscription.h"
 #import "Service.h"
 #import "HUDNotification.h"
+#import "SubscriptionManager.h"
+#import "SubscriptionList.h"
+#import "Source.h"
+#import "Counter.h"
 
 @implementation ItemManager {
 
@@ -90,14 +94,36 @@
     } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 }
 
-- (void)addReadItem:(NSString *)hash {
-    if (hash == nil) {
+- (void)addReadItem:(Item *)item {
+    if (item == nil) {
         return;
     }
 
-    [self.readItems addHash:hash];
+    [self.readItems addHash:item.itemId];
 
-    [self.dataSource addItemHashToBlacklist:hash];
+    [self.dataSource addItemHashToBlacklist:item.itemId];
+
+    // Decrement counters
+    BOOL hasUpdated = NO;
+
+    for (NSNumber *key in item.subs) {
+        for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
+            for (Source *source in service.sources) {
+                for (Subscription *subscription in source.subscriptions) {
+                    if ([[subscription.subscriptionId stringValue] isEqualToString:[key stringValue]]) {
+                        subscription.counter.value = @([subscription.counter.value longValue] - 1);
+                        hasUpdated = YES;
+
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    if (hasUpdated) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:CountersUpdatedNotification object:nil];
+    }
 }
 
 - (void)syncReadItems {
@@ -106,7 +132,7 @@
             return;
         }
 
-        DDLogInfo(@"syncing %@", [self.readItems getList]);
+//        DDLogInfo(@"syncing %@", [self.readItems getList]);
 
         NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
 
@@ -118,7 +144,7 @@
 
                 [self.readItems removeHash:hash];
 
-                DDLogInfo(@"removed from %@ blacklist", hash);
+//                DDLogInfo(@"removed from %@ blacklist", hash);
             }
 
             self.readItems = [[ItemHashList alloc] init];

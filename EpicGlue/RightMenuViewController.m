@@ -65,18 +65,35 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(SubscriptionsProcessedNotification);
+                                                      DDLogInfo(@"%@", SubscriptionsProcessedNotification);
 
-                                                      [self.tableView reloadData];
+                                                      dispatch_async(dispatch_get_main_queue(), ^{
+                                                          [self.tableView reloadData];
+                                                      });
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:CountersUpdatedNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(CountersUpdatedNotification);
+                                                      DDLogInfo(@"%@", CountersUpdatedNotification);
 
-                                                      [self.tableView reloadData];
+                                                      dispatch_async(dispatch_get_main_queue(), ^{
+                                                          // TODO: Fix "Unable to simultaneously satisfy constraints" first
+//                                                          NSArray<NSIndexPath *> *visibleRows = [self.tableView indexPathsForVisibleRows];
+//                                                          NSMutableIndexSet *visibleSections = [NSMutableIndexSet indexSet];
+//                                                          for (NSNumber *row in [NSSet setWithArray:[visibleRows valueForKey:@"section"]]) {
+//                                                              DDLogInfo(@"%ld", [row longValue]);
+//                                                              [visibleSections addIndex:(NSUInteger) [row integerValue]];
+//                                                          }
+
+//                                                          [self.tableView reloadRowsAtIndexPaths:visibleRows withRowAnimation:UITableViewRowAnimationNone];
+//                                                          [self.tableView reloadSections:visibleSections withRowAnimation:UITableViewRowAnimationNone];
+
+                                                          NSIndexPath *ipath = [self.tableView indexPathForSelectedRow];
+                                                          [self.tableView reloadData];
+                                                          [self.tableView selectRowAtIndexPath:ipath animated:NO scrollPosition:UITableViewScrollPositionNone];
+                                                      });
                                                   }];
 }
 
@@ -98,8 +115,6 @@
         [headerView setTag:section];
         [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
-        DDLogInfo(@"total = %ld", [[SubscriptionManager instance].counter.value longValue]);
-
         if ([[SubscriptionManager instance].counter.value longValue] >= 1000) {
             headerView.labelCount.text = @"999+";
         } else {
@@ -119,8 +134,6 @@
 
     [headerView setTag:section];
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
-
-//    DDLogInfo(@"%@ = %ld", service.name, [service.counter.value longValue]);
 
     if ([service.counter.value longValue] >= 1000) {
         headerView.labelCount.text = @"999+";

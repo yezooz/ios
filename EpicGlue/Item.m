@@ -34,6 +34,7 @@
     NSString *_urlIn;
     Media *_authorMedia;
     Media *_media;
+    NSArray *_subs;
 }
 
 @synthesize itemId = _itemId;
@@ -60,38 +61,41 @@
 @synthesize authorMedia = _authorMedia;
 @synthesize media = _media;
 
+@synthesize subs = _subs;
+
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _itemId = json[@"id"];
     _author = json[@"author"];
     _itemType = json[@"item_type"];
-    _mediaType = [json objectForKey:@"media_type"];
-    _service = [[json objectForKey:@"service"] objectForKey:@"short_name"];
-    _title = [json objectForKey:@"title"];
-    _description = [json objectForKey:@"description"];
-    _url = [json objectForKey:@"url"];
-    _urlIn = [json objectForKey:@"url_in"];
-    _urlExt = [json objectForKey:@"url_ext"];
-    _points = [json objectForKey:@"points"];
-    _comments = [json objectForKey:@"comments"];
-    _tags = [json objectForKey:@"tags"];
-    _locationName = [json objectForKey:@"location_name"];
-    _createdAt = [DateParser dateFromString:[json objectForKey:@"created_at"]];
-    _updatedAt = [DateParser dateFromString:[json objectForKey:@"updated_at"]];
+    _mediaType = json[@"media_type"];
+    _service = [json[@"service"] objectForKey:@"short_name"];
+    _title = json[@"title"];
+    _description = json[@"description"];
+    _url = json[@"url"];
+    _urlIn = json[@"url_in"];
+    _urlExt = json[@"url_ext"];
+    _points = json[@"points"];
+    _comments = json[@"comments"];
+    _tags = json[@"tags"];
+    _subs = json[@"subs"];
+    _locationName = json[@"location_name"];
+    _createdAt = [DateParser dateFromString:json[@"created_at"]];
+    _updatedAt = [DateParser dateFromString:json[@"updated_at"]];
 
-    if ([json objectForKey:@"media"] != nil) {
-        _media = [Media fromJSON:[json objectForKey:@"media"]];
+    if (json[@"media"] != nil) {
+        _media = [Media fromJSON:json[@"media"]];
     }
 
-    if ([json objectForKey:@"author_media"] != nil) {
-        _authorMedia = [Media fromJSON:[json objectForKey:@"author_media"]];
+    if (json[@"author_media"] != nil) {
+        _authorMedia = [Media fromJSON:json[@"author_media"]];
     }
 
-    if ([json objectForKey:@"lat"] != nil) {
-        _lat = [[json objectForKey:@"lat"] floatValue];
+    if (json[@"lat"] != nil) {
+        _lat = [json[@"lat"] floatValue];
     }
-    if ([json objectForKey:@"lon"] != nil) {
-        _lat = [[json objectForKey:@"lon"] floatValue];
+    if (json[@"lon"] != nil) {
+        _lat = [json[@"lon"] floatValue];
     }
 
     return self;

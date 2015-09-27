@@ -12,6 +12,7 @@
 @protocol Notification;
 @class Subscription;
 @class Service;
+@class Item;
 
 @interface ItemManager : NSObject
 
@@ -33,7 +34,7 @@
 
 - (void)readAll;
 
-- (void)addReadItem:(NSString *)hash;
+- (void)addReadItem:(Item *)item;
 
 - (void)syncReadItems;
 
