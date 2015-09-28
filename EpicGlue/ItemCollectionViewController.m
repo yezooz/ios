@@ -32,7 +32,8 @@
     UIView *viewSearch;
     UIRefreshControl *refreshControl;
     CGRect rectButton;
-    NSURL *_url;
+    Item *_item;
+    NSUInteger _index;
 
     UIView *viewCell;
 
@@ -317,8 +318,9 @@
     searchBar.text = service;
 }
 
-- (void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell {
-    _url = urlcell;
+- (void)clickedArrowDown:(CollectionViewCell *)cell {
+    _item = cell.item;
+
     ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowPopView.delegate = self;
 
@@ -360,14 +362,33 @@
             if ([[[ItemManager instance] selectedTab] isEqualToString:TabPin]) {
                 DDLogInfo(@"UNPIN");
 
-                Item *item = [[[ItemManager instance] currentItemList] getItemAtIndex:index];
-                [[ItemManager instance] unpinItem:item];
+                [self.collectionView performBatchUpdates:^{
+                    NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
+
+                    [[ItemManager instance].currentItemList removeItemAtIndex:i];
+                    NSIndexPath *indexPath =[NSIndexPath indexPathForRow:i inSection:0];
+                    [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
+                } completion:^(BOOL finished) {
+
+                }];
+
+                [[ItemManager instance] unpinItem:_item];
 
             } else {
                 DDLogInfo(@"PIN");
 
-                Item *item = [[[ItemManager instance] currentItemList] getItemAtIndex:index];
-                [[ItemManager instance] pinItem:item];
+                [self.collectionView performBatchUpdates:^{
+                    NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
+
+                    [[ItemManager instance].currentItemList removeItemAtIndex:i];
+                    NSIndexPath *indexPath =[NSIndexPath indexPathForRow:i inSection:0];
+                    [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
+                } completion:^(BOOL finished) {
+
+                }];
+
+                [[ItemManager instance] addReadItem:_item];
+                [[ItemManager instance] pinItem:_item];
             }
         }
             break;
@@ -376,19 +397,19 @@
             NSArray *viewController = navController.viewControllers;
 
             WebViewController *webController = [viewController firstObject];
-            webController.webUrl = _url;
+            webController.webUrl = [[NSURL alloc] initWithString:_item.url];
             [self.navigationController presentViewController:navController animated:YES completion:nil];
         }
             break;
         case 2: {
             DDLogInfo(@"Open URL");
-            [[UIApplication sharedApplication] openURL:_url];
+            [[UIApplication sharedApplication] openURL:[[NSURL alloc] initWithString:_item.url]];
         }
             break;
         case 3: {
             DDLogInfo(@"Share");
 
-            NSArray *activityItems = @[_url];
+            NSArray *activityItems = @[_item.url];
             NSArray *excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage, UIActivityTypePostToFacebook, UIActivityTypePostToFlickr];
 
             UIActivityViewController *activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];

@@ -17,7 +17,7 @@
 
 - (void)clickedURLLink:(NSURL *)url title:(NSString *)title;
 
-- (void)clickedArrowDown:(CollectionViewCell *)cell url:(NSURL *)urlcell;
+- (void)clickedArrowDown:(CollectionViewCell *)cell;
 
 - (void)clickedHashtagAndMention:(NSString *)tagString;
 

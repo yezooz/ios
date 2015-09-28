@@ -5,6 +5,8 @@
 
 #import "ItemList.h"
 #import "Item.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
 
 
 @implementation ItemList {
@@ -25,6 +27,23 @@
 
 - (void)setItems:(NSArray *)items {
     self.list = [NSMutableArray arrayWithArray:items];
+}
+
+- (NSUInteger)findIndex:(Item *)item {
+    NSUInteger index = 0;
+    for (NSDictionary *dict in self.list) {
+        if ([dict[@"id"] isEqualToString:item.itemId]) {
+            return index;
+        }
+        index++;
+    }
+
+    DDLogInfo(@"Failed to find hash");
+    return nil;
+}
+
+- (void)removeItemAtIndex:(NSUInteger)index {
+    [self.list removeObjectAtIndex:index];
 }
 
 - (Item *)getItemAtIndex:(NSInteger)index {

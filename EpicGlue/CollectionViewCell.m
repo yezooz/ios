@@ -260,8 +260,8 @@ didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result {
 }
 
 - (IBAction)btnarrowDown:(UIButton *)sender {
-    if (self.delegate != Nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:url:)]) {
-        [self.delegate clickedArrowDown:self url:_url];
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:)]) {
+        [self.delegate clickedArrowDown:self];
     }
 }
 

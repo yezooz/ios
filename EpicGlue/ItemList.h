@@ -18,6 +18,10 @@
 
 - (void)setItems:(NSArray *)items;
 
+- (NSUInteger)findIndex:(Item *)item;
+
+- (void)removeItemAtIndex:(NSUInteger)index;
+
 - (NSArray *)getList;
 
 - (NSInteger)count;

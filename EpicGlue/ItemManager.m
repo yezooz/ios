@@ -184,15 +184,15 @@
 
     DataSource *ds = [[DataSource alloc] init];
     [ds setBlacklistItemIDs:currentBlacklist];
+    [ds setOnlyNotRead:NO];
+    [ds setOnlyPinned:NO];
+    
     if ([self.selectedTab isEqualToString:TabUnread]) {
         [ds setOnlyNotRead:YES];
-        [ds setOnlyPinned:NO];
     } else if ([self.selectedTab isEqualToString:TabPin]) {
-        [ds setOnlyNotRead:NO];
         [ds setOnlyPinned:YES];
     } else {
-        [ds setOnlyNotRead:NO];
-        [ds setOnlyPinned:NO];
+
     }
 
     [self setDataSource:ds];
@@ -204,15 +204,15 @@
 
     DataSource *ds = [[DataSource alloc] init];
     [ds setBlacklistItemIDs:currentBlacklist];
+    [ds setOnlyNotRead:NO];
+    [ds setOnlyPinned:NO];
+
     if ([self.selectedTab isEqualToString:TabUnread]) {
         [ds setOnlyNotRead:YES];
-        [ds setOnlyPinned:NO];
     } else if ([self.selectedTab isEqualToString:TabPin]) {
-        [ds setOnlyNotRead:NO];
         [ds setOnlyPinned:YES];
     } else {
-        [ds setOnlyNotRead:NO];
-        [ds setOnlyPinned:NO];
+
     }
     [ds addSubscription:subscription];
 
@@ -225,15 +225,15 @@
 
     DataSource *ds = [[DataSource alloc] init];
     [ds setBlacklistItemIDs:currentBlacklist];
+    [ds setOnlyNotRead:NO];
+    [ds setOnlyPinned:NO];
+
     if ([self.selectedTab isEqualToString:TabUnread]) {
         [ds setOnlyNotRead:YES];
-        [ds setOnlyPinned:NO];
     } else if ([self.selectedTab isEqualToString:TabPin]) {
-        [ds setOnlyNotRead:NO];
         [ds setOnlyPinned:YES];
     } else {
-        [ds setOnlyNotRead:NO];
-        [ds setOnlyPinned:NO];
+
     }
     [ds addService:service];
 
@@ -243,15 +243,17 @@
 - (void)setSelectedTab:(NSString *)selectedTab {
     _selectedTab = selectedTab;
 
+    [self.dataSource setBefore:nil];
+    [self.dataSource setAfter:nil];
+    [self.dataSource setOnlyNotRead:NO];
+    [self.dataSource setOnlyPinned:NO];
+
     if ([selectedTab isEqualToString:TabUnread]) {
         [self.dataSource setOnlyNotRead:YES];
-        [self.dataSource setOnlyPinned:NO];
     } else if ([selectedTab isEqualToString:TabPin]){
-        [self.dataSource setOnlyNotRead:NO];
         [self.dataSource setOnlyPinned:YES];
     } else {
-        [self.dataSource setOnlyNotRead:NO];
-        [self.dataSource setOnlyPinned:NO];
+
     }
 }
 
