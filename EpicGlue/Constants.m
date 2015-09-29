@@ -20,14 +20,7 @@ NSString *const Kickstarter = @"kickstarter";
 NSString *const HackerNews = @"hacker_news";
 NSString *const Reddit = @"reddit";
 
-NSString *const NewItemsNotification = @"NewItemsNotification";
-NSString *const NewerItemsAvailableNotification = @"NewerItemsAvailableNotification";
-NSString *const OlderItemsAvailableNotification = @"OlderItemsAvailableNotification";
-NSString *const ShredItemNotification = @"ShredItemNotification";
-NSString *const PinItemNotification = @"PinItemNotification";
-NSString *const SubscriptionsProcessedNotification = @"SubscriptionsProcessedNotification";
-NSString *const ServicesProcessedNotification = @"ServicesProcessedNotification";
-NSString *const CountersUpdatedNotification = @"CountersUpdatedNotification";
+
 
 NSString *const CurrentSubscriptionStateKey = @"CurrentSubscriptionStateKey";
 NSString *const CurrentServiceStateKey = @"CurrentServiceState";

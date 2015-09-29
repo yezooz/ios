@@ -36,7 +36,6 @@
     NSUInteger _index;
 
     UIView *viewCell;
-
 }
 @end
 
