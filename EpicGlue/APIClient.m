@@ -13,9 +13,8 @@
 #import "JSONResponse.h"
 #import "Analytics.h"
 #import "Settings.h"
+#import "UserManager.h"
 
-const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
-//const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjF9.MDXkHSfqu1c-M8KQAl8yx3EnNxNzI_49pnKrZdkHNpI";
 
 @implementation APIClient {
 
@@ -40,7 +39,9 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
     _manager = [AFHTTPRequestOperationManager manager];
     _manager.requestSerializer = [AFJSONRequestSerializer serializer];
     _manager.requestSerializer.timeoutInterval = 10;
-    [_manager.requestSerializer setValue:TOKEN forHTTPHeaderField:@"Token"];
+    if ([[UserManager instance] token] != nil) {
+        [_manager.requestSerializer setValue:[[UserManager instance] token] forHTTPHeaderField:@"Token"];
+    }
 
     return _manager;
 }
@@ -95,7 +96,7 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
             [notification hide];
         }
 
-        [Analytics event:EventAPIFail];
+        [Analytics event:EVAPIFail];
     }];
 }
 
@@ -142,7 +143,7 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
             [notification hide];
         }
 
-        [Analytics event:EventAPIFail];
+        [Analytics event:EVAPIFail];
     }];
 }
 
@@ -189,7 +190,7 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
             [notification hide];
         }
 
-        [Analytics event:EventAPIFail];
+        [Analytics event:EVAPIFail];
     }];
 }
 

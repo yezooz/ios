@@ -6,11 +6,23 @@
 #import <Foundation/Foundation.h>
 
 @class User;
+@class Service;
+@class Source;
+@class Subscription;
 
 @interface UserManager : NSObject
 
 @property(nonatomic) User *user;
+@property(nonatomic) NSString *token;
+
+@property(nonatomic) Service *selectedService;
+@property(nonatomic) Source *selectedSource;
+@property(nonatomic) Subscription *selectedSubscription;
 
 + (UserManager *)instance;
+
+- (bool)isLoggedIn;
+
+- (void)setNotifications;
 
 @end

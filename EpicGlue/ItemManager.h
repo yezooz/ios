@@ -26,6 +26,8 @@
 
 + (ItemManager *)instance;
 
+- (void)setNotifications;
+
 - (void)load;
 
 - (void)loadWithNotification:(id<Notification>)notification;

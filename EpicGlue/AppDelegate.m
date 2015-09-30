@@ -13,6 +13,10 @@
 #import "Settings.h"
 #import "Amplitude.h"
 #import "Analytics.h"
+#import "ItemManager.h"
+#import "SubscriptionManager.h"
+#import "UserManager.h"
+#import "User.h"
 
 @interface AppDelegate ()
 
@@ -46,13 +50,24 @@
         self.window.rootViewController = slidingController;
     }
 
+    // Initialize managers
+    [ItemManager instance];
+    [SubscriptionManager instance];
+    UserManager *um = [UserManager instance];
+
     // Amplitude
-    [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:@"marek"];
+    if ([um isLoggedIn]) {
+        [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:um.user.username];
+
+        [Analytics event:EVAppOpen];
+    } else {
+        [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude];
+
+        [Analytics event:EVAppOpenAnonymous];
+    }
 
     [DDLog addLogger:[DDASLLogger sharedInstance]];
     [DDLog addLogger:[DDTTYLogger sharedInstance]];
-
-    [Analytics event:EventAppOpen];
 
     return YES;
 }
@@ -69,7 +84,7 @@
 
 - (void)applicationWillEnterForeground:(UIApplication *)application {
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
-    [Analytics event:EventAppReopen];
+    [Analytics event:EVAppReopen];
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application {
@@ -81,7 +96,11 @@
     // Saves changes in the application's managed object context before the application terminates.
     [self saveContext];
 
-    [Analytics event:EventAppClose];
+    if ([[UserManager instance] isLoggedIn]) {
+        [Analytics event:EVAppClose];
+    } else {
+        [Analytics event:EVAppCloseAnonymous];
+    }
 }
 
 #pragma mark - Core Data stack

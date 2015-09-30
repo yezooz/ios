@@ -54,11 +54,18 @@
             _instance.currentItemList = [[ItemList alloc] init];
 
             _instance.selectedTab = TabUnread;
+
+            [_instance setNotifications];
         }
     }
 
     return _instance;
 }
+
+- (void)setNotifications {
+
+}
+
 
 - (int)count {
     return [self.currentItemList count];
@@ -77,6 +84,8 @@
         [self.dataSource setAfter:nil];
         [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
         [self load];
+
+        [Analytics event:EVGetNewerItems];
     });
 }
 
@@ -85,6 +94,8 @@
         [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
         [self.dataSource setBefore:nil];
         [self load];
+
+        [Analytics event:EVGetOlderItems];
     });
 }
 
@@ -93,7 +104,7 @@
         self.readItems = [[ItemHashList alloc] init];
 
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
-        [Analytics event:EventReadAll];
+        [Analytics event:EVReadAll];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed to sync items");
     } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
@@ -101,7 +112,7 @@
 
 - (void)pinItem:(Item *)item {
     [[SyncItemClient instance] pinItem:item onSuccess:^() {
-        [Analytics event:EventPinItem];
+        [Analytics event:EVPinItem];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed to pin item");
     } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
@@ -109,7 +120,7 @@
 
 - (void)unpinItem:(Item *)item {
     [[SyncItemClient instance] unpinItem:item onSuccess:^() {
-        [Analytics event:EventUnpinItem];
+        [Analytics event:EVUnpinItem];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed to pin item");
     } notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
@@ -168,7 +179,7 @@
 
             self.readItems = [[ItemHashList alloc] init];
 
-            [Analytics event:EventReadItem];
+            [Analytics event:EVReadItem];
 
         } onFailure:^(APIError *error) {
             DDLogInfo(@"failed to sync items");

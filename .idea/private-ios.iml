@@ -33,6 +33,10 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DateParser.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/EpicGlue.entitlements" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/EpicGlue.xcdatamodeld/EpicGlue.xcdatamodel" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDErrorNotification.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDErrorNotification.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDNotification.h" isTestSource="false" />
