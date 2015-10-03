@@ -5,14 +5,12 @@
 
 #import "SubscriptionManager.h"
 #import "SubscriptionList.h"
-#import "Constants.h"
 #import "SubscriptionClient.h"
-#import "DDLogMacros.h"
-#import "Settings.h"
 #import "Counter.h"
 #import "Service.h"
 #import "Source.h"
 #import "Subscription.h"
+#import "Constants.h"
 
 
 @implementation SubscriptionManager {
@@ -37,11 +35,18 @@
             _instance.everythingList = [[SubscriptionList alloc] init];
             _instance.usersList = [[SubscriptionList alloc] init];
             _instance.counter = [[Counter alloc] initWithValue:@0];
+
+            [_instance setNotifications];
         }
     }
 
     return _instance;
 }
+
+- (void)setNotifications {
+
+}
+
 
 #pragma mark Fetch Subscriptions
 

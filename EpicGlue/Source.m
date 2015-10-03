@@ -12,38 +12,48 @@
 @implementation Source {
 @private
     NSNumber *_sourceId;
-    NSString *_serviceName;
     NSString *_name;
     NSString *_description;
     NSString *_icon;
     BOOL _valueAllowed;
     NSString *_value;
+    NSString *_valueHint;
     NSArray *_subscriptions;
     NSNumber *_count;
     Counter *_counter;
+    BOOL _isLocked;
 }
 
 @synthesize sourceId = _sourceId;
 
-@synthesize serviceName = _serviceName;
 @synthesize subscriptions = _subscriptions;
 @synthesize name = _name;
 @synthesize description = _description;
 @synthesize icon = _icon;
 @synthesize valueAllowed = _valueAllowed;
 @synthesize value = _value;
-
+@synthesize valueHint = _valueHint;
 @synthesize counter = _counter;
+@synthesize isLocked = _isLocked;
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _sourceId = json[@"id"];
-    _serviceName = json[@"service_name"];
     _name = json[@"name"];
     _description = json[@"description"];
     _icon = json[@"icon"];
     _value = json[@"value"];
     _valueAllowed = (BOOL) json[@"value_allowed"];
+//    _valueHint = json[@"value_hint"];
+    _valueHint = @"value_hint";
+//    _isLocked = (BOOL) json[@"is_locked"];
+    if ([_name isEqualToString:@"Jobs"]) {
+        _isLocked = YES;
+    } else if ([_name isEqualToString:@"Top Stories"]) {
+        _isLocked = YES;
+    } else {
+        _isLocked = NO;
+    }
 
     _counter = [[Counter alloc] initWithValue:@0];
 

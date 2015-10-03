@@ -18,6 +18,8 @@
 
 + (SubscriptionManager *)instance;
 
+- (void)setNotifications;
+
 - (void)fetch;
 
 - (void)parseSubscriptions:(NSDictionary *)json;

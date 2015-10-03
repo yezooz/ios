@@ -38,4 +38,6 @@
 
 + (Item *)fromJSON:(NSDictionary *)json;
 
+- (NSString *)getSourceDescription;
+
 @end

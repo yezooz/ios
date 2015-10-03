@@ -2,12 +2,12 @@
 <module type="CIDR_MODULE" version="4">
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Analytics.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Analytics.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/APIClient.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/APIClient.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/APIError.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/APIError.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Analytics.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Analytics.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/AppDelegate.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/AppDelegate.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ArrowPopViewController.h" isTestSource="false" />
@@ -33,13 +33,17 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DateParser.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/EpicGlue.entitlements" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/EpicGlue.xcdatamodeld/EpicGlue.xcdatamodel" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.xib" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDErrorNotification.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDErrorNotification.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDNotification.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDNotification.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.xib" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Image.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Image.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Images.xcassets" isTestSource="false" />
@@ -68,6 +72,7 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginRequest.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/main.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Media.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Media.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Model.h" isTestSource="false" />
@@ -115,9 +120,9 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionList.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionManager.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionManager.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SyncableItemList.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SyncItemClient.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SyncItemClient.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SyncableItemList.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Tasks/APIRequestTask.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Tasks/APIRequestTask.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Tasks/LoadOlderItemsTask.h" isTestSource="false" />
@@ -156,7 +161,6 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Video.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/WebViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/WebViewController.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/main.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlueTests/Info.plist" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/MHFacebookImageViewer.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/MHFacebookImageViewer.m" isTestSource="false" />
@@ -189,9 +193,9 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPRequestOperationManager.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPSessionManager.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPSessionManager.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFNetworking.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFNetworkReachabilityManager.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFNetworkReachabilityManager.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFNetworking.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFSecurityPolicy.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFSecurityPolicy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFURLConnectionOperation.h" isTestSource="false" />
@@ -224,13 +228,13 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/AMPConstants.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/AMPDeviceInfo.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/AMPDeviceInfo.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/Amplitude+SSLPinning.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/Amplitude.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/Amplitude.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/AMPLocationManagerDelegate.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/AMPLocationManagerDelegate.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/AMPURLConnection.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/AMPURLConnection.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/Amplitude+SSLPinning.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/Amplitude.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Amplitude-iOS/Amplitude/Amplitude.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/ABX.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/AppbotX.bundle" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Classes/ABXApiClient.h" isTestSource="false" />
@@ -253,10 +257,10 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Classes/UIViewController+ABXScreenshot.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXBaseListViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXBaseListViewController.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQViewController.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQsViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQsViewController.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXFAQViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXFeedbackViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXFeedbackViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AppbotX/Classes/Controllers/ABXNavigationController.h" isTestSource="false" />
@@ -362,12 +366,12 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/BlocksKit/BlocksKit/UIKit/UIWebView+BlocksKit.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/BlocksKit/BlocksKit/UIKit/UIWebView+BlocksKit.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/CocoaLumberjack.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDAbstractDatabaseLogger.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDAbstractDatabaseLogger.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDASLLogCapture.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDASLLogCapture.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDASLLogger.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDASLLogger.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDAbstractDatabaseLogger.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDAbstractDatabaseLogger.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDAssertMacros.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDFileLogger.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/DDFileLogger.m" isTestSource="false" />
@@ -384,6 +388,8 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/Extensions/DDDispatchQueueLogFormatter.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/Extensions/DDMultiFormatter.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/CocoaLumberjack/Classes/Extensions/DDMultiFormatter.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DateTools.bundle" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DateTools.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTConstants.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTConstants.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTError.h" isTestSource="false" />
@@ -396,8 +402,6 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTTimePeriodCollection.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DTTimePeriodGroup.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DateTools.bundle" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/DateTools.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/DateTools/DateTools/NSDate+DateTools.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/ECSlidingViewController/ECSlidingViewController/ECPercentDrivenInteractiveTransition.h" isTestSource="false" />
@@ -416,6 +420,10 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Config/KWAllTestsSuite.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Config/KWSuiteConfigurationBase.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Config/KWSuiteConfigurationBase.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/Kiwi.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KiwiBlockMacros.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KiwiConfiguration.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KiwiMacros.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KWAny.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KWAny.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KWBackgroundTask.h" isTestSource="false" />
@@ -477,10 +485,6 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KWValue.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KWWorkarounds.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KWWorkarounds.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/Kiwi.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KiwiBlockMacros.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KiwiConfiguration.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/KiwiMacros.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+KiwiAdditions.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+KiwiAdditions.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Core/NSInvocation+OCMAdditions.h" isTestSource="false" />
@@ -527,10 +531,10 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWContainStringMatcher.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWEqualMatcher.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWEqualMatcher.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchEvaluator.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchEvaluator.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatcher.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatcher.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchEvaluator.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchEvaluator.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchingAdditions.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWGenericMatchingAdditions.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Kiwi/Classes/Matchers/KWHaveMatcher.h" isTestSource="false" />
@@ -631,47 +635,45 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/SDWebImage/SDWebImage/UIImageView+WebCache.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/SDWebImage/SDWebImage/UIView+WebCacheOperation.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/SDWebImage/SDWebImage/UIView+WebCacheOperation.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/TTTAttributedLabel/TTTAttributedLabel/TTTAttributedLabel.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/TTTAttributedLabel/TTTAttributedLabel/TTTAttributedLabel.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" isTestSource="false" />
@@ -685,14 +687,16 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-resources.sh" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage.xcconfig" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel.xcconfig" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/TTTAttributedLabel/TTTAttributedLabel/TTTAttributedLabel.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/TTTAttributedLabel/TTTAttributedLabel/TTTAttributedLabel.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/XL/UIImageView+XLNetworking.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/XL/UIImageView+XLNetworking.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/XL/UIImageView+XLProgressIndicator.h" isTestSource="false" />

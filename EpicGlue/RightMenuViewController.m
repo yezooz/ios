@@ -22,7 +22,8 @@
 #import "ItemManager.h"
 #import "HUDNotification.h"
 #import "Counter.h"
-#import "SubscriptionClient.h"
+#import "Analytics.h"
+#import "UserManager.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
 
@@ -209,11 +210,13 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section];
 
+    Source *source = nil;
     Subscription *subscription = nil;
     int total = 0;
     for (Source *src in service.sources) {
         for (Subscription *sub in src.subscriptions) {
             if (total++ == indexPath.row) {
+                source = src;
                 subscription = sub;
 
                 break;
@@ -227,6 +230,17 @@
     self.selected = indexPath;
 
     [self.slidingViewController resetTopViewAnimated:YES];
+
+    UserManager *um = [UserManager instance];
+    [um setSelectedService:service];
+    [um setSelectedSource:source];
+    [um setSelectedSubscription:subscription];
+
+    [Analytics event:EVSelectSubscription withProperties:@{
+            @"service" : service.name,
+            @"source" : source.name,
+            @"subscription" : subscription.subscriptionId
+    }];
 }
 
 #pragma mark - Actions
@@ -252,6 +266,13 @@
 
         [self.slidingViewController resetTopViewAnimated:YES];
 
+        UserManager *um = [UserManager instance];
+        [um setSelectedService:nil];
+        [um setSelectedSource:nil];
+        [um setSelectedSubscription:nil];
+
+        [Analytics event:EVSelectAll];
+
         return;
     }
 
@@ -261,6 +282,15 @@
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
     [self.slidingViewController resetTopViewAnimated:YES];
+
+    UserManager *um = [UserManager instance];
+    [um setSelectedService:service];
+    [um setSelectedSource:nil];
+    [um setSelectedSubscription:nil];
+
+    [Analytics event:EVSelectService withProperties:@{
+            @"service" : service.name,
+    }];
 }
 
 @end

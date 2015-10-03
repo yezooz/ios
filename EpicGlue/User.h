@@ -13,8 +13,14 @@
 
 @property(readonly) int userId;
 @property(readonly) NSString *username;
+@property(readonly) NSString *email;
+@property(readonly) NSString *facebookId;
+@property(readonly) NSString *twitterId;
+@property(readonly) NSString *instagramId;
 @property(readonly) Plan *plan;
-@property(readonly) NSDate *createdAt;
-@property(readonly) NSDate *updatedAt;
+
++ (User *)fromJSON:(NSDictionary *)json;
+
+- (id)initWithJSON:(NSDictionary *)json;
 
 @end
