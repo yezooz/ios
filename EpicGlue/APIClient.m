@@ -14,14 +14,17 @@
 #import "Analytics.h"
 #import "Settings.h"
 #import "UserManager.h"
+#import "AMPDeviceInfo.h"
 
 
 @implementation APIClient {
 
 @private
     AFHTTPRequestOperationManager *_manager;
+    AMPDeviceInfo *_deviceInfo;
 }
 @synthesize manager = _manager;
+@synthesize deviceInfo = _deviceInfo;
 
 + (APIClient *)instance {
     static APIClient *_instance = nil;
@@ -69,10 +72,32 @@
         [notification display];
     }
 
-    DDLogInfo(@"GET %@", [url absoluteString]);
+    NSString *joinKey = @"&";
+    if ([[url absoluteString] rangeOfString:@"?"].location == NSNotFound) {
+        joinKey = @"?";
+    }
+
+    if (_deviceInfo == nil) {
+        _deviceInfo = [[AMPDeviceInfo alloc] init];
+    }
+
+    NSString *strUrl = @"";
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"device_id", [[NSUUID UUID] UUIDString]];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"platform", @"ios"];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"os_name", [_deviceInfo osName]];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"os_version", [_deviceInfo osVersion]];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"app_version", [_deviceInfo appVersion]];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"device_model", [_deviceInfo model]];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"device_manufacturer", [_deviceInfo manufacturer]];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"carrier", [_deviceInfo carrier]];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"country", [_deviceInfo country]];
+    strUrl = [NSString stringWithFormat:@"%@%@=%@", strUrl, @"language", [_deviceInfo language]];
+    strUrl = [strUrl stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet URLQueryAllowedCharacterSet]];
+
+    DDLogInfo(@"GET %@", url);
 
     [self newManager];
-    [self.manager GET:[url absoluteString] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
+    [self.manager GET:[NSString stringWithFormat:@"%@%@%@", [url absoluteString], joinKey, strUrl] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
         if (success != nil) {
             JSONResponse *response = nil;
             if ([json isKindOfClass:[NSDictionary class]]) {
@@ -87,7 +112,7 @@
         if (notification != nil) {
             [notification hide];
         }
-    }         failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+    }                                                                            failure:^(AFHTTPRequestOperation *operation, NSError *error) {
         if (failure != nil) {
             failure((APIError *) error);
         }

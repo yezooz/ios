@@ -12,11 +12,13 @@
 @protocol Notification;
 @class JSONResponse;
 @class AFHTTPRequestOperationManager;
+@class AMPDeviceInfo;
 
 
 @interface APIClient : NSObject
 
 @property(atomic) AFHTTPRequestOperationManager *manager;
+@property(atomic) AMPDeviceInfo *deviceInfo;
 
 + (APIClient *)instance;
 
