@@ -32,6 +32,11 @@
 @synthesize selectedSource = _selectedSource;
 @synthesize selectedSubscription = _selectedSubscription;
 
+// Marek
+//const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
+// Faizan
+const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc";
+
 + (UserManager *)instance {
     static UserManager *_instance = nil;
 
@@ -42,7 +47,7 @@
 
             _instance.user = [User testUser];
 
-            _instance.token = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
+            _instance.token = TOKEN;
 
             [_instance setNotifications];
         }
@@ -67,7 +72,7 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", ENRegisterByEmailRequest);
 
-                                                      self.token = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
+                                                      self.token = (NSString *) TOKEN;
 
                                                       NSInteger t = (NSInteger) [[NSDate date] timeIntervalSince1970];
                                                       if (t % 2 == 0) {
@@ -83,7 +88,7 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", ENLoginByEmailRequest);
 
-                                                      self.token = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
+                                                      self.token = (NSString *) TOKEN;
 
                                                       NSInteger t = (NSInteger) [[NSDate date] timeIntervalSince1970];
                                                       if (t % 2 == 0) {
