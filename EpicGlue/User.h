@@ -20,6 +20,7 @@
 @property(readonly) Plan *plan;
 
 + (User *)fromJSON:(NSDictionary *)json;
++ (User *)testUser;
 
 - (id)initWithJSON:(NSDictionary *)json;
 

@@ -9,6 +9,9 @@
 #import "Service.h"
 #import "Source.h"
 #import "Subscription.h"
+#import "Constants.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
 
 
 @implementation UserManager {
@@ -37,6 +40,8 @@
             _instance = [[self alloc] init];
             _instance.user = nil;
 
+            _instance.user = [User testUser];
+
             _instance.token = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
 
             [_instance setNotifications];
@@ -47,11 +52,46 @@
 }
 
 - (bool)isLoggedIn {
-    return _user != nil;
+//    return _user != nil;
+    return _token != nil;
+}
+
+- (void)logout {
+
 }
 
 - (void)setNotifications {
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailRequest
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENRegisterByEmailRequest);
 
+                                                      self.token = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
+
+                                                      NSInteger t = (NSInteger) [[NSDate date] timeIntervalSince1970];
+                                                      if (t % 2 == 0) {
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:nil];
+                                                      } else {
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailFailure object:@"Reason why register failed"];
+                                                      }
+                                                  }];
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailRequest
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENLoginByEmailRequest);
+
+                                                      self.token = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
+
+                                                      NSInteger t = (NSInteger) [[NSDate date] timeIntervalSince1970];
+                                                      if (t % 2 == 0) {
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:nil];
+                                                      } else {
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailFailure object:@"Reason why register failed"];
+                                                      }
+                                                  }];
 }
 
 - (BOOL)hasCompletedOnboarding {

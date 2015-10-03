@@ -13,5 +13,10 @@
 
 - (NSURL *)getURL;
 
+- (void)me;
+
+- (void)loginViaEmail;
+- (void)registerViaEmail;
+
 
 @end

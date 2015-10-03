@@ -81,15 +81,16 @@ FOUNDATION_EXPORT NSString *const ENRegisterByInstagramFailure;
 FOUNDATION_EXPORT NSString *const ENLoginByEmailRequest;
 FOUNDATION_EXPORT NSString *const ENLoginByEmailSuccess;
 FOUNDATION_EXPORT NSString *const ENLoginByEmailFailure;
+FOUNDATION_EXPORT NSString *const ENLogout;
 
-FOUNDATION_EXPORT NSString *const ENItemOpenLink;
-FOUNDATION_EXPORT NSString *const ENItemOpenNativeLink;
-FOUNDATION_EXPORT NSString *const ENItemShare;
-FOUNDATION_EXPORT NSString *const ENItemUsernameTap;
-FOUNDATION_EXPORT NSString *const ENItemMentionTap;
-FOUNDATION_EXPORT NSString *const ENItemHashtagTap;
-FOUNDATION_EXPORT NSString *const ENItemLikeTap;
-FOUNDATION_EXPORT NSString *const ENItemCommentTap;
+FOUNDATION_EXPORT NSString *const EVItemOpenLink;
+FOUNDATION_EXPORT NSString *const EVItemOpenNativeLink;
+FOUNDATION_EXPORT NSString *const EVItemShare;
+FOUNDATION_EXPORT NSString *const EVItemUsernameTap;
+FOUNDATION_EXPORT NSString *const EVItemMentionTap;
+FOUNDATION_EXPORT NSString *const EVItemHashtagTap;
+FOUNDATION_EXPORT NSString *const EVItemLikeTap;
+FOUNDATION_EXPORT NSString *const EVItemCommentTap;
 
 FOUNDATION_EXPORT NSString *const CurrentSubscriptionStateKey;
 FOUNDATION_EXPORT NSString *const CurrentServiceStateKey;

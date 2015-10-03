@@ -22,11 +22,16 @@
 + (UserManager *)instance;
 
 - (bool)isLoggedIn;
+- (void)logout;
 
 - (void)setNotifications;
 
 - (BOOL)hasCompletedOnboarding;
 
 - (void)onboardingComplete;
+
+- (void)parseMe:(NSDictionary *)json;
+- (void)parseLoginResponse:(NSDictionary *)json;
+- (void)parseRegisterResponse:(NSDictionary *)json;
 
 @end
