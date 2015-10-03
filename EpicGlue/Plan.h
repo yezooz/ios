@@ -10,7 +10,14 @@
 @interface Plan : Model
 
 @property(readonly) NSString *name;
-@property(readonly) int indexTTL;
+@property(readonly) NSString *shortName;
+@property(readonly) NSString *description;
+@property(readonly) NSNumber *ttl;
+@property(readonly) NSString *ttlDescription;
+@property(readonly) NSNumber *price;
 
++ (Plan *)fromJSON:(NSDictionary *)json;
+
+- (id)initWithJSON:(NSDictionary *)json;
 
 @end

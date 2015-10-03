@@ -23,6 +23,7 @@
     NSString *_description;
     NSString *_icon;
     Counter *_counter;
+    NSString *_unlockURL;
 }
 
 @synthesize serviceId = _serviceId;
@@ -35,6 +36,8 @@
 
 @synthesize counter = _counter;
 
+@synthesize unlockURL = _unlockURL;
+
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _category = [ServiceCategory fromJSON:json[@"category"]];
@@ -43,6 +46,16 @@
     _name = json[@"name"];
     _description = json[@"description"];
     _icon = json[@"icon"];
+//    _isLocked = (BOOL) json[@"is_locked"];
+    if ([_shortName isEqualToString:@"twitter"]) {
+        _isLocked = YES;
+        _unlockURL = @"https://instagram.com";
+    } else if ([_shortName isEqualToString:@"instagram"]) {
+        _isLocked = YES;
+        _unlockURL = @"https://twitter.com";
+    } else {
+        _isLocked = NO;
+    }
 
     _counter = [[Counter alloc] initWithValue:@0];
 

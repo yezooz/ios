@@ -25,4 +25,8 @@
 
 - (void)setNotifications;
 
+- (BOOL)hasCompletedOnboarding;
+
+- (void)onboardingComplete;
+
 @end

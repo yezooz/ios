@@ -24,6 +24,15 @@ NSString *const CurrentSubscriptionStateKey = @"CurrentSubscriptionStateKey";
 NSString *const CurrentServiceStateKey = @"CurrentServiceState";
 NSString *const PreviousFeedStateKey = @"PreviousFeedStateKey";
 
+NSString *const NewItemsNotification = @"NewItemsNotification";
+NSString *const NewerItemsAvailableNotification = @"NewerItemsAvailableNotification";
+NSString *const OlderItemsAvailableNotification = @"OlderItemsAvailableNotification";
+NSString *const ShredItemNotification = @"ShredItemNotification";
+NSString *const PinItemNotification = @"PinItemNotification";
+NSString *const SubscriptionsProcessedNotification = @"SubscriptionsProcessedNotification";
+NSString *const ServicesProcessedNotification = @"ServicesProcessedNotification";
+NSString *const CountersUpdatedNotification = @"CountersUpdatedNotification";
+
 // Epic Event
 NSString *const EVAppOpen = @"App Open";
 NSString *const EVAppOpenAnonymous = @"App Open Anonymous";

@@ -35,7 +35,7 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
-            _instance.user = [[User alloc] init];
+            _instance.user = nil;
 
             _instance.token = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
 
@@ -47,11 +47,20 @@
 }
 
 - (bool)isLoggedIn {
-    return _token != nil;
+    return _user != nil;
 }
 
 - (void)setNotifications {
 
 }
+
+- (BOOL)hasCompletedOnboarding {
+    return NO;
+}
+
+- (void)onboardingComplete {
+
+}
+
 
 @end

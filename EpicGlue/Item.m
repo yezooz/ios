@@ -105,4 +105,9 @@
     return [[Item alloc] initWithJSON:j];
 }
 
+- (NSString *)getSourceDescription {
+    return @"Some Source Description";
+}
+
+
 @end
