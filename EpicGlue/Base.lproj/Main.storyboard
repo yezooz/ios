@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="6751" systemVersion="13F1066" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" initialViewController="toT-yz-Aqt">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="6751" systemVersion="13F34" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" initialViewController="toT-yz-Aqt">
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="6736"/>
@@ -727,7 +727,7 @@
                                                     </mask>
                                                 </variation>
                                             </imageView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text="Errors" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Nwb-jx-34f">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text="Errors" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Nwb-jx-34f">
                                                 <rect key="frame" x="60" y="241" width="480" height="17"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                 <color key="textColor" red="0.86733311410000002" green="0.10717868749999999" blue="0.2364277846" alpha="1" colorSpace="calibratedRGB"/>
@@ -806,7 +806,7 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="30"/>
                                                 </variation>
                                                 <connections>
-                                                    <action selector="buttonLogin:" destination="coD-of-N0i" eventType="touchUpInside" id="pTc-1X-gy3"/>
+                                                    <action selector="buttonLogin:" destination="coD-of-N0i" eventType="touchUpInside" id="X47-8J-vku"/>
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uqs-RF-Xxy">
@@ -819,7 +819,7 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="30"/>
                                                 </variation>
                                                 <connections>
-                                                    <action selector="buttonDonthaveanAccount:" destination="coD-of-N0i" eventType="touchUpInside" id="Thp-qx-An1"/>
+                                                    <action selector="buttonDonthaveanAccount:" destination="coD-of-N0i" eventType="touchUpInside" id="7uZ-LH-DF3"/>
                                                 </connections>
                                             </button>
                                         </subviews>
@@ -871,8 +871,9 @@
                     </view>
                     <navigationItem key="navigationItem" id="en4-3N-igJ"/>
                     <connections>
-                        <outlet property="textfieldEmail" destination="Afs-ud-fCV" id="jaS-5D-ZOX"/>
-                        <outlet property="textfieldPassword" destination="oTX-To-YdJ" id="GZw-gO-4RD"/>
+                        <outlet property="labelError" destination="Nwb-jx-34f" id="eoE-W7-7x5"/>
+                        <outlet property="textfieldEmail" destination="Afs-ud-fCV" id="huk-3o-4WA"/>
+                        <outlet property="textfieldPassword" destination="oTX-To-YdJ" id="B85-Gv-Ng0"/>
                         <segue destination="nUq-kF-waX" kind="show" identifier="RegisterViewController" id="fBG-bs-J2m"/>
                     </connections>
                 </viewController>
@@ -1105,7 +1106,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ObN-KE-5rW" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="733" y="816"/>
+            <point key="canvasLocation" x="807" y="832"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="WZO-0w-FbB">

@@ -15,8 +15,7 @@
 @interface LoginviaEmailViewController ()
 {
 
-    IBOutlet UILabel *labelErrorEmail;
-    IBOutlet UILabel *labelErrorPassword;
+    IBOutlet UILabel *labelError;
 
     IBOutlet UITextField *textfieldEmail;
     IBOutlet UITextField *textfieldPassword;
@@ -30,10 +29,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view.
     
-    labelErrorEmail.hidden = YES;
-    labelErrorPassword.hidden = YES;
-    textfieldEmail.text =@"raza@gmail.com";
-    textfieldPassword.text = @"12345678";
+    labelError.hidden = YES;
 }
 
 - (void)didReceiveMemoryWarning {
@@ -59,32 +55,29 @@
     NSPredicate *emailPredicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@",emailRegex];
     if ([textfieldEmail.text isEqualToString:@""])
     {
-        labelErrorEmail.hidden  = NO;
-        labelErrorEmail.text = @"Email field is required ! ";
+        labelError.hidden  = NO;
+        labelError.text = @"Email field is required !";
     }
    else if ([emailPredicate evaluateWithObject:textfieldEmail.text] == NO)
    {
-       labelErrorEmail.hidden  = NO;
-       labelErrorEmail.text = @"Email not valid ! ";
+       labelError.hidden  = NO;
+       labelError.text = @"Email not valid ! ";
        
     }
    else if ([textfieldPassword.text isEqualToString:@""])
     {
-        labelErrorPassword.hidden = NO;
-        labelErrorEmail.hidden  = YES;
-        labelErrorPassword.text = @"Password field is required !";
+        labelError.hidden  = NO;
+        labelError.text = @"Password field is required !";
     }
     else if ([textfieldPassword.text length]<8)
     {
-        labelErrorPassword.hidden = NO;
-        labelErrorEmail.hidden  = YES;
-        labelErrorPassword.text = @"Password must be 8 characters";
+        labelError.hidden  = NO;
+        labelError.text = @"Password must be 8 characters";
 
     }
     else
     {
-        labelErrorEmail.hidden = YES;
-        labelErrorPassword.hidden = YES;
+        labelError.hidden = YES;
         
         // Check iPad and iPhone
         UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
