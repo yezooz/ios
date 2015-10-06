@@ -24,7 +24,6 @@
 #import "SubscriptionManager.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
-    UISplitViewController *splitViewController;
     AppDelegate *appdelegate;
     WYPopoverController *popOver;
 
@@ -55,8 +54,8 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
-    splitViewController = appdelegate.splitController;
+//    appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
+//    _splitViewController = appdelegate.splitController;
 
     viewCell = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 100, 50)];
     viewCell.hidden = YES;
@@ -82,13 +81,13 @@
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
             // portrait
-            splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
-            splitViewController.maximumPrimaryColumnWidth = splitViewController.view.frame.size.width;
+            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
+            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
         else {
             // landscape
-            splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
-            splitViewController.maximumPrimaryColumnWidth = splitViewController.view.frame.size.width;
+            _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
+            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
         self.navigationItem.rightBarButtonItem = nil;
     }
@@ -258,13 +257,13 @@
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
 
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
-            splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
-            splitViewController.maximumPrimaryColumnWidth = splitViewController.view.frame.size.width;
+            _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
+            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
 
         }
         else {
-            splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
-            splitViewController.maximumPrimaryColumnWidth = splitViewController.view.frame.size.width;
+            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
+            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
     }
 

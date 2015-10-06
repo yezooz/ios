@@ -25,35 +25,35 @@
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+//    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
 
     [[UINavigationBar appearance] setTintColor:[UIColor colorWithRed:0.137 green:0.347 blue:0.559 alpha:1.000]];
     
     
     
-    
-    UINavigationController *rootViewController = [storyboard instantiateInitialViewController];
-    RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
-
-    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-        // For iPad Only...
-        _splitController = [[UISplitViewController alloc] init];
-        _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
-        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
-            _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
-//        self.window.rootViewController = _splitController;
-    }
-    else {
-        // For iphone Only..
-        ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-        slidingController.underRightViewController = rightViewController;
-        // configure anchored layout
-        //        slidingController.anchorRightPeekAmount  = 100;
-        slidingController.anchorLeftRevealAmount = 250;
-        [rootViewController.view addGestureRecognizer:slidingController.panGesture];
-
-        self.window.rootViewController = slidingController;
-    }
+//    
+//    UINavigationController *rootViewController = [storyboard instantiateInitialViewController];
+//    RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+//
+//    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+//        // For iPad Only...
+//        _splitController = [[UISplitViewController alloc] init];
+//        _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
+//        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
+//            _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
+////        self.window.rootViewController = _splitController;
+//    }
+//    else {
+//        // For iphone Only..
+//        ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
+//        slidingController.underRightViewController = rightViewController;
+//        // configure anchored layout
+//        //        slidingController.anchorRightPeekAmount  = 100;
+//        slidingController.anchorLeftRevealAmount = 250;
+//        [rootViewController.view addGestureRecognizer:slidingController.panGesture];
+//
+//        self.window.rootViewController = slidingController;
+//    }
 
     // Initialize managers
     [ItemManager instance];
