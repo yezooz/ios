@@ -13,11 +13,9 @@
 
 @interface RegisterViewController ()
 {
-
     IBOutlet UITextField *textfieldEmail;
     IBOutlet UITextField *textfieldPassword;
     IBOutlet UITextField *textfieldConfirmPass;
-
 }
 @end
 
@@ -130,15 +128,11 @@
         [alertView show];
     }
 
-    
 }
 
 - (IBAction)buttonAlreadyAccount:(UIButton *)sender
 {
     [self.navigationController popViewControllerAnimated:YES];
 }
-
-
-
 
 @end
