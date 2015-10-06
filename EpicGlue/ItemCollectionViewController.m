@@ -28,7 +28,7 @@
     AppDelegate *appdelegate;
     WYPopoverController *popOver;
 
-    UISearchBar *searchBar;
+    UISearchBar *searchBarNav;
     UIView *viewSearch;
     UIRefreshControl *refreshControl;
     CGRect rectButton;
@@ -66,15 +66,15 @@
         viewSearch = [[UIView alloc] initWithFrame:CGRectMake(0, -20, self.navigationController.view.frame.size.width, self.navigationController.navigationBar.frame.size.height + 20)];
         viewSearch.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
 
-        searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(10, 20, self.view.frame.size.width - 10, 44)];
-        [viewSearch addSubview:searchBar];
-        [searchBar setPlaceholder:@"Enter text here"];
-        searchBar.barTintColor = viewSearch.backgroundColor;
-        searchBar.layer.borderColor = viewSearch.backgroundColor.CGColor;
-        searchBar.layer.borderWidth = 1;
+        searchBarNav = [[UISearchBar alloc] initWithFrame:CGRectMake(10, 20, self.view.frame.size.width - 10, 44)];
+        [viewSearch addSubview:searchBarNav];
+        [searchBarNav setPlaceholder:@"Enter text here"];
+        searchBarNav.barTintColor = viewSearch.backgroundColor;
+        searchBarNav.layer.borderColor = viewSearch.backgroundColor.CGColor;
+        searchBarNav.layer.borderWidth = 1;
         //        searchBar.layer.backgroundColor = [UIColor whiteColor].CGColor;
-        [searchBar setTintColor:[UIColor colorWithRed:0.216 green:0.506 blue:0.690 alpha:1.000]];
-        searchBar.delegate = self;
+        [searchBarNav setTintColor:[UIColor colorWithRed:0.216 green:0.506 blue:0.690 alpha:1.000]];
+        searchBarNav.delegate = self;
     }
 
 
@@ -304,17 +304,17 @@
 
 - (void)clickedHashtagAndMention:(NSString *)tagString {
     [self setShowSearchBar];
-    searchBar.text = tagString;
+    searchBarNav.text = tagString;
 }
 
 - (void)clickAuthor:(NSString *)name {
     [self setShowSearchBar];
-    searchBar.text = name;
+    searchBarNav.text = name;
 }
 
 - (void)clickedServiceName:(NSString *)service {
     [self setShowSearchBar];
-    searchBar.text = service;
+    searchBarNav.text = service;
 }
 
 - (void)clickedArrowDown:(CollectionViewCell *)cell {
@@ -541,7 +541,21 @@
 }
 
 - (IBAction)markAllAsRead:(id)sender {
-    [[ItemManager instance] readAll];
+    
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Confirmation" message:@"Mark all as read" preferredStyle:UIAlertControllerStyleAlert];
+    
+    UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [[ItemManager instance] readAll];
+    }];
+    
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+        NSLog(@"Cancel");
+    }];
+    
+    [alertController addAction:okAction];
+    [alertController addAction:cancelAction];
+    [self presentViewController:alertController animated:YES completion:nil];
+    
 }
 
 - (IBAction)ButtonSearch:(UIBarButtonItem *)sender {
@@ -554,7 +568,7 @@
 
         self.segmentTitle.hidden = YES;
         viewSearch.hidden = NO;
-        [searchBar becomeFirstResponder];
+        [searchBarNav becomeFirstResponder];
         [[self navigationController] setNavigationBarHidden:NO animated:YES];
         [self.navigationController.navigationBar addSubview:viewSearch];
     }];

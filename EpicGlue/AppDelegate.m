@@ -27,6 +27,11 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
 
+    [[UINavigationBar appearance] setTintColor:[UIColor colorWithRed:0.137 green:0.347 blue:0.559 alpha:1.000]];
+    
+    
+    
+    
     UINavigationController *rootViewController = [storyboard instantiateInitialViewController];
     RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
 
@@ -36,7 +41,7 @@
         _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
         if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
             _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
-        self.window.rootViewController = _splitController;
+//        self.window.rootViewController = _splitController;
     }
     else {
         // For iphone Only..
