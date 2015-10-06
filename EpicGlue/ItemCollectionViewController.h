@@ -26,7 +26,7 @@
 - (void)setNotifications;
 
 - (void)loadLatest;
-
+@property (strong, nonatomic) UISplitViewController *splitViewController;
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentTitle;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMagnifying;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMenu;

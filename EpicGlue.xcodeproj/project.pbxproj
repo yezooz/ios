@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1C12CBD21BC2BD89005EECB0 /* HomeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */; };
+		1C12CBD51BC2C075005EECB0 /* LoginviaEmailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD41BC2C075005EECB0 /* LoginviaEmailViewController.m */; };
+		1C12CBD81BC2C8E1005EECB0 /* RegisterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */; };
 		1C1674211B6A52E900C56305 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C1674201B6A52E900C56305 /* UIKit.framework */; };
 		1C1674231B6A52F000C56305 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C1674221B6A52F000C56305 /* Foundation.framework */; };
 		1C1674421B6A6BFE00C56305 /* OTMWebView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C1674331B6A6BFE00C56305 /* OTMWebView.m */; };
@@ -147,6 +150,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1C12CBD01BC2BD89005EECB0 /* HomeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HomeViewController.h; sourceTree = "<group>"; };
+		1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HomeViewController.m; sourceTree = "<group>"; };
+		1C12CBD31BC2C075005EECB0 /* LoginviaEmailViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginviaEmailViewController.h; sourceTree = "<group>"; };
+		1C12CBD41BC2C075005EECB0 /* LoginviaEmailViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginviaEmailViewController.m; sourceTree = "<group>"; };
+		1C12CBD61BC2C8E1005EECB0 /* RegisterViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterViewController.h; sourceTree = "<group>"; };
+		1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterViewController.m; sourceTree = "<group>"; };
 		1C1674201B6A52E900C56305 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		1C1674221B6A52F000C56305 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		1C1674321B6A6BFE00C56305 /* OTMWebView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OTMWebView.h; sourceTree = "<group>"; };
@@ -576,12 +585,12 @@
 			isa = PBXGroup;
 			children = (
 				62DD24712DBAF72F5D3597D0 /* LoginResponse.h */,
-				62DD2E89CB435E30B17B1609 /* LoginRequest.m */,
+				62DD289681B1A9A2FFC574E5 /* LoginResponse.m */,
 				62DD20B36CFA43C5DDB9C674 /* RegisterResponse.m */,
 				62DD2E099D3E584FD4E0806E /* RegisterResponse.h */,
-				62DD289681B1A9A2FFC574E5 /* LoginResponse.m */,
 				62DD2AF89F7D9DB3F734A150 /* RegisterRequest.m */,
 				62DD233025FAE01B245F9D32 /* RegisterRequest.h */,
+				62DD2E89CB435E30B17B1609 /* LoginRequest.m */,
 				62DD2615012B392EA24E3702 /* LoginRequest.h */,
 			);
 			name = comms;
@@ -614,8 +623,8 @@
 		62DD2BDC4BBBA8C5685B64F8 /* UserManager */ = {
 			isa = PBXGroup;
 			children = (
-				62DD29F9BEA75287AF31B461 /* UserManager.m */,
 				62DD2E501F20A50AF304E4A2 /* UserManager.h */,
+				62DD29F9BEA75287AF31B461 /* UserManager.m */,
 				62DD2487EFD29DC4F3B3B077 /* comms */,
 			);
 			name = UserManager;
@@ -836,6 +845,12 @@
 			isa = PBXGroup;
 			children = (
 				EA544EF01AB45FC800B22EF6 /* Cells */,
+				1C12CBD01BC2BD89005EECB0 /* HomeViewController.h */,
+				1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */,
+				1C12CBD31BC2C075005EECB0 /* LoginviaEmailViewController.h */,
+				1C12CBD41BC2C075005EECB0 /* LoginviaEmailViewController.m */,
+				1C12CBD61BC2C8E1005EECB0 /* RegisterViewController.h */,
+				1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */,
 				EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */,
 				EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */,
 				1CB75A711B578D4E0064A651 /* WebViewController.h */,
@@ -1117,7 +1132,9 @@
 				62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */,
 				62DD2F55702756CD4BBD30F3 /* Payload.m in Sources */,
 				62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */,
+				1C12CBD21BC2BD89005EECB0 /* HomeViewController.m in Sources */,
 				62DD2723E7771D18A12A2C07 /* SubscriptionClient.m in Sources */,
+				1C12CBD51BC2C075005EECB0 /* LoginviaEmailViewController.m in Sources */,
 				62DD2016F323BF84F55508EA /* ItemHashList.m in Sources */,
 				62DD22CD8CFC60E1BBA9C355 /* ItemList.m in Sources */,
 				62DD2A86013E85E8AACCC3A3 /* ItemManager.m in Sources */,
@@ -1125,6 +1142,7 @@
 				62DD2F85CFFD0A6FCFCF5CC3 /* UserManager.m in Sources */,
 				62DD2A408A9819F3F56A9120 /* Media.m in Sources */,
 				62DD26C2183FEDA48DFA369A /* Image.m in Sources */,
+				1C12CBD81BC2C8E1005EECB0 /* RegisterViewController.m in Sources */,
 				62DD29E0709B8CB5ECCCC268 /* Video.m in Sources */,
 				62DD220954388725CDC83087 /* SubscriptionManager.m in Sources */,
 				62DD2C9DAF4DE7787CEC450A /* SubscriptionList.m in Sources */,

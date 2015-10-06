@@ -30,6 +30,8 @@
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelDescription;
 @property(strong, nonatomic) IBOutlet UILabel *labelDate;
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelTitle;
+@property (strong, nonatomic) IBOutlet UILabel *labelComment;
+@property (strong, nonatomic) IBOutlet UILabel *labelLike;
 
 
 - (IBAction)videoPlaybutton:(UIButton *)sender;
@@ -39,7 +41,7 @@
 @implementation CollectionViewCell {
     IBOutlet NSLayoutConstraint *constraintAspectRatio;
     NSLayoutConstraint *constraintImageContainerZeroHeight;
-
+    
     NSString *strdescription;
     IBOutlet NSLayoutConstraint *constraintTitleTop;
     IBOutlet NSLayoutConstraint *constraintDescriptionTop;
@@ -47,92 +49,104 @@
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-
+    
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
-
+    
     CALayer *layer = [self.viewInternalContentView layer];
     layer.shadowColor = [[UIColor blackColor] CGColor];
     layer.shadowOffset = CGSizeMake(0, 10);
     layer.shadowOpacity = 1.0;
     layer.masksToBounds = NO;
-//    layer.shouldRasterize = YES;
+    //    layer.shouldRasterize = YES;
     layer.shadowRadius = 2.0f;
-
+    
     [layer setCornerRadius:10.0f];
-
+    
     [layer setBorderWidth:1.0f];
-
+    
     //    self.buttonAuthorImage.clipsToBounds = YES;
     //    self.buttonAuthorImage.layer.cornerRadius = self.buttonAuthorImage.frame.size.width / 2;
-
+    
     self.imageAvatar.clipsToBounds = YES;
     self.imageAvatar.layer.cornerRadius = self.imageAvatar.frame.size.width / 2;
-
+    
     // For LabeDescription
     NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
     linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
     linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
     linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
-
+    
     self.labelDescription.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelDescription.delegate = self;
     self.labelDescription.linkAttributes = linkattributedDesc;
-
+    
     // For LabelTitle
     NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
     linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
     linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
     linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
-
+    
     self.labelTitle.linkAttributes = linkattributedTitle;
     self.labelTitle.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelTitle.delegate = self;
-
+    
     // For LabelUrl
-
+    
     // For LabelTitle
     NSMutableDictionary *linkattributedUrl = [NSMutableDictionary dictionary];
     linkattributedUrl[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
     linkattributedUrl[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
     linkattributedUrl[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
-
+    
     self.labelUrl.linkAttributes = linkattributedUrl;
     self.labelUrl.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelUrl.delegate = self;
-
+    
 }
 
 - (void)setItem:(Item *)item {
     _item = item;
+    if ([item.comments isEqual:[NSNull null]])  {
+        [self.labelComment setText:@"0"];
+    } else  {
+        [self.labelComment setText:[NSString stringWithFormat:@"%@",item.comments]];
 
+    }
+    
+    if (![item.points isEqual:[NSNull null]]) {
+        [self.labelLike setText:[NSString stringWithFormat:@"%@",item.points]];
+    } else  {
+        [self.labelLike setText:@"0"];
+    }
+    
     if (![item.title isEqual:[NSNull null]]) {
         [self.labelTitle setText:item.title];
     } else {
         [self.labelTitle setText:@""];
     }
-
+    
     if (![item.description isEqual:[NSNull null]]) {
         [self.labelDescription setText:item.description];
     } else {
         [self.labelDescription setText:@""];
     }
-
+    
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
     [self.labelUrl setText:item.url];
     strtitle = item.title;
     _url = [NSURL URLWithString:item.url];
-
+    
     [self.labelDate setText:[item.createdAt dateTimeAgo]];
     strAvatarName = item.author;
     strServiceName = item.service;
-
+    
     if (![item.title isEqual:[NSNull null]]) {
         NSString *strTitle = item.title;
         NSError *error = nil;
-
+        
         NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:&error];
         NSArray *matches = [mentionExpression matchesInString:strTitle options:0 range:NSMakeRange(0, [strTitle length])];
-
+        
         for (NSTextCheckingResult *match in matches) {
             NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
             NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
@@ -140,32 +154,32 @@
             [self.labelTitle addLinkWithTextCheckingResult:match attributes:linkAttributes];
         }
     }
-
+    
     // Author Image
     if ([item.authorMedia numberOfImages] == 0) {
         [self.imageAvatar setImage:[UIImage imageNamed:@"AuthorImage"]];
     } else {
         Image *img = [item.authorMedia largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
-
+        
         [self.imageAvatar setImageWithURL:urlImage completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageURL) {
         }     usingActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
     }
-
-//    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
-
+    
+    //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
+    
     self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service] CGColor];
-
+    
     // for Image URL and Video URL
     if ([item.media numberOfVideos] > 0) {
         Image *img = [item.media largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
-
+        
         // XlImageView
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
-
+        
         float imageHeight = [img.height floatValue];
         float imageWidth = [img.width floatValue];
         constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
@@ -175,13 +189,13 @@
                                                              attribute:NSLayoutAttributeWidth
                                                             multiplier:imageHeight / imageWidth
                                                               constant:0];
-
+        
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
         [self.viewImageContentView addConstraint:constraintAspectRatio];
         self.buttonPlayVideo.hidden = NO;
     } else if ([item.media numberOfImages] > 0) {
         Image *img = [item.media largeImage];
-
+        
         if (img.height == nil || img.width == nil) {
             self.imageView.image = nil;
             [self.viewImageContentView removeConstraint:constraintAspectRatio];
@@ -189,18 +203,18 @@
             self.buttonPlayVideo.hidden = YES;
         } else {
             NSURL *urlImage = [NSURL URLWithString:img.URL];
-
+            
             [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
             [self.imageView setUserInteractionEnabled:YES];
-
+            
             // MHFaceBook ImageView
             [self.imageView setupImageViewer];
             [self.imageView setupImageViewerWithCompletionOnOpen:^{
             }                                            onClose:^{
             }];
-
+            
             [self.viewImageContentView removeConstraint:constraintAspectRatio];
-
+            
             float imageHeight = [img.height floatValue];
             float imageWidth = [img.width floatValue];
             constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
@@ -210,11 +224,11 @@
                                                                  attribute:NSLayoutAttributeWidth
                                                                 multiplier:imageHeight / imageWidth
                                                                   constant:0];
-
+            
             [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
             [self.viewImageContentView addConstraint:constraintAspectRatio];
         }
-
+        
         self.buttonPlayVideo.hidden = YES;
     }
     else {
@@ -223,7 +237,7 @@
         [self.viewImageContentView addConstraint:constraintImageContainerZeroHeight];
         self.buttonPlayVideo.hidden = YES;
     }
-
+    
     constraintTitleTop.constant = ([self.labelTitle.text length]) ? 5 : 0;
     constraintDescriptionTop.constant = ([self.labelDescription.text length]) ? 5 : 0;
 }
