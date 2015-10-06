@@ -81,11 +81,14 @@
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
             // portrait
+            [searchBarNav setFrame:CGRectMake(10, 20, self.view.frame.size.width-300, 44)];
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
         else {
             // landscape
+            [searchBarNav setFrame:CGRectMake(10, 20, self.view.frame.size.width-150, 44)];
+
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
@@ -259,9 +262,12 @@
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+            [searchBarNav setFrame:CGRectMake(10, 20, self.view.frame.size.width-20, 44)];
+
 
         }
         else {
+            [searchBarNav setFrame:CGRectMake(10, 20, self.view.frame.size.width-260, 44)];
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }

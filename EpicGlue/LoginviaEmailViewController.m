@@ -32,6 +32,8 @@
     
     labelErrorEmail.hidden = YES;
     labelErrorPassword.hidden = YES;
+    textfieldEmail.text =@"raza@gmail.com";
+    textfieldPassword.text = @"12345678";
 }
 
 - (void)didReceiveMemoryWarning {
