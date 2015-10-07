@@ -19,6 +19,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
+    self.navigationController.navigationBarHidden = YES;
 }
 
 - (void)didReceiveMemoryWarning {
@@ -39,7 +40,8 @@
 - (IBAction)buttonLoginViaEmail:(UIButton *)sender
 {
     LoginviaEmailViewController *loginController = [[self storyboard] instantiateViewControllerWithIdentifier:@"LoginviaEmailViewController"];
-    [self.navigationController pushViewController:loginController animated:YES];
+    loginController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+    [self presentViewController:loginController animated:YES completion:nil];
 }
 
 @end

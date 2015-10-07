@@ -24,18 +24,21 @@
 #import "Counter.h"
 #import "Analytics.h"
 #import "UserManager.h"
+#import "User.h"
+#import "Plan.h"
+#import "PayViewController.h"
+#import "FeedbackViewController.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
 
 }
 
-@property(strong, nonatomic) IBOutlet UIImageView *imageAvatar;
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
-@property(strong, nonatomic) IBOutlet UILabel *labelPlanDescription;
 
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
+@property (strong, nonatomic) IBOutlet UISegmentedControl *segmentAllandUnread;
 
 @end
 
@@ -51,9 +54,22 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
+    self.labelUsername.text = [[[UserManager instance] user] username];
+    self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] description];
+    
+    // TabelView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
+    self.tableView.layer.cornerRadius = 10;
+    self.tableView.layer.masksToBounds = YES;
+    self.tableView.layer.borderWidth = 1;
+    self.tableView.layer.borderColor = [UIColor darkGrayColor].CGColor;
 
+    // Upgrade Button
+    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
+    [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
+    [self.buttonUpgrade.layer setShadowOpacity:0.5];
+    
     [self setNotifications];
 
     [[SubscriptionManager instance] fetch];
@@ -248,7 +264,12 @@
 - (IBAction)buttonUpgrade:(UIButton *)sender {
     DDLogInfo(@"UPGRADE");
 
-    [self.slidingViewController resetTopViewAnimated:YES];
+    PayViewController *payController = [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
+    payController.modalPresentationStyle= UIModalPresentationOverFullScreen;
+    payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+    [self presentViewController:payController animated:YES completion:nil];
+    
+//    [self.slidingViewController resetTopViewAnimated:YES];
 }
 
 - (IBAction)SubscribeButton:(UIButton *)sender {
@@ -291,6 +312,33 @@
     [Analytics event:EVSelectService withProperties:@{
             @"service" : service.name,
     }];
+}
+
+- (IBAction)buttonLogout:(UIButton *)sender
+{
+    [[UserManager instance] logout];
+    [[NSNotificationCenter  defaultCenter] postNotificationName:ENLogout object:nil];
+    
+}
+- (IBAction)segmentAllandUnread:(UISegmentedControl *)sender
+{
+    if (self.segmentAllandUnread.selectedSegmentIndex == 0)
+    {
+        NSLog(@"all");
+    }
+    else
+    {
+        NSLog(@"Undread");
+    }
+        
+}
+- (IBAction)buttonFeedback:(UIButton *)sender
+{
+    FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
+    feedController.modalPresentationStyle = UIModalPresentationOverFullScreen;
+    feedController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+    [self presentViewController:feedController animated:YES completion:nil];
+    
 }
 
 @end
