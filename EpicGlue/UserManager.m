@@ -99,7 +99,8 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.
                                                   }];
 }
 
-- (BOOL)hasCompletedOnboarding {
+- (BOOL)hasCompletedOnboarding
+{
     return NO;
 }
 

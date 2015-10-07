@@ -17,7 +17,12 @@
 #import "SubscriptionManager.h"
 #import "UserManager.h"
 #import "User.h"
+#import "Constants.h"
+#import "ItemCollectionViewController.h"
+#import "OnboardingViewController.h"
+#import "OnboardingContentViewController.h"
 
+static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
 @interface AppDelegate ()
 
 @end
@@ -25,55 +30,63 @@
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-//    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-
+    
     [[UINavigationBar appearance] setTintColor:[UIColor colorWithRed:0.137 green:0.347 blue:0.559 alpha:1.000]];
     
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToItemsScreens) name:ENRegisterByEmailSuccess object:nil];
     
+    if ([[UserManager instance] hasCompletedOnboarding])
+    {
+        if ([[UserManager instance] isLoggedIn] == YES)
+        {
+            [self navigateToItemsScreens];
+        }
+        else
+        {
+            [self navigateToHomeScreen];
+        }
+        
+    }
+    else
+    {
+    self.window.rootViewController = [self setUpNormalRootViewController];
+    }
     
-//    
-//    UINavigationController *rootViewController = [storyboard instantiateInitialViewController];
-//    RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
-//
-//    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-//        // For iPad Only...
-//        _splitController = [[UISplitViewController alloc] init];
-//        _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
-//        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
-//            _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
-////        self.window.rootViewController = _splitController;
+//    if (isUserOnboarded == YES)
+//    {
+//        if ([[UserManager instance] isLoggedIn] == YES)
+//        {
+//            [self navigateToItemsScreens];
+//        }
 //    }
-//    else {
-//        // For iphone Only..
-//        ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-//        slidingController.underRightViewController = rightViewController;
-//        // configure anchored layout
-//        //        slidingController.anchorRightPeekAmount  = 100;
-//        slidingController.anchorLeftRevealAmount = 250;
-//        [rootViewController.view addGestureRecognizer:slidingController.panGesture];
-//
-//        self.window.rootViewController = slidingController;
+//    else
+//    {
+//       self.window.rootViewController = [self setUpNormalRootViewController];
 //    }
-
+    
+    // Logout
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToHomeScreen) name:ENLogout object:nil];
+    
     // Initialize managers
     [ItemManager instance];
     [SubscriptionManager instance];
     UserManager *um = [UserManager instance];
-
+    
     // Amplitude
     if ([um isLoggedIn]) {
         [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:um.user.username];
-
+        
         [Analytics event:EVAppOpen];
     } else {
         [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude];
-
+        
         [Analytics event:EVAppOpenAnonymous];
     }
-
+    
     [DDLog addLogger:[DDASLLogger sharedInstance]];
     [DDLog addLogger:[DDTTYLogger sharedInstance]];
-
+    
     return YES;
 }
 
@@ -100,7 +113,7 @@
     // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     // Saves changes in the application's managed object context before the application terminates.
     [self saveContext];
-
+    
     if ([[UserManager instance] isLoggedIn]) {
         [Analytics event:EVAppClose];
     } else {
@@ -134,9 +147,9 @@
     if (_persistentStoreCoordinator != nil) {
         return _persistentStoreCoordinator;
     }
-
+    
     // Create the coordinator and store
-
+    
     _persistentStoreCoordinator = [[NSPersistentStoreCoordinator alloc] initWithManagedObjectModel:[self managedObjectModel]];
     NSURL *storeURL = [[self applicationDocumentsDirectory] URLByAppendingPathComponent:@"EpicGlue.sqlite"];
     NSError *error = nil;
@@ -153,7 +166,7 @@
         DDLogInfo(@"Unresolved error %@, %@", error, [error userInfo]);
         abort();
     }
-
+    
     return _persistentStoreCoordinator;
 }
 
@@ -162,7 +175,7 @@
     if (_managedObjectContext != nil) {
         return _managedObjectContext;
     }
-
+    
     NSPersistentStoreCoordinator *coordinator = [self persistentStoreCoordinator];
     if (!coordinator) {
         return nil;
@@ -187,25 +200,87 @@
     }
 }
 
-#pragma mark - UISplitViewController
+#pragma mark - iPad and iPhone
 
-//- (BOOL)splitViewController:(UISplitViewController *)splitViewController
-//collapseSecondaryViewController:(UIViewController *)secondaryViewController
-//  ontoPrimaryViewController:(UIViewController *)primaryViewController {
-//
-//    if ([secondaryViewController isKindOfClass:[UINavigationController class]]
-//        && [[(UINavigationController *)secondaryViewController topViewController] isKindOfClass:[DetailViewController class]]
-//        && ([(DetailViewController *)[(UINavigationController *)secondaryViewController topViewController] detailItem] == nil)) {
-//
-//        // Return YES to indicate that we have handled the collapse by doing nothing; the secondary controller will be discarded.
-//        return YES;
-//
-//    } else {
-//
-//        return NO;
-//
-//    }
-//}
+- (void)navigateToItemsScreens
+{
+    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+    UINavigationController *rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+    
+    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        // For iPad Only...
+        _splitController = [[UISplitViewController alloc] init];
+        _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
+        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
+            _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
+        self.window.rootViewController = _splitController;
+    }
+    else {
+        // For iphone Only..
+        ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
+        slidingController.underRightViewController = rightViewController;
+        // configure anchored layout
+        slidingController.anchorLeftRevealAmount = 250;
+        [rootViewController.view addGestureRecognizer:slidingController.panGesture];
+        self.window.rootViewController = slidingController;
+    }
+    
+}
+
+- (void)navigateToHomeScreen
+{
+    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+    UINavigationController *rootViewController = [storyboard instantiateInitialViewController];
+    self.window.rootViewController = rootViewController;
+
+}
+
+#pragma mark - UserOnboard
+- (OnboardingViewController *)setUpNormalRootViewController
+{
+    OnboardingContentViewController *firstPage = [OnboardingContentViewController contentWithTitle:@"Welcome ! \n Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit " body:@"" image:[UIImage imageNamed:@"onboarding"] buttonText:@"First Page" action:^{
+       
+        [[[UIAlertView alloc] initWithTitle:nil message:@"Here you can prompt users for various application permissions, providing them useful information about why you'd like those permissions to enhance their experience, increasing your chances they will grant those permissions." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
+    }];
+    firstPage.underIconPadding = 5;
+    firstPage.titleFontSize = 16;
+    
+    OnboardingContentViewController *secondPage = [OnboardingContentViewController contentWithTitle:@"Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit" body:@"" image:[UIImage imageNamed:@"onboarding"] buttonText:@"Second Page" action:^{
+        
+        [[[UIAlertView alloc] initWithTitle:nil message:@"Prompt users to do other cool things on startup. As you can see, hitting the action button on the prior page brought you automatically to the next page. Cool, huh?" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
+    }];
+    secondPage.underIconPadding = 5;
+    secondPage.titleFontSize = 16;
+    secondPage.movesToNextViewController = YES;
+    secondPage.viewDidAppearBlock = ^{
+        [[[UIAlertView alloc] initWithTitle:@"Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit" message:@"You've arrived on the second page, and this alert was displayed from within the page's viewDidAppearBlock." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
+    };
+    
+    OnboardingContentViewController *thirdPage = [OnboardingContentViewController contentWithTitle:@"Seriously Though" body:@"" image:[UIImage imageNamed:@"onboarding"] buttonText:@"Done" action:^{
+        [self navigateToHomeScreen];
+        [[UserManager instance] onboardingComplete];
+    }];
+    thirdPage.underIconPadding = 5;
+    
+    
+    OnboardingViewController *onboardingVC = [OnboardingViewController onboardWithBackgroundImage:[UIImage imageNamed:@"street"] contents:@[firstPage, secondPage, thirdPage]];
+    onboardingVC.shouldFadeTransitions = YES;
+    onboardingVC.fadePageControlOnLastPage = YES;
+    onboardingVC.fadeSkipButtonOnLastPage = YES;
+    
+    // If you want to allow skipping the onboarding process, enable skipping and set a block to be executed
+    // when the user hits the skip button.
+    onboardingVC.allowSkipping = YES;
+    onboardingVC.skipHandler = ^{
+        
+        [self navigateToHomeScreen];
+        [[UserManager instance] onboardingComplete];
+    };
+    
+    return onboardingVC;
+
+}
 
 
 

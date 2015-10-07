@@ -28,7 +28,6 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
-    
     labelError.hidden = YES;
 }
 
@@ -53,32 +52,27 @@
 {
     NSString *emailRegex = @"[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}";
     NSPredicate *emailPredicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@",emailRegex];
+    NSString *messagealert;
     if ([textfieldEmail.text isEqualToString:@""])
     {
-        labelError.hidden  = NO;
-        labelError.text = @"Email field is required !";
+        messagealert = @"Email field is required ! ";
     }
-   else if ([emailPredicate evaluateWithObject:textfieldEmail.text] == NO)
-   {
-       labelError.hidden  = NO;
-       labelError.text = @"Email not valid ! ";
-       
-    }
-   else if ([textfieldPassword.text isEqualToString:@""])
+    else if ([emailPredicate evaluateWithObject:textfieldEmail.text] == NO)
     {
-        labelError.hidden  = NO;
-        labelError.text = @"Password field is required !";
+        messagealert = @"Email not valid !";
+    }
+    else if ([textfieldPassword.text isEqualToString:@""])
+    {
+        messagealert = @"Password field is required !";
     }
     else if ([textfieldPassword.text length]<8)
     {
-        labelError.hidden  = NO;
-        labelError.text = @"Password must be 8 characters";
-
+        messagealert = @"Password must be 8 characters";
+        
     }
+
     else
     {
-        labelError.hidden = YES;
-        
         // Check iPad and iPhone
         UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
         UINavigationController *rootViewController = (UINavigationController *)[storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
@@ -128,6 +122,14 @@
             slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
             [self presentViewController:slidingController animated:YES completion:nil];
         }
+    }
+    
+    
+    if (messagealert)
+   {
+       UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:messagealert delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
+       [alertView show];
+
     }
     
 }

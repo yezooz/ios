@@ -21,6 +21,7 @@
 		1C1674481B6A6BFF00C56305 /* OTMWebViewProgressBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C16743F1B6A6BFE00C56305 /* OTMWebViewProgressBar.m */; };
 		1C1674491B6A6BFF00C56305 /* OTMWebViewProgressBarLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C1674411B6A6BFE00C56305 /* OTMWebViewProgressBarLayer.m */; };
 		1CAF2AF81B6F9FB5009A3622 /* ArrowPopViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CAF2AF71B6F9FB5009A3622 /* ArrowPopViewController.m */; };
+		1CB151841BC54F1500CBB26C /* FeedbackViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB151831BC54F1500CBB26C /* FeedbackViewController.m */; };
 		1CB4E27F1B6B4D0E0023E96F /* WYPopoverController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB4E27C1B6B4D0E0023E96F /* WYPopoverController.m */; };
 		1CB4E2801B6B4D0E0023E96F /* WYStoryboardPopoverSegue.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB4E27E1B6B4D0E0023E96F /* WYStoryboardPopoverSegue.m */; };
 		1CB655031B75EC35005DE3CB /* HeaderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1CB655021B75EC35005DE3CB /* HeaderView.xib */; };
@@ -29,6 +30,11 @@
 		1CB75A791B5799110064A651 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1CB75A771B5799110064A651 /* Main.storyboard */; };
 		1CB75AC31B57B2810064A651 /* RightMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB75AC21B57B2810064A651 /* RightMenuViewController.m */; };
 		1CB75AC51B57B8E80064A651 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1CB75AC41B57B8E80064A651 /* CoreGraphics.framework */; };
+		1CB827FE1BC50F8E006FE157 /* OnboardingContentViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB827FB1BC50F8E006FE157 /* OnboardingContentViewController.m */; };
+		1CB827FF1BC50F8E006FE157 /* OnboardingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB827FD1BC50F8E006FE157 /* OnboardingViewController.m */; };
+		1CB828011BC51510006FE157 /* street.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CB828001BC51510006FE157 /* street.png */; };
+		1CB828031BC51A7D006FE157 /* onboarding.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CB828021BC51A7D006FE157 /* onboarding.png */; };
+		1CB828061BC531D1006FE157 /* PayViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB828051BC531D1006FE157 /* PayViewController.m */; };
 		1CBA217E1B678694004BB32B /* MHFacebookImageViewer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CBA21781B678694004BB32B /* MHFacebookImageViewer.m */; };
 		1CBA217F1B678694004BB32B /* Done.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CBA217A1B678694004BB32B /* Done.png */; };
 		1CBA21801B678694004BB32B /* Done@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CBA217B1B678694004BB32B /* Done@2x.png */; };
@@ -174,6 +180,8 @@
 		1C1674411B6A6BFE00C56305 /* OTMWebViewProgressBarLayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OTMWebViewProgressBarLayer.m; sourceTree = "<group>"; };
 		1CAF2AF61B6F9FB5009A3622 /* ArrowPopViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArrowPopViewController.h; sourceTree = "<group>"; };
 		1CAF2AF71B6F9FB5009A3622 /* ArrowPopViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ArrowPopViewController.m; sourceTree = "<group>"; };
+		1CB151821BC54F1500CBB26C /* FeedbackViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FeedbackViewController.h; sourceTree = "<group>"; };
+		1CB151831BC54F1500CBB26C /* FeedbackViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FeedbackViewController.m; sourceTree = "<group>"; };
 		1CB4E27B1B6B4D0E0023E96F /* WYPopoverController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WYPopoverController.h; sourceTree = "<group>"; };
 		1CB4E27C1B6B4D0E0023E96F /* WYPopoverController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WYPopoverController.m; sourceTree = "<group>"; };
 		1CB4E27D1B6B4D0E0023E96F /* WYStoryboardPopoverSegue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WYStoryboardPopoverSegue.h; sourceTree = "<group>"; };
@@ -187,6 +195,14 @@
 		1CB75AC11B57B2810064A651 /* RightMenuViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RightMenuViewController.h; sourceTree = "<group>"; };
 		1CB75AC21B57B2810064A651 /* RightMenuViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RightMenuViewController.m; sourceTree = "<group>"; };
 		1CB75AC41B57B8E80064A651 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		1CB827FA1BC50F8E006FE157 /* OnboardingContentViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OnboardingContentViewController.h; sourceTree = "<group>"; };
+		1CB827FB1BC50F8E006FE157 /* OnboardingContentViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OnboardingContentViewController.m; sourceTree = "<group>"; };
+		1CB827FC1BC50F8E006FE157 /* OnboardingViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OnboardingViewController.h; sourceTree = "<group>"; };
+		1CB827FD1BC50F8E006FE157 /* OnboardingViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OnboardingViewController.m; sourceTree = "<group>"; };
+		1CB828001BC51510006FE157 /* street.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = street.png; sourceTree = "<group>"; };
+		1CB828021BC51A7D006FE157 /* onboarding.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = onboarding.png; sourceTree = "<group>"; };
+		1CB828041BC531D1006FE157 /* PayViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PayViewController.h; sourceTree = "<group>"; };
+		1CB828051BC531D1006FE157 /* PayViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PayViewController.m; sourceTree = "<group>"; };
 		1CBA21771B678694004BB32B /* MHFacebookImageViewer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MHFacebookImageViewer.h; sourceTree = "<group>"; };
 		1CBA21781B678694004BB32B /* MHFacebookImageViewer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MHFacebookImageViewer.m; sourceTree = "<group>"; };
 		1CBA217A1B678694004BB32B /* Done.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Done.png; sourceTree = "<group>"; };
@@ -441,6 +457,17 @@
 			);
 			name = WYPopoverController;
 			path = MHFBImageViewController/WYPopoverController;
+			sourceTree = "<group>";
+		};
+		1CB827F91BC50F8E006FE157 /* OnBoardSourceView */ = {
+			isa = PBXGroup;
+			children = (
+				1CB827FA1BC50F8E006FE157 /* OnboardingContentViewController.h */,
+				1CB827FB1BC50F8E006FE157 /* OnboardingContentViewController.m */,
+				1CB827FC1BC50F8E006FE157 /* OnboardingViewController.h */,
+				1CB827FD1BC50F8E006FE157 /* OnboardingViewController.m */,
+			);
+			path = OnBoardSourceView;
 			sourceTree = "<group>";
 		};
 		1CBA21761B678693004BB32B /* MHFBImageViewController */ = {
@@ -726,6 +753,7 @@
 			isa = PBXGroup;
 			children = (
 				EA320A531AA8CB7C008A3F02 /* EpicGlue */,
+				1CB827F91BC50F8E006FE157 /* OnBoardSourceView */,
 				1CC0889C1B58B0F1004EE41A /* AppDelegate */,
 				1C1674301B6A6BFE00C56305 /* OTMWebView */,
 				1CC0FFFF1B6A156000EADF09 /* XL */,
@@ -753,6 +781,8 @@
 				EA544EC11AB453A400B22EF6 /* Data */,
 				EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */,
 				EA320A641AA8CB7C008A3F02 /* Images.xcassets */,
+				1CB828001BC51510006FE157 /* street.png */,
+				1CB828021BC51A7D006FE157 /* onboarding.png */,
 				1CB75A771B5799110064A651 /* Main.storyboard */,
 				EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */,
 				EA320A5B1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld */,
@@ -863,6 +893,10 @@
 				1CAF2AF71B6F9FB5009A3622 /* ArrowPopViewController.m */,
 				1CBBCEB81B70B399006AD790 /* SearchViewController.h */,
 				1CBBCEB91B70B399006AD790 /* SearchViewController.m */,
+				1CB828041BC531D1006FE157 /* PayViewController.h */,
+				1CB828051BC531D1006FE157 /* PayViewController.m */,
+				1CB151821BC54F1500CBB26C /* FeedbackViewController.h */,
+				1CB151831BC54F1500CBB26C /* FeedbackViewController.m */,
 			);
 			name = ViewControllers;
 			sourceTree = "<group>";
@@ -979,6 +1013,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1CB828031BC51A7D006FE157 /* onboarding.png in Resources */,
 				1CBA21801B678694004BB32B /* Done@2x.png in Resources */,
 				1C1674471B6A6BFF00C56305 /* OTMWebView.js in Resources */,
 				1CB75A791B5799110064A651 /* Main.storyboard in Resources */,
@@ -987,6 +1022,7 @@
 				1C1674461B6A6BFF00C56305 /* OTMWebView+ContextMenu.js in Resources */,
 				1CB655031B75EC35005DE3CB /* HeaderView.xib in Resources */,
 				EA320A651AA8CB7C008A3F02 /* Images.xcassets in Resources */,
+				1CB828011BC51510006FE157 /* street.png in Resources */,
 				C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1068,6 +1104,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1CB827FF1BC50F8E006FE157 /* OnboardingViewController.m in Sources */,
 				EA320A5D1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld in Sources */,
 				EA544EE01AB45F0600B22EF6 /* ItemCollectionViewController.m in Sources */,
 				1C1674441B6A6BFF00C56305 /* OTMWebViewProgressTracker.m in Sources */,
@@ -1108,6 +1145,7 @@
 				62DD235478F3683B6CDCAD74 /* SearchForNewerItemsTask.m in Sources */,
 				1CC000071B6A156000EADF09 /* UIImageView+XLProgressIndicator.m in Sources */,
 				1CB75A731B578D4E0064A651 /* WebViewController.m in Sources */,
+				1CB828061BC531D1006FE157 /* PayViewController.m in Sources */,
 				1C1674451B6A6BFF00C56305 /* OTMWebViewURLProtocol.m in Sources */,
 				62DD2F5F584142BE9E6A3E1D /* LoadOlderItemsTask.m in Sources */,
 				62DD2CD932429A7D14F52907 /* PinItemTask.m in Sources */,
@@ -1143,6 +1181,8 @@
 				62DD2A408A9819F3F56A9120 /* Media.m in Sources */,
 				62DD26C2183FEDA48DFA369A /* Image.m in Sources */,
 				1C12CBD81BC2C8E1005EECB0 /* RegisterViewController.m in Sources */,
+				1CB151841BC54F1500CBB26C /* FeedbackViewController.m in Sources */,
+				1CB827FE1BC50F8E006FE157 /* OnboardingContentViewController.m in Sources */,
 				62DD29E0709B8CB5ECCCC268 /* Video.m in Sources */,
 				62DD220954388725CDC83087 /* SubscriptionManager.m in Sources */,
 				62DD2C9DAF4DE7787CEC450A /* SubscriptionList.m in Sources */,

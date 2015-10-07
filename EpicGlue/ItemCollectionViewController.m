@@ -54,8 +54,8 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-//    appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
-//    _splitViewController = appdelegate.splitController;
+    appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
+    _splitViewController = appdelegate.splitController;
 
     viewCell = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 100, 50)];
     viewCell.hidden = YES;
