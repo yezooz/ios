@@ -23,6 +23,9 @@
     WYPopoverController *popover;
     MBProgressHUD *hud;
     PopViewController *popOverView;
+    
+    CGRect rectButton;
+
 
 }
 @property(strong, nonatomic) OTMWebViewProgressBar *progressBar;
@@ -64,6 +67,12 @@
         self.progressBar.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
         [navBar addSubview:self.progressBar];
     }
+    rectButton=CGRectMake(450, -30, 400, 100);
+    [popover presentPopoverFromRect:rectButton
+                             inView:self.view
+           permittedArrowDirections:WYPopoverArrowDirectionDown | WYPopoverArrowDirectionRight
+                           animated:YES
+                            options:WYPopoverAnimationOptionFadeWithScale];
 }
 
 #pragma mark - OTMWebViewDelegate
@@ -96,6 +105,9 @@
     hud.labelText = @"Copied";
     [hud show:YES];
     [hud hide:YES afterDelay:3];
+    
+    
+
 }
 
 #pragma mark - Orientaions Method
@@ -189,7 +201,11 @@
             }
             else {
                 UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
-                [popUp presentPopoverFromBarButtonItem:self.buttonSave permittedArrowDirections:UIPopoverArrowDirectionDown animated:YES];
+                [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+
+ 
+                
+//                 [popUp presentPopoverFromBarButtonItem:self.buttonSave permittedArrowDirections:UIPopoverArrowDirectionDown animated:YES];
             }
         }
         default:

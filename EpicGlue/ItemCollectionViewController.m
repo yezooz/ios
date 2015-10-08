@@ -62,11 +62,12 @@
 
     // SearchBar..
     {
-        viewSearch = [[UIView alloc] initWithFrame:CGRectMake(0, -20, self.navigationController.view.frame.size.width, self.navigationController.navigationBar.frame.size.height + 20)];
+        viewSearch = [[UIView alloc] initWithFrame:CGRectMake(0, -20, self.navigationController.navigationBar.frame.size.width, self.navigationController.navigationBar.frame.size.height + 20)];
+        viewSearch.autoresizingMask = UIViewAutoresizingFlexibleHeight|UIViewAutoresizingFlexibleWidth;
         viewSearch.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
 
-        searchBarNav = [[UISearchBar alloc] initWithFrame:CGRectMake(10, 20, self.view.frame.size.width - 10, 44)];
-        [viewSearch addSubview:searchBarNav];
+        searchBarNav = [[UISearchBar alloc] initWithFrame:CGRectMake(10, 20, viewSearch.frame.size.width - 10, 44)];
+        searchBarNav.autoresizingMask = UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
         [searchBarNav setPlaceholder:@"Enter text here"];
         searchBarNav.barTintColor = viewSearch.backgroundColor;
         searchBarNav.layer.borderColor = viewSearch.backgroundColor.CGColor;
@@ -74,21 +75,25 @@
         //        searchBar.layer.backgroundColor = [UIColor whiteColor].CGColor;
         [searchBarNav setTintColor:[UIColor colorWithRed:0.216 green:0.506 blue:0.690 alpha:1.000]];
         searchBarNav.delegate = self;
-    }
+        [viewSearch addSubview:searchBarNav];
+        
+        NSLog(@"%@",NSStringFromCGRect(self.navigationController.navigationBar.frame));
+        NSLog(@"%@",NSStringFromCGRect(viewSearch.frame));
+        NSLog(@"%@",NSStringFromCGRect(searchBarNav.frame));
 
+        viewSearch.hidden = YES;
+        [self.navigationController.navigationBar addSubview:viewSearch];
+    }
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
             // portrait
-            [searchBarNav setFrame:CGRectMake(10, 20, self.view.frame.size.width-300, 44)];
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
         else {
-            // landscape
-            [searchBarNav setFrame:CGRectMake(10, 20, self.view.frame.size.width-150, 44)];
-
+//             landscape
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
@@ -118,7 +123,9 @@
                                                 userInfo:nil
                                                  repeats:YES
     ];
-};
+    
+}
+
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
@@ -256,18 +263,14 @@
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
     //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
-
+    
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
 
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
-            [searchBarNav setFrame:CGRectMake(10, 20, self.view.frame.size.width-20, 44)];
-
-
         }
         else {
-            [searchBarNav setFrame:CGRectMake(10, 20, self.view.frame.size.width-260, 44)];
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
@@ -278,6 +281,8 @@
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [self.collectionView reloadData];
+    NSLog(@"%@",NSStringFromCGRect(self.navigationController.navigationBar.frame));
+
 }
 
 #pragma mark - CollectionViewDelegate Method
@@ -328,7 +333,7 @@
     ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowPopView.delegate = self;
 
-    arrowPopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 155);
+    arrowPopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 115);
     WYPopoverTheme *theme = [WYPopoverTheme theme];
     [theme setArrowHeight:10];
     [theme setArrowBase:20];
@@ -397,20 +402,23 @@
         }
             break;
         case 1: {
-            UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
-            NSArray *viewController = navController.viewControllers;
-
-            WebViewController *webController = [viewController firstObject];
-            webController.webUrl = [[NSURL alloc] initWithString:_item.url];
-            [self.navigationController presentViewController:navController animated:YES completion:nil];
+//            UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
+//            NSArray *viewController = navController.viewControllers;
+//
+//            WebViewController *webController = [viewController firstObject];
+//            webController.webUrl = [[NSURL alloc] initWithString:_item.url];
+//            [self.navigationController presentViewController:navController animated:YES completion:nil];
+            DDLogInfo(@"Open URL");
+            [[UIApplication sharedApplication] openURL:[[NSURL alloc] initWithString:_item.url]];
+            
+//        }
+//            break;
+//        case 2: {
+//            DDLogInfo(@"Open URL");
+//            [[UIApplication sharedApplication] openURL:[[NSURL alloc] initWithString:_item.url]];
         }
             break;
         case 2: {
-            DDLogInfo(@"Open URL");
-            [[UIApplication sharedApplication] openURL:[[NSURL alloc] initWithString:_item.url]];
-        }
-            break;
-        case 3: {
             DDLogInfo(@"Share");
 
             NSArray *activityItems = @[_item.url];
@@ -573,17 +581,25 @@
 
         self.segmentTitle.hidden = YES;
         viewSearch.hidden = NO;
+        _buttonMenu.enabled = NO;
         [searchBarNav becomeFirstResponder];
         [[self navigationController] setNavigationBarHidden:NO animated:YES];
-        [self.navigationController.navigationBar addSubview:viewSearch];
     }];
+    self.navigationItem.rightBarButtonItem=nil;
+    self.navigationItem.leftBarButtonItem=nil;
+
 }
 
 - (void)hideSearchBar {
     [UIView animateWithDuration:0.3 animations:^{
         viewSearch.hidden = YES;
         self.segmentTitle.hidden = NO;
+        _buttonMagnifying.enabled=YES;
+        _buttonMenu.enabled=YES;
+    
     }];
+    self.navigationItem.rightBarButtonItem=_buttonMenu;
+    self.navigationItem.leftBarButtonItem=_buttonMagnifying;
 }
 
 #pragma mark - SearchBarDelegate Method
