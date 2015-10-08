@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="6751" systemVersion="13F34" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" initialViewController="toT-yz-Aqt">
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="6736"/>
         <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
         <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
@@ -30,12 +29,12 @@
                     <navigationItem key="navigationItem" id="xSy-51-DbT">
                         <nil key="title"/>
                         <barButtonItem key="leftBarButtonItem" systemItem="refresh" id="SLI-c4-R0t">
-                            <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
+                            <color key="tintColor" red="0.17254901960784313" green="0.42745098039215684" blue="0.63137254901960782" alpha="1" colorSpace="calibratedRGB"/>
                             <connections>
                                 <action selector="markAllAsRead:" destination="oZD-CW-XSU" id="EfU-1Z-l5B"/>
                             </connections>
                         </barButtonItem>
-                        <segmentedControl key="titleView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="iwo-pD-ASp">
+                        <segmentedControl key="titleView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="fill" contentVerticalAlignment="fill" segmentControlStyle="bar" momentary="YES" id="iwo-pD-ASp">
                             <rect key="frame" x="59" y="7" width="478" height="30"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <segments>
@@ -43,7 +42,7 @@
                                 <segment title="" image="Pin"/>
                                 <segment title="" image="search"/>
                             </segments>
-                            <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
+                            <color key="tintColor" red="0.21568627450980393" green="0.50588235294117645" blue="0.69019607843137254" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
                                 <action selector="segmentTitle:" destination="oZD-CW-XSU" eventType="valueChanged" id="qbV-TV-ISa"/>
                             </connections>
@@ -82,7 +81,7 @@
                                         <rect key="frame" x="0.0" y="35" width="600" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="p8d-jp-77U" id="pqI-sx-RK3">
-                                            <rect key="frame" x="0.0" y="0.0" width="600" height="43.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="600" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MrQ-3v-mfD">
@@ -127,7 +126,7 @@
                                 <rect key="frame" x="0.0" y="22" width="600" height="44"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="J6e-zH-QVc" id="ZzH-zP-D9f">
-                                    <rect key="frame" x="0.0" y="0.0" width="600" height="43.5"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="600" height="43"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableViewCellContentView>
                             </tableViewCell>
@@ -228,8 +227,8 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="EPE-Mz-HYt">
                                 <rect key="frame" x="0.0" y="562" width="250" height="38"/>
                                 <subviews>
-                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="C4a-Vp-8pv">
-                                        <rect key="frame" x="67" y="5" width="117" height="29"/>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="C4a-Vp-8pv">
+                                        <rect key="frame" x="66" y="5" width="119" height="29"/>
                                         <segments>
                                             <segment title="All"/>
                                             <segment title="Unread"/>
@@ -276,7 +275,7 @@
                                                         <action selector="SubscribeButton:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="QH1-Zw-f2R"/>
                                                     </connections>
                                                 </button>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text="       Subscribe" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sBo-2g-G5Z">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text="Subscribe" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sBo-2g-G5Z">
                                                     <rect key="frame" x="55" y="10" width="190" height="20"/>
                                                     <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                     <color key="tintColor" red="0.088798864630000002" green="0.2273829178" blue="0.33749202810000001" alpha="1" colorSpace="calibratedRGB"/>
@@ -303,9 +302,9 @@
                                                 </mask>
                                             </variation>
                                         </view>
-                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rv3-2B-uge">
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rv3-2B-uge">
                                             <rect key="frame" x="0.0" y="42" width="250" height="30"/>
-                                            <state key="normal" title="FeedBack">
+                                            <state key="normal" title="             FeedBack">
                                                 <color key="titleColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                                 <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                             </state>
@@ -327,23 +326,23 @@
                                 </view>
                                 <prototypes>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RightMenuWithDescriptionViewCell" rowHeight="38" id="EWU-va-rZI" customClass="RightMenuViewCell">
-                                        <rect key="frame" x="0.0" y="57" width="250" height="38"/>
+                                        <rect key="frame" x="0.0" y="22" width="250" height="38"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="EWU-va-rZI" id="OIT-1g-U02">
-                                            <rect key="frame" x="0.0" y="0.0" width="250" height="37.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="250" height="37"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ne0-aA-o4m">
                                                     <rect key="frame" x="5" y="0.0" width="240" height="37"/>
                                                     <subviews>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Yd-jE-BgJ">
-                                                            <rect key="frame" x="5" y="5" width="185" height="17"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" misplaced="YES" text="Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Yd-jE-BgJ">
+                                                            <rect key="frame" x="5" y="5" width="186" height="17"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                             <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Count" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ho5-sT-eSQ">
-                                                            <rect key="frame" x="195" y="5" width="40" height="17"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Count" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ho5-sT-eSQ">
+                                                            <rect key="frame" x="196" y="5" width="39" height="17"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                             <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                                             <nil key="highlightedColor"/>
@@ -382,10 +381,10 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RightMenuViewCell" rowHeight="38" id="gmk-Kd-hkB" customClass="RightMenuViewCell">
-                                        <rect key="frame" x="0.0" y="95" width="250" height="38"/>
+                                        <rect key="frame" x="0.0" y="60" width="250" height="38"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="gmk-Kd-hkB" id="P2D-fL-nD6">
-                                            <rect key="frame" x="0.0" y="0.0" width="250" height="37.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="250" height="37"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="K5O-sX-3Nm">
@@ -465,6 +464,135 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="mMW-rm-4D8" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="5982" y="65"/>
+        </scene>
+        <!--Subscribe View Controller-->
+        <scene sceneID="owQ-wU-t8k">
+            <objects>
+                <tableViewController id="XdY-cE-tNX" customClass="SubscribeViewController" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="80" sectionHeaderHeight="28" sectionFooterHeight="28" id="9hr-ba-DUp">
+                        <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="SourcesViewCell" id="S77-N4-lCZ" customClass="SourcesViewCell">
+                                <rect key="frame" x="0.0" y="28" width="600" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="S77-N4-lCZ" id="gGF-Fk-QWH">
+                                    <rect key="frame" x="0.0" y="0.0" width="600" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sources #1         " lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lvK-Jf-PaH">
+                                            <rect key="frame" x="10" y="5" width="130" height="21"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                            <nil key="highlightedColor"/>
+                                            <variation key="heightClass=regular-widthClass=regular">
+                                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                            </variation>
+                                        </label>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jJp-eP-hwi">
+                                            <rect key="frame" x="552" y="1" width="30" height="30"/>
+                                            <state key="normal" image="add">
+                                                <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                            </state>
+                                        </button>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Extra Value for source #3    " lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4Zq-ns-JX2">
+                                            <rect key="frame" x="10" y="53" width="580" height="21"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                            <nil key="highlightedColor"/>
+                                            <variation key="heightClass=regular-widthClass=regular">
+                                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                            </variation>
+                                        </label>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="lvK-Jf-PaH" firstAttribute="leading" secondItem="gGF-Fk-QWH" secondAttribute="leading" constant="10" id="6Vr-us-MCw"/>
+                                        <constraint firstItem="jJp-eP-hwi" firstAttribute="centerY" secondItem="lvK-Jf-PaH" secondAttribute="centerY" id="9fm-2G-4De"/>
+                                        <constraint firstItem="4Zq-ns-JX2" firstAttribute="top" secondItem="lvK-Jf-PaH" secondAttribute="bottom" constant="5" id="Dwy-uq-ouX"/>
+                                        <constraint firstItem="4Zq-ns-JX2" firstAttribute="leading" secondItem="gGF-Fk-QWH" secondAttribute="leading" constant="10" id="InA-Um-gE6"/>
+                                        <constraint firstAttribute="trailing" secondItem="4Zq-ns-JX2" secondAttribute="trailing" constant="10" id="O7Z-5u-m5Q"/>
+                                        <constraint firstItem="jJp-eP-hwi" firstAttribute="leading" secondItem="lvK-Jf-PaH" secondAttribute="trailing" constant="50" id="T64-ii-YvF"/>
+                                        <constraint firstAttribute="bottom" secondItem="4Zq-ns-JX2" secondAttribute="bottom" constant="5" id="TgJ-eF-9Ov"/>
+                                        <constraint firstItem="lvK-Jf-PaH" firstAttribute="top" secondItem="gGF-Fk-QWH" secondAttribute="top" constant="5" id="TkH-rI-wGr"/>
+                                        <constraint firstAttribute="bottom" secondItem="lvK-Jf-PaH" secondAttribute="bottom" constant="5" id="bBs-pC-J9e"/>
+                                        <constraint firstAttribute="centerY" secondItem="jJp-eP-hwi" secondAttribute="centerY" id="ppC-Pd-S1k"/>
+                                        <constraint firstAttribute="centerY" secondItem="lvK-Jf-PaH" secondAttribute="centerY" id="qFl-Ge-qAm"/>
+                                        <constraint firstAttribute="bottomMargin" secondItem="jJp-eP-hwi" secondAttribute="bottom" id="riN-1M-F0B"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="jJp-eP-hwi" secondAttribute="trailing" constant="10" id="sQw-wq-cuH"/>
+                                        <constraint firstItem="jJp-eP-hwi" firstAttribute="top" secondItem="gGF-Fk-QWH" secondAttribute="topMargin" id="wNl-hu-Hfr"/>
+                                    </constraints>
+                                    <variation key="default">
+                                        <mask key="constraints">
+                                            <exclude reference="bBs-pC-J9e"/>
+                                            <exclude reference="qFl-Ge-qAm"/>
+                                            <exclude reference="Dwy-uq-ouX"/>
+                                            <exclude reference="T64-ii-YvF"/>
+                                            <exclude reference="ppC-Pd-S1k"/>
+                                            <exclude reference="riN-1M-F0B"/>
+                                            <exclude reference="wNl-hu-Hfr"/>
+                                        </mask>
+                                    </variation>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="buttonAdd" destination="jJp-eP-hwi" id="eJy-V7-xvA"/>
+                                    <outlet property="labelExtraValue" destination="4Zq-ns-JX2" id="QLN-DI-oCa"/>
+                                    <outlet property="labelSources" destination="lvK-Jf-PaH" id="iBN-3O-m2r"/>
+                                </connections>
+                            </tableViewCell>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="SubscribeViewCell" id="U8J-5c-neg" customClass="SubscribeViewCell">
+                                <rect key="frame" x="0.0" y="28" width="600" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="U8J-5c-neg" id="ruZ-zo-RAW">
+                                    <rect key="frame" x="0.0" y="0.0" width="600" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Subscription #1" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GL6-HW-BuO">
+                                            <rect key="frame" x="18" y="13" width="121" height="53"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                            <nil key="highlightedColor"/>
+                                            <variation key="heightClass=regular-widthClass=regular">
+                                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                            </variation>
+                                        </label>
+                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RHJ-bi-0gz">
+                                            <rect key="frame" x="533" y="24" width="51" height="31"/>
+                                        </switch>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="trailingMargin" secondItem="RHJ-bi-0gz" secondAttribute="trailing" constant="10" id="7IC-Mq-f5d"/>
+                                        <constraint firstAttribute="centerY" secondItem="RHJ-bi-0gz" secondAttribute="centerY" id="7wk-uX-P7L"/>
+                                        <constraint firstItem="GL6-HW-BuO" firstAttribute="top" secondItem="ruZ-zo-RAW" secondAttribute="topMargin" constant="5" id="Dda-K5-1aT"/>
+                                        <constraint firstAttribute="centerY" secondItem="GL6-HW-BuO" secondAttribute="centerY" id="ZBd-ws-sqo"/>
+                                        <constraint firstAttribute="bottomMargin" secondItem="GL6-HW-BuO" secondAttribute="bottom" constant="5" id="crT-2T-Cpe"/>
+                                        <constraint firstItem="GL6-HW-BuO" firstAttribute="leading" secondItem="ruZ-zo-RAW" secondAttribute="leadingMargin" constant="10" id="msk-20-UVS"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="labelSubscription" destination="GL6-HW-BuO" id="AQs-jy-31O"/>
+                                    <outlet property="switchSubscription" destination="RHJ-bi-0gz" id="HQn-fi-exa"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <sections/>
+                        <connections>
+                            <outlet property="dataSource" destination="XdY-cE-tNX" id="8yu-uc-nop"/>
+                            <outlet property="delegate" destination="XdY-cE-tNX" id="w8d-gN-s7b"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="99s-40-qkB">
+                        <barButtonItem key="rightBarButtonItem" style="plain" systemItem="done" id="HfB-qS-5bX">
+                            <color key="tintColor" red="0.17254901959999999" green="0.42745098040000001" blue="0.63137254899999995" alpha="1" colorSpace="calibratedRGB"/>
+                            <connections>
+                                <action selector="buttonDoneAction:" destination="XdY-cE-tNX" id="1N8-gD-EaY"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="6jU-sw-CvC" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="6869" y="824"/>
         </scene>
         <!--Pay View Controller-->
         <scene sceneID="dbG-nd-ld2">
@@ -569,7 +697,7 @@
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Multiple Description" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="obe-9G-ag3">
                                                 <rect key="frame" x="50" y="0.0" width="480" height="21"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                                                 <nil key="highlightedColor"/>
                                                 <variation key="heightClass=regular-widthClass=regular">
                                                     <fontDescription key="fontDescription" type="system" pointSize="20"/>
@@ -1499,7 +1627,7 @@
                                 <rect key="frame" x="0.0" y="22" width="600" height="39"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Kh7-BS-YeT" id="Znu-l2-tPP">
-                                    <rect key="frame" x="0.0" y="0.0" width="600" height="38.5"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="600" height="38"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" alpha="0.69999999999999973" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="z2f-AF-Mjm">
@@ -1590,6 +1718,24 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="mHe-yq-vmd" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="807" y="120"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="os5-TW-tRY">
+            <objects>
+                <navigationController storyboardIdentifier="SubscribeViewController" automaticallyAdjustsScrollViewInsets="NO" id="uk7-mi-IhC" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="Jfg-2t-KHX">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="XdY-cE-tNX" kind="relationship" relationship="rootViewController" id="dbr-fL-OVi"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9xu-9d-e0r" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="6025" y="832"/>
         </scene>
     </scenes>
     <resources>
