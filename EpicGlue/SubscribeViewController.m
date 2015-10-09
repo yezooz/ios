@@ -27,8 +27,8 @@
 
 - (void)viewDidLoad{
     [super viewDidLoad];
-    
-   subscriptionListData=[[SubscriptionManager instance] everythingList];
+
+    subscriptionListData=[[SubscriptionManager instance] everythingList];
    
     NSLog(@"- %@",subscriptionListData);
 
@@ -39,7 +39,6 @@
 - (void)getSubscribeListData:(id)sender{
     SubscriptionList *subscriptionList1=[[SubscriptionManager instance] everythingList];
     NSLog(@"- %@",subscriptionList1);
-    
 }
 
 - (IBAction)buttonDoneAction:(id)sender {
@@ -79,6 +78,5 @@
     return subscriptionCell;
     }
 }
-
 
 @end

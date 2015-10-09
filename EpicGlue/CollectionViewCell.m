@@ -107,7 +107,7 @@
 - (void)setItem:(Item *)item {
     _item = item;
     if ([item.comments isEqual:[NSNull null]])  {
-        [self.labelComment setText:@"0"];
+        [self.labelComment setText:@" 0"];
     } else  {
         [self.labelComment setText:[NSString stringWithFormat:@" %@",item.comments]];
 

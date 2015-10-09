@@ -132,8 +132,6 @@
            permittedArrowDirections:WYPopoverArrowDirectionNone
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
-
-    
 }
 
 
@@ -311,10 +309,6 @@
     {
         
     }
-
-
-    NSLog(@"%@",NSStringFromCGRect(self.navigationController.navigationBar.frame));
-
 }
 
 #pragma mark - CollectionViewDelegate Method
@@ -398,8 +392,6 @@
                                animated:YES
                                 options:WYPopoverAnimationOptionFadeWithScale];
     }
-
-
 }
 
 #pragma mark - UIScrollViewDelegate
@@ -647,7 +639,7 @@
         _buttonMenu.enabled=YES;
     
     }];
-    
+
     if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad)
     {
         self.navigationItem.leftBarButtonItem=_buttonMagnifying;
