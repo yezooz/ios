@@ -319,9 +319,20 @@
 
 - (IBAction)buttonLogout:(UIButton *)sender
 {
-    [[UserManager instance] logout];
-    [[NSNotificationCenter  defaultCenter] postNotificationName:ENLogout object:nil];
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Confirmation" message:@"Are you Sure ?"  preferredStyle:UIAlertControllerStyleAlert];
     
+    UIAlertAction *logoutAction = [UIAlertAction actionWithTitle:@"Logout" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [[UserManager instance] logout];
+        [[NSNotificationCenter  defaultCenter] postNotificationName:ENLogout object:nil];
+    }];
+    
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+        NSLog(@"Cancel");
+    }];
+    
+    [alertController addAction:logoutAction];
+    [alertController addAction:cancelAction];
+    [self presentViewController:alertController animated:YES completion:nil];
 }
 - (IBAction)segmentAllandUnread:(UISegmentedControl *)sender
 {

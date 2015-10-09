@@ -12,7 +12,7 @@
 #import "RightMenuViewController.h"
 #import "ECSlidingViewController.h"
 
-@interface LoginviaEmailViewController ()
+@interface LoginviaEmailViewController ()<UITextFieldDelegate>
 {
 
     IBOutlet UILabel *labelError;
@@ -27,25 +27,22 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
     labelError.hidden = YES;
+    textfieldEmail.delegate=self;
+    textfieldPassword.delegate=self;
+    [textfieldEmail becomeFirstResponder];
+    
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
+                                                                          action:@selector(dismissKeyboard)];
+    
+    [self.view addGestureRecognizer:tap];
 }
 
-- (void)didReceiveMemoryWarning {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+- (void)dismissKeyboard
+{
+    [textfieldEmail resignFirstResponder];
+    [textfieldPassword resignFirstResponder];
 }
-
-/*
-#pragma mark - Navigation
-
-// In a storyboard-based application, you will often want to do a little preparation before navigation
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
-}
-*/
-
 
 #pragma mark - ButtonActions
 - (IBAction)buttonLogin:(UIButton *)sender
@@ -141,4 +138,12 @@
     
 }
 
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
+    [textfieldEmail resignFirstResponder];
+    [textfieldPassword resignFirstResponder];
+    
+    return YES;
+}
 @end

@@ -49,6 +49,7 @@
 		4C1355A11BC69C0500E334FF /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C1355A01BC69C0500E334FF /* CoreText.framework */; };
 		4C1355A21BC69F4300E334FF /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1CB75A771B5799110064A651 /* Main.storyboard */; };
 		4C1355A41BC6A4A400E334FF /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C1355A31BC6A4A400E334FF /* QuartzCore.framework */; };
+		4C9E063A1BC7B2B200BFAA24 /* NavigationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4C9E06391BC7B2B100BFAA24 /* NavigationViewController.m */; };
 		4CABB3101BC6A62700BB6B7D /* SubscribeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CABB30F1BC6A62700BB6B7D /* SubscribeViewController.m */; };
 		4CABB3131BC6AD1A00BB6B7D /* SourcesViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CABB3121BC6AD1A00BB6B7D /* SourcesViewCell.m */; };
 		4CABB3161BC6AD3100BB6B7D /* SubscribeViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CABB3151BC6AD3100BB6B7D /* SubscribeViewCell.m */; };
@@ -231,6 +232,8 @@
 		301FE20E2352B033DE801C81 /* Pods-EpicGlueTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlueTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig"; sourceTree = "<group>"; };
 		4C1355A01BC69C0500E334FF /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
 		4C1355A31BC6A4A400E334FF /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		4C9E06381BC7B2B100BFAA24 /* NavigationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NavigationViewController.h; sourceTree = "<group>"; };
+		4C9E06391BC7B2B100BFAA24 /* NavigationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NavigationViewController.m; sourceTree = "<group>"; };
 		4CABB30E1BC6A62700BB6B7D /* SubscribeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscribeViewController.h; sourceTree = "<group>"; };
 		4CABB30F1BC6A62700BB6B7D /* SubscribeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscribeViewController.m; sourceTree = "<group>"; };
 		4CABB3111BC6AD1A00BB6B7D /* SourcesViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SourcesViewCell.h; sourceTree = "<group>"; };
@@ -892,6 +895,8 @@
 			isa = PBXGroup;
 			children = (
 				EA544EF01AB45FC800B22EF6 /* Cells */,
+				4C9E06381BC7B2B100BFAA24 /* NavigationViewController.h */,
+				4C9E06391BC7B2B100BFAA24 /* NavigationViewController.m */,
 				1C12CBD01BC2BD89005EECB0 /* HomeViewController.h */,
 				1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */,
 				1C12CBD31BC2C075005EECB0 /* LoginviaEmailViewController.h */,
@@ -1225,6 +1230,7 @@
 				62DD2DBED92342A509605459 /* Counter.m in Sources */,
 				62DD26D52BE3F07C32BE36CC /* GetItemsRequest.m in Sources */,
 				62DD2C32147F5E2C3451CC40 /* GetItemsResponse.m in Sources */,
+				4C9E063A1BC7B2B200BFAA24 /* NavigationViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

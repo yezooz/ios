@@ -341,8 +341,8 @@
                                                             <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Count" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ho5-sT-eSQ">
-                                                            <rect key="frame" x="196" y="5" width="39" height="17"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Count" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ho5-sT-eSQ">
+                                                            <rect key="frame" x="195" y="5" width="40" height="17"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                             <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                                             <nil key="highlightedColor"/>
@@ -390,7 +390,7 @@
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="K5O-sX-3Nm">
                                                     <rect key="frame" x="-2" y="0.0" width="254" height="37"/>
                                                     <subviews>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Count" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YE3-xJ-xIA">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Count" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YE3-xJ-xIA">
                                                             <rect key="frame" x="209" y="3" width="40" height="32"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="40" id="j7C-qg-b08"/>
@@ -1206,6 +1206,7 @@
                                             </label>
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                        <gestureRecognizers/>
                                         <constraints>
                                             <constraint firstItem="Nwb-jx-34f" firstAttribute="leading" secondItem="0WQ-Ya-IBN" secondAttribute="leading" constant="60" id="9XK-FQ-oKA"/>
                                             <constraint firstItem="Nwb-jx-34f" firstAttribute="top" secondItem="aev-L8-JaB" secondAttribute="bottom" constant="5" id="Fx0-Oc-HMs">
@@ -1230,7 +1231,7 @@
                                                     </constraint>
                                                 </constraints>
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                                <textInputTraits key="textInputTraits"/>
+                                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="emailAddress"/>
                                                 <variation key="default">
                                                     <mask key="constraints">
                                                         <exclude reference="TSf-wc-Ph3"/>
@@ -1242,6 +1243,9 @@
                                                         <include reference="TSf-wc-Ph3"/>
                                                     </mask>
                                                 </variation>
+                                                <connections>
+                                                    <outlet property="delegate" destination="coD-of-N0i" id="ew4-iv-wPv"/>
+                                                </connections>
                                             </textField>
                                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="password" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="oTX-To-YdJ">
                                                 <rect key="frame" x="60" y="55" width="480" height="30"/>
@@ -1251,7 +1255,7 @@
                                                     </constraint>
                                                 </constraints>
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                                <textInputTraits key="textInputTraits" secureTextEntry="YES"/>
+                                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES"/>
                                                 <variation key="default">
                                                     <mask key="constraints">
                                                         <exclude reference="STb-T4-pxQ"/>
@@ -1267,7 +1271,7 @@
                                             <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" verticalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0Y6-uP-ynp">
                                                 <rect key="frame" x="60" y="100" width="480" height="77"/>
                                                 <state key="normal" title="Login">
-                                                    <color key="titleColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
+                                                    <color key="titleColor" red="0.17254901959999999" green="0.42745098040000001" blue="0.63137254899999995" alpha="1" colorSpace="calibratedRGB"/>
                                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                                 </state>
                                                 <variation key="heightClass=regular-widthClass=regular">
@@ -1378,7 +1382,7 @@
                                                             </constraint>
                                                         </constraints>
                                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                                        <textInputTraits key="textInputTraits"/>
+                                                        <textInputTraits key="textInputTraits" keyboardType="emailAddress"/>
                                                         <variation key="default">
                                                             <mask key="constraints">
                                                                 <exclude reference="9tP-HA-9Fm"/>
@@ -1411,6 +1415,9 @@
                                                                 <include reference="Uxf-Df-CdY"/>
                                                             </mask>
                                                         </variation>
+                                                        <connections>
+                                                            <outlet property="delegate" destination="nUq-kF-waX" id="hsE-fg-TJl"/>
+                                                        </connections>
                                                     </textField>
                                                     <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="repeat password" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="kft-0c-oFM">
                                                         <rect key="frame" x="60" y="100" width="480" height="30"/>
@@ -1567,6 +1574,8 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="buttonAlreadyAccount" destination="eeF-W6-J6u" id="hX7-WE-5nE"/>
+                        <outlet property="buttonRegister" destination="lAW-Py-1aQ" id="upe-cp-m1U"/>
                         <outlet property="textfieldConfirmPass" destination="kft-0c-oFM" id="xDL-xa-iLa"/>
                         <outlet property="textfieldEmail" destination="Sk3-HW-ZsL" id="jCn-Z0-u0t"/>
                         <outlet property="textfieldPassword" destination="3bA-YI-qwm" id="26F-Yd-NZv"/>
@@ -1576,10 +1585,10 @@
             </objects>
             <point key="canvasLocation" x="807" y="832"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Navigation View Controller-->
         <scene sceneID="WZO-0w-FbB">
             <objects>
-                <navigationController storyboardIdentifier="ItemCollectionViewController" automaticallyAdjustsScrollViewInsets="NO" id="7YE-5x-qrM" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="ItemCollectionViewController" automaticallyAdjustsScrollViewInsets="NO" id="7YE-5x-qrM" customClass="NavigationViewController" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="VUf-DN-Q0F">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -1594,10 +1603,10 @@
             </objects>
             <point key="canvasLocation" x="2783" y="55"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Navigation View Controller-->
         <scene sceneID="6z7-R9-uMI">
             <objects>
-                <navigationController storyboardIdentifier="WebViewController" automaticallyAdjustsScrollViewInsets="NO" id="p3H-23-EKU" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="WebViewController" automaticallyAdjustsScrollViewInsets="NO" id="p3H-23-EKU" customClass="NavigationViewController" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="8Rp-K6-e3h">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -1682,10 +1691,10 @@
             </objects>
             <point key="canvasLocation" x="2714" y="839"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Navigation View Controller-->
         <scene sceneID="BWo-Qo-Y3e">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="toT-yz-Aqt" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="toT-yz-Aqt" customClass="NavigationViewController" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="biJ-9v-T2z">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -1700,10 +1709,10 @@
             </objects>
             <point key="canvasLocation" x="-733" y="65"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Navigation View Controller-->
         <scene sceneID="vGt-Vl-Ixe">
             <objects>
-                <navigationController storyboardIdentifier="LoginviaEmailViewController" automaticallyAdjustsScrollViewInsets="NO" id="oMF-US-cFm" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="LoginviaEmailViewController" automaticallyAdjustsScrollViewInsets="NO" id="oMF-US-cFm" customClass="NavigationViewController" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="HDC-9o-vFn"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="5Kv-w5-2wL">
@@ -1719,10 +1728,10 @@
             </objects>
             <point key="canvasLocation" x="807" y="120"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Navigation View Controller-->
         <scene sceneID="os5-TW-tRY">
             <objects>
-                <navigationController storyboardIdentifier="SubscribeViewController" automaticallyAdjustsScrollViewInsets="NO" id="uk7-mi-IhC" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="SubscribeViewController" automaticallyAdjustsScrollViewInsets="NO" id="uk7-mi-IhC" customClass="NavigationViewController" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="Jfg-2t-KHX">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>

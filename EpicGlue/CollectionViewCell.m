@@ -109,18 +109,18 @@
     if ([item.comments isEqual:[NSNull null]])  {
         [self.labelComment setText:@" 0"];
     } else  {
-        [self.labelComment setText:[NSString stringWithFormat:@"%@ comments",item.comments]];
+        [self.labelComment setText:[NSString stringWithFormat:@" %@",item.comments]];
 
     }
     
     if (![item.points isEqual:[NSNull null]]) {
         if (item.points==nil){
-            [self.labelLike setText:@" 0 like"];
+            [self.labelLike setText:@" 0"];
         } else{
-        [self.labelLike setText:[NSString stringWithFormat:@" %@ like",item.points]];
+        [self.labelLike setText:[NSString stringWithFormat:@" %@",item.points]];
         }
     } else  {
-        [self.labelLike setText:@" 0 like"];
+        [self.labelLike setText:@" 0++++++"];
     }
     
     if (![item.title isEqual:[NSNull null]]) {

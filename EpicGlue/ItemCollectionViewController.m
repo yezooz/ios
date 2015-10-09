@@ -26,11 +26,13 @@
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     AppDelegate *appdelegate;
     WYPopoverController *popOver;
-
+    UIPopoverController *popUpIPad;
     UISearchBar *searchBarNav;
     UIView *viewSearch;
     UIRefreshControl *refreshControl;
     CGRect rectButton;
+    CGRect rectButtonPopUPIPad;
+
     Item *_item;
     NSUInteger _index;
 
@@ -124,6 +126,12 @@
                                                  repeats:YES
     ];
     
+    rectButtonPopUPIPad = CGRectMake(445 ,100, 10, 10);
+    [popOver presentPopoverFromRect:rectButtonPopUPIPad
+                             inView:self.view
+           permittedArrowDirections:WYPopoverArrowDirectionNone
+                           animated:YES
+                            options:WYPopoverAnimationOptionFadeWithScale];
 }
 
 
@@ -275,14 +283,32 @@
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
         }
     }
+    else
+    {
+    
+    }
 
     [self.collectionViewLayout invalidateLayout];
 }
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [self.collectionView reloadData];
-    NSLog(@"%@",NSStringFromCGRect(self.navigationController.navigationBar.frame));
-
+    
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown) {
+            // portrait
+            rectButtonPopUPIPad = CGRectMake(445 ,100, 10, 10);
+        }
+        else {
+            //             landscape
+            rectButtonPopUPIPad = CGRectMake(700 ,100, 10, 10);
+        }
+    }
+    else
+    {
+        
+    }
 }
 
 #pragma mark - CollectionViewDelegate Method
@@ -329,30 +355,43 @@
 
 - (void)clickedArrowDown:(CollectionViewCell *)cell {
     _item = cell.item;
+    
+    
+    if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad){
 
-    ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
-    arrowPopView.delegate = self;
+        ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+        arrowPopView.delegate = self;
+        arrowPopView.preferredContentSize = CGSizeMake(300, 115);
 
-    arrowPopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 115);
-    WYPopoverTheme *theme = [WYPopoverTheme theme];
-    [theme setArrowHeight:10];
-    [theme setArrowBase:20];
-    [theme setFillTopColor:[UIColor whiteColor]];
-    [theme setFillBottomColor:[UIColor whiteColor]];
-    [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
+        popUpIPad = [[UIPopoverController alloc] initWithContentViewController:arrowPopView];
+        [popUpIPad presentPopoverFromRect:rectButtonPopUPIPad inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 
-    popOver = [[WYPopoverController alloc] initWithContentViewController:arrowPopView];
-    popOver.delegate = self;
-    popOver.theme = theme;
-    popOver.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
-    popOver.wantsDefaultContentAppearance = NO;
-
-    rectButton = [cell convertRect:cell.buttonArrow.frame toView:self.view];
-    [popOver presentPopoverFromRect:rectButton
-                             inView:self.view
-           permittedArrowDirections:WYPopoverArrowDirectionUp | WYPopoverArrowDirectionDown
-                           animated:YES
-                            options:WYPopoverAnimationOptionFadeWithScale];
+    } else{
+        
+        ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+        arrowPopView.delegate = self;
+        
+        arrowPopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 115);
+        WYPopoverTheme *theme = [WYPopoverTheme theme];
+        [theme setArrowHeight:10];
+        [theme setArrowBase:20];
+        [theme setFillTopColor:[UIColor whiteColor]];
+        [theme setFillBottomColor:[UIColor whiteColor]];
+        [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
+        
+        popOver = [[WYPopoverController alloc] initWithContentViewController:arrowPopView];
+        popOver.delegate = self;
+        popOver.theme = theme;
+        popOver.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);
+        popOver.wantsDefaultContentAppearance = NO;
+        
+        rectButton = [cell convertRect:cell.buttonArrow.frame toView:self.view];
+        [popOver presentPopoverFromRect:rectButton
+                                 inView:self.view
+               permittedArrowDirections:WYPopoverArrowDirectionUp | WYPopoverArrowDirectionDown
+                               animated:YES
+                                options:WYPopoverAnimationOptionFadeWithScale];
+    }
 }
 
 #pragma mark - UIScrollViewDelegate
@@ -434,12 +473,14 @@
                 UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
                 [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
             }
+            
         }
         default:
             break;
     }
-
+    [popUpIPad dismissPopoverAnimated:YES];
     [popOver dismissPopoverAnimated:YES];
+    
 }
 
 #pragma mark - Notifications
@@ -598,8 +639,16 @@
         _buttonMenu.enabled=YES;
     
     }];
-    self.navigationItem.rightBarButtonItem=_buttonMenu;
-    self.navigationItem.leftBarButtonItem=_buttonMagnifying;
+
+    if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad)
+    {
+        self.navigationItem.leftBarButtonItem=_buttonMagnifying;
+    }
+    else
+    {
+        self.navigationItem.rightBarButtonItem=_buttonMenu;
+        self.navigationItem.leftBarButtonItem=_buttonMagnifying;
+    }
 }
 
 #pragma mark - SearchBarDelegate Method
