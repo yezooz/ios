@@ -28,6 +28,7 @@
 #import "Plan.h"
 #import "PayViewController.h"
 #import "FeedbackViewController.h"
+#import "SubscribeViewController.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
 
@@ -60,10 +61,7 @@
     // TabelView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
-    self.tableView.layer.cornerRadius = 10;
-    self.tableView.layer.masksToBounds = YES;
-    self.tableView.layer.borderWidth = 1;
-    self.tableView.layer.borderColor = [UIColor darkGrayColor].CGColor;
+
 
     // Upgrade Button
     [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
@@ -274,6 +272,11 @@
 
 - (IBAction)SubscribeButton:(UIButton *)sender {
     DDLogInfo(@"SUBSCRIBE");
+    
+    UINavigationController *navController=[self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
+    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+    [self presentViewController:navController animated:YES completion:nil];
+    
 }
 
 - (void)sectionSelected:(UIGestureRecognizer *)sender {
@@ -316,9 +319,20 @@
 
 - (IBAction)buttonLogout:(UIButton *)sender
 {
-    [[UserManager instance] logout];
-    [[NSNotificationCenter  defaultCenter] postNotificationName:ENLogout object:nil];
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Confirmation" message:@"Are you Sure ?"  preferredStyle:UIAlertControllerStyleAlert];
     
+    UIAlertAction *logoutAction = [UIAlertAction actionWithTitle:@"Logout" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [[UserManager instance] logout];
+        [[NSNotificationCenter  defaultCenter] postNotificationName:ENLogout object:nil];
+    }];
+    
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+        NSLog(@"Cancel");
+    }];
+    
+    [alertController addAction:logoutAction];
+    [alertController addAction:cancelAction];
+    [self presentViewController:alertController animated:YES completion:nil];
 }
 - (IBAction)segmentAllandUnread:(UISegmentedControl *)sender
 {

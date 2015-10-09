@@ -27,7 +27,6 @@
 		1CB655031B75EC35005DE3CB /* HeaderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1CB655021B75EC35005DE3CB /* HeaderView.xib */; };
 		1CB655061B75F6C6005DE3CB /* HeaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB655051B75F6C6005DE3CB /* HeaderView.m */; };
 		1CB75A731B578D4E0064A651 /* WebViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB75A721B578D4E0064A651 /* WebViewController.m */; };
-		1CB75A791B5799110064A651 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1CB75A771B5799110064A651 /* Main.storyboard */; };
 		1CB75AC31B57B2810064A651 /* RightMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB75AC21B57B2810064A651 /* RightMenuViewController.m */; };
 		1CB75AC51B57B8E80064A651 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1CB75AC41B57B8E80064A651 /* CoreGraphics.framework */; };
 		1CB827FE1BC50F8E006FE157 /* OnboardingContentViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB827FB1BC50F8E006FE157 /* OnboardingContentViewController.m */; };
@@ -47,6 +46,13 @@
 		1CC0889F1B58C4CC004EE41A /* RightMenuViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CC0889E1B58C4CC004EE41A /* RightMenuViewCell.m */; };
 		1CC0FFC21B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CC0FFC11B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.m */; };
 		3B37F68DABDD7379A17077F2 /* libPods-EpicGlueTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D7D81AB88A6020384168C004 /* libPods-EpicGlueTests.a */; };
+		4C1355A11BC69C0500E334FF /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C1355A01BC69C0500E334FF /* CoreText.framework */; };
+		4C1355A21BC69F4300E334FF /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1CB75A771B5799110064A651 /* Main.storyboard */; };
+		4C1355A41BC6A4A400E334FF /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C1355A31BC6A4A400E334FF /* QuartzCore.framework */; };
+		4C9E063A1BC7B2B200BFAA24 /* NavigationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4C9E06391BC7B2B100BFAA24 /* NavigationViewController.m */; };
+		4CABB3101BC6A62700BB6B7D /* SubscribeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CABB30F1BC6A62700BB6B7D /* SubscribeViewController.m */; };
+		4CABB3131BC6AD1A00BB6B7D /* SourcesViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CABB3121BC6AD1A00BB6B7D /* SourcesViewCell.m */; };
+		4CABB3161BC6AD3100BB6B7D /* SubscribeViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CABB3151BC6AD3100BB6B7D /* SubscribeViewCell.m */; };
 		62DD200CD70A95D91833685B /* Token.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2B9E52F412AD9D750395 /* Token.m */; };
 		62DD2016F323BF84F55508EA /* ItemHashList.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2609FBA042ABB64D31D1 /* ItemHashList.m */; };
 		62DD20467F984905D295C216 /* LoginResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD289681B1A9A2FFC574E5 /* LoginResponse.m */; };
@@ -224,6 +230,16 @@
 		1CC0FFC01B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIImageView+UIActivityIndicatorForSDWebImage.h"; path = "../EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.h"; sourceTree = "<group>"; };
 		1CC0FFC11B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "UIImageView+UIActivityIndicatorForSDWebImage.m"; path = "../EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.m"; sourceTree = "<group>"; };
 		301FE20E2352B033DE801C81 /* Pods-EpicGlueTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlueTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig"; sourceTree = "<group>"; };
+		4C1355A01BC69C0500E334FF /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
+		4C1355A31BC6A4A400E334FF /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		4C9E06381BC7B2B100BFAA24 /* NavigationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NavigationViewController.h; sourceTree = "<group>"; };
+		4C9E06391BC7B2B100BFAA24 /* NavigationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NavigationViewController.m; sourceTree = "<group>"; };
+		4CABB30E1BC6A62700BB6B7D /* SubscribeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscribeViewController.h; sourceTree = "<group>"; };
+		4CABB30F1BC6A62700BB6B7D /* SubscribeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscribeViewController.m; sourceTree = "<group>"; };
+		4CABB3111BC6AD1A00BB6B7D /* SourcesViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SourcesViewCell.h; sourceTree = "<group>"; };
+		4CABB3121BC6AD1A00BB6B7D /* SourcesViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SourcesViewCell.m; sourceTree = "<group>"; };
+		4CABB3141BC6AD3100BB6B7D /* SubscribeViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscribeViewCell.h; sourceTree = "<group>"; };
+		4CABB3151BC6AD3100BB6B7D /* SubscribeViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscribeViewCell.m; sourceTree = "<group>"; };
 		62DD20372E7625EE80EC68AD /* Subscription.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Subscription.m; sourceTree = "<group>"; };
 		62DD204D356F46162D29A65D /* APIError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = APIError.m; sourceTree = "<group>"; };
 		62DD2062F86A7E5A6E382708 /* Settings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Settings.h; sourceTree = "<group>"; };
@@ -382,6 +398,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C1355A41BC6A4A400E334FF /* QuartzCore.framework in Frameworks */,
+				4C1355A11BC69C0500E334FF /* CoreText.framework in Frameworks */,
 				1C1674231B6A52F000C56305 /* Foundation.framework in Frameworks */,
 				1C1674211B6A52E900C56305 /* UIKit.framework in Frameworks */,
 				1CB75AC51B57B8E80064A651 /* CoreGraphics.framework in Frameworks */,
@@ -738,6 +756,8 @@
 		DFC933D6E95B4C148B30D5A6 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				4C1355A31BC6A4A400E334FF /* QuartzCore.framework */,
+				4C1355A01BC69C0500E334FF /* CoreText.framework */,
 				EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */,
 				1C1674221B6A52F000C56305 /* Foundation.framework */,
 				1C1674201B6A52E900C56305 /* UIKit.framework */,
@@ -875,6 +895,8 @@
 			isa = PBXGroup;
 			children = (
 				EA544EF01AB45FC800B22EF6 /* Cells */,
+				4C9E06381BC7B2B100BFAA24 /* NavigationViewController.h */,
+				4C9E06391BC7B2B100BFAA24 /* NavigationViewController.m */,
 				1C12CBD01BC2BD89005EECB0 /* HomeViewController.h */,
 				1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */,
 				1C12CBD31BC2C075005EECB0 /* LoginviaEmailViewController.h */,
@@ -897,6 +919,8 @@
 				1CB828051BC531D1006FE157 /* PayViewController.m */,
 				1CB151821BC54F1500CBB26C /* FeedbackViewController.h */,
 				1CB151831BC54F1500CBB26C /* FeedbackViewController.m */,
+				4CABB30E1BC6A62700BB6B7D /* SubscribeViewController.h */,
+				4CABB30F1BC6A62700BB6B7D /* SubscribeViewController.m */,
 			);
 			name = ViewControllers;
 			sourceTree = "<group>";
@@ -912,6 +936,10 @@
 				1CB655021B75EC35005DE3CB /* HeaderView.xib */,
 				1CB655041B75F6C6005DE3CB /* HeaderView.h */,
 				1CB655051B75F6C6005DE3CB /* HeaderView.m */,
+				4CABB3111BC6AD1A00BB6B7D /* SourcesViewCell.h */,
+				4CABB3121BC6AD1A00BB6B7D /* SourcesViewCell.m */,
+				4CABB3141BC6AD3100BB6B7D /* SubscribeViewCell.h */,
+				4CABB3151BC6AD3100BB6B7D /* SubscribeViewCell.m */,
 			);
 			name = Cells;
 			sourceTree = "<group>";
@@ -1013,10 +1041,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C1355A21BC69F4300E334FF /* Main.storyboard in Resources */,
 				1CB828031BC51A7D006FE157 /* onboarding.png in Resources */,
 				1CBA21801B678694004BB32B /* Done@2x.png in Resources */,
 				1C1674471B6A6BFF00C56305 /* OTMWebView.js in Resources */,
-				1CB75A791B5799110064A651 /* Main.storyboard in Resources */,
 				1CBA217F1B678694004BB32B /* Done.png in Resources */,
 				EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */,
 				1C1674461B6A6BFF00C56305 /* OTMWebView+ContextMenu.js in Resources */,
@@ -1117,6 +1145,7 @@
 				1C1674431B6A6BFF00C56305 /* OTMWebViewContextMenuItem.m in Sources */,
 				C0E0B8581B4CCD2F00279581 /* CollectionViewCell.m in Sources */,
 				62DD2CE6A3C205F83469947A /* Task.m in Sources */,
+				4CABB3131BC6AD1A00BB6B7D /* SourcesViewCell.m in Sources */,
 				1CBA21811B678694004BB32B /* UIImageView+MHFacebookImageViewer.m in Sources */,
 				62DD2FB932EAF2566B0E8A76 /* RequestTask.m in Sources */,
 				62DD296EF49D877694070286 /* APIRequestTask.m in Sources */,
@@ -1157,6 +1186,7 @@
 				62DD2E32B02E5A2A3EAFA3F9 /* CurrentServiceState.m in Sources */,
 				62DD2F026CEB08DE3B669928 /* CurrentSubscriptionState.m in Sources */,
 				62DD2C3111660D971757C4DC /* State.m in Sources */,
+				4CABB3101BC6A62700BB6B7D /* SubscribeViewController.m in Sources */,
 				62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */,
 				62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */,
 				62DD2ED7514B513691B64BDA /* Location.m in Sources */,
@@ -1170,6 +1200,7 @@
 				62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */,
 				62DD2F55702756CD4BBD30F3 /* Payload.m in Sources */,
 				62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */,
+				4CABB3161BC6AD3100BB6B7D /* SubscribeViewCell.m in Sources */,
 				1C12CBD21BC2BD89005EECB0 /* HomeViewController.m in Sources */,
 				62DD2723E7771D18A12A2C07 /* SubscriptionClient.m in Sources */,
 				1C12CBD51BC2C075005EECB0 /* LoginviaEmailViewController.m in Sources */,
@@ -1199,6 +1230,7 @@
 				62DD2DBED92342A509605459 /* Counter.m in Sources */,
 				62DD26D52BE3F07C32BE36CC /* GetItemsRequest.m in Sources */,
 				62DD2C32147F5E2C3451CC40 /* GetItemsResponse.m in Sources */,
+				4C9E063A1BC7B2B200BFAA24 /* NavigationViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1297,7 +1329,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PROVISIONING_PROFILE = "";
@@ -1335,7 +1367,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
@@ -1353,7 +1385,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				INFOPLIST_FILE = EpicGlue/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -1370,7 +1402,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				INFOPLIST_FILE = EpicGlue/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";

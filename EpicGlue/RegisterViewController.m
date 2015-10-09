@@ -11,35 +11,45 @@
 #import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
 
-@interface RegisterViewController ()
+@interface RegisterViewController ()<UITextFieldDelegate>
 {
     IBOutlet UITextField *textfieldEmail;
     IBOutlet UITextField *textfieldPassword;
     IBOutlet UITextField *textfieldConfirmPass;
 }
+
+@property (strong, nonatomic) IBOutlet UIButton *buttonAlreadyAccount;
+@property (strong, nonatomic) IBOutlet UIButton *buttonRegister;
+
+
 @end
 
 @implementation RegisterViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
+
+    textfieldConfirmPass.delegate=self;
+    textfieldEmail.delegate=self;
+    textfieldPassword.delegate=self;
+    
+    _buttonAlreadyAccount.enabled=YES;
+    _buttonRegister.enabled=YES;
+    [textfieldEmail becomeFirstResponder];
+    
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
+                                                                          action:@selector(dismissKeyboard)];
+    
+    [self.view addGestureRecognizer:tap];
+
 }
 
-- (void)didReceiveMemoryWarning {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+- (void)dismissKeyboard
+{
+    [textfieldEmail resignFirstResponder];
+    [textfieldPassword resignFirstResponder];
+    [textfieldConfirmPass resignFirstResponder];
 }
-
-/*
-#pragma mark - Navigation
-
-// In a storyboard-based application, you will often want to do a little preparation before navigation
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
-}
-*/
 
 #pragma mark - Button Actions
 
@@ -133,6 +143,14 @@
 - (IBAction)buttonAlreadyAccount:(UIButton *)sender
 {
     [self.navigationController popViewControllerAnimated:YES];
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
+    [textfieldEmail resignFirstResponder];
+    [textfieldPassword resignFirstResponder];
+    [textfieldConfirmPass resignFirstResponder];
+    return YES;
 }
 
 @end

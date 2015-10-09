@@ -22,11 +22,11 @@
     [super viewDidLoad];
 
     if ([[[ItemManager instance] selectedTab] isEqualToString:TabPin]) {
-        self.arrayData = @[@"Unpin", @"Open", @"Open in Safari", @"Share"];
+        self.arrayData = @[@"Unpin", @"Open in Safari", @"Share"];
     } else {
-        self.arrayData = @[@"Pin", @"Open", @"Open in Safari", @"Share"];
+        self.arrayData = @[@"Pin", @"Open in Safari", @"Share"];
     }
-    arrayImage = @[@"Pin", @"earthmap", @"Safari", @"share1"];
+    arrayImage = @[@"Pin", @"Safari", @"share1"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
 }
 

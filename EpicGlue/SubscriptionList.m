@@ -25,7 +25,7 @@
 }
 
 - (Service *)serviceAtIndex:(NSInteger)index {
-    return self.list[(NSUInteger) ((int) index - 1)];
+    return self.list[(NSUInteger) ((int) index -1)];
 }
 
 - (void)addService:(Service *)service {
