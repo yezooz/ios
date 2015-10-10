@@ -61,20 +61,20 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
-    Service  *serviceObject=[subscriptionListData serviceAtIndex:indexPath.row];
+//    Service  *serviceObject=[subscriptionListData serviceAtIndex:indexPath.row];
 
     if (indexPath.row  %2)
     {
         SourcesViewCell *sourceCell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class]) forIndexPath:indexPath];
         
-        sourceCell.labelSources.text=serviceObject.name;
+//        sourceCell.labelSources.text=serviceObject.name;
 //        sourceCell.labelExtraValue.text=@"Extra Value for sources 3";
         return sourceCell;
     }
     else
     {
     SubscribeViewCell *subscriptionCell=[tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SubscribeViewCell class]) forIndexPath:indexPath];
-    subscriptionCell.labelSubscription.text=serviceObject.name;
+//    subscriptionCell.labelSubscription.text=serviceObject.name;
     return subscriptionCell;
     }
 }

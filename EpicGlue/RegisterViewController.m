@@ -16,6 +16,8 @@
     IBOutlet UITextField *textfieldEmail;
     IBOutlet UITextField *textfieldPassword;
     IBOutlet UITextField *textfieldConfirmPass;
+    IBOutlet NSLayoutConstraint *scrolVIewConstraint;
+    IBOutlet NSLayoutConstraint *viewConstraint;
 }
 
 @property (strong, nonatomic) IBOutlet UIButton *buttonAlreadyAccount;
@@ -39,9 +41,48 @@
     
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
-    
     [self.view addGestureRecognizer:tap];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:nil];
 
+       [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:nil];
+    
+}
+
+
+- (void)keyboardWillChangeFrame:(NSNotification*)notification
+{
+    CGFloat height = [notification.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size.height;
+    CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
+    NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
+    
+    [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
+        viewConstraint.constant = height -49;
+        [textfieldEmail setNeedsLayout];
+        [textfieldEmail layoutIfNeeded];
+        [textfieldPassword setNeedsLayout];
+        [textfieldPassword layoutIfNeeded];
+        [textfieldConfirmPass setNeedsLayout];
+        [textfieldConfirmPass layoutIfNeeded];
+    } completion:^(BOOL finished) {
+    }];
+}
+
+- (void)keyboardDidChangeFrame:(NSNotification*)notification
+{
+    CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
+    NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
+    
+    [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
+        viewConstraint.constant = 0;
+        [textfieldEmail setNeedsLayout];
+        [textfieldEmail layoutIfNeeded];
+        [textfieldPassword setNeedsLayout];
+        [textfieldPassword layoutIfNeeded];
+        [textfieldConfirmPass setNeedsLayout];
+        [textfieldConfirmPass layoutIfNeeded];
+    } completion:^(BOOL finished) {
+    }];
 }
 
 - (void)dismissKeyboard
@@ -150,6 +191,7 @@
     [textfieldEmail resignFirstResponder];
     [textfieldPassword resignFirstResponder];
     [textfieldConfirmPass resignFirstResponder];
+    
     return YES;
 }
 

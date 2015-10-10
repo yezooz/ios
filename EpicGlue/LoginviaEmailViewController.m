@@ -20,6 +20,7 @@
     IBOutlet UITextField *textfieldEmail;
     IBOutlet UITextField *textfieldPassword;
 
+    IBOutlet NSLayoutConstraint *viewContraint;
 }
 @end
 
@@ -31,11 +32,49 @@
     textfieldEmail.delegate=self;
     textfieldPassword.delegate=self;
     [textfieldEmail becomeFirstResponder];
-    
+    self.navigationController.navigationBarHidden=NO;
+    self.navigationItem.hidesBackButton=YES;
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
     
     [self.view addGestureRecognizer:tap];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:nil];
+    
+}
+
+- (void)keyboardWillChangeFrame:(NSNotification*)notification
+{
+    CGFloat height = [notification.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size.height;
+    CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
+    NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
+    
+    [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
+        viewContraint.constant = height;
+        [textfieldEmail setNeedsLayout];
+        [textfieldEmail layoutIfNeeded];
+        [textfieldPassword setNeedsLayout];
+        [textfieldPassword layoutIfNeeded];
+
+    } completion:^(BOOL finished) {
+    }];
+}
+
+- (void)keyboardDidChangeFrame:(NSNotification*)notification
+{
+    CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
+    NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
+    
+    [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
+        viewContraint.constant = 0;
+        [textfieldEmail setNeedsLayout];
+        [textfieldEmail layoutIfNeeded];
+        [textfieldPassword setNeedsLayout];
+        [textfieldPassword layoutIfNeeded];
+
+    } completion:^(BOOL finished) {
+    }];
 }
 
 - (void)dismissKeyboard
