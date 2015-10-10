@@ -42,6 +42,8 @@
     LoginviaEmailViewController *loginController = [[self storyboard] instantiateViewControllerWithIdentifier:@"LoginviaEmailViewController"];
     loginController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:loginController animated:YES completion:nil];
+    
+    
 }
 
 @end
