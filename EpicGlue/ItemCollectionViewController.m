@@ -356,17 +356,7 @@
 - (void)clickedArrowDown:(CollectionViewCell *)cell {
     _item = cell.item;
     
-    
-    if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad){
-
-        ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
-        arrowPopView.delegate = self;
-        arrowPopView.preferredContentSize = CGSizeMake(300, 115);
-
-        popUpIPad = [[UIPopoverController alloc] initWithContentViewController:arrowPopView];
-        [popUpIPad presentPopoverFromRect:rectButtonPopUPIPad inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
-
-    } else{
+   
         
         ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
         arrowPopView.delegate = self;
@@ -391,7 +381,7 @@
                permittedArrowDirections:WYPopoverArrowDirectionUp | WYPopoverArrowDirectionDown
                                animated:YES
                                 options:WYPopoverAnimationOptionFadeWithScale];
-    }
+    
 }
 
 #pragma mark - UIScrollViewDelegate

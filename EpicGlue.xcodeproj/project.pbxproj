@@ -22,8 +22,6 @@
 		1C1674491B6A6BFF00C56305 /* OTMWebViewProgressBarLayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C1674411B6A6BFE00C56305 /* OTMWebViewProgressBarLayer.m */; };
 		1CAF2AF81B6F9FB5009A3622 /* ArrowPopViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CAF2AF71B6F9FB5009A3622 /* ArrowPopViewController.m */; };
 		1CB151841BC54F1500CBB26C /* FeedbackViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB151831BC54F1500CBB26C /* FeedbackViewController.m */; };
-		1CB4E27F1B6B4D0E0023E96F /* WYPopoverController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB4E27C1B6B4D0E0023E96F /* WYPopoverController.m */; };
-		1CB4E2801B6B4D0E0023E96F /* WYStoryboardPopoverSegue.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB4E27E1B6B4D0E0023E96F /* WYStoryboardPopoverSegue.m */; };
 		1CB655031B75EC35005DE3CB /* HeaderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1CB655021B75EC35005DE3CB /* HeaderView.xib */; };
 		1CB655061B75F6C6005DE3CB /* HeaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB655051B75F6C6005DE3CB /* HeaderView.m */; };
 		1CB75A731B578D4E0064A651 /* WebViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB75A721B578D4E0064A651 /* WebViewController.m */; };
@@ -188,10 +186,6 @@
 		1CAF2AF71B6F9FB5009A3622 /* ArrowPopViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ArrowPopViewController.m; sourceTree = "<group>"; };
 		1CB151821BC54F1500CBB26C /* FeedbackViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FeedbackViewController.h; sourceTree = "<group>"; };
 		1CB151831BC54F1500CBB26C /* FeedbackViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FeedbackViewController.m; sourceTree = "<group>"; };
-		1CB4E27B1B6B4D0E0023E96F /* WYPopoverController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WYPopoverController.h; sourceTree = "<group>"; };
-		1CB4E27C1B6B4D0E0023E96F /* WYPopoverController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WYPopoverController.m; sourceTree = "<group>"; };
-		1CB4E27D1B6B4D0E0023E96F /* WYStoryboardPopoverSegue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WYStoryboardPopoverSegue.h; sourceTree = "<group>"; };
-		1CB4E27E1B6B4D0E0023E96F /* WYStoryboardPopoverSegue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WYStoryboardPopoverSegue.m; sourceTree = "<group>"; };
 		1CB655021B75EC35005DE3CB /* HeaderView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = HeaderView.xib; sourceTree = "<group>"; };
 		1CB655041B75F6C6005DE3CB /* HeaderView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HeaderView.h; sourceTree = "<group>"; };
 		1CB655051B75F6C6005DE3CB /* HeaderView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HeaderView.m; sourceTree = "<group>"; };
@@ -463,18 +457,6 @@
 				1C1674411B6A6BFE00C56305 /* OTMWebViewProgressBarLayer.m */,
 			);
 			path = ProgressBar;
-			sourceTree = "<group>";
-		};
-		1CB4E27A1B6B4D0E0023E96F /* WYPopoverController */ = {
-			isa = PBXGroup;
-			children = (
-				1CB4E27B1B6B4D0E0023E96F /* WYPopoverController.h */,
-				1CB4E27C1B6B4D0E0023E96F /* WYPopoverController.m */,
-				1CB4E27D1B6B4D0E0023E96F /* WYStoryboardPopoverSegue.h */,
-				1CB4E27E1B6B4D0E0023E96F /* WYStoryboardPopoverSegue.m */,
-			);
-			name = WYPopoverController;
-			path = MHFBImageViewController/WYPopoverController;
 			sourceTree = "<group>";
 		};
 		1CB827F91BC50F8E006FE157 /* OnBoardSourceView */ = {
@@ -777,7 +759,6 @@
 				1CC0889C1B58B0F1004EE41A /* AppDelegate */,
 				1C1674301B6A6BFE00C56305 /* OTMWebView */,
 				1CC0FFFF1B6A156000EADF09 /* XL */,
-				1CB4E27A1B6B4D0E0023E96F /* WYPopoverController */,
 				1CBA21761B678693004BB32B /* MHFBImageViewController */,
 				EA320A701AA8CB7C008A3F02 /* EpicGlueTests */,
 				EA320A521AA8CB7C008A3F02 /* Products */,
@@ -1141,7 +1122,6 @@
 				1CB655061B75F6C6005DE3CB /* HeaderView.m in Sources */,
 				62DD2E43AA587F7F15D15B53 /* TaskQueue.m in Sources */,
 				1C1674481B6A6BFF00C56305 /* OTMWebViewProgressBar.m in Sources */,
-				1CB4E27F1B6B4D0E0023E96F /* WYPopoverController.m in Sources */,
 				1C1674431B6A6BFF00C56305 /* OTMWebViewContextMenuItem.m in Sources */,
 				C0E0B8581B4CCD2F00279581 /* CollectionViewCell.m in Sources */,
 				62DD2CE6A3C205F83469947A /* Task.m in Sources */,
@@ -1159,7 +1139,6 @@
 				1C1674491B6A6BFF00C56305 /* OTMWebViewProgressBarLayer.m in Sources */,
 				1CB75AC31B57B2810064A651 /* RightMenuViewController.m in Sources */,
 				62DD27FDE1942867A3029AA8 /* Plan.m in Sources */,
-				1CB4E2801B6B4D0E0023E96F /* WYStoryboardPopoverSegue.m in Sources */,
 				62DD26B19E251291C181D41A /* Service.m in Sources */,
 				62DD2092A79ECA814D645748 /* ServiceProfile.m in Sources */,
 				62DD27583F1009B0CB03C1F6 /* User.m in Sources */,

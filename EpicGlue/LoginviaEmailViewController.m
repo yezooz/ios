@@ -31,7 +31,8 @@
     textfieldEmail.delegate=self;
     textfieldPassword.delegate=self;
     [textfieldEmail becomeFirstResponder];
-    
+    self.navigationController.navigationBarHidden=NO;
+    self.navigationItem.hidesBackButton=YES;
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
     

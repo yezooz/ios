@@ -37,7 +37,7 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
     
     if (![[UserManager instance] hasCompletedOnboarding])
     {
-        if ([[UserManager instance] isLoggedIn] == YES)
+        if ([[UserManager instance] isLoggedIn] == NO)
         {
             [self navigateToItemsScreens];
         }
