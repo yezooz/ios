@@ -54,6 +54,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    
 
     self.labelUsername.text = [[[UserManager instance] user] username];
     self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] description];
@@ -124,6 +125,7 @@
         HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
         headerView.delegate = self;
         headerView.buttonExpand.tag = section;
+        headerView.labelName.textAlignment=NSTextAlignmentLeft;
         headerView.labelName.text = @"Everything";
         [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
 
@@ -131,9 +133,11 @@
         [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
         if ([[SubscriptionManager instance].counter.value longValue] >= 1000) {
+            headerView.labelCount.textAlignment=NSTextAlignmentLeft;
             headerView.labelCount.text = @"999+";
+            
         } else {
-            headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [[SubscriptionManager instance].counter.value longValue]];
+            headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [[SubscriptionManager instance].counter.value longValue]];
         }
 
         return headerView;
@@ -151,9 +155,10 @@
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
     if ([service.counter.value longValue] >= 1000) {
+        headerView.labelCount.textAlignment=NSTextAlignmentLeft;
         headerView.labelCount.text = @"999+";
     } else {
-        headerView.labelCount.text = [NSString stringWithFormat:@"%ld", [service.counter.value longValue]];
+        headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [service.counter.value longValue]];
     }
 
     return headerView;
@@ -208,7 +213,7 @@
     if ([subscription.counter.value longValue] > 1000) {
         cell.labelCount.text = @"999+";
     } else {
-        cell.labelCount.text = [NSString stringWithFormat:@"%ld", [subscription.counter.value longValue]];
+        cell.labelCount.text = [NSString stringWithFormat:@" %ld ", [subscription.counter.value longValue]];
     }
 
     if ([subscription.value length] > 0) {
@@ -249,6 +254,7 @@
     [um setSelectedService:service];
     [um setSelectedSource:source];
     [um setSelectedSubscription:subscription];
+    
 
     [Analytics event:EVSelectSubscription withProperties:@{
             @"service" : service.name,
@@ -315,6 +321,7 @@
     [Analytics event:EVSelectService withProperties:@{
             @"service" : service.name,
     }];
+    
 }
 
 - (IBAction)buttonLogout:(UIButton *)sender
@@ -343,8 +350,9 @@
     else
     {
         NSLog(@"Undread");
+    
     }
-        
+    
 }
 - (IBAction)buttonFeedback:(UIButton *)sender
 {
@@ -354,5 +362,4 @@
     [self presentViewController:feedController animated:YES completion:nil];
     
 }
-
 @end

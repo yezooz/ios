@@ -40,8 +40,7 @@
 - (IBAction)buttonLoginViaEmail:(UIButton *)sender
 {
     LoginviaEmailViewController *loginController = [[self storyboard] instantiateViewControllerWithIdentifier:@"LoginviaEmailViewController"];
-    loginController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-    [self presentViewController:loginController animated:YES completion:nil];
+    [self.navigationController pushViewController:loginController animated:NO];
 }
 
 @end
