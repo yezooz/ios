@@ -15,6 +15,9 @@
 #import "Source.h"
 #import "Constants.h"
 
+#import "HeaderView.h"
+#import "Subscription.h"
+
 
 @interface SubscribeViewController ()
 {
@@ -27,11 +30,11 @@
 
 - (void)viewDidLoad{
     [super viewDidLoad];
-
+    
     subscriptionListData=[[SubscriptionManager instance] everythingList];
-   
+    
     NSLog(@"- %@",subscriptionListData);
-
+    
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(getSubscribeListData:) name:ServicesProcessedNotification object:nil];
     
 }
@@ -46,37 +49,74 @@
 }
 
 
-#pragma mark - Table view data source
+#pragma mark - Section
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return subscriptionListData.count;
-}
+    return [subscriptionListData.list count];
+ }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+// HeaderView
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     
-//  Service  *serviceObject=[subscriptionListData serviceAtIndex:section];
-//    return serviceObject.sources.count;
-    return 6;
-}
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-
-//    Service  *serviceObject=[subscriptionListData serviceAtIndex:indexPath.row];
-
-    if (indexPath.row  %2)
+    Service *service = [subscriptionListData serviceAtIndex:section];
+    
+    SourcesViewCell *cell = (SourcesViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
+    
+    if (service.isLocked==YES)
     {
-        SourcesViewCell *sourceCell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class]) forIndexPath:indexPath];
-        
-//        sourceCell.labelSources.text=serviceObject.name;
-//        sourceCell.labelExtraValue.text=@"Extra Value for sources 3";
-        return sourceCell;
+        [cell.buttonAdd setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
+        cell.labelSources.text=service.name;
+        cell.labelSources.textColor=[UIColor blueColor];
     }
     else
     {
-    SubscribeViewCell *subscriptionCell=[tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SubscribeViewCell class]) forIndexPath:indexPath];
-//    subscriptionCell.labelSubscription.text=serviceObject.name;
-    return subscriptionCell;
+        [cell.buttonAdd setImage:[UIImage imageNamed:@"Unlock"] forState:UIControlStateNormal];
+        cell.labelSources.text = service.name;
+        cell.labelSources.textColor=[UIColor blueColor];
+
     }
+    return cell;
 }
+
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    return 40;
+}
+
+#pragma mark - Cells
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+
+    Service *service = [subscriptionListData serviceAtIndex:section];
+
+    return [service.sources count];
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    
+    Service *service = [subscriptionListData serviceAtIndex:indexPath.section];
+    Source *source=[service.sources objectAtIndex:indexPath.row];
+    
+    SourcesViewCell *cell = (SourcesViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
+    
+    if (source!=nil)
+    {
+        if (source.isLocked==YES)
+        {
+            cell.labelSources.text = source.name;
+            [cell.buttonAdd setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
+        }
+        else
+        {
+            cell.labelSources.text = source.name;
+            [cell.buttonAdd setImage:[UIImage imageNamed:@"add"] forState:UIControlStateNormal];
+        }
+    }
+    else
+    {
+        NSLog(@"Sources nil");
+    }
+    
+    return cell;
+}
+
 
 @end
