@@ -116,7 +116,7 @@
 #pragma mark - Section
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [[[SubscriptionManager instance] usersList] count] + 1;
+    return [[[SubscriptionManager instance] usersList] count];
 }
 
 // HeaderView

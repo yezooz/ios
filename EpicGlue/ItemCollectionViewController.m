@@ -61,7 +61,6 @@
 
     viewCell = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 100, 50)];
     viewCell.hidden = YES;
-
     // SearchBar..
     {
         viewSearch = [[UIView alloc] initWithFrame:CGRectMake(0, -20, self.navigationController.navigationBar.frame.size.width, self.navigationController.navigationBar.frame.size.height + 20)];
@@ -86,22 +85,7 @@
         viewSearch.hidden = YES;
         [self.navigationController.navigationBar addSubview:viewSearch];
     }
-
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
-            // portrait
-            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
-            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
-        }
-        else {
-//             landscape
-            _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
-            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
-        }
-        self.navigationItem.rightBarButtonItem = nil;
-    }
-
+    
     {
         self.collectionView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
     }
@@ -134,6 +118,27 @@
                             options:WYPopoverAnimationOptionFadeWithScale];
 }
 
+-(void)viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+    // For Orientation.
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
+            // portrait
+            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
+            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+        }
+        else {
+            //  landscape
+            _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
+            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+        }
+        self.navigationItem.rightBarButtonItem = nil;
+    }
+
+    [self.collectionView reloadData];
+}
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
@@ -356,12 +361,10 @@
 - (void)clickedArrowDown:(CollectionViewCell *)cell {
     _item = cell.item;
     
-   
-        
         ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
         arrowPopView.delegate = self;
         
-        arrowPopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 115);
+        arrowPopView.preferredContentSize = CGSizeMake(250, 115);
         WYPopoverTheme *theme = [WYPopoverTheme theme];
         [theme setArrowHeight:10];
         [theme setArrowBase:20];

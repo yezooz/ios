@@ -32,6 +32,7 @@
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelTitle;
 @property (strong, nonatomic) IBOutlet UILabel *labelComment;
 @property (strong, nonatomic) IBOutlet UILabel *labelLike;
+@property (strong, nonatomic) IBOutlet UIButton *buttonRetry;
 
 
 - (IBAction)videoPlaybutton:(UIButton *)sender;
@@ -174,13 +175,32 @@
     
     self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service] CGColor];
     
+    __weak typeof(self) weakSelf = self;
+
     // for Image URL and Video URL
     if ([item.media numberOfVideos] > 0) {
         Image *img = [item.media largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
         
         // XlImageView
-        [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
+//        [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
+        
+        self.buttonRetry.hidden = YES;
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
+
+            NSLog(@"Success:%@",urlImage);
+            weakSelf.buttonPlayVideo.hidden = NO;
+
+            
+        } failure:^(NSError *error) {
+        
+            NSLog(@"Fail: %@\nError: %@",urlImage,error);
+
+            weakSelf.buttonRetry.hidden = NO;
+            weakSelf.buttonPlayVideo.hidden = YES;
+
+        }];
+        
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
         
@@ -196,7 +216,6 @@
         
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
         [self.viewImageContentView addConstraint:constraintAspectRatio];
-        self.buttonPlayVideo.hidden = NO;
     } else if ([item.media numberOfImages] > 0) {
         Image *img = [item.media largeImage];
         
@@ -208,7 +227,22 @@
         } else {
             NSURL *urlImage = [NSURL URLWithString:img.URL];
             
-            [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
+//            [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
+            
+            self.buttonRetry.hidden = YES;
+            [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
+                
+                NSLog(@"Success:%@",urlImage);
+
+            } failure:^(NSError *error) {
+                
+                weakSelf.buttonRetry.hidden = NO;
+
+                NSLog(@"Fail: %@\nError: %@",urlImage,error);
+
+            }];
+
+            
             [self.imageView setUserInteractionEnabled:YES];
             
             // MHFaceBook ImageView
@@ -239,6 +273,7 @@
         self.imageView.image = nil;
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.viewImageContentView addConstraint:constraintImageContainerZeroHeight];
+        self.buttonRetry.hidden = YES;
         self.buttonPlayVideo.hidden = YES;
     }
     
@@ -247,6 +282,51 @@
 }
 
 #pragma mark - Actions Buttons
+
+- (IBAction)retryAction:(UIButton *)sender {
+    
+    __weak typeof(self) weakSelf = self;
+
+    // for Image URL and Video URL
+    if ([_item.media numberOfVideos] > 0) {
+        Image *img = [_item.media largeImage];
+        NSURL *urlImage = [NSURL URLWithString:img.URL];
+        
+        self.buttonRetry.hidden = YES;
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
+            
+               NSLog(@"Success:%@",urlImage);
+            weakSelf.buttonRetry.hidden = YES;
+            weakSelf.buttonPlayVideo.hidden = NO;
+
+            
+        } failure:^(NSError *error) {
+               NSLog(@"Failure:%@",urlImage);
+            weakSelf.buttonRetry.hidden = NO;
+            weakSelf.buttonPlayVideo.hidden = YES;
+        }];
+
+    } else if ([_item.media numberOfImages] > 0) {
+        Image *img = [_item.media largeImage];
+        
+        NSURL *urlImage = [NSURL URLWithString:img.URL];
+        
+        self.buttonRetry.hidden = YES;
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
+            
+            weakSelf.buttonRetry.hidden = YES;
+
+        } failure:^(NSError *error) {
+            
+            weakSelf.buttonRetry.hidden = NO;
+            
+        }];
+    }
+    else {
+        self.buttonRetry.hidden = YES;
+    }
+
+}
 
 - (IBAction)videoPlaybutton:(UIButton *)sender {
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedVideoPlay:item:)]) {

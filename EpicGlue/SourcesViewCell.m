@@ -11,6 +11,10 @@
 @implementation SourcesViewCell
 
 - (void)awakeFromNib {
+    
+    _labelExtraValue.text=@"";
+    _labelSources.text=@"";
+    [_buttonAdd setImage:[UIImage new] forState:UIControlStateNormal];
     // Initialization code
 }
 

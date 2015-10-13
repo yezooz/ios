@@ -49,10 +49,21 @@ static char kXLImageProgressIndicatorKey;
     return progressIndicator;
 }
 
+-(void)repositionProgressView
+{
+    self.xl_progressIndicatorView.frame = CGRectMake(0, 0, CGRectGetWidth(self.bounds), CGRectGetHeight(self.bounds));
+}
 
 -(void)setImageWithProgressIndicatorAndURL:(NSURL *)url
 {
     [self setImageWithProgressIndicatorAndURL:url placeholderImage:nil];
+}
+
+- (void)setImageWithProgressIndicatorAndURL:(NSURL *)url
+                                    success:(void (^)(UIImage *image))success
+                                    failure:(void (^)(NSError *error))failure
+{
+    [self setImageWithProgressIndicatorAndURL:url placeholderImage:nil imageDidAppearBlock:nil success:success failure:failure progressIndicatorCenterPoint:self.center];
 }
 
 -(void)setImageWithProgressIndicatorAndURL:(NSURL *)url indicatorCenter:(CGPoint)indicatorCenter
@@ -80,11 +91,25 @@ static char kXLImageProgressIndicatorKey;
                        imageDidAppearBlock:(void (^)(UIImageView *))imageDidAppearBlock
               progressIndicatorCenterPoint:(CGPoint)indicatorCenter
 {
+    [self setImageWithProgressIndicatorAndURL:url placeholderImage:placeholderImage imageDidAppearBlock:imageDidAppearBlock success:NULL failure:NULL progressIndicatorCenterPoint:indicatorCenter];
+}
+
+-(void)setImageWithProgressIndicatorAndURL:(NSURL *)url
+                          placeholderImage:(UIImage *)placeholderImage
+                       imageDidAppearBlock:(void (^)(UIImageView *))imageDidAppearBlock
+                                   success:(void (^)(UIImage *image))success
+                                   failure:(void (^)(NSError *error))failure
+              progressIndicatorCenterPoint:(CGPoint)indicatorCenter
+{
     [self setImage:nil];
     [self.xl_progressIndicatorView setProgressValue:0.0f];
+    [self.xl_progressIndicatorView setStrokeRemainingColor:kXLCircleProgressIndicatorDefaultStrokeRemainingColor];
     if (![self.xl_progressIndicatorView superview]){
         [self addSubview:self.xl_progressIndicatorView];
     }
+
+    [self repositionProgressView];
+
     //self.xl_progressIndicatorView.center = indicatorCenter;
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     [request addValue:@"image/*" forHTTPHeaderField:@"Accept"];
@@ -94,13 +119,25 @@ static char kXLImageProgressIndicatorKey;
                          success:^(NSURLRequest *request, NSHTTPURLResponse *response, UIImage *image) {
                              [weakSelf.xl_progressIndicatorView removeFromSuperview];
                              weakSelf.image = image;
+                             
                              if (imageDidAppearBlock){
                                  imageDidAppearBlock(weakSelf);
+                             }
+                             
+                             if (success){
+                                 success(image);
                              }
                          }
                          failure:^(NSURLRequest *request, NSHTTPURLResponse *response, NSError *error) {
                              [weakSelf.xl_progressIndicatorView setProgressValue:0.0f];
+                             [weakSelf.xl_progressIndicatorView setStrokeRemainingColor:[UIColor clearColor]];
+                             [weakSelf repositionProgressView];
+
+                             if (failure){
+                                 failure(error);
+                             }
                          }
+     
            downloadProgressBlock:^(NSUInteger bytesRead, long long totalBytesRead, long long totalBytesExpectedToRead) {
                float newValue = ((float)totalBytesRead / totalBytesExpectedToRead);
                [weakSelf.xl_progressIndicatorView setProgressValue:newValue];
@@ -108,3 +145,5 @@ static char kXLImageProgressIndicatorKey;
 }
 
 @end
+
+
