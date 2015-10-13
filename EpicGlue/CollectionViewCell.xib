@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="7706" systemVersion="14F27" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="8191" systemVersion="14F27" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="7703"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="8154"/>
         <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
     </dependencies>
     <objects>
@@ -33,6 +34,13 @@
                                     <imageView clipsSubviews="YES" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="7On-bU-spi">
                                         <rect key="frame" x="0.0" y="0.0" width="280" height="280"/>
                                     </imageView>
+                                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5Dq-KN-g77">
+                                        <rect key="frame" x="124" y="124" width="32" height="32"/>
+                                        <state key="normal" image="retry"/>
+                                        <connections>
+                                            <action selector="retryAction:" destination="gTV-IL-0wX" eventType="touchUpInside" id="u2t-RQ-wnf"/>
+                                        </connections>
+                                    </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AI6-0k-eqQ">
                                         <rect key="frame" x="116" y="116" width="48" height="48"/>
                                         <state key="normal" image="play">
@@ -49,8 +57,10 @@
                                 <constraints>
                                     <constraint firstItem="7On-bU-spi" firstAttribute="top" secondItem="GYM-AT-V8u" secondAttribute="top" id="RJy-dt-X2X"/>
                                     <constraint firstAttribute="width" secondItem="GYM-AT-V8u" secondAttribute="height" multiplier="1:1" id="Rfg-ih-PH2"/>
+                                    <constraint firstItem="5Dq-KN-g77" firstAttribute="centerX" secondItem="GYM-AT-V8u" secondAttribute="centerX" id="cPk-3s-IZa"/>
                                     <constraint firstItem="7On-bU-spi" firstAttribute="leading" secondItem="GYM-AT-V8u" secondAttribute="leading" id="d8I-KE-UwD"/>
                                     <constraint firstAttribute="bottom" secondItem="7On-bU-spi" secondAttribute="bottom" id="e21-1a-EO6"/>
+                                    <constraint firstItem="5Dq-KN-g77" firstAttribute="centerY" secondItem="GYM-AT-V8u" secondAttribute="centerY" id="iXT-JR-jeq"/>
                                     <constraint firstAttribute="centerX" secondItem="AI6-0k-eqQ" secondAttribute="centerX" id="mEY-8D-dPN"/>
                                     <constraint firstAttribute="centerY" secondItem="AI6-0k-eqQ" secondAttribute="centerY" id="mrk-Tg-M29"/>
                                     <constraint firstAttribute="trailing" secondItem="7On-bU-spi" secondAttribute="trailing" id="pe2-9f-DEk"/>
@@ -267,6 +277,7 @@
                 <outlet property="buttonArrow" destination="F7t-wW-U61" id="uR8-f8-Rvw"/>
                 <outlet property="buttonAvatarName" destination="g6g-kQ-Etd" id="aAH-DZ-qbk"/>
                 <outlet property="buttonPlayVideo" destination="AI6-0k-eqQ" id="W7y-dy-SYt"/>
+                <outlet property="buttonRetry" destination="5Dq-KN-g77" id="HDV-0s-n9D"/>
                 <outlet property="constraintAspectRatio" destination="Rfg-ih-PH2" id="t29-eW-0Po"/>
                 <outlet property="constraintDescriptionTop" destination="zg8-wl-oci" id="fF5-EQ-yYQ"/>
                 <outlet property="constraintTitleTop" destination="YPx-XK-zSq" id="hvh-hj-A17"/>
@@ -289,5 +300,6 @@
         <image name="comment" width="30" height="25"/>
         <image name="like" width="30" height="30"/>
         <image name="play" width="48" height="48"/>
+        <image name="retry" width="32" height="32"/>
     </resources>
 </document>

@@ -253,9 +253,6 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
     secondPage.underIconPadding = 5;
     secondPage.titleFontSize = 16;
     secondPage.movesToNextViewController = YES;
-    secondPage.viewDidAppearBlock = ^{
-        [[[UIAlertView alloc] initWithTitle:@"Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit" message:@"You've arrived on the second page, and this alert was displayed from within the page's viewDidAppearBlock." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
-    };
     
     OnboardingContentViewController *thirdPage = [OnboardingContentViewController contentWithTitle:@"Seriously Though" body:@"" image:[UIImage imageNamed:@"onboarding"] buttonText:@"Done" action:^{
         [self navigateToHomeScreen];
