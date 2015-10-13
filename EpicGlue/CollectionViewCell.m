@@ -282,6 +282,7 @@
 }
 
 #pragma mark - Actions Buttons
+
 - (IBAction)retryAction:(UIButton *)sender {
     
     __weak typeof(self) weakSelf = self;
@@ -294,9 +295,15 @@
         self.buttonRetry.hidden = YES;
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
             
-        } failure:^(NSError *error) {
+               NSLog(@"Success:%@",urlImage);
+            weakSelf.buttonRetry.hidden = YES;
+            weakSelf.buttonPlayVideo.hidden = NO;
+
             
+        } failure:^(NSError *error) {
+               NSLog(@"Failure:%@",urlImage);
             weakSelf.buttonRetry.hidden = NO;
+            weakSelf.buttonPlayVideo.hidden = YES;
         }];
 
     } else if ([_item.media numberOfImages] > 0) {
@@ -307,6 +314,8 @@
         self.buttonRetry.hidden = YES;
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
             
+            weakSelf.buttonRetry.hidden = YES;
+
         } failure:^(NSError *error) {
             
             weakSelf.buttonRetry.hidden = NO;
