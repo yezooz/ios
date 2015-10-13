@@ -22,6 +22,11 @@
  */
 -(void)setImageWithProgressIndicatorAndURL:(NSURL *)url;
 
+
+- (void)setImageWithProgressIndicatorAndURL:(NSURL *)url
+                                    success:(void (^)(UIImage *image))success
+                                    failure:(void (^)(NSError *error))failure;
+
 /**
  Creates and enqueues an image request operation, which asynchronously downloads the image from the specified URL, and sets it the request is finished. Any previous image request for the receiver will be cancelled. If the image is cached locally, the image is set immediately, otherwise the specified placeholder image will be set immediately, and then the remote image will be set once the request is finished. A progress indicator will appear if the image has to be fetched from a server.
  
@@ -71,5 +76,13 @@
                        imageDidAppearBlock:(void (^)(UIImageView *))imageDidAppearBlock
               progressIndicatorCenterPoint:(CGPoint)indicatorCenter;
 
+
+
+-(void)setImageWithProgressIndicatorAndURL:(NSURL *)url
+                          placeholderImage:(UIImage *)placeholderImage
+                       imageDidAppearBlock:(void (^)(UIImageView *))imageDidAppearBlock
+                                   success:(void (^)(UIImage *image))success
+                                   failure:(void (^)(NSError *error))failure
+              progressIndicatorCenterPoint:(CGPoint)indicatorCenter;
 
 @end

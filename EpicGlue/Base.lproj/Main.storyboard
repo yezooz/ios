@@ -1189,10 +1189,10 @@
                                         <rect key="frame" x="0.0" y="0.0" width="600" height="268"/>
                                         <subviews>
                                             <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="AuthorImage" translatesAutoresizingMaskIntoConstraints="NO" id="S4Z-jd-ERe">
-                                                <rect key="frame" x="161" y="10" width="278" height="248"/>
+                                                <rect key="frame" x="176" y="10" width="248" height="248"/>
                                                 <animations/>
                                                 <constraints>
-                                                    <constraint firstAttribute="width" secondItem="S4Z-jd-ERe" secondAttribute="height" multiplier="139:124" id="W5b-rH-iU4"/>
+                                                    <constraint firstAttribute="width" secondItem="S4Z-jd-ERe" secondAttribute="height" multiplier="1:1" id="W5b-rH-iU4"/>
                                                 </constraints>
                                             </imageView>
                                         </subviews>
@@ -1271,10 +1271,10 @@
                                                 <rect key="frame" x="0.0" y="0.0" width="600" height="268"/>
                                                 <subviews>
                                                     <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="AuthorImage" translatesAutoresizingMaskIntoConstraints="NO" id="aev-L8-JaB">
-                                                        <rect key="frame" x="171" y="10" width="258" height="226"/>
+                                                        <rect key="frame" x="187" y="10" width="226" height="226"/>
                                                         <animations/>
                                                         <constraints>
-                                                            <constraint firstAttribute="width" secondItem="aev-L8-JaB" secondAttribute="height" multiplier="278:243" id="1Yn-42-QT1"/>
+                                                            <constraint firstAttribute="width" secondItem="aev-L8-JaB" secondAttribute="height" multiplier="1:1" id="1Yn-42-QT1"/>
                                                             <constraint firstAttribute="width" constant="150" id="4Bx-yf-f7S"/>
                                                             <constraint firstAttribute="width" secondItem="aev-L8-JaB" secondAttribute="height" multiplier="1:1" id="4Ov-TC-rMO"/>
                                                             <constraint firstAttribute="width" constant="200" id="5D1-Ev-fPE"/>
@@ -1322,7 +1322,7 @@
                                                 <rect key="frame" x="0.0" y="268" width="600" height="268"/>
                                                 <subviews>
                                                     <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-ud-fCV">
-                                                        <rect key="frame" x="60" y="10" width="480" height="30"/>
+                                                        <rect key="frame" x="20" y="10" width="560" height="30"/>
                                                         <animations/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="45" id="TSf-wc-Ph3">
@@ -1347,7 +1347,7 @@
                                                         </connections>
                                                     </textField>
                                                     <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="password" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="oTX-To-YdJ">
-                                                        <rect key="frame" x="60" y="55" width="480" height="30"/>
+                                                        <rect key="frame" x="20" y="55" width="560" height="30"/>
                                                         <animations/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="45" id="STb-T4-pxQ">
@@ -1416,11 +1416,23 @@
                                                     <constraint firstItem="Afs-ud-fCV" firstAttribute="top" secondItem="ZvV-A3-gIu" secondAttribute="top" constant="10" id="p5L-TA-3qg">
                                                         <variation key="heightClass=regular-widthClass=regular" constant="20"/>
                                                     </constraint>
-                                                    <constraint firstItem="Afs-ud-fCV" firstAttribute="leading" secondItem="ZvV-A3-gIu" secondAttribute="leading" constant="60" id="uA7-Gp-UA7"/>
-                                                    <constraint firstAttribute="trailing" secondItem="Afs-ud-fCV" secondAttribute="trailing" constant="60" id="vfg-gH-GNW"/>
+                                                    <constraint firstItem="oTX-To-YdJ" firstAttribute="leading" secondItem="Afs-ud-fCV" secondAttribute="leading" id="pJi-g1-039"/>
+                                                    <constraint firstItem="Afs-ud-fCV" firstAttribute="leading" secondItem="ZvV-A3-gIu" secondAttribute="leading" constant="20" id="uA7-Gp-UA7">
+                                                        <variation key="heightClass=regular-widthClass=regular" constant="60"/>
+                                                    </constraint>
+                                                    <constraint firstAttribute="trailing" secondItem="Afs-ud-fCV" secondAttribute="trailing" constant="20" id="vfg-gH-GNW">
+                                                        <variation key="heightClass=regular-widthClass=regular" constant="60"/>
+                                                    </constraint>
+                                                    <constraint firstItem="oTX-To-YdJ" firstAttribute="trailing" secondItem="Afs-ud-fCV" secondAttribute="trailing" id="wVI-Ej-1xh"/>
                                                     <constraint firstItem="uqs-RF-Xxy" firstAttribute="top" secondItem="0Y6-uP-ynp" secondAttribute="bottom" constant="10" id="xQ5-Rs-ThR"/>
                                                     <constraint firstItem="0Y6-uP-ynp" firstAttribute="leading" secondItem="ZvV-A3-gIu" secondAttribute="leading" constant="60" id="xY6-MD-IrJ"/>
                                                 </constraints>
+                                                <variation key="default">
+                                                    <mask key="constraints">
+                                                        <exclude reference="bSZ-eE-SIw"/>
+                                                        <exclude reference="hRG-hf-FXF"/>
+                                                    </mask>
+                                                </variation>
                                             </view>
                                         </subviews>
                                         <animations/>
