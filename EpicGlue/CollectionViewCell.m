@@ -189,12 +189,16 @@
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
 
             NSLog(@"Success:%@",urlImage);
+            weakSelf.buttonPlayVideo.hidden = NO;
+
             
         } failure:^(NSError *error) {
         
             NSLog(@"Fail: %@\nError: %@",urlImage,error);
 
             weakSelf.buttonRetry.hidden = NO;
+            weakSelf.buttonPlayVideo.hidden = YES;
+
         }];
         
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
@@ -212,7 +216,6 @@
         
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
         [self.viewImageContentView addConstraint:constraintAspectRatio];
-        self.buttonPlayVideo.hidden = NO;
     } else if ([item.media numberOfImages] > 0) {
         Image *img = [item.media largeImage];
         

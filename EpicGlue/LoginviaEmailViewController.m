@@ -29,10 +29,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     labelError.hidden = YES;
-    textfieldEmail.delegate=self;
-    textfieldPassword.delegate=self;
-    self.navigationController.navigationBarHidden=YES;
-    self.navigationItem.hidesBackButton=YES;
+
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
     
@@ -54,7 +51,6 @@
 -(void)viewDidAppear:(BOOL)animated
 {
     [super viewDidAppear:animated];
-    [textfieldEmail becomeFirstResponder];
 }
 
 - (void)keyboardWillChangeFrame:(NSNotification*)notification

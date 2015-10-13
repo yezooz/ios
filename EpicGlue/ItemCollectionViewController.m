@@ -361,7 +361,7 @@
         ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
         arrowPopView.delegate = self;
         
-        arrowPopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 115);
+        arrowPopView.preferredContentSize = CGSizeMake(250, 115);
         WYPopoverTheme *theme = [WYPopoverTheme theme];
         [theme setArrowHeight:10];
         [theme setArrowBase:20];

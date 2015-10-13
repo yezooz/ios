@@ -1367,6 +1367,9 @@
                                                                 <include reference="STb-T4-pxQ"/>
                                                             </mask>
                                                         </variation>
+                                                        <connections>
+                                                            <outlet property="delegate" destination="coD-of-N0i" id="gN6-hd-kOT"/>
+                                                        </connections>
                                                     </textField>
                                                     <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" verticalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0Y6-uP-ynp">
                                                         <rect key="frame" x="60" y="100" width="480" height="77"/>

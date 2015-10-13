@@ -126,7 +126,7 @@
     ArrowPopViewController *arrowpopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowpopView.delegate = self;
 
-    arrowpopView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 117);
+    arrowpopView.preferredContentSize = CGSizeMake(250, 117);
     WYPopoverTheme *theme = [WYPopoverTheme theme];
     [theme setArrowHeight:10];
     [theme setArrowBase:20];
@@ -155,7 +155,7 @@
 
     popOverView.delegate = self;
     popOverView.tableData = [urlStr componentsSeparatedByString:@""];
-    popOverView.preferredContentSize = CGSizeMake(self.view.frame.size.width, 44);
+    popOverView.preferredContentSize = CGSizeMake(300, 44);
     WYPopoverTheme *theme = [WYPopoverTheme theme];
     [theme setArrowHeight:10];
     [theme setArrowBase:20];
