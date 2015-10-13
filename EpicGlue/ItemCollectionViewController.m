@@ -61,7 +61,6 @@
 
     viewCell = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 100, 50)];
     viewCell.hidden = YES;
-
     // SearchBar..
     {
         viewSearch = [[UIView alloc] initWithFrame:CGRectMake(0, -20, self.navigationController.navigationBar.frame.size.width, self.navigationController.navigationBar.frame.size.height + 20)];
