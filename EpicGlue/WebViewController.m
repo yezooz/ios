@@ -8,14 +8,16 @@
 
 #import <CocoaLumberjack/DDLogMacros.h>
 #import "WebViewController.h"
-#import "OTMWebViewProgressBar.h"
 #import "WYPopoverController.h"
 #import "PopViewController.h"
 #import "MBProgressHUD.h"
 #import "ArrowPopViewController.h"
 #import "Constants.h"
 
-@interface WebViewController () <OTMWebViewDelegate, WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate> {
+#import "NJKWebViewProgressView.h"
+
+
+@interface WebViewController () <WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate> {
     NSString *urlStr;
     IBOutlet UIView *viewTitle;
     IBOutlet UILabel *labelTitle;
@@ -24,11 +26,13 @@
     MBProgressHUD *hud;
     PopViewController *popOverView;
     
+    NJKWebViewProgressView *_progressView;
+    NJKWebViewProgress *_progressProxy;
+    
     CGRect rectButton;
 
 
 }
-@property(strong, nonatomic) OTMWebViewProgressBar *progressBar;
 @end
 
 @implementation WebViewController
@@ -49,24 +53,29 @@
         self.webView.delegate = self;
         urlStr = [_webUrl absoluteString];
         labelTitleUrl.text = urlStr;
-        self.navigationItem.titleView = viewTitle;
+//        self.navigationItem.titleView = viewTitle;
 
         [self.webView sizeToFit];
         self.webView.scalesPageToFit = YES;
-        self.webView.userAgent = UserAgent;
 
         [self.webView loadRequest:[NSURLRequest requestWithURL:_webUrl]];
 
     }
-    // ProgressBar
-    {
-        UINavigationBar *navBar = self.navigationController.navigationBar;
-        self.progressBar = [[OTMWebViewProgressBar alloc] init];
-        CGFloat progressBarHeight = 3.0;
-        self.progressBar.frame = CGRectMake(0.0, CGRectGetMaxY(navBar.bounds) - progressBarHeight, CGRectGetWidth(navBar.bounds), progressBarHeight);
-        self.progressBar.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
-        [navBar addSubview:self.progressBar];
-    }
+    
+    //NJKWebview ProgressBar
+    _progressProxy = [[NJKWebViewProgress alloc] init];
+    _webView.delegate = _progressProxy;
+    _progressProxy.progressDelegate = self;
+    _progressProxy.webViewProxyDelegate = self;
+    CGFloat progressBarHeight = 2.f;
+    CGRect navigationBarBounds = self.navigationController.navigationBar.bounds;
+    CGRect barFrame = CGRectMake(0, navigationBarBounds.size.height - progressBarHeight, navigationBarBounds.size.width, progressBarHeight);
+    _progressView = [[NJKWebViewProgressView alloc] initWithFrame:barFrame];
+    _progressView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
+    
+    [self.navigationController.navigationBar addSubview:_progressView];
+    
+    
     rectButton=CGRectMake(450, -30, 400, 100);
     [popover presentPopoverFromRect:rectButton
                              inView:self.view
@@ -75,24 +84,23 @@
                             options:WYPopoverAnimationOptionFadeWithScale];
 }
 
-#pragma mark - OTMWebViewDelegate
+#pragma mark - NJKWebViewProgressDelegate
 
-- (void)webViewProgressDidStart:(OTMWebView *)webView {
+- (void)webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress
+{
+    [_progressView setProgress:progress animated:YES];
+    labelTitle.text = [_webView stringByEvaluatingJavaScriptFromString:@"document.title"];
 }
 
-- (void)webView:(OTMWebView *)progressTracker progressDidChange:(double)progress {
-    [self.progressBar setProgress:progress animated:YES];
-}
-
-- (void)webViewProgressDidFinish:(OTMWebView *)webView {
+- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error
+{
+    NSLog(@"Failed Webview loading Time ");
 
 }
+#pragma mark - PopViewDelegate
 
-- (void)webView:(OTMWebView *)webView documentTitleDidChange:(NSString *)title {
-    labelTitle.text = title;
-}
-
-- (void)popviewController {
+- (void)popviewController
+{
     [popover dismissPopoverAnimated:YES];
     [popOverView dismissViewControllerAnimated:YES completion:Nil];
     hud = [[MBProgressHUD alloc] initWithView:self.navigationController.view];
@@ -215,10 +223,5 @@
     [popover dismissPopoverAnimated:YES];
 }
 
-- (void)viewWillDisappear:(BOOL)animated {
-    [super viewWillDisappear:animated];
-
-    [self.webView loadHTMLString:nil baseURL:nil];
-}
 
 @end

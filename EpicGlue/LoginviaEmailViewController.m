@@ -14,12 +14,12 @@
 
 @interface LoginviaEmailViewController ()<UITextFieldDelegate>
 {
-
+    
     IBOutlet UILabel *labelError;
-
+    
     IBOutlet UITextField *textfieldEmail;
     IBOutlet UITextField *textfieldPassword;
-
+    
     IBOutlet NSLayoutConstraint *viewContraint;
 }
 @end
@@ -29,28 +29,15 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     labelError.hidden = YES;
-
+    
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
     
     [self.view addGestureRecognizer:tap];
-
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:textfieldEmail];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:textfieldEmail];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:textfieldPassword];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:textfieldPassword];
-}
-
--(void)viewWillAppear:(BOOL)animated
-{
-    [super viewWillAppear:animated];
-    [self.view setNeedsLayout];
-    [self.view layoutIfNeeded];
-}
-
--(void)viewDidAppear:(BOOL)animated
-{
-    [super viewDidAppear:animated];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:nil];
+    
 }
 
 - (void)keyboardWillChangeFrame:(NSNotification*)notification
@@ -61,7 +48,11 @@
     
     [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
         viewContraint.constant = height;
-
+        [textfieldEmail setNeedsLayout];
+        [textfieldEmail layoutIfNeeded];
+        [textfieldPassword setNeedsLayout];
+        [textfieldPassword layoutIfNeeded];
+        
     } completion:^(BOOL finished) {
     }];
 }
@@ -73,14 +64,19 @@
     
     [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
         viewContraint.constant = 0;
-
+        [textfieldEmail setNeedsLayout];
+        [textfieldEmail layoutIfNeeded];
+        [textfieldPassword setNeedsLayout];
+        [textfieldPassword layoutIfNeeded];
+        
     } completion:^(BOOL finished) {
     }];
 }
 
 - (void)dismissKeyboard
 {
-    [self.view endEditing:YES];
+    [textfieldEmail resignFirstResponder];
+    [textfieldPassword resignFirstResponder];
 }
 
 #pragma mark - ButtonActions
@@ -106,7 +102,7 @@
         messagealert = @"Password must be 8 characters";
         
     }
-
+    
     else
     {
         // Check iPad and iPhone
@@ -162,10 +158,10 @@
     
     
     if (messagealert)
-   {
-       UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:messagealert delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
-       [alertView show];
-
+    {
+        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:messagealert delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
+        [alertView show];
+        
     }
     
 }
