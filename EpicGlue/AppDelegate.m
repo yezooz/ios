@@ -35,7 +35,7 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToItemsScreens) name:ENRegisterByEmailSuccess object:nil];
     
-    if (![[UserManager instance] hasCompletedOnboarding])
+    if ([[UserManager instance] hasCompletedOnboarding])
     {
         if ([[UserManager instance] isLoggedIn] == YES)
         {

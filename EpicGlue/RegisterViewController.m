@@ -30,7 +30,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-
+    
     textfieldConfirmPass.delegate=self;
     textfieldEmail.delegate=self;
     textfieldPassword.delegate=self;
@@ -44,9 +44,8 @@
     [self.view addGestureRecognizer:tap];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:nil];
-
-       [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:nil];
-    textfieldConfirmPass.returnKeyType = UIReturnKeyDone;
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:nil];
     
 }
 
@@ -123,7 +122,55 @@
     }
     else
     {
-        [self setdefaultSystem];
+        // Check iPad and iPhone
+        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+        UINavigationController *rootViewController = (UINavigationController *)[storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+        NSArray *viewControllers = rootViewController.viewControllers;
+        
+        ItemCollectionViewController *itemVewController = [viewControllers firstObject];
+        RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+        
+        if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+            // For iPad Only...
+            
+            UISplitViewController *_splitController = [[UISplitViewController alloc] init];
+            _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
+            
+            if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)]){
+                _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
+                
+                if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+                    UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+                    if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
+                        // portrait
+                        _splitController.preferredPrimaryColumnWidthFraction = 0.65;
+                        _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
+                    }
+                    else {
+                        // landscape
+                        _splitController.preferredPrimaryColumnWidthFraction = 0.74;
+                        _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
+                    }
+                    _splitController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+                    [self presentViewController:_splitController animated:YES completion:nil];
+                    itemVewController.splitViewController = _splitController;
+                }
+                
+            }
+            
+        }
+        else
+        {
+            // For iphone Only..
+            ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
+            slidingController.underRightViewController = rightViewController;
+            // configure anchored layout
+            //        slidingController.anchorRightPeekAmount  = 100;
+            slidingController.anchorLeftRevealAmount = 250;
+            [rootViewController.view addGestureRecognizer:slidingController.panGesture];
+            slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+            [self presentViewController:slidingController animated:YES completion:nil];
+        }
     }
     if (messagealert)
     {
@@ -131,69 +178,13 @@
                                                             message:messagealert delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
         [alertView show];
     }
-
+    
 }
 
 - (IBAction)buttonAlreadyAccount:(UIButton *)sender
 {
     [self.navigationController popViewControllerAnimated:YES];
 }
-
-#pragma mark - iPad and iPhone supported
-
-- (void)setdefaultSystem
-{
-    // Check iPad and iPhone
-    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = (UINavigationController *)[storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
-    NSArray *viewControllers = rootViewController.viewControllers;
-    
-    ItemCollectionViewController *itemVewController = [viewControllers firstObject];
-    RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
-    
-    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-        // For iPad Only...
-        
-        UISplitViewController *_splitController = [[UISplitViewController alloc] init];
-        _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
-        
-        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)]){
-            _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
-            
-            if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-                UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-                if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
-                    // portrait
-                    _splitController.preferredPrimaryColumnWidthFraction = 0.65;
-                    _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
-                }
-                else {
-                    // landscape
-                    _splitController.preferredPrimaryColumnWidthFraction = 0.74;
-                    _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
-                }
-                _splitController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-                [self presentViewController:_splitController animated:YES completion:nil];
-                itemVewController.splitViewController = _splitController;
-            }
-            
-        }
-        
-    }
-    else
-    {
-        // For iphone Only..
-        ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-        slidingController.underRightViewController = rightViewController;
-        // configure anchored layout
-        //        slidingController.anchorRightPeekAmount  = 100;
-        slidingController.anchorLeftRevealAmount = 250;
-        [rootViewController.view addGestureRecognizer:slidingController.panGesture];
-        slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-        [self presentViewController:slidingController animated:YES completion:nil];
-    }
-}
-
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField
 {

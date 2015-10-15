@@ -77,22 +77,19 @@
     Service *service = [subscriptionListData serviceAtIndex:section];
     
     ServiceViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([ServiceViewCell class])];
-    cell.buttonLockUnlock.enabled=NO;
     if (service.isLocked==YES)
     {
         [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
+        [cell.buttonLockUnlock setTintColor:[UIColor colorWithRed:25/255.0 green:151/255.0 blue:255.0/255.0 alpha:1.0]];
+
         cell.buttonLockUnlock.tag=section;
-        cell.buttonLockUnlock.enabled=YES;
         cell.labelService.text=service.name;
-        cell.labelService.textColor=[UIColor blueColor];
     }
     else
     {
         [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"Unlock"] forState:UIControlStateNormal];
-        [cell.buttonLockUnlock setTintColor:[UIColor lightGrayColor]];
-        cell.buttonLockUnlock.enabled=NO;
+        [cell.buttonLockUnlock setTintColor:[UIColor orangeColor]];
         cell.labelService.text = service.name;
-        cell.labelService.textColor=[UIColor blueColor];
 
     }
     return cell;
@@ -132,6 +129,7 @@
         {
             cell.labelSources.text = source.name;
             [cell.buttonAdd setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
+            [cell.buttonAdd setTintColor:[UIColor colorWithRed:25.0/255.0 green:151.0/255.0 blue:255.0/255.0 alpha:1.0]];
         }
         else
         {
@@ -172,6 +170,8 @@
         
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:[NSString stringWithFormat:@"Please Enter Extra Value %@",sourceForRow.name] delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
         alert.alertViewStyle= UIAlertViewStylePlainTextInput;
+        [[alert textFieldAtIndex:0] setPlaceholder:@"extra value for sources"];
+
         [alert show];
 
         NSLog(@"clicked Source inside - %@",sourceForRow.name);

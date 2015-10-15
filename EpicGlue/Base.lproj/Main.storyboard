@@ -534,7 +534,7 @@
                                             <rect key="frame" x="10" y="5" width="119" height="33"/>
                                             <animations/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                            <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                            <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                             <nil key="highlightedColor"/>
                                             <variation key="heightClass=regular-widthClass=regular">
                                                 <fontDescription key="fontDescription" type="system" pointSize="22"/>
@@ -592,7 +592,7 @@
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sources #1         " lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Nan-Vh-gK8">
                                             <rect key="frame" x="10" y="5" width="125" height="33"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                            <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                             <nil key="highlightedColor"/>
                                             <variation key="heightClass=regular-widthClass=regular">
                                                 <fontDescription key="fontDescription" type="system" pointSize="22"/>
@@ -623,12 +623,12 @@
                                     </constraints>
                                     <variation key="default">
                                         <mask key="constraints">
-                                            <exclude reference="upi-UW-n5D"/>
                                             <exclude reference="b66-fJ-faM"/>
+                                            <exclude reference="upi-UW-n5D"/>
+                                            <exclude reference="0z5-zn-fY4"/>
+                                            <exclude reference="2fD-Ug-9KS"/>
                                             <exclude reference="Ow0-ke-x22"/>
                                             <exclude reference="pxm-YN-zaU"/>
-                                            <exclude reference="2fD-Ug-9KS"/>
-                                            <exclude reference="0z5-zn-fY4"/>
                                         </mask>
                                     </variation>
                                 </tableViewCellContentView>
@@ -1364,7 +1364,7 @@
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZvV-A3-gIu">
                                                 <rect key="frame" x="0.0" y="268" width="600" height="268"/>
                                                 <subviews>
-                                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-ud-fCV">
+                                                    <textField clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="email" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-ud-fCV">
                                                         <rect key="frame" x="20" y="10" width="560" height="30"/>
                                                         <animations/>
                                                         <constraints>
@@ -1389,7 +1389,7 @@
                                                             <outlet property="delegate" destination="coD-of-N0i" id="ew4-iv-wPv"/>
                                                         </connections>
                                                     </textField>
-                                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="password" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="oTX-To-YdJ">
+                                                    <textField clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="password" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="oTX-To-YdJ">
                                                         <rect key="frame" x="20" y="55" width="560" height="30"/>
                                                         <animations/>
                                                         <constraints>
