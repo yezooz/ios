@@ -12,7 +12,6 @@
 
 - (void)awakeFromNib {
     
-    _labelExtraValue.text=@"";
     _labelSources.text=@"";
     [_buttonAdd setImage:[UIImage new] forState:UIControlStateNormal];
     // Initialization code
@@ -23,5 +22,11 @@
 
     // Configure the view for the selected state
 }
+
+- (IBAction)buttonAddAction:(UIButton*)sender
+{
+    [self.delegate clickedAddButton:self button:sender];
+}
+
 
 @end

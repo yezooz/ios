@@ -38,6 +38,7 @@
 		1CC0889F1B58C4CC004EE41A /* RightMenuViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CC0889E1B58C4CC004EE41A /* RightMenuViewCell.m */; };
 		1CC0FFC21B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CC0FFC11B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.m */; };
 		3B37F68DABDD7379A17077F2 /* libPods-EpicGlueTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D7D81AB88A6020384168C004 /* libPods-EpicGlueTests.a */; };
+		3CE730D91BCFE7D60008E2EE /* ServiceViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 3CE730D81BCFE7D60008E2EE /* ServiceViewCell.m */; settings = {ASSET_TAGS = (); }; };
 		4C1355A11BC69C0500E334FF /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C1355A01BC69C0500E334FF /* CoreText.framework */; };
 		4C1355A21BC69F4300E334FF /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1CB75A771B5799110064A651 /* Main.storyboard */; };
 		4C1355A41BC6A4A400E334FF /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C1355A31BC6A4A400E334FF /* QuartzCore.framework */; };
@@ -208,6 +209,8 @@
 		1CC0FFC01B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIImageView+UIActivityIndicatorForSDWebImage.h"; path = "../EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.h"; sourceTree = "<group>"; };
 		1CC0FFC11B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "UIImageView+UIActivityIndicatorForSDWebImage.m"; path = "../EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.m"; sourceTree = "<group>"; };
 		301FE20E2352B033DE801C81 /* Pods-EpicGlueTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlueTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig"; sourceTree = "<group>"; };
+		3CE730D71BCFE7D60008E2EE /* ServiceViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceViewCell.h; sourceTree = "<group>"; };
+		3CE730D81BCFE7D60008E2EE /* ServiceViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceViewCell.m; sourceTree = "<group>"; };
 		4C1355A01BC69C0500E334FF /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
 		4C1355A31BC6A4A400E334FF /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		4C9E06381BC7B2B100BFAA24 /* NavigationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NavigationViewController.h; sourceTree = "<group>"; };
@@ -872,6 +875,8 @@
 				4CABB3121BC6AD1A00BB6B7D /* SourcesViewCell.m */,
 				4CABB3141BC6AD3100BB6B7D /* SubscribeViewCell.h */,
 				4CABB3151BC6AD3100BB6B7D /* SubscribeViewCell.m */,
+				3CE730D71BCFE7D60008E2EE /* ServiceViewCell.h */,
+				3CE730D81BCFE7D60008E2EE /* ServiceViewCell.m */,
 			);
 			name = Cells;
 			sourceTree = "<group>";
@@ -1158,6 +1163,7 @@
 				62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */,
 				4CABB3161BC6AD3100BB6B7D /* SubscribeViewCell.m in Sources */,
 				1C12CBD21BC2BD89005EECB0 /* HomeViewController.m in Sources */,
+				3CE730D91BCFE7D60008E2EE /* ServiceViewCell.m in Sources */,
 				62DD2723E7771D18A12A2C07 /* SubscriptionClient.m in Sources */,
 				1C12CBD51BC2C075005EECB0 /* LoginviaEmailViewController.m in Sources */,
 				62DD2016F323BF84F55508EA /* ItemHashList.m in Sources */,
