@@ -54,7 +54,7 @@ static char kXLImageProgressIndicatorKey;
     self.xl_progressIndicatorView.frame = CGRectMake(0, 0, CGRectGetWidth(self.bounds), CGRectGetHeight(self.bounds));
 }
 
--(void)setImageWithProgressIndicatorAndURL:(NSURL *)url
+- (void)setImageWithProgressIndicatorAndURL:(NSURL *)url
 {
     [self setImageWithProgressIndicatorAndURL:url placeholderImage:nil];
 }
@@ -66,7 +66,7 @@ static char kXLImageProgressIndicatorKey;
     [self setImageWithProgressIndicatorAndURL:url placeholderImage:nil imageDidAppearBlock:nil success:success failure:failure progressIndicatorCenterPoint:self.center];
 }
 
--(void)setImageWithProgressIndicatorAndURL:(NSURL *)url indicatorCenter:(CGPoint)indicatorCenter
+- (void)setImageWithProgressIndicatorAndURL:(NSURL *)url indicatorCenter:(CGPoint)indicatorCenter
 {
     [self setImageWithProgressIndicatorAndURL:url placeholderImage:Nil imageDidAppearBlock:nil progressIndicatorCenterPoint:indicatorCenter];
 }
@@ -94,7 +94,7 @@ static char kXLImageProgressIndicatorKey;
     [self setImageWithProgressIndicatorAndURL:url placeholderImage:placeholderImage imageDidAppearBlock:imageDidAppearBlock success:NULL failure:NULL progressIndicatorCenterPoint:indicatorCenter];
 }
 
--(void)setImageWithProgressIndicatorAndURL:(NSURL *)url
+- (void)setImageWithProgressIndicatorAndURL:(NSURL *)url
                           placeholderImage:(UIImage *)placeholderImage
                        imageDidAppearBlock:(void (^)(UIImageView *))imageDidAppearBlock
                                    success:(void (^)(UIImage *image))success

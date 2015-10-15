@@ -202,7 +202,7 @@
     cell.buttonPlayVideo.tag = indexPath.item;
     cell.buttonArrow.tag = indexPath.item;
     cell.buttonAvatarName.tag = indexPath.item;
-    cell.buttonServiceImage.tag = indexPath.row;
+    cell.buttonServiceImage.tag = indexPath.item;
 
     return cell;
 }

@@ -86,7 +86,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aoB-EG-ted">
-                                <rect key="frame" x="10" y="394" width="93" height="25"/>
+                                <rect key="frame" x="10" y="394" width="90" height="25"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iUf-bC-gHe">
                                         <rect key="frame" x="0.0" y="0.0" width="25" height="25"/>
@@ -99,7 +99,7 @@
                                         </state>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3zq-0l-MnT">
-                                        <rect key="frame" x="25" y="0.0" width="68" height="25"/>
+                                        <rect key="frame" x="25" y="0.0" width="65" height="25"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="10"/>
                                         <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                         <nil key="highlightedColor"/>
@@ -117,9 +117,9 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="57Q-r5-fvF">
-                                <rect key="frame" x="103" y="394" width="94" height="25"/>
+                                <rect key="frame" x="110" y="394" width="90" height="25"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ehu-IW-beH">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ehu-IW-beH">
                                         <rect key="frame" x="0.0" y="0.0" width="25" height="25"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="25" id="WUc-Ut-Nls"/>
@@ -130,7 +130,7 @@
                                         </state>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lhg-jA-lky">
-                                        <rect key="frame" x="25" y="0.0" width="69" height="25"/>
+                                        <rect key="frame" x="25" y="0.0" width="0.0" height="25"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="10"/>
                                         <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                         <nil key="highlightedColor"/>
@@ -153,10 +153,10 @@
                                 </variation>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PXY-n1-2fL">
-                                <rect key="frame" x="197" y="394" width="93" height="25"/>
+                                <rect key="frame" x="200" y="394" width="90" height="25"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" text="1 July'13" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="52O-h3-kP8">
-                                        <rect key="frame" x="40" y="0.0" width="43" height="25"/>
+                                        <rect key="frame" x="5" y="0.0" width="75" height="25"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="25" id="Hxf-69-GTY"/>
                                         </constraints>
@@ -177,7 +177,7 @@
                                 <rect key="frame" x="10" y="10" width="50" height="50"/>
                             </imageView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="g6g-kQ-Etd">
-                                <rect key="frame" x="65" y="20" width="48" height="30"/>
+                                <rect key="frame" x="65" y="20" width="49" height="30"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
                                 <state key="normal" title="Button">
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
@@ -236,7 +236,7 @@
                             <constraint firstItem="57Q-r5-fvF" firstAttribute="top" secondItem="PXY-n1-2fL" secondAttribute="top" id="a29-Bt-Tst"/>
                             <constraint firstItem="dbP-Ba-yNh" firstAttribute="top" secondItem="F7t-wW-U61" secondAttribute="top" id="bkd-He-yBf"/>
                             <constraint firstItem="57Q-r5-fvF" firstAttribute="width" secondItem="aoB-EG-ted" secondAttribute="width" id="f0L-ew-Yhu"/>
-                            <constraint firstItem="57Q-r5-fvF" firstAttribute="leading" secondItem="aoB-EG-ted" secondAttribute="trailing" id="gp7-XX-ttN"/>
+                            <constraint firstItem="57Q-r5-fvF" firstAttribute="leading" secondItem="aoB-EG-ted" secondAttribute="trailing" constant="10" id="gp7-XX-ttN"/>
                             <constraint firstItem="57Q-r5-fvF" firstAttribute="width" secondItem="PXY-n1-2fL" secondAttribute="width" id="hxJ-hP-BAB"/>
                             <constraint firstItem="KMe-zL-iKX" firstAttribute="centerY" secondItem="g6g-kQ-Etd" secondAttribute="centerY" id="iye-PO-5Wl"/>
                             <constraint firstItem="g6g-kQ-Etd" firstAttribute="leading" secondItem="KMe-zL-iKX" secondAttribute="trailing" constant="5" id="jPe-aL-chX"/>
