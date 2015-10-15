@@ -14,14 +14,19 @@
 #import "Service.h"
 #import "Source.h"
 #import "Constants.h"
+#import "ServiceViewCell.h"
 
 #import "HeaderView.h"
 #import "Subscription.h"
 
 
-@interface SubscribeViewController ()
+
+@interface SubscribeViewController ()<UIAlertViewDelegate,SourcesViewCellDelegate>
 {
     SubscriptionList *subscriptionListData;
+    NSMutableDictionary *dictServiceSubscriptionList;
+    Service *serviceObject;
+
 }
 
 @end
@@ -30,18 +35,29 @@
 
 - (void)viewDidLoad{
     [super viewDidLoad];
+    dictServiceSubscriptionList = [[NSMutableDictionary alloc] init];
     
     subscriptionListData=[[SubscriptionManager instance] everythingList];
     
     NSLog(@"- %@",subscriptionListData);
     
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(getSubscribeListData:) name:ServicesProcessedNotification object:nil];
-    
-}
 
-- (void)getSubscribeListData:(id)sender{
-    SubscriptionList *subscriptionList1=[[SubscriptionManager instance] everythingList];
-    NSLog(@"- %@",subscriptionList1);
+    for (Service *service in subscriptionListData.list)
+    {
+        NSMutableArray *sourcesSubscription = [[NSMutableArray alloc] init];
+        
+        for (Source *source in service.sources)
+        {
+            [sourcesSubscription addObject:source];
+
+            for (Subscription *subscription in source.subscriptions)
+            {
+                [sourcesSubscription addObject:subscription];
+            }
+        }
+        
+        [dictServiceSubscriptionList setObject:sourcesSubscription forKey:service.serviceId];
+    }
 }
 
 - (IBAction)buttonDoneAction:(id)sender {
@@ -52,7 +68,7 @@
 #pragma mark - Section
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [subscriptionListData.list count];
+    return subscriptionListData.count;
  }
 
 // HeaderView
@@ -60,19 +76,23 @@
     
     Service *service = [subscriptionListData serviceAtIndex:section];
     
-    SourcesViewCell *cell = (SourcesViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
-    
+    ServiceViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([ServiceViewCell class])];
+    cell.buttonLockUnlock.enabled=NO;
     if (service.isLocked==YES)
     {
-        [cell.buttonAdd setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
-        cell.labelSources.text=service.name;
-        cell.labelSources.textColor=[UIColor blueColor];
+        [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
+        cell.buttonLockUnlock.tag=section;
+        cell.buttonLockUnlock.enabled=YES;
+        cell.labelService.text=service.name;
+        cell.labelService.textColor=[UIColor blueColor];
     }
     else
     {
-        [cell.buttonAdd setImage:[UIImage imageNamed:@"Unlock"] forState:UIControlStateNormal];
-        cell.labelSources.text = service.name;
-        cell.labelSources.textColor=[UIColor blueColor];
+        [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"Unlock"] forState:UIControlStateNormal];
+        [cell.buttonLockUnlock setTintColor:[UIColor lightGrayColor]];
+        cell.buttonLockUnlock.enabled=NO;
+        cell.labelService.text = service.name;
+        cell.labelService.textColor=[UIColor blueColor];
 
     }
     return cell;
@@ -84,21 +104,30 @@
 
 #pragma mark - Cells
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-
+    
     Service *service = [subscriptionListData serviceAtIndex:section];
 
-    return [service.sources count];
+    NSArray *array = [dictServiceSubscriptionList objectForKey:service.serviceId];
+    
+    return array.count;
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
     Service *service = [subscriptionListData serviceAtIndex:indexPath.section];
-    Source *source=[service.sources objectAtIndex:indexPath.row];
     
-    SourcesViewCell *cell = (SourcesViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
+    NSArray *array = [dictServiceSubscriptionList objectForKey:service.serviceId];
     
-    if (source!=nil)
+    id object = [array objectAtIndex:indexPath.row];
+
+    if ([object isKindOfClass:[Source class]])
     {
+        SourcesViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
+        cell.delegate=self;
+        cell.buttonAdd.tag=indexPath.section;
+        cell.tag=indexPath.row;
+        Source *source = object;
+        
         if (source.isLocked==YES)
         {
             cell.labelSources.text = source.name;
@@ -109,14 +138,80 @@
             cell.labelSources.text = source.name;
             [cell.buttonAdd setImage:[UIImage imageNamed:@"add"] forState:UIControlStateNormal];
         }
+        return cell;
+    }
+    else if ([object isKindOfClass:[Subscription class]])
+    {
+        Subscription *subscription = object;
+
+        SubscribeViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SubscribeViewCell class])];
+
+        cell.labelSubscription.text = subscription.value;
+        cell.switchSubscription.tag=indexPath.row;
+        [cell.switchSubscription setOn:subscription.hasSubscribed];
+        return cell;
     }
     else
     {
-        NSLog(@"Sources nil");
+        return [UITableViewCell new];
     }
-    
-    return cell;
 }
+
+
+- (void)clickedAddButton:(SourcesViewCell *)cell button:(UIButton *)addButton
+{
+    Source *sourceForRow;
+    Service *serviceForRow = [subscriptionListData serviceAtIndex:addButton.tag];
+    NSArray *array = [dictServiceSubscriptionList objectForKey:serviceForRow.serviceId];
+    
+    id object = [array objectAtIndex:cell.tag];
+    
+    if ([object isKindOfClass:[Source class]])
+    {
+      sourceForRow = object;
+        
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:[NSString stringWithFormat:@"Please Enter Extra Value %@",sourceForRow.name] delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+        alert.alertViewStyle= UIAlertViewStylePlainTextInput;
+        [alert show];
+
+        NSLog(@"clicked Source inside - %@",sourceForRow.name);
+    }
+    else
+    {
+        NSLog(@"clicked Source inside - %@",serviceForRow.name);
+    }
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex{
+
+    if (buttonIndex!=[alertView cancelButtonIndex])
+    {
+        UITextField *title1 = [alertView textFieldAtIndex:0];
+        NSString *title = title1.text;
+        NSLog(@"The name is %@",title);
+        NSLog(@"Using the Textfield: %@",[[alertView textFieldAtIndex:0] text]);
+    }
+    else
+    {
+        NSLog(@"Cancel");
+    }
+}
+
+- (IBAction)buttonServiceLockUnlock:(UIButton *)sender {
+    
+    Service *service = [subscriptionListData serviceAtIndex:sender.tag];
+    
+    if (service.isLocked==YES)
+    {
+        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:service.unlockURL]];
+    }
+    else
+    {
+        NSLog(@"service is not locked");
+    }
+}
+
+
 
 
 @end
