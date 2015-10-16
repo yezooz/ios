@@ -101,8 +101,6 @@
 
 - (void)readAll {
     [[SyncItemClient instance] readAll:self.dataSource onSuccess:^() {
-        self.readItems = [[ItemHashList alloc] init];
-
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
         [Analytics event:EVReadAll];
     } onFailure:^(APIError *error) {
@@ -173,11 +171,7 @@
                 [self.dataSource removeItemHashFromBlacklist:hash];
 
                 [self.readItems removeHash:hash];
-
-//                DDLogInfo(@"removed from %@ blacklist", hash);
             }
-
-            self.readItems = [[ItemHashList alloc] init];
 
             [Analytics event:EVReadItem];
 
