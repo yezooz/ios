@@ -188,7 +188,7 @@
         self.buttonRetry.hidden = YES;
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
 
-            NSLog(@"Success:%@",urlImage);
+//            NSLog(@"Success:%@",urlImage);
             weakSelf.buttonPlayVideo.hidden = NO;
 
             
@@ -232,14 +232,10 @@
             self.buttonRetry.hidden = YES;
             [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
                 
-                NSLog(@"Success:%@",urlImage);
-
             } failure:^(NSError *error) {
-                
                 weakSelf.buttonRetry.hidden = NO;
 
                 NSLog(@"Fail: %@\nError: %@",urlImage,error);
-
             }];
 
             
@@ -294,14 +290,9 @@
         
         self.buttonRetry.hidden = YES;
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
-            
-               NSLog(@"Success:%@",urlImage);
             weakSelf.buttonRetry.hidden = YES;
             weakSelf.buttonPlayVideo.hidden = NO;
-
-            
         } failure:^(NSError *error) {
-               NSLog(@"Failure:%@",urlImage);
             weakSelf.buttonRetry.hidden = NO;
             weakSelf.buttonPlayVideo.hidden = YES;
         }];
@@ -313,19 +304,14 @@
         
         self.buttonRetry.hidden = YES;
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
-            
             weakSelf.buttonRetry.hidden = YES;
-
         } failure:^(NSError *error) {
-            
             weakSelf.buttonRetry.hidden = NO;
-            
         }];
     }
     else {
         self.buttonRetry.hidden = YES;
     }
-
 }
 
 - (IBAction)videoPlaybutton:(UIButton *)sender {
@@ -387,6 +373,5 @@ didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result {
 - (UIImage *)imageDefaultAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer {
     return nil;
 }
-
 
 @end
