@@ -101,7 +101,7 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
 
 - (BOOL)hasCompletedOnboarding
 {
-    return NO;
+    return YES;
 }
 
 - (void)onboardingComplete {
