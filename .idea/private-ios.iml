@@ -33,6 +33,8 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DateParser.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/EpicGlue.entitlements" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/EpicGlue.xcdatamodeld/EpicGlue.xcdatamodel" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/FeedbackViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/FeedbackViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsRequest.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsRequest.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsResponse.h" isTestSource="false" />
@@ -40,6 +42,8 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.xib" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HomeViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HomeViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDErrorNotification.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDErrorNotification.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HUDNotification.h" isTestSource="false" />
@@ -72,14 +76,25 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginRequest.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginviaEmailViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginviaEmailViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/main.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Media.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Media.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Model.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Model.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/NavigationViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/NavigationViewController.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/NJKWebViewProgress.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/NJKWebViewProgress.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/NJKWebViewProgressView.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/NJKWebViewProgressView.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Notification.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/onboarding.png" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Payload.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Payload.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PayViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PayViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Plan.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Plan.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PopViewController.h" isTestSource="false" />
@@ -88,6 +103,8 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterRequest.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterResponse.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Request.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Response.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RightMenuViewCell.h" isTestSource="false" />
@@ -102,16 +119,25 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ServiceCategory.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ServiceProfile.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ServiceProfile.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ServiceViewCell.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/ServiceViewCell.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Settings.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Settings.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Source.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Source.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SourcesViewCell.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SourcesViewCell.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/State.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/State.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/street.png" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeRequest.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeRequest.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeResponse.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeViewCell.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeViewCell.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Subscription.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Subscription.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscriptionClient.h" isTestSource="false" />
@@ -168,24 +194,10 @@
       <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/Resources/Done@2x.png" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/UIImageView+MHFacebookImageViewer.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/UIImageView+MHFacebookImageViewer.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/WYPopoverController/WYPopoverController.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/WYPopoverController/WYPopoverController.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/WYPopoverController/WYStoryboardPopoverSegue.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/MHFBImageViewController/WYPopoverController/WYStoryboardPopoverSegue.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/OTMWebView.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/OTMWebView.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/OTMWebViewContextMenuItem.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/OTMWebViewContextMenuItem.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/OTMWebViewProgressTracker.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/OTMWebViewProgressTracker.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/OTMWebViewURLProtocol.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/OTMWebViewURLProtocol.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/Resources/OTMWebView+ContextMenu.js" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/Core/Resources/OTMWebView.js" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/ProgressBar/OTMWebViewProgressBar.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/ProgressBar/OTMWebViewProgressBar.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/ProgressBar/OTMWebViewProgressBarLayer.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/OTMWebView/ProgressBar/OTMWebViewProgressBarLayer.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/OnBoardSourceView/OnboardingContentViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/OnBoardSourceView/OnboardingContentViewController.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/OnBoardSourceView/OnboardingViewController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/OnBoardSourceView/OnboardingViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Podfile" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPRequestOperation.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/AFNetworking/AFNetworking/AFHTTPRequestOperation.m" isTestSource="false" />
@@ -637,66 +649,63 @@
       <sourceFolder url="file://$MODULE_DIR$/Pods/SDWebImage/SDWebImage/UIView+WebCacheOperation.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AFNetworking/AFNetworking.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Amplitude-iOS/Amplitude-iOS.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/AppbotX/AppbotX.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/BlocksKit/BlocksKit.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/CocoaLumberjack/CocoaLumberjack.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/DateTools/DateTools.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/ECSlidingViewController/ECSlidingViewController.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Kiwi/Kiwi.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/MBProgressHUD/MBProgressHUD.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/NSDate+TimeAgo/NSDate+TimeAgo.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.markdown" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-acknowledgements.plist" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-dummy.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-frameworks.sh" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-resources.sh" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-acknowledgements.markdown" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-acknowledgements.plist" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-dummy.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-frameworks.sh" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-resources.sh" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/SDWebImage/SDWebImage.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-dummy.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-prefix.pch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel-Private.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/TTTAttributedLabel/TTTAttributedLabel.xcconfig" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/WYPopoverController/WYPopoverController-dummy.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/WYPopoverController/WYPopoverController-prefix.pch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/Target Support Files/WYPopoverController/WYPopoverController.xcconfig" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/TTTAttributedLabel/TTTAttributedLabel/TTTAttributedLabel.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Pods/TTTAttributedLabel/TTTAttributedLabel/TTTAttributedLabel.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/WYPopoverController/WYPopoverController/WYPopoverController.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/WYPopoverController/WYPopoverController/WYPopoverController.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/WYPopoverController/WYPopoverController/WYStoryboardPopoverSegue.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/Pods/WYPopoverController/WYPopoverController/WYStoryboardPopoverSegue.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/XL/UIImageView+XLNetworking.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/XL/UIImageView+XLNetworking.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/XL/UIImageView+XLProgressIndicator.h" isTestSource="false" />
