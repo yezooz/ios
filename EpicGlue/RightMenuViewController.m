@@ -116,7 +116,7 @@
 #pragma mark - Section
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [[[SubscriptionManager instance] usersList] count];
+    return [[[SubscriptionManager instance] usersList] count] + 1;
 }
 
 // HeaderView
@@ -135,7 +135,6 @@
         if ([[SubscriptionManager instance].counter.value longValue] >= 1000) {
             headerView.labelCount.textAlignment=NSTextAlignmentLeft;
             headerView.labelCount.text = @"999+";
-            
         } else {
             headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [[SubscriptionManager instance].counter.value longValue]];
         }
@@ -143,7 +142,7 @@
         return headerView;
     }
 
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section-1];
 
     HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
     headerView.delegate = self;
@@ -175,7 +174,7 @@
         return (NSInteger) 0;
     }
 
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section-1];
 
     int total = 0;
     for (Source *source in service.sources) {
@@ -186,7 +185,7 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section-1];
 
     Source *source = nil;
     Subscription *subscription = nil;
@@ -227,7 +226,7 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section-1];
 
     Source *source = nil;
     Subscription *subscription = nil;

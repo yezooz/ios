@@ -7,6 +7,8 @@
 #import "Item.h"
 #import "DDLogMacros.h"
 #import "Settings.h"
+#import "ItemManager.h"
+#import "ItemHashList.h"
 
 
 @implementation ItemList {
@@ -39,7 +41,7 @@
     }
 
     DDLogInfo(@"Failed to find hash");
-    return nil;
+    return 0;
 }
 
 - (void)removeItemAtIndex:(NSUInteger)index {
@@ -50,7 +52,13 @@
     if ([self.list count] <= index) {
         return [[Item alloc] init];
     }
-    return [Item fromJSON:[self.list objectAtIndex:index]];
+    
+//    DDLogDebug(@"item@index %ld", (long)index);
+    
+    Item *item = [Item fromJSON:self.list[index]];
+    item.isRead = [[[ItemManager instance] currentReadItemList] hasHash:item.itemId];
+
+    return item;
 }
 
 - (NSArray *)getList {

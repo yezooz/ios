@@ -45,12 +45,14 @@
     NSTimer *_timer;
     BOOL _viewInTransition;
     CGFloat _lastContentOffset;
+    UICollectionView *_collectionView;
 }
 
 @synthesize timer = _timer;
 @synthesize viewInTransition = _viewInTransition;
 @synthesize lastContentOffset = _lastContentOffset;
 
+@synthesize collectionView = _collectionView;
 #pragma mark ItemListManager
 
 - (void)viewDidLoad {
@@ -78,9 +80,9 @@
         searchBarNav.delegate = self;
         [viewSearch addSubview:searchBarNav];
         
-        NSLog(@"%@",NSStringFromCGRect(self.navigationController.navigationBar.frame));
-        NSLog(@"%@",NSStringFromCGRect(viewSearch.frame));
-        NSLog(@"%@",NSStringFromCGRect(searchBarNav.frame));
+//        NSLog(@"%@",NSStringFromCGRect(self.navigationController.navigationBar.frame));
+//        NSLog(@"%@",NSStringFromCGRect(viewSearch.frame));
+//        NSLog(@"%@",NSStringFromCGRect(searchBarNav.frame));
 
         viewSearch.hidden = YES;
         [self.navigationController.navigationBar addSubview:viewSearch];
@@ -184,6 +186,7 @@
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
+    DDLogDebug(@"currentItemList count = %ld", (long)[[[ItemManager instance] currentItemList] count]);
     return [[[ItemManager instance] currentItemList] count];
 }
 
@@ -195,7 +198,7 @@
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
     // Cell
     CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
-
+    
     cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
     cell.delegate = self;
     cell.tag = indexPath.item;
@@ -208,7 +211,7 @@
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+//    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         // Load more if less then X items left
         if ([[ItemManager instance].currentItemList count] - LoadMoreWhenLessThan == (int) indexPath.row) {
             [[ItemManager instance] loadLater];
@@ -227,10 +230,10 @@
 
         Item *item = [[ItemManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
 
-//        DDLogInfo(@"Read %@", item.itemId);
+        DDLogInfo(@"Read %@", item.itemId);
 
         [[ItemManager instance] addReadItem:item];
-    });
+//    });
 }
 
 - (CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section {
@@ -257,8 +260,7 @@
             CGRect rect = cell.frame;
             rect.size.width = (self.view.frame.size.width - 40);
             cell.frame = rect;
-        }
-        else {
+        } else {
             CGRect rect = cell.frame;
             rect.size.width = self.collectionView.frame.size.width - 20;
             cell.frame = rect;
@@ -494,6 +496,11 @@
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
+
+                                                      DDLogDebug(@"Got %d items", (int)[itemList count]);
+
+                                                      DDLogDebug(@"set currentItemList count = %d", (int)[[[ItemManager instance] currentItemList] count]);
+
 
                                                       if ([itemList count] > 0) {
                                                           [self scrollToTop];

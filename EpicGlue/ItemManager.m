@@ -31,13 +31,16 @@
     ItemHashList *_readItems;
     DataSource *_dataSource;
     NSString *_selectedTab;
+    ItemHashList *_currentReadItemList;
 }
 
 @synthesize currentItemList = _currentItemList;
+@synthesize currentReadItemList = _currentReadItemList;
 @synthesize readItems = _readItems;
 @synthesize dataSource = _dataSource;
 
 @synthesize selectedTab = _selectedTab;
+
 
 + (ItemManager *)instance {
     static ItemManager *_instance = nil;
@@ -50,6 +53,7 @@
             [_instance.dataSource setOnlyNotRead:YES];
 
             _instance.readItems = [[ItemHashList alloc] init];
+            _instance.currentReadItemList = [[ItemHashList alloc] init];
 
             _instance.currentItemList = [[ItemList alloc] init];
 
@@ -68,7 +72,7 @@
 
 
 - (int)count {
-    return [self.currentItemList count];
+    return (int)[self.currentItemList count];
 }
 
 - (void)load {
@@ -130,6 +134,7 @@
     }
 
     [self.readItems addHash:item.itemId];
+    [self.currentReadItemList addHash:item.itemId];
 
     [self.dataSource addItemHashToBlacklist:item.itemId];
 
@@ -140,7 +145,7 @@
         for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
             for (Source *source in service.sources) {
                 for (Subscription *subscription in source.subscriptions) {
-                    if ([[subscription.subscriptionId stringValue] isEqualToString:[key stringValue]]) {
+                    if ([subscription.subscriptionId isEqualToNumber:key]) {
                         subscription.counter.value = @([subscription.counter.value longValue] - 1);
                         hasUpdated = YES;
 
@@ -157,7 +162,7 @@
 }
 
 - (void)syncReadItems {
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+//    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         if ([self.readItems count] == 0) {
             return;
         }
@@ -178,7 +183,7 @@
         } onFailure:^(APIError *error) {
             DDLogInfo(@"failed to sync items");
         } notify:nil];
-    });
+//    });
 }
 
 // TODO: simplify 3 methods below
@@ -260,6 +265,12 @@
     } else {
 
     }
+}
+
+- (void)setCurrentItemList:(ItemList *)currentItemList {
+    _currentItemList = currentItemList;
+    // Cleared currentReadItemList
+    _currentReadItemList = [[ItemHashList alloc] init];
 }
 
 @end

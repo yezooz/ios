@@ -16,6 +16,7 @@
 #import "Settings.h"
 #import "Media.h"
 #import "Image.h"
+#import "DDLogMacros.h"
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate> {
     NSURL *_url;
@@ -106,24 +107,12 @@
 }
 
 - (void)setItem:(Item *)item {
-    _item = item;
-    if ([item.comments isEqual:[NSNull null]])  {
-        [self.labelComment setText:@" 0"];
-    } else  {
-        [self.labelComment setText:[NSString stringWithFormat:@" %@",item.comments]];
+    DDLogInfo(@"setItem:%@", item.itemId);
 
-    }
-    
-    if (![item.points isEqual:[NSNull null]]) {
-        if (item.points==nil){
-            [self.labelLike setText:@" 0"];
-        } else{
-        [self.labelLike setText:[NSString stringWithFormat:@" %@",item.points]];
-        }
-    } else  {
-        [self.labelLike setText:@" 0++++++"];
-    }
-    
+    _item = item;
+    [self.labelComment setText:[NSString stringWithFormat:@" %d", [item.comments intValue]]];
+    [self.labelLike setText:[NSString stringWithFormat:@" %d", [item.points intValue]]];
+
     if (![item.title isEqual:[NSNull null]]) {
         [self.labelTitle setText:item.title];
     } else {
@@ -174,6 +163,12 @@
     //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
     
     self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service] CGColor];
+
+    if (item.isRead) {
+        self.viewInternalContentView.backgroundColor = [UIColor grayColor];
+    } else {
+        self.viewInternalContentView.backgroundColor = [UIColor whiteColor];
+    }
     
     __weak typeof(self) weakSelf = self;
 

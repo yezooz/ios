@@ -75,10 +75,12 @@
     _url = json[@"url"];
     _urlIn = json[@"url_in"];
     _urlExt = json[@"url_ext"];
-    _points = json[@"points"];
+    _points = json[@"point"];
     _comments = json[@"comments"];
     _tags = json[@"tags"];
     _subs = json[@"subs"];
+    _isRead = [json[@"is_read"] boolValue];
+    _hasPin = [json[@"is_pinned"] boolValue];
     _locationName = json[@"location_name"];
     _createdAt = [DateParser dateFromString:json[@"created_at"]];
     _updatedAt = [DateParser dateFromString:json[@"updated_at"]];

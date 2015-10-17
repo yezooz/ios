@@ -19,13 +19,13 @@
 @property(readonly) NSString *mediaType;
 @property(readonly) NSString *service;
 @property(readonly) NSString *title;
-@property(readonly) NSString *description;
+@property(readonly, copy) NSString *description;
 @property(readonly) NSString *url;
 @property(readonly) NSString *urlIn;
 @property(readonly) NSString *urlExt;
 @property(readonly) NSArray *tags;
-@property(readonly) BOOL isRead;
-@property(readonly) BOOL hasPin;
+@property(nonatomic) BOOL isRead;
+@property(nonatomic) BOOL hasPin;
 @property(readonly) float lat;
 @property(readonly) float lon;
 @property(readonly) NSString *locationName;

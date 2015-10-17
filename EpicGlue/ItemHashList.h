@@ -13,6 +13,8 @@
 
 - (void)addHash:(NSString *)hash;
 
+- (BOOL)hasHash:(NSString *)hash;
+
 - (void)addHashList:(NSArray *)list;
 
 - (void)removeHash:(NSString *)hash;

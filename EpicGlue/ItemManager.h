@@ -17,10 +17,11 @@
 @interface ItemManager : NSObject
 
 @property(atomic) DataSource *dataSource;
-@property(atomic) ItemList *currentItemList;
+@property(nonatomic) ItemList *currentItemList;
 // Items not synced yet
 @property(atomic) ItemHashList *readItems;
 // All read items in current view, used to prevent backend propagation errors
+@property(atomic) ItemHashList *currentReadItemList;
 
 @property(nonatomic) NSString *selectedTab;
 

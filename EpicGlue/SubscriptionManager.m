@@ -57,15 +57,15 @@
 - (void)parseSubscriptions:(NSDictionary *)json {
     for (NSDictionary *dict in json[@"data"]) {
         Service *service = [Service fromJSON:dict];
-        BOOL isEmpty = NO;
+        int emptyCount = 0;
 
         for (Source *source in [service sources]) {
             if ([source.subscriptions count] == 0) {
-                isEmpty = YES;
+                emptyCount++;
             }
         }
 
-        if (!isEmpty) {
+        if (emptyCount != [[service sources] count]) {
             [service.counter addObserver:[SubscriptionManager instance] forKeyPath:@"value" options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld context:nil];
             [self.usersList addService:service];
         }
@@ -124,7 +124,7 @@
 - (void)parseCounters:(NSDictionary *)json {
     BOOL hasUpdated = NO;
 
-    for (NSNumber *key in [json allKeys]) {
+    for (NSString *key in [json allKeys]) {
         NSNumber *value = json[key];
 
         for (Service *service in [[[SubscriptionManager instance] usersList] list]) {

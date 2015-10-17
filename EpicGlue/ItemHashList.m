@@ -26,6 +26,10 @@
     [self.array addObject:hash];
 }
 
+- (BOOL)hasHash:(NSString *)hash {
+    return [self.array indexOfObject:hash] != NSNotFound;
+}
+
 - (void)addHashList:(NSArray *)list {
     [self.array addObjectsFromArray:list];
 }

@@ -559,8 +559,8 @@
 		62DD27990B59D638F07869E5 /* ItemManager */ = {
 			isa = PBXGroup;
 			children = (
-				62DD2609FBA042ABB64D31D1 /* ItemHashList.m */,
 				62DD25AC9C077A0D82B6C60D /* ItemHashList.h */,
+				62DD2609FBA042ABB64D31D1 /* ItemHashList.m */,
 				62DD28637C4E3753316ACE5A /* ItemList.m */,
 				62DD2BA9F5035ECB110B6B14 /* ItemList.h */,
 				62DD2EEE872392EB30D1D33E /* ItemManager.h */,
