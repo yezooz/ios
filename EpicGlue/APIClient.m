@@ -22,9 +22,12 @@
 @private
     AFHTTPRequestOperationManager *_manager;
     AMPDeviceInfo *_deviceInfo;
+    int _inFlight;
 }
 @synthesize manager = _manager;
 @synthesize deviceInfo = _deviceInfo;
+
+@synthesize inFlight = _inFlight;
 
 + (APIClient *)instance {
     static APIClient *_instance = nil;
@@ -32,6 +35,8 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
+
+            _instance.inFlight = 0;
         }
     }
 
@@ -96,6 +101,9 @@
 
     DDLogInfo(@"GET %@", url);
 
+    self.inFlight++;
+    [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
+
     [self newManager];
     [self.manager GET:[NSString stringWithFormat:@"%@%@%@", [url absoluteString], joinKey, strUrl] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
         if (success != nil) {
@@ -112,7 +120,12 @@
         if (notification != nil) {
             [notification hide];
         }
-    }                                                                            failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+
+        self.inFlight--;
+        if (self.inFlight == 0) {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
+        }
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
         if (failure != nil) {
             failure((APIError *) error);
         }
@@ -121,6 +134,10 @@
             [notification hide];
         }
 
+        self.inFlight--;
+        if (self.inFlight == 0) {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
+        }
         [Analytics event:EVAPIFail];
     }];
 }
@@ -149,6 +166,9 @@
         self.manager.requestSerializer = [AFJSONRequestSerializer serializer];
     }
 
+    self.inFlight++;
+    [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
+
     [self.manager POST:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
         if (success != nil) {
             success(json);
@@ -157,7 +177,11 @@
         if (notification != nil) {
             [notification hide];
         }
-    }          failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+
+        if (self.inFlight-- == 0) {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
+        }
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
         DDLogInfo(@"Error: %@", error);
 
         if (failure != nil) {
@@ -168,6 +192,9 @@
             [notification hide];
         }
 
+        if (self.inFlight-- == 0) {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
+        }
         [Analytics event:EVAPIFail];
     }];
 }
@@ -196,6 +223,9 @@
         self.manager.requestSerializer = [AFJSONRequestSerializer serializer];
     }
 
+    self.inFlight++;
+    [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
+
     [self.manager DELETE:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
         if (success != nil) {
             success(json);
@@ -203,6 +233,10 @@
 
         if (notification != nil) {
             [notification hide];
+        }
+
+        if (self.inFlight-- == 0) {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
     }          failure:^(AFHTTPRequestOperation *operation, NSError *error) {
         DDLogInfo(@"Error: %@", error);
@@ -213,6 +247,10 @@
 
         if (notification != nil) {
             [notification hide];
+        }
+
+        if (self.inFlight-- == 0) {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
 
         [Analytics event:EVAPIFail];

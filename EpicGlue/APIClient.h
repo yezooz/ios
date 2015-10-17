@@ -19,6 +19,7 @@
 
 @property(atomic) AFHTTPRequestOperationManager *manager;
 @property(atomic) AMPDeviceInfo *deviceInfo;
+@property(atomic) int inFlight;
 
 + (APIClient *)instance;
 
