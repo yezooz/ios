@@ -254,7 +254,6 @@
     [um setSelectedService:service];
     [um setSelectedSource:source];
     [um setSelectedSubscription:subscription];
-    
 
     [Analytics event:EVSelectSubscription withProperties:@{
             @"service" : service.name,
@@ -268,7 +267,7 @@
 - (IBAction)buttonUpgrade:(UIButton *)sender {
     DDLogInfo(@"UPGRADE");
 
-    PayViewController *payController = [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
+    PayViewController *payController = (PayViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
     payController.modalPresentationStyle= UIModalPresentationOverFullScreen;
     payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:payController animated:YES completion:nil];
@@ -279,7 +278,7 @@
 - (IBAction)SubscribeButton:(UIButton *)sender {
     DDLogInfo(@"SUBSCRIBE");
     
-    UINavigationController *navController=[self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
+    UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
     navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:navController animated:YES completion:nil];
     
@@ -356,7 +355,7 @@
 }
 - (IBAction)buttonFeedback:(UIButton *)sender
 {
-    FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
+    FeedbackViewController *feedController = (FeedbackViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     feedController.modalPresentationStyle = UIModalPresentationOverFullScreen;
     feedController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:feedController animated:YES completion:nil];
