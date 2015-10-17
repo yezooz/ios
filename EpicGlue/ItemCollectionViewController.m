@@ -211,11 +211,12 @@
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
-//    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         // Load more if less then X items left
-        if ([[ItemManager instance].currentItemList count] - LoadMoreWhenLessThan == (int) indexPath.row) {
-            [[ItemManager instance] loadLater];
-        }
+        // TODO: Fix bug first that is causing view to constantly reload itself
+//        if ([[ItemManager instance].currentItemList count] - LoadMoreWhenLessThan == (int) indexPath.row) {
+//            [[ItemManager instance] loadLater];
+//        }
 
         // Shredding
         if (self.viewInTransition) {
@@ -233,7 +234,7 @@
         DDLogInfo(@"Read %@", item.itemId);
 
         [[ItemManager instance] addReadItem:item];
-//    });
+    });
 }
 
 - (CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section {
