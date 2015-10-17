@@ -304,7 +304,7 @@
         return;
     }
 
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:sender.view.tag];
+    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:sender.view.tag-1];
 
     [[ItemManager instance] setNewDataSourceWithService:service];
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
