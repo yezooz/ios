@@ -47,7 +47,6 @@
 
 }
 
-
 #pragma mark Fetch Subscriptions
 
 - (void)fetch {
@@ -133,6 +132,7 @@
                     if ([[subscription.subscriptionId stringValue] isEqualToString:key]) {
                         if (![subscription.counter.value isEqualToNumber:value]) {
                             subscription.counter.value = value;
+
                             hasUpdated = YES;
                         }
 
@@ -144,6 +144,22 @@
     }
 
     if (hasUpdated) {
+        long total = 0;
+        for (Service *service in self.usersList.list) {
+            long serviceTotal = 0;
+            for (Source *src in service.sources) {
+                long sourceTotal = 0;
+                for (Subscription *sub in src.subscriptions) {
+                    sourceTotal += [sub.counter.value longValue];
+                }
+                src.counter.value = @(sourceTotal);
+                serviceTotal += sourceTotal;
+            }
+            service.counter.value = @(serviceTotal);
+            total += serviceTotal;
+        }
+        self.counter.value = @(total);
+
         [[NSNotificationCenter defaultCenter] postNotificationName:CountersUpdatedNotification object:nil];
     }
 }

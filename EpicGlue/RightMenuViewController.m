@@ -145,7 +145,7 @@
         HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
         headerView.delegate = self;
         headerView.buttonExpand.tag = section;
-        headerView.labelName.textAlignment=NSTextAlignmentLeft;
+        headerView.labelName.textAlignment = NSTextAlignmentLeft;
         headerView.labelName.text = @"Everything";
         [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
 
@@ -153,7 +153,7 @@
         [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
         if ([[SubscriptionManager instance].counter.value longValue] >= 1000) {
-            headerView.labelCount.textAlignment=NSTextAlignmentLeft;
+            headerView.labelCount.textAlignment = NSTextAlignmentLeft;
             headerView.labelCount.text = @"999+";
         } else {
             headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [[SubscriptionManager instance].counter.value longValue]];
@@ -174,7 +174,7 @@
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
     if ([service.counter.value longValue] >= 1000) {
-        headerView.labelCount.textAlignment=NSTextAlignmentLeft;
+        headerView.labelCount.textAlignment = NSTextAlignmentLeft;
         headerView.labelCount.text = @"999+";
     } else {
         headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [service.counter.value longValue]];
@@ -301,7 +301,7 @@
     DDLogInfo(@"UPGRADE");
 
     PayViewController *payController = (PayViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
-    payController.modalPresentationStyle= UIModalPresentationOverFullScreen;
+    payController.modalPresentationStyle = UIModalPresentationOverFullScreen;
     payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:payController animated:YES completion:nil];
     
