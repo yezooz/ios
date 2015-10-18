@@ -46,15 +46,22 @@
 @implementation RightMenuViewController {
 @private
     NSIndexPath *_selected;
+    BOOL _selectedAll;
+    NSArray *_visibleServices;
 }
 
 #pragma mark - ViewLifeCycle
 
 @synthesize selected = _selected;
 
+@synthesize selectedAll = _selectedAll;
+
+@synthesize visibleServices = _visibleServices;
+
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
+
+    self.selectedAll = YES;
 
     self.labelUsername.text = [[[UserManager instance] user] username];
     self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] description];
@@ -116,7 +123,20 @@
 #pragma mark - Section
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [[[SubscriptionManager instance] usersList] count] + 1;
+    NSMutableArray *arr = [NSMutableArray array];
+    for (int i = 0; i < [[[SubscriptionManager instance] usersList] count]; ++i) {
+        Service *s = [[[SubscriptionManager instance] usersList] serviceAtIndex:i];
+        if (self.selectedAll) {
+            [arr addObject:s];
+        } else {
+            if ([s.counter.value intValue] > 0) {
+                [arr addObject:s];
+            }
+        }
+    }
+    self.visibleServices = arr;
+
+    return [arr count];
 }
 
 // HeaderView
@@ -142,7 +162,7 @@
         return headerView;
     }
 
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section-1];
+    Service *service = self.visibleServices[(NSUInteger) (section - 1)];
 
     HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
     headerView.delegate = self;
@@ -174,24 +194,34 @@
         return (NSInteger) 0;
     }
 
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:section-1];
-
-    int total = 0;
-    for (Source *source in service.sources) {
-        total += [source.subscriptions count];
+    Service *s = self.visibleServices[(NSUInteger) (section-1)];
+    int count = 0;
+    for (Source *source in s.sources) {
+        for (Subscription *subscription in source.subscriptions) {
+            if (self.selectedAll) {
+                count++;
+            } else {
+                if ([subscription.counter.value intValue] > 0) {
+                    count++;
+                }
+            }
+        }
     }
-
-    return (NSInteger) total;
+    return count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section-1];
-
+    Service *service = self.visibleServices[(NSUInteger) (indexPath.section - 1)];
     Source *source = nil;
     Subscription *subscription = nil;
+
     int total = 0;
     for (Source *src in service.sources) {
         for (Subscription *sub in src.subscriptions) {
+            if (!self.selectedAll && [sub.counter.value intValue] == 0) {
+                continue;
+            }
+
             if (total++ == indexPath.row) {
                 source = src;
                 subscription = sub;
@@ -226,13 +256,17 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:indexPath.section-1];
-
+    Service *service = self.visibleServices[(NSUInteger) (indexPath.section - 1)];
     Source *source = nil;
     Subscription *subscription = nil;
+
     int total = 0;
     for (Source *src in service.sources) {
         for (Subscription *sub in src.subscriptions) {
+            if (!self.selectedAll && [sub.counter.value intValue] == 0) {
+                continue;
+            }
+
             if (total++ == indexPath.row) {
                 source = src;
                 subscription = sub;
@@ -280,7 +314,6 @@
     UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
     navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:navController animated:YES completion:nil];
-    
 }
 
 - (void)sectionSelected:(UIGestureRecognizer *)sender {
@@ -304,7 +337,7 @@
         return;
     }
 
-    Service *service = [[[SubscriptionManager instance] usersList] serviceAtIndex:sender.view.tag-1];
+    Service *service = self.visibleServices[(NSUInteger) (sender.view.tag-1)];
 
     [[ItemManager instance] setNewDataSourceWithService:service];
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
@@ -341,17 +374,10 @@
 }
 - (IBAction)segmentAllandUnread:(UISegmentedControl *)sender
 {
-    if (self.segmentAllandUnread.selectedSegmentIndex == 0)
-    {
-        NSLog(@"all");
-    }
-    else
-    {
-        NSLog(@"Undread");
-    
-    }
-    
+    self.selectedAll = self.segmentAllandUnread.selectedSegmentIndex == 0;
+    [self.tableView reloadData];
 }
+
 - (IBAction)buttonFeedback:(UIButton *)sender
 {
     FeedbackViewController *feedController = (FeedbackViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];

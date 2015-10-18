@@ -12,6 +12,8 @@
 
 @interface RightMenuViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
+@property(nonatomic) BOOL selectedAll;
+@property(nonatomic) NSArray *visibleServices;
 @property(nonatomic, copy) NSIndexPath *selected;
 
 - (void)setNotifications;
