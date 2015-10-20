@@ -19,10 +19,19 @@
 
 - (NSURL *)getURLWithDS:(DataSource *)ds;
 
-- (void)readAll:(DataSource *)ds onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification;
+- (void)readAll:(DataSource *)ds
+      onSuccess:(void (^)(JSONResponse *json))success
+      onFailure:(void (^)(APIError *error))failure
+         notify:(id <Notification>)notification;
 
-- (void)pinItem:(Item *)item onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification;
+- (void)pinItem:(Item *)item
+      onSuccess:(void (^)(JSONResponse *json))success
+      onFailure:(void (^)(APIError *error))failure
+         notify:(id <Notification>)notification;
 
-- (void)unpinItem:(Item *)item onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification;
+- (void)unpinItem:(Item *)item
+        onSuccess:(void (^)(JSONResponse *json))success
+        onFailure:(void (^)(APIError *error))failure
+           notify:(id <Notification>)notification;
 
 @end

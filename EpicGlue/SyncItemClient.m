@@ -32,13 +32,13 @@
 }
 
 - (void)sync:(ItemHashList *)items
-     success:(void (^)(id json))success
+     success:(void (^)(JSONResponse *json))success
      failure:(void (^)(APIError *error))failure {
     [self sync:items onSuccess:success onFailure:failure notify:nil];
 }
 
 - (void)sync:(ItemHashList *)items
-   onSuccess:(void (^)())success
+   onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification {
     DataSource *ds = [[DataSource alloc] init];
@@ -48,13 +48,16 @@
 }
 
 - (void)readAll:(DataSource *)ds
-      onSuccess:(void (^)())success
+      onSuccess:(void (^)(JSONResponse *json))success
       onFailure:(void (^)(APIError *error))failure
          notify:(id <Notification>)notification {
     [self POST:[self getURLWithDS:ds] withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 
-- (void)pinItem:(Item *)item onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
+- (void)pinItem:(Item *)item
+      onSuccess:(void (^)(JSONResponse *json))success
+      onFailure:(void (^)(APIError *error))failure
+         notify:(id <Notification>)notification {
     DataSource *ds = [[DataSource alloc] init];
     [ds addItem:item];
 
@@ -62,7 +65,10 @@
     [self POST:url withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 
-- (void)unpinItem:(Item *)item onSuccess:(void (^)())success onFailure:(void (^)(APIError *error))failure notify:(id <Notification>)notification {
+- (void)unpinItem:(Item *)item
+        onSuccess:(void (^)(JSONResponse *json))success
+        onFailure:(void (^)(APIError *error))failure
+           notify:(id <Notification>)notification {
     DataSource *ds = [[DataSource alloc] init];
     [ds addItem:item];
 

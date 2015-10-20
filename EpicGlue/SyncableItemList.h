@@ -12,11 +12,11 @@
 @protocol SyncableItemList <NSObject>
 
 - (void)sync:(ItemHashList *)items
-     success:(void (^)(id json))success
+     success:(void (^)(JSONResponse *json))success
      failure:(void (^)(APIError *error))failure;
 
 - (void)sync:(ItemHashList *)items
-   onSuccess:(void (^)())success
+   onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification;
 

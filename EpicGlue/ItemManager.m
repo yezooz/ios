@@ -104,7 +104,7 @@
 }
 
 - (void)readAll {
-    [[SyncItemClient instance] readAll:self.dataSource onSuccess:^() {
+    [[SyncItemClient instance] readAll:self.dataSource onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
         [Analytics event:EVReadAll];
     } onFailure:^(APIError *error) {
@@ -113,7 +113,7 @@
 }
 
 - (void)pinItem:(Item *)item {
-    [[SyncItemClient instance] pinItem:item onSuccess:^() {
+    [[SyncItemClient instance] pinItem:item onSuccess:^(JSONResponse *json) {
         [Analytics event:EVPinItem];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed to pin item");
@@ -121,7 +121,7 @@
 }
 
 - (void)unpinItem:(Item *)item {
-    [[SyncItemClient instance] unpinItem:item onSuccess:^() {
+    [[SyncItemClient instance] unpinItem:item onSuccess:^(JSONResponse *json) {
         [Analytics event:EVUnpinItem];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed to pin item");
@@ -169,7 +169,7 @@
 
         NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
 
-        [[SyncItemClient instance] sync:self.readItems onSuccess:^() {
+        [[SyncItemClient instance] sync:self.readItems onSuccess:^(JSONResponse *json) {
             DDLogInfo(@"synced read items");
 
             for (NSString *hash in synced) {
