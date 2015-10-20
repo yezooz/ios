@@ -98,8 +98,9 @@ NSString *const ENLogout = @"ENLogout";
 
 NSString *const EGCurrentUser = @"EGCurrentUser";
 NSString *const EGUserToken = @"EGUserToken";
-NSString *const EGSelectedServiceId = @"EGSelectedServiceId";
-NSString *const EGSelectedSubscriptionId = @"EGSelectedSubscriptionId";
+NSString *const EGSelectedSource = @"EGSelectedSource";
+NSString *const EGSelectedService = @"EGSelectedService";
+NSString *const EGSelectedSubscription = @"EGSelectedSubscription";
 NSString *const EGOnboardingComplete = @"EGOnboardingComplete";
 NSString *const EGSelectedTopBarOption = @"EGSelectedTopBarOption";
 NSString *const EGSelectedSideBarOption = @"EGSelectedSideBarOption";

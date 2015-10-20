@@ -144,8 +144,9 @@ FOUNDATION_EXPORT NSString *const EVReachedEndOfStream;
 
 FOUNDATION_EXPORT NSString *const EGCurrentUser;
 FOUNDATION_EXPORT NSString *const EGUserToken;
-FOUNDATION_EXPORT NSString *const EGSelectedServiceId;
-FOUNDATION_EXPORT NSString *const EGSelectedSubscriptionId;
+FOUNDATION_EXPORT NSString *const EGSelectedSource;
+FOUNDATION_EXPORT NSString *const EGSelectedService;
+FOUNDATION_EXPORT NSString *const EGSelectedSubscription;
 FOUNDATION_EXPORT NSString *const EGOnboardingComplete;
 FOUNDATION_EXPORT NSString *const EGSelectedTopBarOption;
 FOUNDATION_EXPORT NSString *const EGSelectedSideBarOption;

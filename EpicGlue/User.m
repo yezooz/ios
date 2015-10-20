@@ -26,25 +26,10 @@
 @synthesize twitterId = _twitterId;
 @synthesize instagramId = _instagramId;
 
-+ (User *)testUser {
-    return [User fromJSON:@{
-            @"id": @1,
-            @"username": @"test",
-            @"email": @"test@test.com",
-            @"plan": @{
-                @"name": @"Free",
-                @"short_name": @"free",
-                @"ttl": @0,
-                @"ttl_description": @"24 hours",
-                @"price": @0
-            }
-    }];
-}
-
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
-    _userId = json[@"id"];
+    _userId = [json[@"id"] intValue];
     _username = json[@"username"];
     _email = json[@"email"];
     _facebookId = json[@"facebook_id"];

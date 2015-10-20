@@ -20,18 +20,10 @@
 @private
     User *_user;
     NSString *_token;
-    Service *_selectedService;
-    Source *_selectedSource;
-    Subscription *_selectedSubscription;
 }
 
 @synthesize user = _user;
-
 @synthesize token = _token;
-
-@synthesize selectedService = _selectedService;
-@synthesize selectedSource = _selectedSource;
-@synthesize selectedSubscription = _selectedSubscription;
 
 + (UserManager *)instance {
     static UserManager *_instance = nil;
@@ -39,11 +31,6 @@
     @synchronized (self) {
         if (_instance == nil) {
             _instance = [[self alloc] init];
-            _instance.user = nil;
-
-            _instance.user = [User testUser];
-
-            _instance.token = [[CurrentSession instance] userToken];
 
             [_instance setNotifications];
         }
@@ -53,12 +40,27 @@
 }
 
 - (bool)isLoggedIn {
-//    return _user != nil;
-    return _token != nil;
+    return [[CurrentSession instance] currentUser] != nil;
 }
 
 - (void)logout {
+    [[CurrentSession instance] setCurrentUser:nil];
+}
 
+- (BOOL)hasCompletedOnboarding {
+    return [[CurrentSession instance] onboardingComplete];
+}
+
+- (void)onboardingComplete {
+    return [[CurrentSession instance] setOnboardingComplete:YES];
+}
+
+- (User *)user {
+    return [User fromJSON:[[CurrentSession instance] currentUser]];
+}
+
+- (NSString *)token {
+    return [[CurrentSession instance] userToken];
 }
 
 - (void)setNotifications {
@@ -90,15 +92,5 @@
                                                       }
                                                   }];
 }
-
-- (BOOL)hasCompletedOnboarding
-{
-    return [[CurrentSession instance] onboardingComplete];
-}
-
-- (void)onboardingComplete {
-    return [[CurrentSession instance] setOnboardingComplete:YES];
-}
-
 
 @end

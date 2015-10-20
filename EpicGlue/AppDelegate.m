@@ -37,7 +37,7 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
     
     if ([[UserManager instance] hasCompletedOnboarding])
     {
-        if ([[UserManager instance] isLoggedIn] == YES)
+        if ([[UserManager instance] isLoggedIn])
         {
             [self navigateToItemsScreens];
         }
@@ -65,7 +65,6 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
 //    }
     
     // Logout
-    
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToHomeScreen) name:ENLogout object:nil];
     
     // Initialize managers
@@ -205,13 +204,13 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
 - (void)navigateToItemsScreens
 {
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
-    RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+    UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
     
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
         // For iPad Only...
         _splitController = [[UISplitViewController alloc] init];
-        _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
+        _splitController.viewControllers = @[rootViewController, rightViewController];
         if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
             _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
         self.window.rootViewController = _splitController;
@@ -225,15 +224,13 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
         [rootViewController.view addGestureRecognizer:slidingController.panGesture];
         self.window.rootViewController = slidingController;
     }
-    
 }
 
 - (void)navigateToHomeScreen
 {
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = [storyboard instantiateInitialViewController];
+    UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateInitialViewController];
     self.window.rootViewController = rootViewController;
-
 }
 
 #pragma mark - UserOnboard
@@ -272,13 +269,11 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
     onboardingVC.skipHandler = ^{
         
         [self navigateToHomeScreen];
+
         [[UserManager instance] onboardingComplete];
     };
     
     return onboardingVC;
-
 }
-
-
 
 @end

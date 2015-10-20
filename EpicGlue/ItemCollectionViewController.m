@@ -22,6 +22,8 @@
 #import "Media.h"
 #import "Video.h"
 #import "SubscriptionManager.h"
+#import "CurrentSession.h"
+#import "ItemHashList.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     AppDelegate *appdelegate;
@@ -542,13 +544,15 @@
     // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
+
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"UIApplicationWillEnterForegroundNotification");
 
         self.viewInTransition = FALSE;
     }];
+
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"DidBecomeActiveNotification");
+        DDLogInfo(@"UIApplicationDidBecomeActiveNotification");
 
         if ([[[ItemManager instance] currentItemList] count] > 0) {
             [self refresh];
@@ -557,10 +561,19 @@
 
         self.viewInTransition = FALSE;
     }];
+
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"DidEnterBackgroundNotification");
+        DDLogInfo(@"UIApplicationDidEnterBackgroundNotification");
 
         self.viewInTransition = TRUE;
+    }];
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
+        DDLogInfo(@"UIApplicationWillResignActiveNotification");
+
+        [[CurrentSession instance] setReadItemIds:[[[ItemManager instance] readItems] getList]];
+
+        [self syncReadItems];
     }];
 }
 
@@ -578,6 +591,8 @@
 #pragma mark - Actions
 
 - (IBAction)segmentTitle:(UISegmentedControl *)sender {
+    [[CurrentSession instance] setSelectedTopBarOption:(NSUInteger) self.segmentTitle.selectedSegmentIndex];
+
     if (self.segmentTitle.selectedSegmentIndex == 0) {
         [self hideSearchBar];
 

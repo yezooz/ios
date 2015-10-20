@@ -1439,7 +1439,7 @@
                                                             <fontDescription key="fontDescription" type="system" pointSize="30"/>
                                                         </variation>
                                                         <connections>
-                                                            <action selector="buttonDonthaveanAccount:" destination="coD-of-N0i" eventType="touchUpInside" id="7uZ-LH-DF3"/>
+                                                            <action selector="buttonDontHaveAnAccount:" destination="coD-of-N0i" eventType="touchUpInside" id="7uZ-LH-DF3"/>
                                                         </connections>
                                                     </button>
                                                 </subviews>

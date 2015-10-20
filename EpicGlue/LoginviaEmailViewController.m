@@ -45,15 +45,15 @@
     CGFloat height = [notification.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size.height;
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
     NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
-    
-    [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
+
+    [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^{
         viewContraint.constant = height;
         [textfieldEmail setNeedsLayout];
         [textfieldEmail layoutIfNeeded];
         [textfieldPassword setNeedsLayout];
         [textfieldPassword layoutIfNeeded];
-        
-    } completion:^(BOOL finished) {
+
+    }                completion:^(BOOL finished) {
     }];
 }
 
@@ -61,15 +61,15 @@
 {
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
     NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
-    
-    [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
+
+    [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^{
         viewContraint.constant = 0;
         [textfieldEmail setNeedsLayout];
         [textfieldEmail layoutIfNeeded];
         [textfieldPassword setNeedsLayout];
         [textfieldPassword layoutIfNeeded];
-        
-    } completion:^(BOOL finished) {
+
+    }                completion:^(BOOL finished) {
     }];
 }
 
@@ -89,7 +89,7 @@
     {
         messagealert = @"Email field is required ! ";
     }
-    else if ([emailPredicate evaluateWithObject:textfieldEmail.text] == NO)
+    else if (![emailPredicate evaluateWithObject:textfieldEmail.text])
     {
         messagealert = @"Email not valid !";
     }
@@ -100,7 +100,6 @@
     else if ([textfieldPassword.text length]<8)
     {
         messagealert = @"Password must be 8 characters";
-        
     }
     
     else
@@ -111,13 +110,13 @@
         NSArray *viewControllers = rootViewController.viewControllers;
         
         ItemCollectionViewController *itemVewController = [viewControllers firstObject];
-        RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+        RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
         
         if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
             // For iPad Only...
             
             UISplitViewController *_splitController = [[UISplitViewController alloc] init];
-            _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
+            _splitController.viewControllers = @[rootViewController, rightViewController];
             
             if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)]){
                 _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
@@ -166,13 +165,11 @@
     
 }
 
-- (IBAction)buttonDonthaveanAccount:(UIButton *)sender
+- (IBAction)buttonDontHaveAnAccount:(UIButton *)sender
 {
-    RegisterViewController *registerController = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([RegisterViewController class])];
+    RegisterViewController *registerController = (RegisterViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([RegisterViewController class])];
     [self.navigationController pushViewController:registerController animated:YES];
-    
 }
-
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField
 {

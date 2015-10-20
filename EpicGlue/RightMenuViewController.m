@@ -29,6 +29,7 @@
 #import "PayViewController.h"
 #import "FeedbackViewController.h"
 #import "SubscribeViewController.h"
+#import "CurrentSession.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate> {
 
@@ -36,7 +37,6 @@
 
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
-
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
 @property (strong, nonatomic) IBOutlet UISegmentedControl *segmentAllandUnread;
@@ -283,15 +283,14 @@
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
-    UserManager *um = [UserManager instance];
-    [um setSelectedService:service];
-    [um setSelectedSource:source];
-    [um setSelectedSubscription:subscription];
+    [[CurrentSession instance] setSelectedSourceId:[source.sourceId pointerValue]];
+    [[CurrentSession instance] setSelectedServiceId:[service.serviceId pointerValue]];
+    [[CurrentSession instance] setSelectedSubscriptionId:[subscription.subscriptionId pointerValue]];
 
     [Analytics event:EVSelectSubscription withProperties:@{
-            @"service" : service.name,
-            @"source" : source.name,
-            @"subscription" : subscription.subscriptionId
+            @"service": service.name,
+            @"source": source.name,
+            @"subscription": subscription.subscriptionId
     }];
 }
 
@@ -328,9 +327,9 @@
         [self.slidingViewController resetTopViewAnimated:YES];
 
         UserManager *um = [UserManager instance];
-        [um setSelectedService:nil];
-        [um setSelectedSource:nil];
-        [um setSelectedSubscription:nil];
+        [[CurrentSession instance] setSelectedSourceId:nil];
+        [[CurrentSession instance] setSelectedServiceId:nil];
+        [[CurrentSession instance] setSelectedSubscriptionId:nil];
 
         [Analytics event:EVSelectAll];
 
@@ -345,14 +344,13 @@
     [self.slidingViewController resetTopViewAnimated:YES];
 
     UserManager *um = [UserManager instance];
-    [um setSelectedService:service];
-    [um setSelectedSource:nil];
-    [um setSelectedSubscription:nil];
+    [[CurrentSession instance] setSelectedSourceId:nil];
+    [[CurrentSession instance] setSelectedServiceId:[service.serviceId pointerValue]];
+    [[CurrentSession instance] setSelectedSubscriptionId:nil];
 
     [Analytics event:EVSelectService withProperties:@{
             @"service" : service.name,
     }];
-    
 }
 
 - (IBAction)buttonLogout:(UIButton *)sender
@@ -374,6 +372,8 @@
 }
 - (IBAction)segmentAllandUnread:(UISegmentedControl *)sender
 {
+    [[CurrentSession instance] setSelectedSideBarOption:(NSUInteger) self.segmentAllandUnread.selectedSegmentIndex];
+
     self.selectedAll = self.segmentAllandUnread.selectedSegmentIndex == 0;
     [self.tableView reloadData];
 }

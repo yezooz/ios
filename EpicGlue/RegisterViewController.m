@@ -46,25 +46,23 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:nil];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:nil];
-    
 }
-
 
 - (void)keyboardWillChangeFrame:(NSNotification*)notification
 {
     CGFloat height = [notification.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size.height;
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
     NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
-    
-    [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
-        viewConstraint.constant = height -49;
+
+    [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^{
+        viewConstraint.constant = height - 49;
         [textfieldEmail setNeedsLayout];
         [textfieldEmail layoutIfNeeded];
         [textfieldPassword setNeedsLayout];
         [textfieldPassword layoutIfNeeded];
         [textfieldConfirmPass setNeedsLayout];
         [textfieldConfirmPass layoutIfNeeded];
-    } completion:^(BOOL finished) {
+    }                completion:^(BOOL finished) {
     }];
 }
 
@@ -72,8 +70,8 @@
 {
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
     NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
-    
-    [UIView animateWithDuration:animationDuration delay:0 options:animationOption animations:^{
+
+    [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^{
         viewConstraint.constant = 0;
         [textfieldEmail setNeedsLayout];
         [textfieldEmail layoutIfNeeded];
@@ -81,7 +79,7 @@
         [textfieldPassword layoutIfNeeded];
         [textfieldConfirmPass setNeedsLayout];
         [textfieldConfirmPass layoutIfNeeded];
-    } completion:^(BOOL finished) {
+    }                completion:^(BOOL finished) {
     }];
 }
 
@@ -103,7 +101,7 @@
     {
         messagealert = @"Email field is required ! ";
     }
-    else if ([emailPredicate evaluateWithObject:textfieldEmail.text] == NO)
+    else if (![emailPredicate evaluateWithObject:textfieldEmail.text])
     {
         messagealert = @"Email not valid !";
     }
@@ -111,7 +109,7 @@
     {
         messagealert = @"Password field is required !";
     }
-    else if ([textfieldPassword.text length]<8)
+    else if ([textfieldPassword.text length] < 8)
     {
         messagealert = @"Password must be 8 characters";
         
@@ -128,13 +126,13 @@
         NSArray *viewControllers = rootViewController.viewControllers;
         
         ItemCollectionViewController *itemVewController = [viewControllers firstObject];
-        RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+        RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
         
         if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
             // For iPad Only...
             
             UISplitViewController *_splitController = [[UISplitViewController alloc] init];
-            _splitController.viewControllers = [NSArray arrayWithObjects:rootViewController, rightViewController, nil];
+            _splitController.viewControllers = @[rootViewController, rightViewController];
             
             if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)]){
                 _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
@@ -155,9 +153,7 @@
                     [self presentViewController:_splitController animated:YES completion:nil];
                     itemVewController.splitViewController = _splitController;
                 }
-                
             }
-            
         }
         else
         {
@@ -172,10 +168,15 @@
             [self presentViewController:slidingController animated:YES completion:nil];
         }
     }
+
     if (messagealert)
     {
         UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error"
-                                                            message:messagealert delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
+                                                            message:messagealert
+                                                           delegate:nil
+                                                  cancelButtonTitle:@"OK"
+                                                  otherButtonTitles:nil,
+                                                                    nil];
         [alertView show];
     }
     

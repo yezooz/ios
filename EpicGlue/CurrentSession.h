@@ -6,14 +6,13 @@
 
 #import <Foundation/Foundation.h>
 
-@class User;
-
 @interface CurrentSession : NSObject
 
-@property(nonatomic) User *currentUser;
+@property(nonatomic) NSString *currentUser;
 @property(nonatomic) NSString *userToken;
-@property(nonatomic) NSUInteger selectedServiceId;
-@property(nonatomic) NSUInteger selectedSubscriptionId;
+@property(nonatomic) NSUInteger *selectedSourceId;
+@property(nonatomic) NSUInteger *selectedServiceId;
+@property(nonatomic) NSUInteger *selectedSubscriptionId;
 @property(nonatomic) BOOL onboardingComplete;
 @property(nonatomic) NSUInteger selectedTopBarOption;
 @property(nonatomic) NSUInteger selectedSideBarOption;
