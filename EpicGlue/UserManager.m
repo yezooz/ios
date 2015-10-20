@@ -12,6 +12,7 @@
 #import "Constants.h"
 #import "DDLogMacros.h"
 #import "Settings.h"
+#import "CurrentSession.h"
 
 
 @implementation UserManager {
@@ -32,11 +33,6 @@
 @synthesize selectedSource = _selectedSource;
 @synthesize selectedSubscription = _selectedSubscription;
 
-// Marek
-const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4";
-// Faizan
-//const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc";
-
 + (UserManager *)instance {
     static UserManager *_instance = nil;
 
@@ -47,7 +43,7 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
 
             _instance.user = [User testUser];
 
-            _instance.token = TOKEN;
+            _instance.token = [[CurrentSession instance] userToken];
 
             [_instance setNotifications];
         }
@@ -72,8 +68,6 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", ENRegisterByEmailRequest);
 
-                                                      self.token = (NSString *) TOKEN;
-
                                                       NSInteger t = (NSInteger) [[NSDate date] timeIntervalSince1970];
                                                       if (t % 2 == 0) {
                                                           [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:nil];
@@ -88,8 +82,6 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", ENLoginByEmailRequest);
 
-                                                      self.token = (NSString *) TOKEN;
-
                                                       NSInteger t = (NSInteger) [[NSDate date] timeIntervalSince1970];
                                                       if (t % 2 == 0) {
                                                           [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:nil];
@@ -101,11 +93,11 @@ const NSString *TOKEN = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.
 
 - (BOOL)hasCompletedOnboarding
 {
-    return YES;
+    return [[CurrentSession instance] onboardingComplete];
 }
 
 - (void)onboardingComplete {
-
+    return [[CurrentSession instance] setOnboardingComplete:YES];
 }
 
 
