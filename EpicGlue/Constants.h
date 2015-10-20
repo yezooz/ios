@@ -142,6 +142,15 @@ FOUNDATION_EXPORT NSString *const EVPurchaseCancel;
 FOUNDATION_EXPORT NSString *const EVPurchaseOpen;
 FOUNDATION_EXPORT NSString *const EVReachedEndOfStream;
 
+FOUNDATION_EXPORT NSString *const EGCurrentUser;
+FOUNDATION_EXPORT NSString *const EGUserToken;
+FOUNDATION_EXPORT NSString *const EGSelectedServiceId;
+FOUNDATION_EXPORT NSString *const EGSelectedSubscriptionId;
+FOUNDATION_EXPORT NSString *const EGOnboardingComplete;
+FOUNDATION_EXPORT NSString *const EGSelectedTopBarOption;
+FOUNDATION_EXPORT NSString *const EGSelectedSideBarOption;
+FOUNDATION_EXPORT NSString *const EGReadItemIds;
+
 FOUNDATION_EXPORT NSString *const SizeNameLarge;
 FOUNDATION_EXPORT NSString *const SizeNameMedium;
 FOUNDATION_EXPORT NSString *const SizeNameSmall;

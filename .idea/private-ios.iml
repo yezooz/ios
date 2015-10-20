@@ -21,12 +21,8 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Constants.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Counter.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Counter.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentServiceState.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentServiceState.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentSession.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentSession.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentSubscriptionState.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/CurrentSubscriptionState.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DataSource.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DataSource.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/DateParser.h" isTestSource="false" />
@@ -127,8 +123,6 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Source.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SourcesViewCell.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SourcesViewCell.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/State.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/State.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/street.png" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeRequest.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/SubscribeRequest.m" isTestSource="false" />

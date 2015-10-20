@@ -2,10 +2,20 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="Refactoring">
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemManager.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SyncItemClient.h" afterPath="$PROJECT_DIR$/EpicGlue/SyncItemClient.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SyncItemClient.m" afterPath="$PROJECT_DIR$/EpicGlue/SyncItemClient.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SyncableItemList.h" afterPath="$PROJECT_DIR$/EpicGlue/SyncableItemList.h" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/CurrentServiceState.h" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/CurrentServiceState.m" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSubscriptionState.h" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSubscriptionState.m" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/State.h" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/EpicGlue/State.m" afterPath="" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/private-ios.iml" afterPath="$PROJECT_DIR$/.idea/private-ios.iml" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Constants.h" afterPath="$PROJECT_DIR$/EpicGlue/Constants.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Constants.m" afterPath="$PROJECT_DIR$/EpicGlue/Constants.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSession.h" afterPath="$PROJECT_DIR$/EpicGlue/CurrentSession.h" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSession.m" afterPath="$PROJECT_DIR$/EpicGlue/CurrentSession.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserManager.m" afterPath="$PROJECT_DIR$/EpicGlue/UserManager.m" />
     </list>
     <ignored path="private-ios.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -26,61 +36,34 @@
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file leaf-file-name="SubscriptionManager.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/SubscriptionManager.m">
+      <file leaf-file-name="CurrentSession.m" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/EpicGlue/CurrentSession.m">
           <provider selected="true" editor-type-id="text-editor">
             <state vertical-scroll-proportion="0.0">
-              <caret line="161" column="0" selection-start-line="161" selection-start-column="0" selection-end-line="161" selection-end-column="0" />
+              <caret line="67" column="21" selection-start-line="67" selection-start-column="21" selection-end-line="67" selection-end-column="21" />
+              <folding>
+                <element signature="e#110#136#0" expanded="true" />
+                <element signature="e#481#520#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="UserManager.m" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/EpicGlue/UserManager.m">
+          <provider selected="true" editor-type-id="text-editor">
+            <state vertical-scroll-proportion="0.40265486">
+              <caret line="84" column="0" selection-start-line="84" selection-start-column="0" selection-end-line="84" selection-end-column="0" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="SyncItemClient.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/SyncItemClient.m">
+      <file leaf-file-name="UserManager.h" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/EpicGlue/UserManager.h">
           <provider selected="true" editor-type-id="text-editor">
             <state vertical-scroll-proportion="0.0">
-              <caret line="50" column="44" selection-start-line="50" selection-start-column="44" selection-end-line="50" selection-end-column="44" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="ItemManager.m" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/ItemManager.m">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="171" column="85" selection-start-line="171" selection-start-column="85" selection-end-line="171" selection-end-column="85" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="SyncItemClient.h" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/SyncItemClient.h">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="32" column="46" selection-start-line="32" selection-start-column="46" selection-end-line="32" selection-end-column="46" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="SyncableItemList.h" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/SyncableItemList.h">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
-              <caret line="19" column="39" selection-start-line="19" selection-start-column="39" selection-end-line="19" selection-end-column="39" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="APIClient.h" pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/EpicGlue/APIClient.h">
-          <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="-0.17256637">
-              <caret line="17" column="11" selection-start-line="17" selection-start-column="11" selection-end-line="17" selection-end-column="11" />
+              <caret line="15" column="37" selection-start-line="15" selection-start-column="37" selection-end-line="15" selection-end-column="37" />
               <folding />
             </state>
           </provider>
@@ -94,9 +77,7 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/EpicGlue/ServiceProfile.m" />
         <option value="$PROJECT_DIR$/EpicGlue/Video.m" />
-        <option value="$PROJECT_DIR$/EpicGlue/CurrentSession.m" />
         <option value="$PROJECT_DIR$/EpicGlue/SubscribeRequest.m" />
         <option value="$PROJECT_DIR$/EpicGlue/WebViewController.m" />
         <option value="$PROJECT_DIR$/EpicGlue/DateParser.m" />
@@ -121,12 +102,9 @@
         <option value="$PROJECT_DIR$/EpicGlue/Service.m" />
         <option value="$PROJECT_DIR$/EpicGlue/UserClient.h" />
         <option value="$PROJECT_DIR$/EpicGlue/UserClient.m" />
-        <option value="$PROJECT_DIR$/EpicGlue/Constants.h" />
-        <option value="$PROJECT_DIR$/EpicGlue/Constants.m" />
         <option value="$PROJECT_DIR$/EpicGlue/User.h" />
         <option value="$PROJECT_DIR$/EpicGlue/User.m" />
         <option value="$PROJECT_DIR$/EpicGlue/UserManager.h" />
-        <option value="$PROJECT_DIR$/EpicGlue/UserManager.m" />
         <option value="$PROJECT_DIR$/EpicGlue/ItemManager.h" />
         <option value="$PROJECT_DIR$/EpicGlue/ItemHashList.h" />
         <option value="$PROJECT_DIR$/EpicGlue/Item.h" />
@@ -145,6 +123,11 @@
         <option value="$PROJECT_DIR$/EpicGlue/SyncItemClient.m" />
         <option value="$PROJECT_DIR$/EpicGlue/SyncItemClient.h" />
         <option value="$PROJECT_DIR$/EpicGlue/SyncableItemList.h" />
+        <option value="$PROJECT_DIR$/EpicGlue/Constants.h" />
+        <option value="$PROJECT_DIR$/EpicGlue/Constants.m" />
+        <option value="$PROJECT_DIR$/EpicGlue/CurrentSession.h" />
+        <option value="$PROJECT_DIR$/EpicGlue/CurrentSession.m" />
+        <option value="$PROJECT_DIR$/EpicGlue/UserManager.m" />
       </list>
     </option>
   </component>
@@ -185,6 +168,28 @@
             <PATH_ELEMENT>
               <option name="myItemId" />
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="Pods" />
+              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
+            </PATH_ELEMENT>
+          </PATH>
+          <PATH>
+            <PATH_ELEMENT>
+              <option name="myItemId" />
+              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="Pods" />
+              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="Frameworks" />
+              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="iOS" />
+              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
           </PATH>
           <PATH>
@@ -257,7 +262,7 @@
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
             <PATH_ELEMENT>
-              <option name="myItemId" value="ViewControllers" />
+              <option name="myItemId" value="UserManager" />
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
           </PATH>
@@ -275,7 +280,11 @@
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
             <PATH_ELEMENT>
-              <option name="myItemId" value="SubscriptionManager" />
+              <option name="myItemId" value="Data" />
+              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
+            </PATH_ELEMENT>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="Session" />
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
           </PATH>
@@ -293,7 +302,7 @@
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
             <PATH_ELEMENT>
-              <option name="myItemId" value="ItemManager" />
+              <option name="myItemId" value="Data" />
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
           </PATH>
@@ -331,7 +340,7 @@
   </component>
   <component name="PropertiesComponent">
     <property name="recentsLimit" value="5" />
-    <property name="SearchEverywhereHistoryKey" value="subscription&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Subscription.m&#10;service&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Service.m&#10;subsclist&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/SubscriptionList.h&#10;const&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Constants.h&#10;setti&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Settings.m&#10;item&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Item.m&#10;itemhashl&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/ItemHashList.h&#10;right&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/RightMenuViewController.m&#10;userma&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/UserManager.m&#10;app&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/AppDelegate.m&#10;appdele&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/AppDelegate.m&#10;cons&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Constants.m&#10;rightm&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/RightMenuViewController.m&#10;serv&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Service.h&#10;appde&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/AppDelegate.m&#10;uiactionshe&#9;FILE&#9;file:///Users/marek/Documents/private-ios/Pods/BlocksKit/BlocksKit/UIKit/UIActionSheet+BlocksKit.h&#10;itemli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemList.m&#10;itemlist&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemList.m&#10;itemcli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemClient.h&#10;setting&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Settings.m&#10;subsc&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionClient.m&#10;refor&#9;ACTION&#9;ReformatCode&#10;subman&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionManager.m&#10;source&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Source.m&#10;sour&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Source.m&#10;subs&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Subscription.h&#10;itemana&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemManager.h&#10;sub&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionList.m&#10;apicl&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/APIClient.m&#10;syncit&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SyncItemClient.m&#10;subscli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionList.h&#10;usersta&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/UserStat.h&#10;toke&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Token.h&#10;media&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Media.h&#10;syncitemc&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SyncItemClient.h&#10;subcl&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionClient.m&#10;collecti&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemCollectionViewController.m&#10;collectionvce&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/CollectionViewCell.m&#10;data&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/DataSource.m&#10;datas&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/DataSource.m&#10;subsli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionList.m&#10;subcli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionClient.m&#10;jsonre&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/JSONResponse.h&#10;appd&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/AppDelegate.h&#10;sett&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Settings.h&#10;itemhas&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemHashList.m&#10;payl&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Payload.m&#10;collection&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/CollectionViewCell.m&#10;analy&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Analytics.h&#10;rsy&#9;FILE&#9;file:///Users/marek/Documents/private-ios/Pods/PaperTrailLumberjack/Classes/RMSyslogFormatter.m" />
+    <property name="SearchEverywhereHistoryKey" value="const&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Constants.h&#10;sess&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/CurrentSession.m&#10;subscription&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Subscription.m&#10;service&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Service.m&#10;subsclist&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/SubscriptionList.h&#10;setti&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Settings.m&#10;item&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/Item.m&#10;itemhashl&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/ItemHashList.h&#10;right&#9;FILE&#9;file:///Users/marek/Documents/ios/EpicGlue/RightMenuViewController.m&#10;userma&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/UserManager.m&#10;app&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/AppDelegate.m&#10;appdele&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/AppDelegate.m&#10;cons&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Constants.m&#10;rightm&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/RightMenuViewController.m&#10;serv&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Service.h&#10;appde&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/AppDelegate.m&#10;uiactionshe&#9;FILE&#9;file:///Users/marek/Documents/private-ios/Pods/BlocksKit/BlocksKit/UIKit/UIActionSheet+BlocksKit.h&#10;itemli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemList.m&#10;itemlist&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemList.m&#10;itemcli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemClient.h&#10;setting&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Settings.m&#10;subsc&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionClient.m&#10;refor&#9;ACTION&#9;ReformatCode&#10;subman&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionManager.m&#10;source&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Source.m&#10;sour&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Source.m&#10;subs&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Subscription.h&#10;itemana&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemManager.h&#10;sub&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionList.m&#10;apicl&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/APIClient.m&#10;syncit&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SyncItemClient.m&#10;subscli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionList.h&#10;usersta&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/UserStat.h&#10;toke&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Token.h&#10;media&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Media.h&#10;syncitemc&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SyncItemClient.h&#10;subcl&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionClient.m&#10;collecti&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemCollectionViewController.m&#10;collectionvce&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/CollectionViewCell.m&#10;data&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/DataSource.m&#10;datas&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/DataSource.m&#10;subsli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionList.m&#10;subcli&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/SubscriptionClient.m&#10;jsonre&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/JSONResponse.h&#10;appd&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/AppDelegate.h&#10;sett&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Settings.h&#10;itemhas&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/ItemHashList.m&#10;payl&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Payload.m&#10;collection&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/CollectionViewCell.m&#10;analy&#9;FILE&#9;file:///Users/marek/Documents/private-ios/EpicGlue/Analytics.h" />
     <property name="OBJC.PRESERVED_TARGET_SELECTION" value="EpicGlue" />
     <property name="LayoutCode.rearrangeEntries" value="false" />
     <property name="settings.editor.selected.configurable" value="preferences.lookFeel" />
@@ -531,7 +540,7 @@
     <editor active="true" />
     <layout>
       <window_info id="Designer" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
-      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.26320133" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+      <window_info id="Project" active="true" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.26320133" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
       <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.29461756" sideWeight="0.49370277" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Palette&#9;" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
@@ -580,41 +589,6 @@
     <watches-manager />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSURL.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="91" column="29" selection-start-line="91" selection-start-column="29" selection-end-line="91" selection-end-column="29" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSString.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.6086066">
-          <caret line="131" column="22" selection-start-line="131" selection-start-column="8" selection-end-line="131" selection-end-column="22" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/Pods/Amplitude-iOS/Amplitude/AMPDeviceInfo.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.09221312">
-          <caret line="3" column="11" selection-start-line="3" selection-start-column="11" selection-end-line="3" selection-end-column="11" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/Pods/Amplitude-iOS/Amplitude/AMPConstants.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.18939394">
-          <caret line="5" column="23" selection-start-line="5" selection-start-column="23" selection-end-line="5" selection-end-column="23" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/Pods/Amplitude-iOS/Amplitude/AMPConstants.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.22727273">
-          <caret line="6" column="16" selection-start-line="6" selection-start-column="16" selection-end-line="6" selection-end-column="16" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/Pods/Amplitude-iOS/Amplitude/Amplitude.m">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.33333334">
@@ -654,6 +628,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.33606556">
           <caret line="59" column="26" selection-start-line="59" selection-start-column="26" selection-end-line="59" selection-end-column="26" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -661,14 +636,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.33333334">
           <caret line="22" column="67" selection-start-line="22" selection-start-column="67" selection-end-line="22" selection-end-column="67" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/UserManager.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="100" column="0" selection-start-line="100" selection-start-column="0" selection-end-line="100" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -819,13 +786,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/Constants.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="16" column="48" selection-start-line="16" selection-start-column="28" selection-end-line="16" selection-end-column="48" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
@@ -848,6 +808,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -876,6 +837,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.32515338">
           <caret line="33" column="26" selection-start-line="33" selection-start-column="26" selection-end-line="33" selection-end-column="26" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -912,18 +874,18 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/ItemManager.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="171" column="85" selection-start-line="171" selection-start-column="85" selection-end-line="171" selection-end-column="85" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/SyncItemClient.m">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="50" column="44" selection-start-line="50" selection-start-column="44" selection-end-line="50" selection-end-column="44" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/ItemManager.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="171" column="85" selection-start-line="171" selection-start-column="85" selection-end-line="171" selection-end-column="85" />
           <folding />
         </state>
       </provider>
@@ -948,6 +910,65 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="-0.17256637">
           <caret line="17" column="11" selection-start-line="17" selection-start-column="11" selection-end-line="17" selection-end-column="11" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.33333334">
+          <caret line="27" column="52" selection-start-line="27" selection-start-column="52" selection-end-line="27" selection-end-column="52" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/Constants.h">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.49115044">
+          <caret line="144" column="0" selection-start-line="144" selection-start-column="0" selection-end-line="151" selection-end-column="48" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/Constants.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.7787611">
+          <caret line="107" column="27" selection-start-line="107" selection-start-column="27" selection-end-line="107" selection-end-column="27" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/CurrentSession.h">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.39823008">
+          <caret line="18" column="44" selection-start-line="18" selection-start-column="44" selection-end-line="18" selection-end-column="44" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/UserManager.h">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="15" column="37" selection-start-line="15" selection-start-column="37" selection-end-line="15" selection-end-column="37" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/CurrentSession.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="67" column="21" selection-start-line="67" selection-start-column="21" selection-end-line="67" selection-end-column="21" />
+          <folding>
+            <element signature="e#110#136#0" expanded="true" />
+            <element signature="e#481#520#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/UserManager.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.40265486">
+          <caret line="84" column="0" selection-start-line="84" selection-start-column="0" selection-end-line="84" selection-end-column="0" />
           <folding />
         </state>
       </provider>

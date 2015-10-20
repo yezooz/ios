@@ -6,17 +6,19 @@
 
 #import <Foundation/Foundation.h>
 
-@class CurrentSubscriptionState;
-@class CurrentServiceState;
+@class User;
 
 @interface CurrentSession : NSObject
 
-@property(nonatomic) NSDictionary *states;
+@property(nonatomic) User *currentUser;
+@property(nonatomic) NSString *userToken;
+@property(nonatomic) NSUInteger selectedServiceId;
+@property(nonatomic) NSUInteger selectedSubscriptionId;
+@property(nonatomic) BOOL onboardingComplete;
+@property(nonatomic) NSUInteger selectedTopBarOption;
+@property(nonatomic) NSUInteger selectedSideBarOption;
+@property(nonatomic) NSArray *readItemIds;
 
 + (CurrentSession *)instance;
-
-- (CurrentSubscriptionState *)getSubscriptionState;
-
-- (CurrentServiceState *)getServiceState;
 
 @end

@@ -89,7 +89,6 @@
 		62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25602907F8E76100065D /* JSONResponse.m */; };
 		62DD2B9FC290A7D1A447B828 /* DateParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */; };
 		62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A045511FFC14FC2B838 /* Constants.m */; };
-		62DD2C3111660D971757C4DC /* State.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2787262DB06C46123F89 /* State.m */; };
 		62DD2C32147F5E2C3451CC40 /* GetItemsResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28074E731407DDBCDC40 /* GetItemsResponse.m */; };
 		62DD2C7586454A15CE7F6264 /* APIError.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD204D356F46162D29A65D /* APIError.m */; };
 		62DD2C9DAF4DE7787CEC450A /* SubscriptionList.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2FC8304A79893525F37C /* SubscriptionList.m */; };
@@ -99,11 +98,9 @@
 		62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A2ADDEC786B8BFA609 /* HUDErrorNotification.m */; };
 		62DD2DB1FF40D2D66E798A2B /* SubscribeRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2EA3239784831A1B4ECB /* SubscribeRequest.m */; };
 		62DD2DBED92342A509605459 /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2D3406B6150932494FD4 /* Counter.m */; };
-		62DD2E32B02E5A2A3EAFA3F9 /* CurrentServiceState.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD233BCC26DDF81F1ACA0A /* CurrentServiceState.m */; };
 		62DD2E43AA587F7F15D15B53 /* TaskQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28F47A9A6BA282A9CC6B /* TaskQueue.m */; };
 		62DD2E5443EC28C686B69E5E /* UserSocialProfile.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AA7C439FAC75862C447 /* UserSocialProfile.m */; };
 		62DD2ED7514B513691B64BDA /* Location.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD27173FDCEA6E3782AC8F /* Location.m */; };
-		62DD2F026CEB08DE3B669928 /* CurrentSubscriptionState.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28EA29266838BCE707D5 /* CurrentSubscriptionState.m */; };
 		62DD2F3A199BA57B1E81A67B /* CurrentSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A497FC36DA715338F9 /* CurrentSession.m */; };
 		62DD2F55702756CD4BBD30F3 /* Payload.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD274B9B19CD969EB98EDA /* Payload.m */; };
 		62DD2F5F584142BE9E6A3E1D /* LoadOlderItemsTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25BECAF1725D1D163596 /* LoadOlderItemsTask.m */; };
@@ -221,9 +218,7 @@
 		62DD22B0E63409D33BF999BA /* ServiceProfile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceProfile.m; sourceTree = "<group>"; };
 		62DD22B424491A2A2B8B051C /* PinItemTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PinItemTask.h; sourceTree = "<group>"; };
 		62DD22CF01F10DA98DAB72B9 /* PinItemTask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PinItemTask.m; sourceTree = "<group>"; };
-		62DD2318F3276451AB67F8BC /* State.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = State.h; sourceTree = "<group>"; };
 		62DD233025FAE01B245F9D32 /* RegisterRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterRequest.h; sourceTree = "<group>"; };
-		62DD233BCC26DDF81F1ACA0A /* CurrentServiceState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CurrentServiceState.m; sourceTree = "<group>"; };
 		62DD234D84405AAFE0F872E7 /* Model.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Model.m; sourceTree = "<group>"; };
 		62DD237104B2F51A36BEE8BE /* UserClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserClient.m; sourceTree = "<group>"; };
 		62DD23A2ADDEC786B8BFA609 /* HUDErrorNotification.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HUDErrorNotification.m; sourceTree = "<group>"; };
@@ -268,10 +263,8 @@
 		62DD271FEAE2D3C669208866 /* TestUserManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestUserManager.m; sourceTree = "<group>"; };
 		62DD274B9B19CD969EB98EDA /* Payload.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Payload.m; sourceTree = "<group>"; };
 		62DD27536A72CAD0AE5EA5E1 /* ItemFetchError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemFetchError.h; sourceTree = "<group>"; };
-		62DD2787262DB06C46123F89 /* State.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = State.m; sourceTree = "<group>"; };
 		62DD2791B6AA95C902EA740B /* UserSocialProfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserSocialProfile.h; sourceTree = "<group>"; };
 		62DD27C9164A95CA6B7CD7DD /* SubscribeResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscribeResponse.h; sourceTree = "<group>"; };
-		62DD27F0EA99E2506EE7EB61 /* CurrentServiceState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CurrentServiceState.h; sourceTree = "<group>"; };
 		62DD27F506CEC1AC0E889C9B /* ItemClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemClient.m; sourceTree = "<group>"; };
 		62DD28074E731407DDBCDC40 /* GetItemsResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GetItemsResponse.m; sourceTree = "<group>"; };
 		62DD282078A77B1C64F1E5F8 /* HUDNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HUDNotification.h; sourceTree = "<group>"; };
@@ -282,7 +275,6 @@
 		62DD2890D451889A18F92AA5 /* ServiceCategory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceCategory.m; sourceTree = "<group>"; };
 		62DD289681B1A9A2FFC574E5 /* LoginResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginResponse.m; sourceTree = "<group>"; };
 		62DD28D856792FB2E320C9E7 /* Request.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Request.h; sourceTree = "<group>"; };
-		62DD28EA29266838BCE707D5 /* CurrentSubscriptionState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CurrentSubscriptionState.m; sourceTree = "<group>"; };
 		62DD28F47A9A6BA282A9CC6B /* TaskQueue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TaskQueue.m; sourceTree = "<group>"; };
 		62DD28FCB80C31FAA1E6450F /* UserStat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserStat.h; sourceTree = "<group>"; };
 		62DD291B51271B323D108703 /* Subscription.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Subscription.h; sourceTree = "<group>"; };
@@ -318,7 +310,6 @@
 		62DD2D3406B6150932494FD4 /* Counter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Counter.m; sourceTree = "<group>"; };
 		62DD2D5B38A068979E7DC7AC /* SearchForNewerItemsTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SearchForNewerItemsTask.h; sourceTree = "<group>"; };
 		62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SyncItemClient.m; sourceTree = "<group>"; };
-		62DD2DCCDD306D08322385C0 /* CurrentSubscriptionState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CurrentSubscriptionState.h; sourceTree = "<group>"; };
 		62DD2E099D3E584FD4E0806E /* RegisterResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterResponse.h; sourceTree = "<group>"; };
 		62DD2E28F86B10A504E1A7E7 /* ServiceProfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceProfile.h; sourceTree = "<group>"; };
 		62DD2E35C969FEF3510C137C /* Image.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Image.h; sourceTree = "<group>"; };
@@ -524,7 +515,6 @@
 			children = (
 				62DD23A497FC36DA715338F9 /* CurrentSession.m */,
 				62DD2A719022556CDAF8D2FB /* CurrentSession.h */,
-				62DD2F2DFC252144123F6B34 /* State */,
 			);
 			name = Session;
 			sourceTree = "<group>";
@@ -638,19 +628,6 @@
 				62DD27536A72CAD0AE5EA5E1 /* ItemFetchError.h */,
 			);
 			name = Error;
-			sourceTree = "<group>";
-		};
-		62DD2F2DFC252144123F6B34 /* State */ = {
-			isa = PBXGroup;
-			children = (
-				62DD233BCC26DDF81F1ACA0A /* CurrentServiceState.m */,
-				62DD27F0EA99E2506EE7EB61 /* CurrentServiceState.h */,
-				62DD28EA29266838BCE707D5 /* CurrentSubscriptionState.m */,
-				62DD2DCCDD306D08322385C0 /* CurrentSubscriptionState.h */,
-				62DD2787262DB06C46123F89 /* State.m */,
-				62DD2318F3276451AB67F8BC /* State.h */,
-			);
-			name = State;
 			sourceTree = "<group>";
 		};
 		62DD2F870EAB667B17D182F2 /* Common */ = {
@@ -1123,9 +1100,6 @@
 				62DD22DD1F03FA5E5DE3F437 /* Settings.m in Sources */,
 				62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */,
 				62DD2F3A199BA57B1E81A67B /* CurrentSession.m in Sources */,
-				62DD2E32B02E5A2A3EAFA3F9 /* CurrentServiceState.m in Sources */,
-				62DD2F026CEB08DE3B669928 /* CurrentSubscriptionState.m in Sources */,
-				62DD2C3111660D971757C4DC /* State.m in Sources */,
 				4CABB3101BC6A62700BB6B7D /* SubscribeViewController.m in Sources */,
 				62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */,
 				62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */,

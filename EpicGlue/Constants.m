@@ -96,6 +96,15 @@ NSString *const ENLoginByEmailSuccess = @"ENLoginByEmailSuccess";
 NSString *const ENLoginByEmailFailure = @"ENLoginByEmailFailure";
 NSString *const ENLogout = @"ENLogout";
 
+NSString *const EGCurrentUser = @"EGCurrentUser";
+NSString *const EGUserToken = @"EGUserToken";
+NSString *const EGSelectedServiceId = @"EGSelectedServiceId";
+NSString *const EGSelectedSubscriptionId = @"EGSelectedSubscriptionId";
+NSString *const EGOnboardingComplete = @"EGOnboardingComplete";
+NSString *const EGSelectedTopBarOption = @"EGSelectedTopBarOption";
+NSString *const EGSelectedSideBarOption = @"EGSelectedSideBarOption";
+NSString *const EGReadItemIds = @"EGReadItemIds";
+
 @implementation Constants {
 
 }
