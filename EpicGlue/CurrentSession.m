@@ -40,58 +40,59 @@
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
             // TEMP!
-            // Marek
-            [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
-            [defaults setObject:@{
-                    @"id": @1,
-                    @"username": @"test",
-                    @"email": @"test@test.com",
-                    @"plan": @{
-                            @"name": @"Free",
-                            @"short_name": @"free",
-                            @"ttl": @0,
-                            @"ttl_description": @"24 hours",
-                            @"price": @0
-                    }
-            } forKey:EGCurrentUser];
-
-            // Faizan
-//            [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc" forKey:EGUserToken];
+            if ([defaults objectForKey:EGUserToken] == nil) {
+                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
+//                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc" forKey:EGUserToken];
+            }
+            if ([defaults objectForKey:EGCurrentUser] == nil) {
+                [defaults setObject:@{
+                        @"id": @1,
+                        @"username": @"test",
+                        @"email": @"test@test.com",
+                        @"plan": @{
+                                @"name": @"Free",
+                                @"short_name": @"free",
+                                @"ttl": @0,
+                                @"ttl_description": @"24 hours",
+                                @"price": @0
+                        }
+                } forKey:EGCurrentUser];
+            }
 
             _instance.currentUser = [defaults objectForKey:EGCurrentUser];
             _instance.userToken = [defaults stringForKey:EGUserToken];
 
-            if ([defaults objectForKey:EGSelectedSource] == nil) {
-                _instance.selectedSourceId = nil;
+            if ([defaults integerForKey:EGSelectedSource] == (NSInteger) @0) {
+                _instance.selectedSourceId = 0;
             } else {
-                _instance.selectedSourceId = (NSUInteger) (NSUInteger *) [defaults integerForKey:EGSelectedSource];
+                _instance.selectedSourceId = (NSUInteger) [defaults integerForKey:EGSelectedSource];
             }
 
-            if ([defaults objectForKey:EGSelectedService] == nil) {
-                _instance.selectedService = nil;
+            if ([defaults integerForKey:EGSelectedService] == (NSInteger) @0) {
+                _instance.selectedService = 0;
             } else {
                 _instance.selectedServiceId = (NSUInteger) [defaults integerForKey:EGSelectedService];
             }
 
-            if ([defaults objectForKey:EGSelectedSubscription] == nil) {
-                _instance.selectedSubscription = nil;
+            if ([defaults integerForKey:EGSelectedSubscription] == (NSInteger) @0) {
+                _instance.selectedSubscription = 0;
             } else {
                 _instance.selectedSubscriptionId = (NSUInteger) [defaults integerForKey:EGSelectedSubscription];
             }
 
-            if ([defaults integerForKey:EGSelectedTopBarOption] == nil) {
+            if ([defaults integerForKey:EGSelectedTopBarOption] == (NSInteger) @0) {
                 _instance.selectedTopBarOption = 0;
             } else {
                 _instance.selectedTopBarOption = (NSUInteger) [defaults integerForKey:EGSelectedTopBarOption];
             }
 
-            if ([defaults integerForKey:EGSelectedSideBarOption] == nil) {
+            if ([defaults integerForKey:EGSelectedSideBarOption] == (NSInteger) @0) {
                 _instance.selectedSideBarOption = 0;
             } else {
                 _instance.selectedSideBarOption = (NSUInteger) [defaults integerForKey:EGSelectedSideBarOption];
             }
 
-            if ([defaults boolForKey:EGOnboardingComplete] == nil) {
+            if ([defaults boolForKey:EGOnboardingComplete] == NO) {
                 _instance.onboardingComplete = NO;
             } else {
                 _instance.onboardingComplete = [defaults boolForKey:EGOnboardingComplete];

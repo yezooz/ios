@@ -27,12 +27,9 @@
     return _instance;
 }
 
-- (NSURL *)getURL {
-    return [self getURLWithSuffix:@"me"];
-}
-
 - (void)me {
     [self GET:[self getURLWithSuffix:@"me"] onSuccess:^(JSONResponse *json) {
+        DDLogDebug(@"Parsing /me");
         [[UserManager instance] parseMe:json.dict];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);

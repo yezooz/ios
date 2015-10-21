@@ -11,8 +11,6 @@
 
 + (UserClient *)instance;
 
-- (NSURL *)getURL;
-
 - (void)me;
 
 - (void)loginViaEmail;

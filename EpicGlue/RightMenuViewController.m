@@ -326,9 +326,9 @@
 
         [self.slidingViewController resetTopViewAnimated:YES];
 
-        [[UserManager instance] setSelectedSourceId:nil
-                                          serviceId:nil
-                                  andSubscriptionId:nil];
+        [[UserManager instance] setSelectedSourceId:0
+                                          serviceId:0
+                                  andSubscriptionId:0];
 
         [Analytics event:EVSelectAll];
 
@@ -342,9 +342,9 @@
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
-    [[UserManager instance] setSelectedSourceId:nil
+    [[UserManager instance] setSelectedSourceId:0
                                       serviceId:(NSUInteger) service.serviceId
-                              andSubscriptionId:nil];
+                              andSubscriptionId:0];
 
     [Analytics event:EVSelectService withProperties:@{
             @"service" : service.name,
