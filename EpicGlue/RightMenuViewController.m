@@ -283,9 +283,9 @@
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
-    [[CurrentSession instance] setSelectedSourceId:[source.sourceId pointerValue]];
-    [[CurrentSession instance] setSelectedServiceId:[service.serviceId pointerValue]];
-    [[CurrentSession instance] setSelectedSubscriptionId:[subscription.subscriptionId pointerValue]];
+    [[UserManager instance] setSelectedSourceId:(NSUInteger) source.sourceId
+                                      serviceId:(NSUInteger) service.serviceId
+                              andSubscriptionId:(NSUInteger) subscription.subscriptionId];
 
     [Analytics event:EVSelectSubscription withProperties:@{
             @"service": service.name,
@@ -326,10 +326,9 @@
 
         [self.slidingViewController resetTopViewAnimated:YES];
 
-        UserManager *um = [UserManager instance];
-        [[CurrentSession instance] setSelectedSourceId:nil];
-        [[CurrentSession instance] setSelectedServiceId:nil];
-        [[CurrentSession instance] setSelectedSubscriptionId:nil];
+        [[UserManager instance] setSelectedSourceId:nil
+                                          serviceId:nil
+                                  andSubscriptionId:nil];
 
         [Analytics event:EVSelectAll];
 
@@ -343,10 +342,9 @@
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
-    UserManager *um = [UserManager instance];
-    [[CurrentSession instance] setSelectedSourceId:nil];
-    [[CurrentSession instance] setSelectedServiceId:[service.serviceId pointerValue]];
-    [[CurrentSession instance] setSelectedSubscriptionId:nil];
+    [[UserManager instance] setSelectedSourceId:nil
+                                      serviceId:(NSUInteger) service.serviceId
+                              andSubscriptionId:nil];
 
     [Analytics event:EVSelectService withProperties:@{
             @"service" : service.name,

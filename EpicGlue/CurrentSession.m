@@ -9,15 +9,15 @@
 @implementation CurrentSession {
 
 @private
-    NSString *_currentUser;
+    NSDictionary *_currentUser;
     NSString *_userToken;
     BOOL _onboardingComplete;
     NSUInteger _selectedTopBarOption;
     NSUInteger _selectedSideBarOption;
     NSArray *_readItemIds;
-    NSUInteger *_selectedSourceId;
-    NSUInteger *_selectedServiceId;
-    NSUInteger *_selectedSubscriptionId;
+    NSUInteger _selectedSourceId;
+    NSUInteger _selectedServiceId;
+    NSUInteger _selectedSubscriptionId;
 }
 
 @synthesize currentUser = _currentUser;
@@ -108,7 +108,7 @@
     return _instance;
 }
 
-- (void)setCurrentUser:(NSString *)currentUser {
+- (void)setCurrentUser:(NSDictionary *)currentUser {
     _currentUser = currentUser;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
@@ -122,21 +122,21 @@
     [defaults setObject:userToken forKey:EGUserToken];
 }
 
-- (void)setSelectedSource:(NSUInteger *)selectedSourceId {
+- (void)setSelectedSource:(NSUInteger)selectedSourceId {
     _selectedSourceId = selectedSourceId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:(NSInteger) selectedSourceId forKey:EGSelectedSource];
 }
 
-- (void)setSelectedService:(NSUInteger *)selectedServiceId {
+- (void)setSelectedService:(NSUInteger)selectedServiceId {
     _selectedServiceId = selectedServiceId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:(NSInteger) selectedServiceId forKey:EGSelectedService];
 }
 
-- (void)setSelectedSubscription:(NSUInteger *)selectedSubscriptionId {
+- (void)setSelectedSubscription:(NSUInteger)selectedSubscriptionId {
     _selectedSubscriptionId = selectedSubscriptionId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];

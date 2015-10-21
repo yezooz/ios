@@ -55,6 +55,16 @@
     return [[CurrentSession instance] setOnboardingComplete:YES];
 }
 
+- (void)parseMe:(NSDictionary *)json {
+
+}
+
+- (void)setSelectedSourceId:(NSUInteger)sourceId serviceId:(NSUInteger)serviceId andSubscriptionId:(NSUInteger)subscriptionId {
+    [[CurrentSession instance] setSelectedSourceId:sourceId];
+    [[CurrentSession instance] setSelectedServiceId:serviceId];
+    [[CurrentSession instance] setSelectedSubscriptionId:subscriptionId];
+}
+
 - (User *)user {
     return [User fromJSON:[[CurrentSession instance] currentUser]];
 }
