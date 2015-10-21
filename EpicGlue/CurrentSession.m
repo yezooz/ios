@@ -64,19 +64,19 @@
             if ([defaults objectForKey:EGSelectedSource] == nil) {
                 _instance.selectedSourceId = nil;
             } else {
-                _instance.selectedSourceId = (NSUInteger *) [defaults integerForKey:EGSelectedSource];
+                _instance.selectedSourceId = (NSUInteger) (NSUInteger *) [defaults integerForKey:EGSelectedSource];
             }
 
             if ([defaults objectForKey:EGSelectedService] == nil) {
                 _instance.selectedService = nil;
             } else {
-                _instance.selectedServiceId = (NSUInteger *) [defaults integerForKey:EGSelectedService];
+                _instance.selectedServiceId = (NSUInteger) [defaults integerForKey:EGSelectedService];
             }
 
             if ([defaults objectForKey:EGSelectedSubscription] == nil) {
                 _instance.selectedSubscription = nil;
             } else {
-                _instance.selectedSubscriptionId = (NSUInteger *) [defaults integerForKey:EGSelectedSubscription];
+                _instance.selectedSubscriptionId = (NSUInteger) [defaults integerForKey:EGSelectedSubscription];
             }
 
             if ([defaults integerForKey:EGSelectedTopBarOption] == nil) {
