@@ -252,6 +252,11 @@
         cell.labelDescription.text = @"";
     }
 
+    if ([[CurrentSession instance] selectedSubscriptionId] == [subscription.subscriptionId unsignedIntegerValue]) {
+        self.selected = indexPath;
+        [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
+    }
+
     cell.selectionStyle = UITableViewCellSelectionStyleGray;
     return cell;
 }
@@ -284,9 +289,9 @@
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
-    [[UserManager instance] setSelectedSourceId:(NSUInteger) source.sourceId
-                                      serviceId:(NSUInteger) service.serviceId
-                              andSubscriptionId:(NSUInteger) subscription.subscriptionId];
+    [[UserManager instance] setSelectedSourceId:(NSUInteger) [source.sourceId integerValue]
+            service:service.shortName
+            andSubscriptionId:(NSUInteger) [subscription.subscriptionId integerValue]];
 
     [Analytics event:EVSelectSubscription withProperties:@{
             @"service": service.name,
@@ -328,7 +333,7 @@
         [self.slidingViewController resetTopViewAnimated:YES];
 
         [[UserManager instance] setSelectedSourceId:0
-                                          serviceId:0
+                                            service:nil
                                   andSubscriptionId:0];
 
         [Analytics event:EVSelectAll];
@@ -344,7 +349,7 @@
     [self.slidingViewController resetTopViewAnimated:YES];
 
     [[UserManager instance] setSelectedSourceId:0
-                                      serviceId:(NSUInteger) service.serviceId
+                                        service:service.shortName
                               andSubscriptionId:0];
 
     [Analytics event:EVSelectService withProperties:@{

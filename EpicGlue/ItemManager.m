@@ -23,6 +23,7 @@
 #import "SubscriptionList.h"
 #import "Source.h"
 #import "Counter.h"
+#import "CurrentSession.h"
 
 @implementation ItemManager {
 
@@ -49,15 +50,29 @@
         if (_instance == nil) {
             _instance = [[self alloc] init];
 
-            _instance.dataSource = [[DataSource alloc] init];
-            [_instance.dataSource setOnlyNotRead:YES];
-
             _instance.readItems = [[ItemHashList alloc] init];
             _instance.currentReadItemList = [[ItemHashList alloc] init];
-
             _instance.currentItemList = [[ItemList alloc] init];
 
-            _instance.selectedTab = TabUnread;
+            CurrentSession *session = [CurrentSession instance];
+            if (session.selectedTopBarOption == 0) {
+                _instance.selectedTab = TabUnread;
+            } else if (session.selectedTopBarOption == 1) {
+                _instance.selectedTab = TabPin;
+            } else {
+                _instance.selectedTab = TabSearch;
+            }
+
+            if (session.selectedSubscriptionId != 0) {
+                Subscription *s = [[Subscription alloc] initWithJSON:@{@"id": @(session.selectedSubscriptionId)}];
+                [_instance setNewDataSourceWithSubscription:s];
+            } else if (session.selectedServiceShortName != nil) {
+                Service *s = [[Service alloc] initWithJSON:@{@"short_name": session.selectedServiceShortName}];
+                [_instance setNewDataSourceWithService:s];
+            } else {
+                _instance.dataSource = [[DataSource alloc] init];
+                [_instance.dataSource setOnlyNotRead:YES];
+            }
 
             [_instance setNotifications];
         }

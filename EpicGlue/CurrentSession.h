@@ -12,7 +12,7 @@
 @property(nonatomic) NSString *currentUserJSON;
 @property(nonatomic) NSString *userToken;
 @property(nonatomic) NSUInteger selectedSourceId;
-@property(nonatomic) NSUInteger selectedServiceId;
+@property(nonatomic) NSString *selectedServiceShortName;
 @property(nonatomic) NSUInteger selectedSubscriptionId;
 @property(nonatomic) BOOL onboardingComplete;
 @property(nonatomic) NSUInteger selectedTopBarOption;

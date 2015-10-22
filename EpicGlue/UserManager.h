@@ -28,7 +28,7 @@
 - (void)parseRegisterResponse:(NSDictionary *)json;
 
 - (void)setSelectedSourceId:(NSUInteger)sourceId
-                  serviceId:(NSUInteger)serviceId
+                    service:(NSString *)service
           andSubscriptionId:(NSUInteger)subscriptionId;
 
 @end

@@ -24,6 +24,9 @@
 #import "SubscriptionManager.h"
 #import "CurrentSession.h"
 #import "ItemHashList.h"
+#import "Subscription.h"
+#import "Service.h"
+#import "DataSource.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate> {
     AppDelegate *appdelegate;
@@ -61,7 +64,7 @@
     [super viewDidLoad];
 
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
-    
+
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
     _splitViewController = appdelegate.splitController;
 
