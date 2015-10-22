@@ -61,7 +61,8 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.selectedAll = YES;
+    self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
+    self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
 
     self.labelUsername.text = [[[UserManager instance] user] username];
     self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] description];

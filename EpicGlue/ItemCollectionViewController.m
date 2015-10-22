@@ -60,6 +60,8 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
+    self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
+    
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
     _splitViewController = appdelegate.splitController;
 
