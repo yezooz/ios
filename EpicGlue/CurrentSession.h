@@ -9,6 +9,7 @@
 @interface CurrentSession : NSObject
 
 @property(nonatomic) NSDictionary *currentUser;
+@property(nonatomic) NSString *currentUserJSON;
 @property(nonatomic) NSString *userToken;
 @property(nonatomic) NSUInteger selectedSourceId;
 @property(nonatomic) NSUInteger selectedServiceId;

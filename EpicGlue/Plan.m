@@ -28,8 +28,7 @@
 
     _name = json[@"name"];
     _shortName = json[@"short_name"];
-//    _description = json[@"description"];
-    _description = @"Short description of current plan. What it means and why you should upgrade.";
+    _description = json[@"description"];
     _ttl = json[@"ttl"];
     _ttlDescription = json[@"ttl_description"];
     _price = json[@"price"];

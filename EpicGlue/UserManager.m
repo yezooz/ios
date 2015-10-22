@@ -13,6 +13,7 @@
 #import "DDLogMacros.h"
 #import "Settings.h"
 #import "CurrentSession.h"
+#import "UserClient.h"
 
 
 @implementation UserManager {
@@ -33,7 +34,11 @@
             _instance = [[self alloc] init];
 
             [_instance setNotifications];
-        }
+
+            if ([_instance isLoggedIn]) {
+                [[UserClient instance] me];
+            }
+         }
     }
 
     return _instance;
@@ -56,7 +61,16 @@
 }
 
 - (void)parseMe:(NSDictionary *)json {
+    @try {
+        User *user = [User fromJSON:json];
+    }
+    @catch (NSException *ex) {
+        DDLogError(@"Incorrect User object received: %@", json);
+        return;
+    }
 
+    DDLogDebug(@"%@", json);
+    [[CurrentSession instance] setCurrentUser:json];
 }
 
 - (void)setSelectedSourceId:(NSUInteger)sourceId serviceId:(NSUInteger)serviceId andSubscriptionId:(NSUInteger)subscriptionId {

@@ -18,9 +18,9 @@
     NSUInteger _selectedSourceId;
     NSUInteger _selectedServiceId;
     NSUInteger _selectedSubscriptionId;
+    NSString *_currentUserJSON;
 }
 
-@synthesize currentUser = _currentUser;
 @synthesize userToken = _userToken;
 @synthesize onboardingComplete = _onboardingComplete;
 @synthesize selectedTopBarOption = _selectedTopBarOption;
@@ -29,6 +29,8 @@
 @synthesize selectedSourceId = _selectedSourceId;
 @synthesize selectedServiceId = _selectedServiceId;
 @synthesize selectedSubscriptionId = _selectedSubscriptionId;
+
+@synthesize currentUserJSON = _currentUserJSON;
 
 + (CurrentSession *)instance {
     static CurrentSession *_instance = nil;
@@ -109,11 +111,37 @@
     return _instance;
 }
 
-- (void)setCurrentUser:(NSDictionary *)currentUser {
-    _currentUser = currentUser;
-
+- (NSDictionary *)currentUser {
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    [defaults setObject:currentUser forKey:EGCurrentUser];
+    self.currentUserJSON = [defaults stringForKey:EGCurrentUser];
+
+    if (self.currentUserJSON == nil) {
+        return nil;
+    }
+
+    NSError *error = nil;
+    NSData *data = [self.currentUserJSON dataUsingEncoding:NSUTF8StringEncoding];
+    NSDictionary *jsonResponse = [NSJSONSerialization JSONObjectWithData:data
+                                                                 options:(NSJSONReadingOptions) kNilOptions
+                                                                   error:&error];
+
+    return jsonResponse;
+}
+
+- (void)setCurrentUser:(NSDictionary *)currentUser {
+    NSError *error = nil;
+    NSData *json;
+
+    if ([NSJSONSerialization isValidJSONObject:currentUser]) {
+        json = [NSJSONSerialization dataWithJSONObject:currentUser options:NSJSONWritingPrettyPrinted error:&error];
+
+        if (json != nil && error == nil) {
+            self.currentUserJSON = [[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding];
+
+            NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+            [defaults setObject:self.currentUserJSON forKey:EGCurrentUser];
+        }
+    }
 }
 
 - (void)setUserToken:(NSString *)userToken {

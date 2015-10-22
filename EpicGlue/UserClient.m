@@ -30,7 +30,7 @@
 - (void)me {
     [self GET:[self getURLWithSuffix:@"me"] onSuccess:^(JSONResponse *json) {
         DDLogDebug(@"Parsing /me");
-        [[UserManager instance] parseMe:json.dict];
+        [[UserManager instance] parseMe:json.dict[@"data"]];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
     }    notify:nil];
