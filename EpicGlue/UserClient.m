@@ -9,6 +9,10 @@
 #import "JSONResponse.h"
 #import "DDLogMacros.h"
 #import "Settings.h"
+#import "CurrentSession.h"
+#import "User.h"
+#import "RefreshProfileSuccess.h"
+#import "RefreshProfileFailure.h"
 
 
 @implementation UserClient {
@@ -29,18 +33,27 @@
 
 - (void)me {
     [self GET:[self getURLWithSuffix:@"me"] onSuccess:^(JSONResponse *json) {
-        DDLogDebug(@"Parsing /me");
-        [[UserManager instance] parseMe:json.dict[@"data"]];
+        @try {
+            [User fromJSON:json.dict];
+        }
+        @catch (NSException *ex) {
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:[[RefreshProfileFailure alloc] initWithDict:json.dict]];
+            return;
+        }
+
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileSuccess object:[[RefreshProfileSuccess alloc] initWithDict:json.dict]];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
+
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:[[RefreshProfileFailure alloc] init]];
     }    notify:nil];
 }
 
-- (void)loginViaEmail {
+- (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password {
 
 }
 
-- (void)registerViaEmail {
+- (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password {
 
 }
 

@@ -107,14 +107,7 @@
     [self newManager];
     [self.manager GET:[NSString stringWithFormat:@"%@%@%@", [url absoluteString], joinKey, strUrl] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
         if (success != nil) {
-            JSONResponse *response = nil;
-            if ([json isKindOfClass:[NSDictionary class]]) {
-                response = [[JSONResponse alloc] initWithDict:json];
-            } else {
-                response = [[JSONResponse alloc] initWithArray:json];
-            }
-
-            success(response);
+            success([JSONResponse fromJSON:json]);
         }
 
         if (notification != nil) {

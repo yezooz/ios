@@ -61,16 +61,7 @@
 }
 
 - (void)parseMe:(NSDictionary *)json {
-    @try {
-        User *user = [User fromJSON:json];
-    }
-    @catch (NSException *ex) {
-        DDLogError(@"Incorrect User object received: %@", json);
-        return;
-    }
 
-    DDLogDebug(@"%@", json);
-    [[CurrentSession instance] setCurrentUser:json];
 }
 
 - (void)setSelectedSourceId:(NSUInteger)sourceId service:(NSString *)service andSubscriptionId:(NSUInteger)subscriptionId {

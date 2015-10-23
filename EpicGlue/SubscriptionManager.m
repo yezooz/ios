@@ -54,7 +54,7 @@
 }
 
 - (void)parseSubscriptions:(NSDictionary *)json {
-    for (NSDictionary *dict in json[@"data"]) {
+    for (NSDictionary *dict in json) {
         Service *service = [Service fromJSON:dict];
         int emptyCount = 0;
 

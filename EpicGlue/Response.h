@@ -6,7 +6,9 @@
 #import <Foundation/Foundation.h>
 
 @protocol Response <NSObject>
-- (id)getResponse;
+
+- (BOOL)isError;
+- (APIError *)getError;
 
 @optional
 - (NSDictionary *)getObject;

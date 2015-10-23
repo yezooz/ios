@@ -24,8 +24,6 @@
 - (void)onboardingComplete;
 
 - (void)parseMe:(NSDictionary *)json;
-- (void)parseLoginResponse:(NSDictionary *)json;
-- (void)parseRegisterResponse:(NSDictionary *)json;
 
 - (void)setSelectedSourceId:(NSUInteger)sourceId
                     service:(NSString *)service
