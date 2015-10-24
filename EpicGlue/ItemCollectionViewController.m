@@ -505,7 +505,7 @@
 
                                                       [self.collectionView reloadData];
 
-                                                      DDLogDebug(@"Got %d items", (int)[itemList count]);
+//                                                      DDLogDebug(@"Got %d items", (int)[itemList count]);
 
                                                       if ([itemList count] > 0) {
                                                           [self scrollToTop];

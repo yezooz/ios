@@ -108,7 +108,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", CountersUpdatedNotification);
+//                                                      DDLogInfo(@"%@", CountersUpdatedNotification);
 
                                                       dispatch_async(dispatch_get_main_queue(), ^{
                                                           // TODO: Fix "Unable to simultaneously satisfy constraints" first
