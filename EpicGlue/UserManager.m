@@ -15,6 +15,7 @@
 #import "LoginByEmailRequest.h"
 #import "LoginByEmailResponse.h"
 #import "RefreshProfileResponse.h"
+#import "RegisterByEmailResponse.h"
 
 
 @implementation UserManager {
@@ -110,6 +111,19 @@
                                                       }
                                                   }];
 
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailSuccess
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENRegisterByEmailSuccess);
+                                                      if ([notification.object isKindOfClass:[RegisterByEmailResponse class]]) {
+                                                          RegisterByEmailResponse *res = notification.object;
+                                                          [[CurrentSession instance] setUserToken:res.token];
+                                                      } else {
+                                                          DDLogError(@"%@", @"Object is not RegisterByEmailResponse");
+                                                      }
+                                                  }];
+
     [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailRequest
                                                       object:nil
                                                        queue:nil
@@ -133,7 +147,6 @@
 
                                                       if ([notification.object isKindOfClass:[LoginByEmailResponse class]]) {
                                                           LoginByEmailResponse *res = notification.object;
-
                                                           [[CurrentSession instance] setUserToken:res.token];
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not LoginByEmailResponse");
