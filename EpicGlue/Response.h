@@ -5,6 +5,8 @@
 
 #import <Foundation/Foundation.h>
 
+@class JSONResponse;
+
 @protocol Response <NSObject>
 
 + (id)fromJSON:(JSONResponse *)json;

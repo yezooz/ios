@@ -22,7 +22,6 @@
 #import "OnboardingViewController.h"
 #import "OnboardingContentViewController.h"
 
-static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
 @interface AppDelegate ()
 
 @end
@@ -30,14 +29,20 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    [DDLog addLogger:[DDASLLogger sharedInstance]];
+    [DDLog addLogger:[DDTTYLogger sharedInstance]];
     
     [[UINavigationBar appearance] setTintColor:[UIColor colorWithRed:0.137 green:0.347 blue:0.559 alpha:1.000]];
+
+    // Initialize managers
+    [ItemManager instance];
+    [SubscriptionManager instance];
+    UserManager *um = [UserManager instance];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToItemsScreens) name:ENRegisterByEmailSuccess object:nil];
     
-    if ([[UserManager instance] hasCompletedOnboarding])
-    {
-        if ([[UserManager instance] isLoggedIn])
+    if ([um hasCompletedOnboarding]) {
+        if ([um isLoggedIn])
         {
             [self navigateToItemsScreens];
         }
@@ -46,31 +51,12 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
             [self navigateToHomeScreen];
         }
         
+    } else {
+        self.window.rootViewController = [self setUpNormalRootViewController];
     }
-    else
-    {
-    self.window.rootViewController = [self setUpNormalRootViewController];
-    }
-    
-//    if (isUserOnboarded == YES)
-//    {
-//        if ([[UserManager instance] isLoggedIn] == YES)
-//        {
-//            [self navigateToItemsScreens];
-//        }
-//    }
-//    else
-//    {
-//       self.window.rootViewController = [self setUpNormalRootViewController];
-//    }
     
     // Logout
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToHomeScreen) name:ENLogout object:nil];
-    
-    // Initialize managers
-    [ItemManager instance];
-    [SubscriptionManager instance];
-    UserManager *um = [UserManager instance];
     
     // Amplitude
     if ([um isLoggedIn]) {
@@ -82,9 +68,6 @@ static NSString * const kUserHasOnboardKey =@"user_has_onboarded";
         
         [Analytics event:EVAppOpenAnonymous];
     }
-    
-    [DDLog addLogger:[DDASLLogger sharedInstance]];
-    [DDLog addLogger:[DDTTYLogger sharedInstance]];
     
     return YES;
 }

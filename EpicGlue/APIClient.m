@@ -153,6 +153,7 @@
     }
 
     DDLogInfo(@"POST %@", [url absoluteString]);
+    NSLog(@"POST %@", [url absoluteString]);
 
     [self newManager];
     if (payload != nil) {

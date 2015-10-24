@@ -5,7 +5,6 @@
 
 #import <Foundation/Foundation.h>
 
-
 @interface Payload : NSObject
 
 @property(nonatomic, copy) NSDictionary *dict;

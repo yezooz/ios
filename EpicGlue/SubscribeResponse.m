@@ -9,4 +9,17 @@
 @implementation SubscribeResponse {
 
 }
+
++ (id)fromJSON:(JSONResponse *)json {
+    return nil;
+}
+
+- (id)initWithJSON:(JSONResponse *)json {
+    return nil;
+}
+
+- (BOOL)isValid {
+    return NO;
+}
+
 @end

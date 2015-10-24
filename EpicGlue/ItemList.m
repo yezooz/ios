@@ -3,9 +3,9 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "ItemList.h"
 #import "Item.h"
-#import "DDLogMacros.h"
 #import "Settings.h"
 #import "ItemManager.h"
 #import "ItemHashList.h"

@@ -4,12 +4,10 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "UserClient.h"
 #import "JSONResponse.h"
-#import "DDLogMacros.h"
 #import "Settings.h"
-#import "CurrentSession.h"
-#import "User.h"
 #import "RefreshProfileResponse.h"
 #import "Payload.h"
 

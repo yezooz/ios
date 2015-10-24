@@ -3,14 +3,11 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "UserManager.h"
 #import "Plan.h"
 #import "User.h"
-#import "Service.h"
-#import "Source.h"
-#import "Subscription.h"
 #import "Constants.h"
-#import "DDLogMacros.h"
 #import "Settings.h"
 #import "CurrentSession.h"
 #import "UserClient.h"
@@ -38,9 +35,10 @@
             [_instance setNotifications];
 
             if ([_instance isLoggedIn]) {
+//                [[UserClient instance] me];
                 [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
             }
-         }
+        }
     }
 
     return _instance;
@@ -82,6 +80,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENRefreshProfileRequest);
                                                       [[UserClient instance] me];
                                                   }];
 
@@ -89,18 +88,26 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      RegisterByEmailRequest *req = notification.object;
-
-                                                      [[UserClient instance] registerViaEmail:req.email andPassword:req.password];
+                                                      DDLogInfo(@"%@", ENRegisterByEmailRequest);
+                                                      if ([notification.object isKindOfClass:[RegisterByEmailRequest class]]) {
+                                                          RegisterByEmailRequest *req = notification.object;
+                                                          [[UserClient instance] registerViaEmail:req.email andPassword:req.password];
+                                                      } else {
+                                                          DDLogError(@"%@", @"Object is not RegisterByEmailRequest");
+                                                      }
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailRequest
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      LoginByEmailRequest *req = notification.object;
-
-                                                      [[UserClient instance] loginViaEmail:req.email andPassword:req.password];
+                                                      NSLog(@"%@", ENLoginByEmailRequest);
+                                                      if ([notification.object isKindOfClass:[LoginByEmailRequest class]]) {
+                                                          LoginByEmailRequest *req = notification.object;
+                                                          [[UserClient instance] loginViaEmail:req.email andPassword:req.password];
+                                                      } else {
+                                                          DDLogError(@"%@", @"Object is not LoginByEmailRequest");
+                                                      }
                                                   }];
 }
 

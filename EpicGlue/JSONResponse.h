@@ -4,7 +4,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "Response.h"
 
 
 @interface JSONResponse : NSObject
