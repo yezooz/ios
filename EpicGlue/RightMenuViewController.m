@@ -64,8 +64,8 @@
     self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
 
-    self.labelUsername.text = [[[UserManager instance] user] username];
-    self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] description];
+    self.labelUsername.text = @"";
+    self.labelCurrentPlan.text = @"";
     
     // TabelView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
@@ -85,6 +85,14 @@
 #pragma mark - Source
 
 - (void)setNotifications {
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      self.labelUsername.text = [NSString stringWithFormat:@"%@ Plan", [[[[UserManager instance] user] plan] name]];
+                                                      self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] description];
+                                                  }];
+
     [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
                                                       object:nil
                                                        queue:nil

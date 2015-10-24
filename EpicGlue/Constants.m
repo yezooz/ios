@@ -138,6 +138,7 @@ NSString *const ENLogout = @"ENLogout";
 NSString *const ENRefreshProfileRequest = @"ENRefreshProfileRequest";
 NSString *const ENRefreshProfileSuccess = @"ENRefreshProfileSuccess";
 NSString *const ENRefreshProfileFailure = @"ENRefreshProfileFailure";
+NSString *const ENRefreshProfileDone = @"ENRefreshProfileDone";
 
 NSString *const EGCurrentUser = @"EGCurrentUser";
 NSString *const EGUserToken = @"EGUserToken";

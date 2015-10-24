@@ -85,6 +85,7 @@ FOUNDATION_EXPORT NSString *const ENLogout;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileRequest;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileSuccess;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileFailure;
+FOUNDATION_EXPORT NSString *const ENRefreshProfileDone;
 
 FOUNDATION_EXPORT NSString *const EVItemOpenLink;
 FOUNDATION_EXPORT NSString *const EVItemOpenNativeLink;

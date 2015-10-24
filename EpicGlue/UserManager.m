@@ -90,6 +90,8 @@
                                                       if ([notification.object isKindOfClass:[RefreshProfileResponse class]]) {
                                                           RefreshProfileResponse *res = notification.object;
                                                           [[CurrentSession instance] setCurrentUser:res.userJSON];
+
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileDone object:nil];
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not RefreshProfileSuccess");
                                                       }
