@@ -7,11 +7,9 @@
 
 @protocol Response <NSObject>
 
-- (BOOL)isError;
-- (APIError *)getError;
++ (id)fromJSON:(JSONResponse *)json;
+- (id)initWithJSON:(JSONResponse *)json;
 
-@optional
-- (NSDictionary *)getObject;
+- (BOOL)isValid;
 
-- (NSArray *)getArray;
 @end

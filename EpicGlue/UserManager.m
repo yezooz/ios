@@ -14,6 +14,8 @@
 #import "Settings.h"
 #import "CurrentSession.h"
 #import "UserClient.h"
+#import "RegisterByEmailRequest.h"
+#import "LoginByEmailRequest.h"
 
 
 @implementation UserManager {
@@ -36,7 +38,7 @@
             [_instance setNotifications];
 
             if ([_instance isLoggedIn]) {
-                [[UserClient instance] me];
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
             }
          }
     }
@@ -60,10 +62,6 @@
     return [[CurrentSession instance] setOnboardingComplete:YES];
 }
 
-- (void)parseMe:(NSDictionary *)json {
-
-}
-
 - (void)setSelectedSourceId:(NSUInteger)sourceId service:(NSString *)service andSubscriptionId:(NSUInteger)subscriptionId {
     CurrentSession *session = [CurrentSession instance];
     [session setSelectedSourceId:sourceId];
@@ -80,32 +78,29 @@
 }
 
 - (void)setNotifications {
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileRequest
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      [[UserClient instance] me];
+                                                  }];
+
     [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailRequest
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENRegisterByEmailRequest);
+                                                      RegisterByEmailRequest *req = notification.object;
 
-                                                      NSInteger t = (NSInteger) [[NSDate date] timeIntervalSince1970];
-                                                      if (t % 2 == 0) {
-                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:nil];
-                                                      } else {
-                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailFailure object:@"Reason why register failed"];
-                                                      }
+                                                      [[UserClient instance] registerViaEmail:req.email andPassword:req.password];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailRequest
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENLoginByEmailRequest);
+                                                      LoginByEmailRequest *req = notification.object;
 
-                                                      NSInteger t = (NSInteger) [[NSDate date] timeIntervalSince1970];
-                                                      if (t % 2 == 0) {
-                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:nil];
-                                                      } else {
-                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailFailure object:@"Reason why register failed"];
-                                                      }
+                                                      [[UserClient instance] loginViaEmail:req.email andPassword:req.password];
                                                   }];
 }
 

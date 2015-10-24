@@ -8,4 +8,7 @@
 
 
 @interface LoginByEmailResponse : NSObject<Response>
+
+@property(readonly) NSString *token;
+
 @end

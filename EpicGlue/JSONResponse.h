@@ -7,7 +7,7 @@
 #import "Response.h"
 
 
-@interface JSONResponse : NSObject <Response>
+@interface JSONResponse : NSObject
 
 @property(nonatomic, readonly) NSArray *array;
 @property(nonatomic, readonly) NSDictionary *dict;

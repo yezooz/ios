@@ -14,13 +14,20 @@
 
 + (JSONResponse *)fromJSON:json {
     if ([json objectForKey:@"data"] != nil) {
+        json = [json objectForKey:@"data"];
+
         if ([json isKindOfClass:[NSDictionary class]]) {
-            return [[JSONResponse alloc] initWithDict:[json objectForKey:@"data"]];
+            return [[JSONResponse alloc] initWithDict:json];
         } else {
-            return [[JSONResponse alloc] initWithArray:[json objectForKey:@"data"]];
+            return [[JSONResponse alloc] initWithArray:json];
         }
-    } else if ([json objectForKey:@"error"] != nil) {
+    }
+
+    if ([json isKindOfClass:[NSDictionary class]]) {
         return [[JSONResponse alloc] initWithDict:json];
+    }
+    else if ([json isKindOfClass:[NSArray class]]) {
+        return [[JSONResponse alloc] initWithArray:json];
     }
     return nil;
 }
@@ -58,6 +65,5 @@
 
     return nil;
 }
-
 
 @end

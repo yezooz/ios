@@ -8,4 +8,7 @@
 
 
 @interface RegisterByEmailResponse : NSObject<Response>
+
+@property(readonly) NSString *token;
+
 @end

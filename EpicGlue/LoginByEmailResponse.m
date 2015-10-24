@@ -3,20 +3,33 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <UIKit/UIKit.h>
 #import "LoginByEmailResponse.h"
 #import "APIError.h"
+#import "JSONResponse.h"
 
 
 @implementation LoginByEmailResponse {
 
+@private
+    NSString *_token;
 }
 
-- (BOOL)isError {
-    return NO;
+@synthesize token = _token;
+
++ (id)fromJSON:(JSONResponse *)json {
+    return [[LoginByEmailResponse alloc] initWithJSON:json];
 }
 
-- (APIError *)getError {
-    return nil;
+- (id)initWithJSON:(JSONResponse *)json {
+    self = [super init];
+    _token = json.dict[@"token"];
+    return self;
 }
+
+- (BOOL)isValid {
+    return [self.token length] == 32;
+}
+
 
 @end

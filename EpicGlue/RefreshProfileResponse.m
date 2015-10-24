@@ -3,10 +3,38 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <UIKit/UIKit.h>
 #import "RefreshProfileResponse.h"
+#import "User.h"
+#import "JSONResponse.h"
 
 
 @implementation RefreshProfileResponse {
 
+@private
+    User *_user;
 }
+@synthesize user = _user;
+
++ (id)fromJSON:(JSONResponse *)json {
+    return [[RefreshProfileResponse alloc] initWithJSON:json];
+}
+
+- (id)initWithJSON:(JSONResponse *)json {
+    self = [super init];
+
+    @try {
+        _user = [User fromJSON:json.dict];
+    }
+    @catch (NSException *ex) {
+
+    }
+
+    return self;
+}
+
+- (BOOL)isValid {
+    return _user != nil;
+}
+
 @end

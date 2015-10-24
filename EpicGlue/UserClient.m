@@ -5,14 +5,13 @@
 //
 
 #import "UserClient.h"
-#import "UserManager.h"
 #import "JSONResponse.h"
 #import "DDLogMacros.h"
 #import "Settings.h"
 #import "CurrentSession.h"
 #import "User.h"
-#import "RefreshProfileSuccess.h"
-#import "RefreshProfileFailure.h"
+#import "RefreshProfileResponse.h"
+#import "Payload.h"
 
 
 @implementation UserClient {
@@ -33,28 +32,30 @@
 
 - (void)me {
     [self GET:[self getURLWithSuffix:@"me"] onSuccess:^(JSONResponse *json) {
-        @try {
-            [User fromJSON:json.dict];
-        }
-        @catch (NSException *ex) {
-            [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:[[RefreshProfileFailure alloc] initWithDict:json.dict]];
-            return;
-        }
-
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileSuccess object:[[RefreshProfileSuccess alloc] initWithDict:json.dict]];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileSuccess object:[RefreshProfileResponse fromJSON:json]];
     } onFailure:^(APIError *error) {
-        DDLogInfo(@"failed %@", error.localizedDescription);
-
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:[[RefreshProfileFailure alloc] init]];
-    }    notify:nil];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:error];
+    } notify:nil];
 }
 
 - (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password {
+    Payload *payload = [Payload withDictionary:@{@"email": email, @"password": password}];
 
+    [self POST:[self getURLWithSuffix:@"login/email"] withPayload:payload onSuccess:^(JSONResponse *json) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:[RefreshProfileResponse fromJSON:json]];
+    } onFailure:^(APIError *error) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailFailure object:error];
+    } notify:nil];
 }
 
 - (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password {
+    Payload *payload = [Payload withDictionary:@{@"email": email, @"password": password}];
 
+    [self POST:[self getURLWithSuffix:@"register/email"] withPayload:payload onSuccess:^(JSONResponse *json) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:[RefreshProfileResponse fromJSON:json]];
+    } onFailure:^(APIError *error) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailFailure object:error];
+    } notify:nil];
 }
 
 

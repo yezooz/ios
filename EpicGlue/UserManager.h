@@ -23,8 +23,6 @@
 
 - (void)onboardingComplete;
 
-- (void)parseMe:(NSDictionary *)json;
-
 - (void)setSelectedSourceId:(NSUInteger)sourceId
                     service:(NSString *)service
           andSubscriptionId:(NSUInteger)subscriptionId;

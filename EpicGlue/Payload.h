@@ -10,6 +10,6 @@
 
 @property(nonatomic, copy) NSDictionary *dict;
 
-+ (Payload *)instanceWith:(NSDictionary *)dict;
++ (Payload *)withDictionary:(NSDictionary *)dict;
 
 @end

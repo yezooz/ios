@@ -6,6 +6,11 @@
 #import <Foundation/Foundation.h>
 #import "Response.h"
 
+@class User;
+
 
 @interface RefreshProfileResponse : NSObject<Response>
+
+@property(readonly) User *user;
+
 @end
