@@ -145,7 +145,7 @@
     }
     self.visibleServices = arr;
 
-    return [arr count];
+    return [arr count] + 1;
 }
 
 // HeaderView
