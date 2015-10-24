@@ -13,17 +13,15 @@
 #import "UserClient.h"
 #import "RegisterByEmailRequest.h"
 #import "LoginByEmailRequest.h"
+#import "LoginByEmailResponse.h"
+#import "RefreshProfileResponse.h"
 
 
 @implementation UserManager {
 
 @private
-    User *_user;
-    NSString *_token;
-}
 
-@synthesize user = _user;
-@synthesize token = _token;
+}
 
 + (UserManager *)instance {
     static UserManager *_instance = nil;
@@ -35,7 +33,6 @@
             [_instance setNotifications];
 
             if ([_instance isLoggedIn]) {
-//                [[UserClient instance] me];
                 [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
             }
         }
@@ -45,11 +42,12 @@
 }
 
 - (bool)isLoggedIn {
-    return [[CurrentSession instance] currentUser] != nil;
+    return [[CurrentSession instance] userToken] != nil;
 }
 
 - (void)logout {
     [[CurrentSession instance] setCurrentUser:nil];
+    [[CurrentSession instance] setUserToken:nil];
 }
 
 - (BOOL)hasCompletedOnboarding {
@@ -84,6 +82,19 @@
                                                       [[UserClient instance] me];
                                                   }];
 
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENRefreshProfileSuccess);
+                                                      if ([notification.object isKindOfClass:[RefreshProfileResponse class]]) {
+                                                          RefreshProfileResponse *res = notification.object;
+                                                          [[CurrentSession instance] setCurrentUser:res.userJSON];
+                                                      } else {
+                                                          DDLogError(@"%@", @"Object is not RefreshProfileSuccess");
+                                                      }
+                                                  }];
+
     [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailRequest
                                                       object:nil
                                                        queue:nil
@@ -101,12 +112,29 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      NSLog(@"%@", ENLoginByEmailRequest);
+                                                      DDLogInfo(@"%@", ENLoginByEmailRequest);
                                                       if ([notification.object isKindOfClass:[LoginByEmailRequest class]]) {
                                                           LoginByEmailRequest *req = notification.object;
                                                           [[UserClient instance] loginViaEmail:req.email andPassword:req.password];
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not LoginByEmailRequest");
+                                                      }
+                                                  }];
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailSuccess
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENLoginByEmailSuccess);
+
+                                                      [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
+
+                                                      if ([notification.object isKindOfClass:[LoginByEmailResponse class]]) {
+                                                          LoginByEmailResponse *res = notification.object;
+
+                                                          [[CurrentSession instance] setUserToken:res.token];
+                                                      } else {
+                                                          DDLogError(@"%@", @"Object is not LoginByEmailResponse");
                                                       }
                                                   }];
 }

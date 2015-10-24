@@ -42,24 +42,25 @@
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
             // TEMP!
-            if ([defaults objectForKey:EGUserToken] == nil) {
-                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
+//            if ([defaults objectForKey:EGUserToken] == nil) {
+//                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
 //                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc" forKey:EGUserToken];
-            }
-            if ([defaults objectForKey:EGCurrentUser] == nil) {
-                [defaults setObject:@{
-                        @"id": @1,
-                        @"username": @"test",
-                        @"email": @"test@test.com",
-                        @"plan": @{
-                                @"name": @"Free",
-                                @"short_name": @"free",
-                                @"ttl": @0,
-                                @"ttl_description": @"24 hours",
-                                @"price": @0
-                        }
-                } forKey:EGCurrentUser];
-            }
+//            }
+
+//            if ([defaults objectForKey:EGCurrentUser] == nil) {
+//                [defaults setObject:@{
+//                        @"id": @1,
+//                        @"username": @"test",
+//                        @"email": @"test@test.com",
+//                        @"plan": @{
+//                                @"name": @"Free",
+//                                @"short_name": @"free",
+//                                @"ttl": @0,
+//                                @"ttl_description": @"24 hours",
+//                                @"price": @0
+//                        }
+//                } forKey:EGCurrentUser];
+//            }
 
             _instance.currentUser = [defaults objectForKey:EGCurrentUser];
             _instance.userToken = [defaults stringForKey:EGUserToken];

@@ -12,8 +12,8 @@
 
 }
 
-+ (JSONResponse *)fromJSON:json {
-    if ([json objectForKey:@"data"] != nil) {
++ (JSONResponse *)fromJSON:(id)json {
+    if ([json isKindOfClass:[NSDictionary class]] && [json objectForKey:@"data"] != nil) {
         json = [json objectForKey:@"data"];
 
         if ([json isKindOfClass:[NSDictionary class]]) {
@@ -60,7 +60,7 @@
         if (self.dict[@"error_code"] != nil) {
             code = [self.dict[@"error_code"] integerValue];
         }
-        return [APIError errorWithDomain:@"api" code:code userInfo:self.dict];
+        return [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:code userInfo:@{NSLocalizedDescriptionKey: self.dict[@"error"]}];
     }
 
     return nil;

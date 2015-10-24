@@ -11,7 +11,7 @@
 @property(nonatomic, readonly) NSArray *array;
 @property(nonatomic, readonly) NSDictionary *dict;
 
-+ (JSONResponse *)fromJSON:(NSDictionary *)json;
++ (JSONResponse *)fromJSON:(id)json;
 
 - (JSONResponse *)initWithArray:(NSArray *)array;
 

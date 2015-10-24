@@ -31,5 +31,4 @@
     return [self.token length] == 32;
 }
 
-
 @end

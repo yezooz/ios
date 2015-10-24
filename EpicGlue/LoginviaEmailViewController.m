@@ -11,6 +11,11 @@
 #import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
 #import "ECSlidingViewController.h"
+#import "Constants.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
+#import "LoginByEmailRequest.h"
+#import "APIError.h"
 
 @interface LoginviaEmailViewController ()<UITextFieldDelegate>
 {
@@ -37,7 +42,8 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:nil];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:nil];
-    
+
+    [self setNotifications];
 }
 
 - (void)keyboardWillChangeFrame:(NSNotification*)notification
@@ -83,7 +89,7 @@
 - (IBAction)buttonLogin:(UIButton *)sender
 {
     NSString *emailRegex = @"[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}";
-    NSPredicate *emailPredicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@",emailRegex];
+    NSPredicate *emailPredicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", emailRegex];
     NSString *messagealert;
     if ([textfieldEmail.text isEqualToString:@""])
     {
@@ -101,58 +107,12 @@
     {
         messagealert = @"Password must be 8 characters";
     }
-    
     else
     {
-        // Check iPad and iPhone
-        UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-        UINavigationController *rootViewController = (UINavigationController *)[storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
-        NSArray *viewControllers = rootViewController.viewControllers;
-        
-        ItemCollectionViewController *itemVewController = [viewControllers firstObject];
-        RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
-        
-        if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-            // For iPad Only...
-            
-            UISplitViewController *_splitController = [[UISplitViewController alloc] init];
-            _splitController.viewControllers = @[rootViewController, rightViewController];
-            
-            if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)]){
-                _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
-                
-                if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-                    UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-                    if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
-                        // portrait
-                        _splitController.preferredPrimaryColumnWidthFraction = 0.65;
-                        _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
-                    }
-                    else {
-                        // landscape
-                        _splitController.preferredPrimaryColumnWidthFraction = 0.74;
-                        _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
-                    }
-                    _splitController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-                    [self presentViewController:_splitController animated:YES completion:nil];
-                    itemVewController.splitViewController = _splitController;
-                }
-                
-            }
-            
-        }
-        else
-        {
-            // For iphone Only..
-            ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-            slidingController.underRightViewController = rightViewController;
-            // configure anchored layout
-            //        slidingController.anchorRightPeekAmount  = 100;
-            slidingController.anchorLeftRevealAmount = 250;
-            [rootViewController.view addGestureRecognizer:slidingController.panGesture];
-            slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-            [self presentViewController:slidingController animated:YES completion:nil];
-        }
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailRequest object:[LoginByEmailRequest fromJSON:@{
+                @"email": textfieldEmail.text,
+                @"password": textfieldPassword.text
+        }]];
     }
     
     
@@ -160,9 +120,7 @@
     {
         UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:messagealert delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
         [alertView show];
-        
     }
-    
 }
 
 - (IBAction)buttonDontHaveAnAccount:(UIButton *)sender
@@ -178,4 +136,81 @@
     
     return YES;
 }
+
+- (void)setNotifications {
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailSuccess
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENLoginByEmailSuccess);
+
+                                                      [self transition];
+                                                  }];
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailFailure
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENLoginByEmailFailure);
+
+                                                      APIError *err = notification.object;
+
+                                                      UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:err.localizedDescription delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
+                                                      [alertView show];
+                                                  }];
+}
+
+- (void)transition {
+    // Check iPad and iPhone
+    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+    UINavigationController *rootViewController = (UINavigationController *)[storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    NSArray *viewControllers = rootViewController.viewControllers;
+
+    ItemCollectionViewController *itemVewController = [viewControllers firstObject];
+    RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+
+    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        // For iPad Only...
+
+        UISplitViewController *_splitController = [[UISplitViewController alloc] init];
+        _splitController.viewControllers = @[rootViewController, rightViewController];
+
+        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)]){
+            _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
+
+            if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+                UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+                if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
+                    // portrait
+                    _splitController.preferredPrimaryColumnWidthFraction = 0.65;
+                    _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
+                }
+                else {
+                    // landscape
+                    _splitController.preferredPrimaryColumnWidthFraction = 0.74;
+                    _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
+                }
+                _splitController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+                [self presentViewController:_splitController animated:YES completion:nil];
+                itemVewController.splitViewController = _splitController;
+            }
+
+        }
+
+    }
+    else
+    {
+        // For iphone Only..
+        ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
+        slidingController.underRightViewController = rightViewController;
+        // configure anchored layout
+        //        slidingController.anchorRightPeekAmount  = 100;
+        slidingController.anchorLeftRevealAmount = 250;
+        [rootViewController.view addGestureRecognizer:slidingController.panGesture];
+        slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+        [self presentViewController:slidingController animated:YES completion:nil];
+    }
+}
+
+
 @end

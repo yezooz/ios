@@ -13,8 +13,11 @@
 
 @private
     User *_user;
+    NSDictionary *_userJSON;
 }
 @synthesize user = _user;
+
+@synthesize userJSON = _userJSON;
 
 + (id)fromJSON:(JSONResponse *)json {
     return [[RefreshProfileResponse alloc] initWithJSON:json];
@@ -25,6 +28,7 @@
 
     @try {
         _user = [User fromJSON:json.dict];
+        _userJSON = json.dict;
     }
     @catch (NSException *ex) {
 

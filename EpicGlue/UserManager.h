@@ -9,13 +9,13 @@
 
 @interface UserManager : NSObject
 
-@property(nonatomic) User *user;
-@property(nonatomic) NSString *token;
-
 + (UserManager *)instance;
 
 - (bool)isLoggedIn;
 - (void)logout;
+
+- (User *)user;
+- (NSString *)token;
 
 - (void)setNotifications;
 
