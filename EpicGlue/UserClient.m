@@ -4,11 +4,14 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "UserClient.h"
-#import "UserManager.h"
 #import "JSONResponse.h"
-#import "DDLogMacros.h"
 #import "Settings.h"
+#import "RefreshProfileResponse.h"
+#import "Payload.h"
+#import "LoginByEmailResponse.h"
+#import "RegisterByEmailResponse.h"
 
 
 @implementation UserClient {
@@ -29,19 +32,30 @@
 
 - (void)me {
     [self GET:[self getURLWithSuffix:@"me"] onSuccess:^(JSONResponse *json) {
-        DDLogDebug(@"Parsing /me");
-        [[UserManager instance] parseMe:json.dict[@"data"]];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileSuccess object:[RefreshProfileResponse fromJSON:json]];
     } onFailure:^(APIError *error) {
-        DDLogInfo(@"failed %@", error.localizedDescription);
-    }    notify:nil];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:error];
+    } notify:nil];
 }
 
-- (void)loginViaEmail {
+- (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password {
+    Payload *payload = [Payload withDictionary:@{@"email": email, @"password": password}];
 
+    [self POST:[self getURLWithSuffix:@"login"] withPayload:payload onSuccess:^(JSONResponse *json) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:[LoginByEmailResponse fromJSON:json]];
+    } onFailure:^(APIError *error) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailFailure object:error];
+    } notify:nil];
 }
 
-- (void)registerViaEmail {
+- (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password {
+    Payload *payload = [Payload withDictionary:@{@"email": email, @"password": password}];
 
+    [self POST:[self getURLWithSuffix:@"register/email"] withPayload:payload onSuccess:^(JSONResponse *json) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:[RegisterByEmailResponse fromJSON:json]];
+    } onFailure:^(APIError *error) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailFailure object:error];
+    } notify:nil];
 }
 
 

@@ -5,11 +5,13 @@
 
 #import <Foundation/Foundation.h>
 
+@class JSONResponse;
+
 @protocol Response <NSObject>
-- (id)getResponse;
 
-@optional
-- (NSDictionary *)getObject;
++ (id)fromJSON:(JSONResponse *)json;
+- (id)initWithJSON:(JSONResponse *)json;
 
-- (NSArray *)getArray;
+- (BOOL)isValid;
+
 @end

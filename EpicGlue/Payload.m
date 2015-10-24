@@ -14,7 +14,7 @@
 
 @synthesize dict = _dict;
 
-+ (Payload *)instanceWith:(NSDictionary *)dict {
++ (Payload *)withDictionary:(NSDictionary *)dict {
     Payload *payload = [[self alloc] init];
     payload.dict = dict;
     return payload;

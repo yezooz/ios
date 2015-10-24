@@ -11,6 +11,7 @@
 #import "Source.h"
 #import "Subscription.h"
 #import "Constants.h"
+#import "JSONResponse.h"
 
 
 @implementation SubscriptionManager {
@@ -53,8 +54,8 @@
     [[SubscriptionClient instance] getLists];
 }
 
-- (void)parseSubscriptions:(NSDictionary *)json {
-    for (NSDictionary *dict in json[@"data"]) {
+- (void)parseSubscriptions:(JSONResponse *)json {
+    for (NSDictionary *dict in json.array) {
         Service *service = [Service fromJSON:dict];
         int emptyCount = 0;
 

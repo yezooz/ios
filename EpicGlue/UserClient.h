@@ -12,9 +12,7 @@
 + (UserClient *)instance;
 
 - (void)me;
-
-- (void)loginViaEmail;
-- (void)registerViaEmail;
-
+- (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password;
+- (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password;
 
 @end

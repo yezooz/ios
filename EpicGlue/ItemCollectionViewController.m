@@ -193,7 +193,7 @@
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-    DDLogDebug(@"currentItemList count = %ld", (long)[[[ItemManager instance] currentItemList] count]);
+//    DDLogDebug(@"currentItemList count = %ld", (long)[[[ItemManager instance] currentItemList] count]);
     return [[[ItemManager instance] currentItemList] count];
 }
 
@@ -505,10 +505,7 @@
 
                                                       [self.collectionView reloadData];
 
-                                                      DDLogDebug(@"Got %d items", (int)[itemList count]);
-
-                                                      DDLogDebug(@"set currentItemList count = %d", (int)[[[ItemManager instance] currentItemList] count]);
-
+//                                                      DDLogDebug(@"Got %d items", (int)[itemList count]);
 
                                                       if ([itemList count] > 0) {
                                                           [self scrollToTop];

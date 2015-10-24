@@ -31,10 +31,6 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/EpicGlue.xcdatamodeld/EpicGlue.xcdatamodel" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/FeedbackViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/FeedbackViewController.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsRequest.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsRequest.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsResponse.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/GetItemsResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/HeaderView.xib" isTestSource="false" />
@@ -68,10 +64,10 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/JSONResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Location.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Location.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginRequest.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginRequest.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginByEmailRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginByEmailRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginByEmailResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginByEmailResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginviaEmailViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/LoginviaEmailViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/main.m" isTestSource="false" />
@@ -95,10 +91,14 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Plan.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PopViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/PopViewController.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterRequest.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterRequest.m" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterResponse.h" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RefreshProfileRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RefreshProfileRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RefreshProfileResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RefreshProfileResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByEmailRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByEmailRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByEmailResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByEmailResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterViewController.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterViewController.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/Request.h" isTestSource="false" />

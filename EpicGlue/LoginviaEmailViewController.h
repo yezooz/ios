@@ -10,4 +10,8 @@
 
 @interface LoginviaEmailViewController : UIViewController
 
+- (void)setNotifications;
+
+- (void)transition;
+
 @end

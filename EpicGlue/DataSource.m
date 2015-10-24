@@ -4,11 +4,11 @@
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "DataSource.h"
 #import "Item.h"
 #import "Service.h"
 #import "Subscription.h"
-#import "DDLogMacros.h"
 #import "Settings.h"
 
 

@@ -9,23 +9,19 @@
 
 @interface UserManager : NSObject
 
-@property(nonatomic) User *user;
-@property(nonatomic) NSString *token;
-
 + (UserManager *)instance;
 
 - (bool)isLoggedIn;
 - (void)logout;
+
+- (User *)user;
+- (NSString *)token;
 
 - (void)setNotifications;
 
 - (BOOL)hasCompletedOnboarding;
 
 - (void)onboardingComplete;
-
-- (void)parseMe:(NSDictionary *)json;
-- (void)parseLoginResponse:(NSDictionary *)json;
-- (void)parseRegisterResponse:(NSDictionary *)json;
 
 - (void)setSelectedSourceId:(NSUInteger)sourceId
                     service:(NSString *)service

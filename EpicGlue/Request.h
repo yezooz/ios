@@ -6,6 +6,10 @@
 #import <Foundation/Foundation.h>
 
 @protocol Request <NSObject>
-- (BOOL)validate;
+
++ (id)fromJSON:(NSDictionary *)json;
+- (id)initWithJSON:(NSDictionary *)json;
+
+- (BOOL)isValid;
 
 @end

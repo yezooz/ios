@@ -32,7 +32,7 @@
 
 - (void)getLists {
     [self GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
-        [[SubscriptionManager instance] parseSubscriptions:json.dict];
+        [[SubscriptionManager instance] parseSubscriptions:json];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
     }    notify:nil];

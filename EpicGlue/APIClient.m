@@ -46,7 +46,8 @@
 - (AFHTTPRequestOperationManager *)newManager {
     _manager = [AFHTTPRequestOperationManager manager];
     _manager.requestSerializer = [AFJSONRequestSerializer serializer];
-    _manager.requestSerializer.timeoutInterval = 10;
+    _manager.requestSerializer.timeoutInterval = 5;
+    _manager.responseSerializer.acceptableContentTypes = [NSSet setWithObjects:@"application/json",@"text/plain",nil];
     if ([[UserManager instance] token] != nil) {
         [_manager.requestSerializer setValue:[[UserManager instance] token] forHTTPHeaderField:@"Token"];
     }
@@ -107,14 +108,7 @@
     [self newManager];
     [self.manager GET:[NSString stringWithFormat:@"%@%@%@", [url absoluteString], joinKey, strUrl] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
         if (success != nil) {
-            JSONResponse *response = nil;
-            if ([json isKindOfClass:[NSDictionary class]]) {
-                response = [[JSONResponse alloc] initWithDict:json];
-            } else {
-                response = [[JSONResponse alloc] initWithArray:json];
-            }
-
-            success(response);
+            success([JSONResponse fromJSON:json]);
         }
 
         if (notification != nil) {
@@ -162,16 +156,18 @@
     DDLogInfo(@"POST %@", [url absoluteString]);
 
     [self newManager];
+
+    NSDictionary *dictPayload = nil;
     if (payload != nil) {
-        self.manager.requestSerializer = [AFJSONRequestSerializer serializer];
+        dictPayload = payload.dict;
     }
 
     self.inFlight++;
     [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
-    [self.manager POST:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
+    [self.manager POST:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json) {
         if (success != nil) {
-            success(json);
+            success([JSONResponse fromJSON:json]);
         }
 
         if (notification != nil) {
@@ -182,10 +178,10 @@
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
     } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        DDLogInfo(@"Error: %@", error);
-
         if (failure != nil) {
-            failure((APIError *) error);
+            APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey: [operation.responseObject objectForKey:@"error"]}];
+            DDLogInfo(@"err=%@", [err localizedDescription]);
+            failure(err);
         }
 
         if (notification != nil) {
@@ -219,14 +215,16 @@
     DDLogInfo(@"DELETE %@", [url absoluteString]);
 
     [self newManager];
+
+    NSDictionary *dictPayload = nil;
     if (payload != nil) {
-        self.manager.requestSerializer = [AFJSONRequestSerializer serializer];
+        dictPayload = payload.dict;
     }
 
     self.inFlight++;
     [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
-    [self.manager DELETE:[url absoluteString] parameters:payload success:^(AFHTTPRequestOperation *operation, id json) {
+    [self.manager DELETE:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json) {
         if (success != nil) {
             success(json);
         }

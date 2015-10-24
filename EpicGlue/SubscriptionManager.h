@@ -7,6 +7,7 @@
 
 @class SubscriptionList;
 @class Counter;
+@class JSONResponse;
 
 
 @interface SubscriptionManager : NSObject
@@ -22,7 +23,7 @@
 
 - (void)fetch;
 
-- (void)parseSubscriptions:(NSDictionary *)json;
+- (void)parseSubscriptions:(JSONResponse *)json;
 
 - (void)fetchCounters;
 

@@ -82,6 +82,10 @@ FOUNDATION_EXPORT NSString *const ENLoginByEmailRequest;
 FOUNDATION_EXPORT NSString *const ENLoginByEmailSuccess;
 FOUNDATION_EXPORT NSString *const ENLoginByEmailFailure;
 FOUNDATION_EXPORT NSString *const ENLogout;
+FOUNDATION_EXPORT NSString *const ENRefreshProfileRequest;
+FOUNDATION_EXPORT NSString *const ENRefreshProfileSuccess;
+FOUNDATION_EXPORT NSString *const ENRefreshProfileFailure;
+FOUNDATION_EXPORT NSString *const ENRefreshProfileDone;
 
 FOUNDATION_EXPORT NSString *const EVItemOpenLink;
 FOUNDATION_EXPORT NSString *const EVItemOpenNativeLink;
@@ -91,10 +95,6 @@ FOUNDATION_EXPORT NSString *const EVItemMentionTap;
 FOUNDATION_EXPORT NSString *const EVItemHashtagTap;
 FOUNDATION_EXPORT NSString *const EVItemLikeTap;
 FOUNDATION_EXPORT NSString *const EVItemCommentTap;
-
-FOUNDATION_EXPORT NSString *const CurrentSubscriptionStateKey;
-FOUNDATION_EXPORT NSString *const CurrentServiceStateKey;
-FOUNDATION_EXPORT NSString *const PreviousFeedStateKey;
 
 FOUNDATION_EXPORT NSString *const NewItemsNotification;
 FOUNDATION_EXPORT NSString *const NewerItemsAvailableNotification;

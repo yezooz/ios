@@ -6,6 +6,7 @@
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
+#import <CocoaLumberjack/DDLogMacros.h>
 #import "CollectionViewCell.h"
 #import "NSDate+TimeAgo.h"
 #import "TTTAttributedLabel.h"
@@ -16,7 +17,6 @@
 #import "Settings.h"
 #import "Media.h"
 #import "Image.h"
-#import "DDLogMacros.h"
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate> {
     NSURL *_url;
@@ -107,7 +107,7 @@
 }
 
 - (void)setItem:(Item *)item {
-    DDLogInfo(@"setItem:%@", item.itemId);
+//    DDLogInfo(@"setItem:%@", item.itemId);
 
     _item = item;
     [self.labelComment setText:[NSString stringWithFormat:@" %d", [item.comments intValue]]];
