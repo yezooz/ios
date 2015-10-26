@@ -34,7 +34,10 @@
     _icon = json[@"icon"];
     _value = json[@"value"];
 //    _lastRefreshAt = [DateParser dateFromString:[json objectForKey:@"last_refresh_at"]];
-    _hasSubscribed = (BOOL) json[@"has_subscribed"];
+
+    // TODO: fix
+//    _hasSubscribed = (BOOL) json[@"has_subscribed"];
+    _hasSubscribed = YES;
 
     // Assigned to 0 to trigger KV observer later
     _counter = [[Counter alloc] initWithValue:@0];

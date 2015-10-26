@@ -26,7 +26,7 @@
 
 - (Service *)serviceAtIndex:(NSInteger)index {
     
-    return [self.list objectAtIndex:index];
+    return self.list[index];
     
 //      return self.list[(NSUInteger) ((int) index -1)];
 //    if (index==0)

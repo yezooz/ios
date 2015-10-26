@@ -43,17 +43,10 @@
     _description = json[@"description"];
     _icon = json[@"icon"];
     _value = json[@"value"];
-    _valueAllowed = (BOOL) json[@"value_allowed"];
+    _valueAllowed = [json[@"value_allowed"] boolValue];
 //    _valueHint = json[@"value_hint"];
     _valueHint = @"value_hint";
-//    _isLocked = (BOOL) json[@"is_locked"];
-    if ([_name isEqualToString:@"Jobs"]) {
-        _isLocked = YES;
-    } else if ([_name isEqualToString:@"Top Stories"]) {
-        _isLocked = YES;
-    } else {
-        _isLocked = NO;
-    }
+    _isLocked = [json[@"is_locked"] boolValue];
 
     _counter = [[Counter alloc] initWithValue:@0];
 
