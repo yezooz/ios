@@ -11,8 +11,6 @@ NSString *const ApiVersion = @"v1";
 NSString *const AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
 NSString *const UserAgent = @"Epic Glue App";
 
-int const LoadMoreWhenLessThan = 30;
-
 NSString *const Instagram = @"instagram";
 NSString *const Twitter = @"twitter";
 NSString *const ProductHunt = @"product_hunt";
@@ -20,6 +18,17 @@ NSString *const Kickstarter = @"kickstarter";
 NSString *const HackerNews = @"hacker_news";
 NSString *const Reddit = @"reddit";
 
+int const LoadMoreWhenLessThan = 30;
+
+NSString *const SizeNameLarge = @"large";
+NSString *const SizeNameMedium = @"medium";
+NSString *const SizeNameSmall = @"small";
+
+NSString *const TabUnread = @"unread";
+NSString *const TabPin = @"pin";
+NSString *const TabSearch = @"search";
+
+// TODO: remove
 NSString *const NewItemsNotification = @"NewItemsNotification";
 NSString *const NewerItemsAvailableNotification = @"NewerItemsAvailableNotification";
 NSString *const OlderItemsAvailableNotification = @"OlderItemsAvailableNotification";
@@ -28,6 +37,16 @@ NSString *const PinItemNotification = @"PinItemNotification";
 NSString *const SubscriptionsProcessedNotification = @"SubscriptionsProcessedNotification";
 NSString *const ServicesProcessedNotification = @"ServicesProcessedNotification";
 NSString *const CountersUpdatedNotification = @"CountersUpdatedNotification";
+
+NSString *const EGCurrentUser = @"EGCurrentUser";
+NSString *const EGUserToken = @"EGUserToken";
+NSString *const EGSelectedSource = @"EGSelectedSource";
+NSString *const EGSelectedService = @"EGSelectedService";
+NSString *const EGSelectedSubscription = @"EGSelectedSubscription";
+NSString *const EGOnboardingComplete = @"EGOnboardingComplete";
+NSString *const EGSelectedTopBarOption = @"EGSelectedTopBarOption";
+NSString *const EGSelectedSideBarOption = @"EGSelectedSideBarOption";
+NSString *const EGReadItemIds = @"EGReadItemIds";
 
 // Epic Event
 NSString *const EVAppOpen = @"App Open";
@@ -67,14 +86,7 @@ NSString *const EVPurchaseCancel = @"Purchase Cancel";
 NSString *const EVPurchaseOpen = @"Purchase Open";
 NSString *const EVReachedEndOfStream = @"Reached End Of Stream";
 
-NSString *const SizeNameLarge = @"large";
-NSString *const SizeNameMedium = @"medium";
-NSString *const SizeNameSmall = @"small";
-
-NSString *const TabUnread = @"unread";
-NSString *const TabPin = @"pin";
-NSString *const TabSearch = @"search";
-
+// Epic Notifications
 NSString *const ENReloadItemsRequest = @"ENReloadItemsRequest";
 NSString *const ENReloadItemsSuccess = @"ENReloadItemsSuccess";
 NSString *const ENReloadItemsFailure = @"ENReloadItemsFailure";
@@ -135,16 +147,6 @@ NSString *const ENRefreshProfileRequest = @"ENRefreshProfileRequest";
 NSString *const ENRefreshProfileSuccess = @"ENRefreshProfileSuccess";
 NSString *const ENRefreshProfileFailure = @"ENRefreshProfileFailure";
 NSString *const ENRefreshProfileDone = @"ENRefreshProfileDone";
-
-NSString *const EGCurrentUser = @"EGCurrentUser";
-NSString *const EGUserToken = @"EGUserToken";
-NSString *const EGSelectedSource = @"EGSelectedSource";
-NSString *const EGSelectedService = @"EGSelectedService";
-NSString *const EGSelectedSubscription = @"EGSelectedSubscription";
-NSString *const EGOnboardingComplete = @"EGOnboardingComplete";
-NSString *const EGSelectedTopBarOption = @"EGSelectedTopBarOption";
-NSString *const EGSelectedSideBarOption = @"EGSelectedSideBarOption";
-NSString *const EGReadItemIds = @"EGReadItemIds";
 
 @implementation Constants {
 

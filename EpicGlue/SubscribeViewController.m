@@ -26,7 +26,6 @@
     SubscriptionList *subscriptionListData;
     NSMutableDictionary *dictServiceSubscriptionList;
     Service *serviceObject;
-
 }
 
 @end
@@ -37,10 +36,9 @@
     [super viewDidLoad];
     dictServiceSubscriptionList = [[NSMutableDictionary alloc] init];
     
-    subscriptionListData=[[SubscriptionManager instance] everythingList];
+    subscriptionListData = [[SubscriptionManager instance] everythingList];
     
     NSLog(@"- %@",subscriptionListData);
-    
 
     for (Service *service in subscriptionListData.list)
     {
@@ -56,7 +54,7 @@
             }
         }
         
-        [dictServiceSubscriptionList setObject:sourcesSubscription forKey:service.serviceId];
+        dictServiceSubscriptionList[service.serviceId] = sourcesSubscription;
     }
 }
 
@@ -76,14 +74,15 @@
     
     Service *service = [subscriptionListData serviceAtIndex:section];
     
-    ServiceViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([ServiceViewCell class])];
-    if (service.isLocked==YES)
+    ServiceViewCell *cell = (ServiceViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([ServiceViewCell class])];
+
+    if (service.isLocked)
     {
         [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
-        [cell.buttonLockUnlock setTintColor:[UIColor colorWithRed:25/255.0 green:151/255.0 blue:255.0/255.0 alpha:1.0]];
+        [cell.buttonLockUnlock setTintColor:[UIColor colorWithRed:(CGFloat) (25 / 255.0) green:(CGFloat) (151 / 255.0) blue:(CGFloat) (255.0 / 255.0) alpha:1.0]];
 
-        cell.buttonLockUnlock.tag=section;
-        cell.labelService.text=service.name;
+        cell.buttonLockUnlock.tag = section;
+        cell.labelService.text = service.name;
     }
     else
     {
@@ -104,7 +103,7 @@
     
     Service *service = [subscriptionListData serviceAtIndex:section];
 
-    NSArray *array = [dictServiceSubscriptionList objectForKey:service.serviceId];
+    NSArray *array = dictServiceSubscriptionList[service.serviceId];
     
     return array.count;
 }
@@ -113,23 +112,23 @@
 {
     Service *service = [subscriptionListData serviceAtIndex:indexPath.section];
     
-    NSArray *array = [dictServiceSubscriptionList objectForKey:service.serviceId];
+    NSArray *array = dictServiceSubscriptionList[service.serviceId];
     
-    id object = [array objectAtIndex:indexPath.row];
+    id object = array[(NSUInteger) indexPath.row];
 
     if ([object isKindOfClass:[Source class]])
     {
-        SourcesViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
+        SourcesViewCell *cell = (SourcesViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
         cell.delegate=self;
         cell.buttonAdd.tag=indexPath.section;
         cell.tag=indexPath.row;
         Source *source = object;
         
-        if (source.isLocked==YES)
+        if (source.isLocked)
         {
             cell.labelSources.text = source.name;
             [cell.buttonAdd setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
-            [cell.buttonAdd setTintColor:[UIColor colorWithRed:25.0/255.0 green:151.0/255.0 blue:255.0/255.0 alpha:1.0]];
+            [cell.buttonAdd setTintColor:[UIColor colorWithRed:(CGFloat) (25.0 / 255.0) green:(CGFloat) (151.0 / 255.0) blue:(CGFloat) (255.0 / 255.0) alpha:1.0]];
         }
         else
         {
@@ -142,10 +141,10 @@
     {
         Subscription *subscription = object;
 
-        SubscribeViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SubscribeViewCell class])];
+        SubscribeViewCell *cell = (SubscribeViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SubscribeViewCell class])];
 
         cell.labelSubscription.text = subscription.value;
-        cell.switchSubscription.tag=indexPath.row;
+        cell.switchSubscription.tag = indexPath.row;
         [cell.switchSubscription setOn:subscription.hasSubscribed];
         return cell;
     }
@@ -160,16 +159,16 @@
 {
     Source *sourceForRow;
     Service *serviceForRow = [subscriptionListData serviceAtIndex:addButton.tag];
-    NSArray *array = [dictServiceSubscriptionList objectForKey:serviceForRow.serviceId];
+    NSArray *array = dictServiceSubscriptionList[serviceForRow.serviceId];
     
-    id object = [array objectAtIndex:cell.tag];
+    id object = array[(NSUInteger) cell.tag];
     
     if ([object isKindOfClass:[Source class]])
     {
       sourceForRow = object;
         
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:[NSString stringWithFormat:@"Please Enter Extra Value %@",sourceForRow.name] delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
-        alert.alertViewStyle= UIAlertViewStylePlainTextInput;
+        alert.alertViewStyle = UIAlertViewStylePlainTextInput;
         [[alert textFieldAtIndex:0] setPlaceholder:@"extra value for sources"];
 
         [alert show];
@@ -184,7 +183,7 @@
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex{
 
-    if (buttonIndex!=[alertView cancelButtonIndex])
+    if (buttonIndex != [alertView cancelButtonIndex])
     {
         UITextField *title1 = [alertView textFieldAtIndex:0];
         NSString *title = title1.text;
@@ -198,10 +197,9 @@
 }
 
 - (IBAction)buttonServiceLockUnlock:(UIButton *)sender {
-    
     Service *service = [subscriptionListData serviceAtIndex:sender.tag];
     
-    if (service.isLocked==YES)
+    if (service.isLocked)
     {
         [[UIApplication sharedApplication] openURL:[NSURL URLWithString:service.unlockURL]];
     }
@@ -210,8 +208,5 @@
         NSLog(@"service is not locked");
     }
 }
-
-
-
 
 @end
