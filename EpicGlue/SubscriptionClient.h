@@ -9,6 +9,8 @@
 
 @class SubscriptionList;
 @class Counter;
+@class Source;
+@class ServiceProfile;
 
 
 @interface SubscriptionClient : APIClient
@@ -18,5 +20,11 @@
 - (void)getLists;
 
 - (void)getCounters;
+
+- (void)subscribeTo:(NSNumber *)source;
+- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value;
+- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value andProfile:(NSNumber *)profile;
+
+- (void)unsubscribe:(NSUInteger)userSubId;
 
 @end

@@ -71,15 +71,14 @@
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
-
     // Upgrade Button
     [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
     [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
     [self.buttonUpgrade.layer setShadowOpacity:0.5];
     
-    [self setNotifications];
+    [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
 
-    [[SubscriptionManager instance] fetch];
+    [self setNotifications];
 }
 
 #pragma mark - Source
@@ -97,11 +96,9 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", SubscriptionsProcessedNotification);
+                                                      DDLogInfo(@"%@", notification.name);
 
-                                                      dispatch_async(dispatch_get_main_queue(), ^{
-                                                          [self.tableView reloadData];
-                                                      });
+                                                      [self.tableView reloadData];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:CountersUpdatedNotification

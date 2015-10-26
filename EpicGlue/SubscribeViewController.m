@@ -18,13 +18,21 @@
 
 #import "HeaderView.h"
 #import "Subscription.h"
-
+#import "SubscribeRequest.h"
+#import "UnsubscribeRequest.h"
+#import "DDLogMacros.h"
+#import "Settings.h"
 
 
 @interface SubscribeViewController ()<UIAlertViewDelegate,SourcesViewCellDelegate>
 {
     SubscriptionList *subscriptionListData;
     NSMutableDictionary *dictServiceSubscriptionList;
+
+    BOOL doSubscribe;
+    BOOL doUnsubscribe;
+    Source *currentSource;
+    Subscription *currentSub;
 }
 
 @end
@@ -57,12 +65,20 @@
         
         dictServiceSubscriptionList[service.serviceId] = sourcesSubscription;
     }
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", notification.name);
+
+                                                      [self.tableView reloadData];
+                                                  }];
 }
 
 - (IBAction)buttonDoneAction:(id)sender {
     [self.navigationController dismissViewControllerAnimated:YES completion:nil];
 }
-
 
 #pragma mark - Section
 
@@ -72,7 +88,6 @@
 
 // HeaderView
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    
     Service *service = [subscriptionListData serviceAtIndex:section];
     
     ServiceViewCell *cell = (ServiceViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([ServiceViewCell class])];
@@ -151,6 +166,7 @@
         cell.labelSubscription.text = subscription.value;
         cell.switchSubscription.tag = indexPath.row;
         [cell.switchSubscription setOn:subscription.hasSubscribed];
+
         return cell;
     }
     else
@@ -158,7 +174,6 @@
         return [UITableViewCell new];
     }
 }
-
 
 - (void)clickedAddButton:(SourcesViewCell *)cell button:(UIButton *)addButton
 {
@@ -168,49 +183,55 @@
     
     id object = array[(NSUInteger) cell.tag];
 
-    if ([object isKindOfClass:[Source class]] && ![(Source *) object valueAllowed] && [[(Source *) object subscriptions] count] > 0) {
-        sourceForRow = (Source *) object;
+    if ([object isKindOfClass:[Source class]] && ![(Source *) object valueAllowed] && [[(Source *) object subscriptions] count] == 1) {
+        currentSource = (Source *) object;
+        currentSub = [currentSource subscriptions][0];
+        doSubscribe = NO;
+        doUnsubscribe = !doSubscribe;
 
-        NSLog(@"unsubscribe from %@", sourceForRow.name);
-
-        NSString *title = [NSString stringWithFormat:@"Unsubscribe from %@", sourceForRow.name];
+        NSString *title = [NSString stringWithFormat:@"Unsubscribe from %@", currentSource.name];
 
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:title delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
         alert.alertViewStyle = UIAlertViewStyleDefault;
         [alert show];
-    } else if (serviceForRow.isLocked) {
-//        [self performSelector: @selector(buttonServiceLockUnlock:) withObject:object afterDelay: 0.0];
-
-        NSLog(@"clicked on locked service - %@", serviceForRow.name);
     } else if ([object isKindOfClass:[Source class]]) {
-        sourceForRow = object;
+        currentSource = (Source *) object;
+        doSubscribe = YES;
+        doUnsubscribe = !doSubscribe;
 
-        NSString *title = [NSString stringWithFormat:@"Subscribe to %@", sourceForRow.name];
+        NSString *title = [NSString stringWithFormat:@"Subscribe to %@", currentSource.name];
         
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:title delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
-        if (sourceForRow.valueAllowed) {
+        if (currentSource.valueAllowed) {
             alert.alertViewStyle = UIAlertViewStylePlainTextInput;
             [[alert textFieldAtIndex:0] setPlaceholder:sourceForRow.valueHint];
         } else {
             alert.alertViewStyle = UIAlertViewStyleDefault;
         }
         [alert show];
+    } else if (serviceForRow.isLocked) {
+//        [self performSelector: @selector(buttonServiceLockUnlock:) withObject:object afterDelay: 0.0];
 
-        NSLog(@"clicked Source inside - %@", sourceForRow.name);
+        NSLog(@"clicked on locked service - %@", serviceForRow.name);
+    } else {
+        NSLog(@"else");
+        NSLog(@"%@", object);
     }
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex{
     if (buttonIndex != [alertView cancelButtonIndex])
     {
-        UITextField *title1 = [alertView textFieldAtIndex:0];
-        NSString *title = title1.text;
-        NSLog(@"The name is %@",title);
-        NSLog(@"Using the Textfield: %@",[[alertView textFieldAtIndex:0] text]);
-    }
-    else
-    {
-        NSLog(@"Cancel");
+        if (doSubscribe) {
+            if (currentSource.valueAllowed && [[[alertView textFieldAtIndex:0] text] length] > 0) {
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id": currentSource.sourceId, @"value": [[alertView textFieldAtIndex:0] text]}]];
+            } else if (!currentSource.valueAllowed) {
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id": currentSource.sourceId}]];
+            }
+        }
+        if (doUnsubscribe && currentSub != nil) {
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id": currentSub.subscriptionId}]];
+        }
     }
 }
 

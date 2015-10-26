@@ -8,4 +8,5 @@
 
 
 @interface SubscribeResponse : NSObject <Response>
+
 @end

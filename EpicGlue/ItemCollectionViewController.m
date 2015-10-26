@@ -87,10 +87,6 @@
         searchBarNav.delegate = self;
         [viewSearch addSubview:searchBarNav];
         
-//        NSLog(@"%@",NSStringFromCGRect(self.navigationController.navigationBar.frame));
-//        NSLog(@"%@",NSStringFromCGRect(viewSearch.frame));
-//        NSLog(@"%@",NSStringFromCGRect(searchBarNav.frame));
-
         viewSearch.hidden = YES;
         [self.navigationController.navigationBar addSubview:viewSearch];
     }

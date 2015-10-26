@@ -11,19 +11,30 @@
 @implementation SubscribeRequest {
 
 @private
-    Source *_source;
-    ServiceProfile *_profile;
-    NSString *_filter;
+    NSNumber *_sourceId;
+    NSNumber *_profileId;
     NSString *_value;
 }
-@synthesize source = _source;
-@synthesize profile = _profile;
-@synthesize filter = _filter;
+@synthesize sourceId = _sourceId;
+@synthesize profileId = _profileId;
 @synthesize value = _value;
 
-- (BOOL)validate {
-    return self.source != nil;
-
++ (id)fromJSON:(NSDictionary *)json {
+    return [[SubscribeRequest alloc] initWithJSON:json];
 }
+
+- (id)initWithJSON:(NSDictionary *)json {
+    self = [super init];
+    _sourceId = json[@"source_id"];
+    _profileId = json[@"profile_id"];
+    _value = json[@"value"];
+
+    return self;
+}
+
+- (BOOL)isValid {
+    return self.sourceId != nil;
+}
+
 
 @end

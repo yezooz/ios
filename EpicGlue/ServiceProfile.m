@@ -11,18 +11,18 @@
 @implementation ServiceProfile {
 
 @private
-    User *_user;
-    Service *_service;
     NSString *_identifier;
     NSString *_friendlyName;
+    NSNumber *_profileId;
 }
-@synthesize user = _user;
-@synthesize service = _service;
 @synthesize identifier = _identifier;
 @synthesize friendlyName = _friendlyName;
 
+@synthesize profileId = _profileId;
+
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
+    _profileId = json[@"id"];
     _identifier = json[@"identifier"];
     _friendlyName = json[@"friendly_name"];
 

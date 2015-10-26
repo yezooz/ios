@@ -9,4 +9,16 @@
 @implementation UnsubscribeResponse {
 
 }
++ (id)fromJSON:(JSONResponse *)json {
+    return [[UnsubscribeResponse alloc] init];
+}
+
+- (id)initWithJSON:(JSONResponse *)json {
+    return nil;
+}
+
+- (BOOL)isValid {
+    return YES;
+}
+
 @end

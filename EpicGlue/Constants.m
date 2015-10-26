@@ -99,6 +99,7 @@ NSString *const ENNewerItemsFailure = @"ENNewerItemsFailure";
 NSString *const ENCountersRequest = @"ENCountersRequest";
 NSString *const ENCountersSuccess = @"ENCountersSuccess";
 NSString *const ENCountersFailure = @"ENCountersFailure";
+NSString *const ENReloadSubscriptionLists = @"ENReloadSubscriptionLists";
 NSString *const ENSubscriptionsListRequest = @"ENSubscriptionsListRequest";
 NSString *const ENSubscriptionsListSuccess = @"ENSubscriptionsListSuccess";
 NSString *const ENSubscriptionsListFailure = @"ENSubscriptionsListFailure";

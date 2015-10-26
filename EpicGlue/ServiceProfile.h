@@ -12,8 +12,7 @@
 
 @interface ServiceProfile : Model
 
-@property(readonly) User *user;
-@property(readonly) Service *service;
+@property(readonly) NSNumber *profileId;
 @property(readonly) NSString *identifier;
 @property(readonly) NSString *friendlyName;
 

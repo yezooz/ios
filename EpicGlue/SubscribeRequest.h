@@ -6,15 +6,10 @@
 #import <Foundation/Foundation.h>
 #import "Request.h"
 
-@class Source;
-@class ServiceProfile;
-
-
 @interface SubscribeRequest : NSObject <Request>
 
-@property(nonatomic) Source *source;
-@property(nonatomic) ServiceProfile *profile;
-@property(nonatomic) NSString *filter;
+@property(nonatomic) NSNumber *sourceId;
+@property(nonatomic) NSNumber *profileId;
 @property(nonatomic) NSString *value;
 
 @end

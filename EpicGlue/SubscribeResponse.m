@@ -11,7 +11,7 @@
 }
 
 + (id)fromJSON:(JSONResponse *)json {
-    return nil;
+    return [[SubscribeResponse alloc] init];
 }
 
 - (id)initWithJSON:(JSONResponse *)json {

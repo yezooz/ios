@@ -9,6 +9,6 @@
 
 @interface UnsubscribeRequest : NSObject <Request>
 
-@property(nonatomic) NSNumber *userSubId;
+@property(nonatomic, copy) NSNumber *userSubId;
 
 @end

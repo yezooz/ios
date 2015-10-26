@@ -46,8 +46,9 @@
 - (AFHTTPRequestOperationManager *)newManager {
     _manager = [AFHTTPRequestOperationManager manager];
     _manager.requestSerializer = [AFJSONRequestSerializer serializer];
+    _manager.requestSerializer.HTTPMethodsEncodingParametersInURI = [NSSet setWithObjects:@"GET", @"HEAD", nil];
     _manager.requestSerializer.timeoutInterval = 5;
-    _manager.responseSerializer.acceptableContentTypes = [NSSet setWithObjects:@"application/json",@"text/plain",nil];
+    _manager.responseSerializer.acceptableContentTypes = [NSSet setWithObjects:@"application/json", @"text/plain", nil];
     if ([[UserManager instance] token] != nil) {
         [_manager.requestSerializer setValue:[[UserManager instance] token] forHTTPHeaderField:@"Token"];
     }
@@ -178,10 +179,71 @@
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
     } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        if (failure != nil) {
+        if (failure != nil && operation.responseObject != nil) {
             APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey: [operation.responseObject objectForKey:@"error"]}];
-            DDLogInfo(@"err=%@", [err localizedDescription]);
             failure(err);
+        } else if (failure != nil) {
+            failure(error);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+
+        if (self.inFlight-- == 0) {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
+        }
+        [Analytics event:EVAPIFail];
+    }];
+}
+
+- (void)PUT:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure {
+    [self PUT:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
+}
+
+- (void)PUT:(NSURL *)url
+ withPayload:(Payload *)payload
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id <Notification>)notification {
+
+    if (notification != nil) {
+        [notification display];
+    }
+
+    DDLogInfo(@"POST %@", [url absoluteString]);
+
+    [self newManager];
+
+    NSDictionary *dictPayload = nil;
+    if (payload != nil) {
+        dictPayload = payload.dict;
+    }
+
+    self.inFlight++;
+    [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
+
+    [self.manager PUT:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json) {
+        if (success != nil) {
+            success([JSONResponse fromJSON:json]);
+        }
+
+        if (notification != nil) {
+            [notification hide];
+        }
+
+        if (self.inFlight-- == 0) {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
+        }
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        if (failure != nil && operation.responseObject != nil) {
+            APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey: [operation.responseObject objectForKey:@"error"]}];
+            failure(err);
+        } else if (failure != nil) {
+            failure(error);
         }
 
         if (notification != nil) {

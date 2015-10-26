@@ -38,6 +38,7 @@ FOUNDATION_EXPORT NSString *const ENNewerItemsFailure;
 FOUNDATION_EXPORT NSString *const ENCountersRequest;
 FOUNDATION_EXPORT NSString *const ENCountersSuccess;
 FOUNDATION_EXPORT NSString *const ENCountersFailure;
+FOUNDATION_EXPORT NSString *const ENReloadSubscriptionLists;
 FOUNDATION_EXPORT NSString *const ENSubscriptionsListRequest;
 FOUNDATION_EXPORT NSString *const ENSubscriptionsListSuccess;
 FOUNDATION_EXPORT NSString *const ENSubscriptionsListFailure;
@@ -87,15 +88,6 @@ FOUNDATION_EXPORT NSString *const ENRefreshProfileSuccess;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileFailure;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileDone;
 
-FOUNDATION_EXPORT NSString *const EVItemOpenLink;
-FOUNDATION_EXPORT NSString *const EVItemOpenNativeLink;
-FOUNDATION_EXPORT NSString *const EVItemShare;
-FOUNDATION_EXPORT NSString *const EVItemUsernameTap;
-FOUNDATION_EXPORT NSString *const EVItemMentionTap;
-FOUNDATION_EXPORT NSString *const EVItemHashtagTap;
-FOUNDATION_EXPORT NSString *const EVItemLikeTap;
-FOUNDATION_EXPORT NSString *const EVItemCommentTap;
-
 FOUNDATION_EXPORT NSString *const NewItemsNotification;
 FOUNDATION_EXPORT NSString *const NewerItemsAvailableNotification;
 FOUNDATION_EXPORT NSString *const OlderItemsAvailableNotification;
@@ -104,6 +96,15 @@ FOUNDATION_EXPORT NSString *const PinItemNotification;
 FOUNDATION_EXPORT NSString *const SubscriptionsProcessedNotification;
 FOUNDATION_EXPORT NSString *const ServicesProcessedNotification;
 FOUNDATION_EXPORT NSString *const CountersUpdatedNotification;
+
+FOUNDATION_EXPORT NSString *const EVItemOpenLink;
+FOUNDATION_EXPORT NSString *const EVItemOpenNativeLink;
+FOUNDATION_EXPORT NSString *const EVItemShare;
+FOUNDATION_EXPORT NSString *const EVItemUsernameTap;
+FOUNDATION_EXPORT NSString *const EVItemMentionTap;
+FOUNDATION_EXPORT NSString *const EVItemHashtagTap;
+FOUNDATION_EXPORT NSString *const EVItemLikeTap;
+FOUNDATION_EXPORT NSString *const EVItemCommentTap;
 
 FOUNDATION_EXPORT NSString *const EVAppOpen;
 FOUNDATION_EXPORT NSString *const EVAppOpenAnonymous;
