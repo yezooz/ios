@@ -12,8 +12,8 @@
 		1C12CBD81BC2C8E1005EECB0 /* RegisterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */; };
 		1C1674211B6A52E900C56305 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C1674201B6A52E900C56305 /* UIKit.framework */; };
 		1C1674231B6A52F000C56305 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C1674221B6A52F000C56305 /* Foundation.framework */; };
-		1C5776B61BCF7DC7006A6D39 /* NJKWebViewProgress.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5776B51BCF7DC7006A6D39 /* NJKWebViewProgress.m */; settings = {ASSET_TAGS = (); }; };
-		1C5776B91BCF7DD7006A6D39 /* NJKWebViewProgressView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5776B81BCF7DD7006A6D39 /* NJKWebViewProgressView.m */; settings = {ASSET_TAGS = (); }; };
+		1C5776B61BCF7DC7006A6D39 /* NJKWebViewProgress.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5776B51BCF7DC7006A6D39 /* NJKWebViewProgress.m */; };
+		1C5776B91BCF7DD7006A6D39 /* NJKWebViewProgressView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C5776B81BCF7DD7006A6D39 /* NJKWebViewProgressView.m */; };
 		1CAF2AF81B6F9FB5009A3622 /* ArrowPopViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CAF2AF71B6F9FB5009A3622 /* ArrowPopViewController.m */; };
 		1CB151841BC54F1500CBB26C /* FeedbackViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB151831BC54F1500CBB26C /* FeedbackViewController.m */; };
 		1CB655031B75EC35005DE3CB /* HeaderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1CB655021B75EC35005DE3CB /* HeaderView.xib */; };
@@ -38,7 +38,7 @@
 		1CC0889F1B58C4CC004EE41A /* RightMenuViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CC0889E1B58C4CC004EE41A /* RightMenuViewCell.m */; };
 		1CC0FFC21B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CC0FFC11B6A077000EADF09 /* UIImageView+UIActivityIndicatorForSDWebImage.m */; };
 		3B37F68DABDD7379A17077F2 /* libPods-EpicGlueTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D7D81AB88A6020384168C004 /* libPods-EpicGlueTests.a */; };
-		3CE730D91BCFE7D60008E2EE /* ServiceViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 3CE730D81BCFE7D60008E2EE /* ServiceViewCell.m */; settings = {ASSET_TAGS = (); }; };
+		3CE730D91BCFE7D60008E2EE /* ServiceViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 3CE730D81BCFE7D60008E2EE /* ServiceViewCell.m */; };
 		4C1355A11BC69C0500E334FF /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C1355A01BC69C0500E334FF /* CoreText.framework */; };
 		4C1355A21BC69F4300E334FF /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1CB75A771B5799110064A651 /* Main.storyboard */; };
 		4C1355A41BC6A4A400E334FF /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C1355A31BC6A4A400E334FF /* QuartzCore.framework */; };

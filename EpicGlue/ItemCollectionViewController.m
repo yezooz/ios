@@ -106,7 +106,7 @@
 
     [self setNotifications];
 
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
+//    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
 
     self.timer = [NSTimer scheduledTimerWithTimeInterval:15
                                                   target:self

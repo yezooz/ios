@@ -3,32 +3,12 @@
   <component name="ChangeListManager">
     <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="Refactoring">
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/UserInterfaceState.xcuserstate" afterPath="$PROJECT_DIR$/EpicGlue.xcworkspace/xcuserdata/marek.xcuserdatad/UserInterfaceState.xcuserstate" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/dictionaries/marek.xml" afterPath="$PROJECT_DIR$/.idea/dictionaries/marek.xml" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/APIClient.h" afterPath="$PROJECT_DIR$/EpicGlue/APIClient.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/APIClient.m" afterPath="$PROJECT_DIR$/EpicGlue/APIClient.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Base.lproj/Main.storyboard" afterPath="$PROJECT_DIR$/EpicGlue/Base.lproj/Main.storyboard" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.xib" afterPath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.xib" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Constants.h" afterPath="$PROJECT_DIR$/EpicGlue/Constants.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Constants.m" afterPath="$PROJECT_DIR$/EpicGlue/Constants.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/HUDNotification.m" afterPath="$PROJECT_DIR$/EpicGlue/HUDNotification.m" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceProfile.h" afterPath="$PROJECT_DIR$/EpicGlue/ServiceProfile.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceProfile.m" afterPath="$PROJECT_DIR$/EpicGlue/ServiceProfile.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeRequest.h" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeRequest.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeRequest.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeRequest.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeResponse.h" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeResponse.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionClient.h" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionClient.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionClient.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionClient.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionManager.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UnsubscribeRequest.h" afterPath="$PROJECT_DIR$/EpicGlue/UnsubscribeRequest.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UnsubscribeRequest.m" afterPath="$PROJECT_DIR$/EpicGlue/UnsubscribeRequest.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UnsubscribeResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/UnsubscribeResponse.m" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Podfile" afterPath="$PROJECT_DIR$/Podfile" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Podfile.lock" afterPath="$PROJECT_DIR$/Podfile.lock" />
     </list>
     <ignored path="private-ios.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -43,17 +23,92 @@
   <component name="CreatePatchCommitExecutor">
     <option name="PATCH_PATH" value="" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="iphoneos_9d2228104ec16656fc84e9fcb689bfdee3c60135" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="iphoneos_dfcba5e0e62a4ad9eec87596b98fb528d76c27f9" />
   <component name="FavoritesManager">
     <favorites_list name="EpicGlue" />
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file leaf-file-name="ItemCollectionViewController.m" pinned="false" current-in-tab="true">
+      <file leaf-file-name="ItemCollectionViewController.m" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.61554193">
-              <caret line="166" column="0" selection-start-line="166" selection-start-column="0" selection-end-line="166" selection-end-column="0" />
+            <state vertical-scroll-proportion="0.0">
+              <caret line="103" column="0" selection-start-line="103" selection-start-column="0" selection-end-line="103" selection-end-column="0" />
+              <folding>
+                <marker date="1446226995000" expanded="false" signature="162:757" placeholder="..." />
+                <marker date="1446226995000" expanded="true" signature="912:1229" placeholder="..." />
+                <marker date="1446226995000" expanded="true" signature="913:1228" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="1279:27400" placeholder="..." />
+                <marker date="1446226995000" expanded="true" signature="1280:1412" placeholder="{...}" />
+                <marker date="1446226995000" expanded="false" signature="1426:1590" placeholder="..." />
+                <marker date="1446226995000" expanded="true" signature="1641:4660" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="4699:5618" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="5657:5732" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="5775:5812" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="5830:5912" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="5930:5997" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="6019:6181" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="6199:6312" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="6333:6416" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="6440:6487" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="6613:6630" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="6737:6907" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="7071:7147" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="7389:7940" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="8094:8979" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="8178:8975" placeholder="^{...}" />
+                <marker date="1446226995000" expanded="true" signature="9151:9169" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="9390:10541" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="10665:11406" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="11499:12109" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="12227:12821" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="12883:13333" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="13390:13457" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="13496:13558" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="13607:13672" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="13726:15062" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="15156:15289" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="15393:18889" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="15610:15975" placeholder="^{...}" />
+                <marker date="1446226995000" expanded="true" signature="15943:15955" placeholder="@[...]" />
+                <marker date="1446226995000" expanded="true" signature="15987:16024" placeholder="^(BOOL finished){...}" />
+                <marker date="1446226995000" expanded="true" signature="16218:16583" placeholder="^{...}" />
+                <marker date="1446226995000" expanded="true" signature="16551:16563" placeholder="@[...]" />
+                <marker date="1446226995000" expanded="true" signature="16595:16632" placeholder="^(BOOL finished){...}" />
+                <marker date="1446226995000" expanded="true" signature="17769:17781" placeholder="@[...]" />
+                <marker date="1446226995000" expanded="true" signature="17824:18017" placeholder="@[...]" />
+                <marker date="1446226995000" expanded="true" signature="18946:23773" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="19221:20358" placeholder="^(NSNotification *notification){...}" />
+                <marker date="1446226995000" expanded="true" signature="20646:21229" placeholder="^(NSNotification *notification){...}" />
+                <marker date="1446226995000" expanded="true" signature="21517:22099" placeholder="^(NSNotification *notification){...}" />
+                <marker date="1446226995000" expanded="true" signature="22576:22715" placeholder="^(NSNotification *note){...}" />
+                <marker date="1446226995000" expanded="true" signature="22853:23127" placeholder="^(NSNotification *note){...}" />
+                <marker date="1446226995000" expanded="true" signature="23268:23405" placeholder="^(NSNotification *note){...}" />
+                <marker date="1446226995000" expanded="true" signature="23544:23769" placeholder="^(NSNotification *note){...}" />
+                <marker date="1446226995000" expanded="true" signature="23860:24130" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="24210:24897" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="24936:25663" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="25229:25303" placeholder="^(UIAlertAction *action){...}" />
+                <marker date="1446226995000" expanded="true" signature="25425:25483" placeholder="^(UIAlertAction *action){...}" />
+                <marker date="1446226995000" expanded="true" signature="25716:25783" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="25810:26197" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="25859:26097" placeholder="^{...}" />
+                <marker date="1446226995000" expanded="true" signature="26221:26717" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="26270:26427" placeholder="^{...}" />
+                <marker date="1446226995000" expanded="true" signature="26840:27026" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="27090:27148" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="27210:27267" placeholder="{...}" />
+                <marker date="1446226995000" expanded="true" signature="27331:27398" placeholder="{...}" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="Podfile" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/Podfile">
+          <provider selected="true" editor-type-id="text-editor">
+            <state vertical-scroll-proportion="0.25267994">
+              <caret line="11" column="26" selection-start-line="11" selection-start-column="26" selection-end-line="11" selection-end-column="26" />
               <folding />
             </state>
           </provider>
@@ -67,8 +122,6 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/EpicGlue/LoginByEmailResponse.h" />
-        <option value="$PROJECT_DIR$/EpicGlue/Payload.m" />
         <option value="$PROJECT_DIR$/EpicGlue/ItemClient.m" />
         <option value="$PROJECT_DIR$/EpicGlue/Payload.h" />
         <option value="$PROJECT_DIR$/EpicGlue/Response.h" />
@@ -117,7 +170,9 @@
         <option value="$PROJECT_DIR$/EpicGlue/SubscriptionClient.m" />
         <option value="$PROJECT_DIR$/EpicGlue/APIClient.m" />
         <option value="$PROJECT_DIR$/EpicGlue/Constants.m" />
+        <option value="$PROJECT_DIR$/EpicGlue/HUDNotification.m" />
         <option value="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" />
+        <option value="$PROJECT_DIR$/Podfile" />
       </list>
     </option>
   </component>
@@ -152,34 +207,22 @@
       <foldersAlwaysOnTop value="true" />
     </navigator>
     <panes>
+      <pane id="Cidr.FilesView">
+        <subPane>
+          <PATH>
+            <PATH_ELEMENT>
+              <option name="myItemId" value="EpicGlue" />
+              <option name="myItemType" value="com.jetbrains.cidr.projectView.CidrFilesViewHelper$MyProjectTreeStructure$1" />
+            </PATH_ELEMENT>
+          </PATH>
+        </subPane>
+      </pane>
       <pane id="ProjectPane">
         <subPane>
           <PATH>
             <PATH_ELEMENT>
               <option name="myItemId" />
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Pods" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Pods" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Frameworks" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="iOS" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
           </PATH>
           <PATH>
@@ -424,16 +467,6 @@
           </PATH>
         </subPane>
       </pane>
-      <pane id="Cidr.FilesView">
-        <subPane>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.CidrFilesViewHelper$MyProjectTreeStructure$1" />
-            </PATH_ELEMENT>
-          </PATH>
-        </subPane>
-      </pane>
     </panes>
   </component>
   <component name="PropertiesComponent">
@@ -637,17 +670,16 @@
     <frame x="47" y="23" width="1233" height="777" extended-state="0" />
     <editor active="true" />
     <layout>
+      <window_info id="Designer" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.26320133" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
-      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.28895184" sideWeight="0.49370277" order="8" side_tool="false" content_ui="tabs" />
+      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.28611898" sideWeight="0.49370277" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Palette&#9;" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.3064972" sideWeight="0.50629723" order="7" side_tool="true" content_ui="tabs" />
       <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
-      <window_info id="Run" active="true" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.26770538" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
-      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32846716" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
-      <window_info id="Designer" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
-      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.26320133" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
-      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.23512748" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.26770538" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.23267327" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
+      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32846716" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
       <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.30736545" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Changes" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
@@ -656,6 +688,7 @@
       <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="SLIDING" type="SLIDING" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
       <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
       <window_info id="Hierarchy" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="2" side_tool="false" content_ui="combo" />
+      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.23512748" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Ant Build" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
     </layout>
   </component>
@@ -687,73 +720,10 @@
     <watches-manager />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/EpicGlue/Subscription.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="36" column="0" selection-start-line="36" selection-start-column="0" selection-end-line="36" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIAlertView.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.27198365">
-          <caret line="15" column="27" selection-start-line="15" selection-start-column="4" selection-end-line="15" selection-end-column="27" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIView.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.33333334">
-          <caret line="147" column="63" selection-start-line="147" selection-start-column="63" selection-end-line="147" selection-end-column="63" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSRunLoop.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.57873213">
-          <caret line="67" column="23" selection-start-line="67" selection-start-column="8" selection-end-line="67" selection-end-column="23" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/Service.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="22" column="30" selection-start-line="22" selection-start-column="30" selection-end-line="22" selection-end-column="30" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/Source.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="45" column="55" selection-start-line="45" selection-start-column="55" selection-end-line="45" selection-end-column="55" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/Service.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="49" column="17" selection-start-line="49" selection-start-column="17" selection-end-line="49" selection-end-column="17" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/SubscriptionManager.h">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="21" column="14" selection-start-line="21" selection-start-column="14" selection-end-line="21" selection-end-column="14" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/LoginByEmailRequest.m">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -761,7 +731,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -769,7 +738,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="9" column="11" selection-start-line="9" selection-start-column="11" selection-end-line="9" selection-end-column="11" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -777,7 +745,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="10" column="0" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -785,7 +752,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="56" column="11" selection-start-line="56" selection-start-column="11" selection-end-line="56" selection-end-column="11" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -793,7 +759,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -801,7 +766,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="8" column="0" selection-start-line="8" selection-start-column="0" selection-end-line="8" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -809,7 +773,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -817,7 +780,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="27" column="31" selection-start-line="27" selection-start-column="31" selection-end-line="27" selection-end-column="31" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -825,7 +787,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.30882353">
           <caret line="15" column="31" selection-start-line="15" selection-start-column="31" selection-end-line="15" selection-end-column="31" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -833,7 +794,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="34" column="111" selection-start-line="34" selection-start-column="111" selection-end-line="34" selection-end-column="111" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -841,7 +801,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="11" column="11" selection-start-line="11" selection-start-column="11" selection-end-line="11" selection-end-column="11" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -849,7 +808,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="21" column="30" selection-start-line="21" selection-start-column="16" selection-end-line="21" selection-end-column="30" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -857,7 +815,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.30882353">
           <caret line="15" column="0" selection-start-line="15" selection-start-column="0" selection-end-line="15" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -865,7 +822,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.1985294">
           <caret line="10" column="0" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -873,7 +829,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="8" column="0" selection-start-line="8" selection-start-column="0" selection-end-line="8" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -881,7 +836,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="24" column="0" selection-start-line="24" selection-start-column="0" selection-end-line="24" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -889,7 +843,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="12" column="0" selection-start-line="12" selection-start-column="0" selection-end-line="12" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -897,7 +850,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="42" column="31" selection-start-line="42" selection-start-column="31" selection-end-line="42" selection-end-column="31" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -905,7 +857,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.76687115">
           <caret line="26" column="16" selection-start-line="26" selection-start-column="16" selection-end-line="26" selection-end-column="16" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -913,7 +864,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.30674848">
           <caret line="10" column="1" selection-start-line="10" selection-start-column="1" selection-end-line="10" selection-end-column="1" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -921,7 +871,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.398773">
           <caret line="13" column="43" selection-start-line="13" selection-start-column="43" selection-end-line="13" selection-end-column="43" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -929,9 +878,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="1.01227">
           <caret line="35" column="31" selection-start-line="35" selection-start-column="31" selection-end-line="35" selection-end-column="31" />
-          <folding>
-            <element signature="e#307#340#0" expanded="false" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -939,7 +885,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.3210634">
           <caret line="17" column="12" selection-start-line="17" selection-start-column="12" selection-end-line="17" selection-end-column="12" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -947,7 +892,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.80942625">
           <caret line="674" column="54" selection-start-line="674" selection-start-column="54" selection-end-line="674" selection-end-column="54" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -955,7 +899,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="-10.044922">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -963,7 +906,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="10" column="11" selection-start-line="10" selection-start-column="11" selection-end-line="10" selection-end-column="11" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -971,7 +913,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="13" column="26" selection-start-line="13" selection-start-column="4" selection-end-line="13" selection-end-column="26" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -979,7 +920,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.42535788">
           <caret line="40" column="0" selection-start-line="40" selection-start-column="0" selection-end-line="40" selection-end-column="60" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -987,7 +927,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.30674848">
           <caret line="10" column="58" selection-start-line="10" selection-start-column="58" selection-end-line="10" selection-end-column="58" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -995,9 +934,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.5828221">
           <caret line="127" column="54" selection-start-line="127" selection-start-column="54" selection-end-line="127" selection-end-column="54" />
-          <folding>
-            <element signature="e#110#141#0" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -1005,7 +941,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.33333334">
           <caret line="228" column="34" selection-start-line="228" selection-start-column="28" selection-end-line="228" selection-end-column="34" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1013,7 +948,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="46" column="8" selection-start-line="46" selection-start-column="8" selection-end-line="46" selection-end-column="8" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1021,7 +955,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1029,7 +962,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="2.2451193">
           <caret line="81" column="54" selection-start-line="81" selection-start-column="54" selection-end-line="81" selection-end-column="54" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1037,7 +969,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="1.2429501">
           <caret line="128" column="27" selection-start-line="128" selection-start-column="27" selection-end-line="128" selection-end-column="27" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1045,7 +976,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="2.2407808">
           <caret line="102" column="0" selection-start-line="102" selection-start-column="0" selection-end-line="102" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1053,7 +983,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="72" column="16" selection-start-line="72" selection-start-column="16" selection-end-line="72" selection-end-column="16" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1061,7 +990,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.34355828">
           <caret line="62" column="71" selection-start-line="62" selection-start-column="71" selection-end-line="62" selection-end-column="71" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1069,7 +997,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="-0.52556235">
           <caret line="246" column="9" selection-start-line="246" selection-start-column="9" selection-end-line="246" selection-end-column="9" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1077,7 +1004,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.6441718">
           <caret line="228" column="58" selection-start-line="228" selection-start-column="58" selection-end-line="228" selection-end-column="58" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -1085,14 +1011,128 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.30674848">
           <caret line="10" column="42" selection-start-line="10" selection-start-column="42" selection-end-line="10" selection-end-column="42" />
-          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Pods/MBProgressHUD/MBProgressHUD.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.33193278">
+          <caret line="275" column="8" selection-start-line="275" selection-start-column="8" selection-end-line="275" selection-end-column="8" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/SyncItemClient.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.2760736">
+          <caret line="32" column="0" selection-start-line="32" selection-start-column="0" selection-end-line="32" selection-end-column="0" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/HUDNotification.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="10" column="31" selection-start-line="10" selection-start-column="16" selection-end-line="10" selection-end-column="31" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/ItemManager.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="96" column="8" selection-start-line="96" selection-start-column="8" selection-end-line="96" selection-end-column="8" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/Service.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="14" column="0" selection-start-line="14" selection-start-column="0" selection-end-line="14" selection-end-column="0" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/Source.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="11" column="0" selection-start-line="11" selection-start-column="0" selection-end-line="11" selection-end-column="0" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.61554193">
-          <caret line="166" column="0" selection-start-line="166" selection-start-column="0" selection-end-line="166" selection-end-column="0" />
+        <state vertical-scroll-proportion="0.0">
+          <caret line="103" column="0" selection-start-line="103" selection-start-column="0" selection-end-line="103" selection-end-column="0" />
+          <folding>
+            <marker date="1446226995000" expanded="false" signature="162:757" placeholder="..." />
+            <marker date="1446226995000" expanded="true" signature="912:1229" placeholder="..." />
+            <marker date="1446226995000" expanded="true" signature="913:1228" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="1279:27400" placeholder="..." />
+            <marker date="1446226995000" expanded="true" signature="1280:1412" placeholder="{...}" />
+            <marker date="1446226995000" expanded="false" signature="1426:1590" placeholder="..." />
+            <marker date="1446226995000" expanded="true" signature="1641:4660" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="4699:5618" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="5657:5732" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="5775:5812" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="5830:5912" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="5930:5997" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="6019:6181" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="6199:6312" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="6333:6416" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="6440:6487" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="6613:6630" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="6737:6907" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="7071:7147" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="7389:7940" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="8094:8979" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="8178:8975" placeholder="^{...}" />
+            <marker date="1446226995000" expanded="true" signature="9151:9169" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="9390:10541" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="10665:11406" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="11499:12109" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="12227:12821" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="12883:13333" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="13390:13457" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="13496:13558" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="13607:13672" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="13726:15062" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="15156:15289" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="15393:18889" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="15610:15975" placeholder="^{...}" />
+            <marker date="1446226995000" expanded="true" signature="15943:15955" placeholder="@[...]" />
+            <marker date="1446226995000" expanded="true" signature="15987:16024" placeholder="^(BOOL finished){...}" />
+            <marker date="1446226995000" expanded="true" signature="16218:16583" placeholder="^{...}" />
+            <marker date="1446226995000" expanded="true" signature="16551:16563" placeholder="@[...]" />
+            <marker date="1446226995000" expanded="true" signature="16595:16632" placeholder="^(BOOL finished){...}" />
+            <marker date="1446226995000" expanded="true" signature="17769:17781" placeholder="@[...]" />
+            <marker date="1446226995000" expanded="true" signature="17824:18017" placeholder="@[...]" />
+            <marker date="1446226995000" expanded="true" signature="18946:23773" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="19221:20358" placeholder="^(NSNotification *notification){...}" />
+            <marker date="1446226995000" expanded="true" signature="20646:21229" placeholder="^(NSNotification *notification){...}" />
+            <marker date="1446226995000" expanded="true" signature="21517:22099" placeholder="^(NSNotification *notification){...}" />
+            <marker date="1446226995000" expanded="true" signature="22576:22715" placeholder="^(NSNotification *note){...}" />
+            <marker date="1446226995000" expanded="true" signature="22853:23127" placeholder="^(NSNotification *note){...}" />
+            <marker date="1446226995000" expanded="true" signature="23268:23405" placeholder="^(NSNotification *note){...}" />
+            <marker date="1446226995000" expanded="true" signature="23544:23769" placeholder="^(NSNotification *note){...}" />
+            <marker date="1446226995000" expanded="true" signature="23860:24130" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="24210:24897" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="24936:25663" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="25229:25303" placeholder="^(UIAlertAction *action){...}" />
+            <marker date="1446226995000" expanded="true" signature="25425:25483" placeholder="^(UIAlertAction *action){...}" />
+            <marker date="1446226995000" expanded="true" signature="25716:25783" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="25810:26197" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="25859:26097" placeholder="^{...}" />
+            <marker date="1446226995000" expanded="true" signature="26221:26717" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="26270:26427" placeholder="^{...}" />
+            <marker date="1446226995000" expanded="true" signature="26840:27026" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="27090:27148" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="27210:27267" placeholder="{...}" />
+            <marker date="1446226995000" expanded="true" signature="27331:27398" placeholder="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Podfile">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.25267994">
+          <caret line="11" column="26" selection-start-line="11" selection-start-column="26" selection-end-line="11" selection-end-column="26" />
           <folding />
         </state>
       </provider>

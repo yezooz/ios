@@ -12,7 +12,8 @@ target 'EpicGlue' do
   pod 'TTTAttributedLabel'
   pod 'CocoaLumberjack'
   pod 'Amplitude-iOS'
-  pod 'WYPopoverController' ,:git => 'https://github.com/sammcewan/WYPopoverController.git'
+  pod 'WYPopoverController', :git => 'https://github.com/sammcewan/WYPopoverController.git'
+  pod 'RMStore', '~> 0.7'
 end
 
 target 'EpicGlueTests', :exclusive => true do

@@ -22,7 +22,12 @@
 }
 
 - (void)display {
-    [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+    if (self.hud == nil) {
+        self.hud = [[MBProgressHUD alloc] initWithView:self.view];
+        [self.view addSubview:self.hud];
+    }
+    [self.hud show:YES];
+    [self.hud hide:YES afterDelay:10];
 }
 
 - (void)hide {
