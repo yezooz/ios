@@ -20,8 +20,9 @@ PODS:
   - AFNetworking/UIKit (2.5.4):
     - AFNetworking/NSURLConnection
     - AFNetworking/NSURLSession
-  - Amplitude-iOS (3.0.0)
-  - AppbotX (1.0.6)
+  - Amplitude-iOS (3.2.0):
+    - FMDB/standard (~> 2.5)
+  - AppbotX (1.1.0)
   - BlocksKit (2.2.5):
     - BlocksKit/All (= 2.2.5)
   - BlocksKit/All (2.2.5):
@@ -37,16 +38,19 @@ PODS:
   - BlocksKit/UIKit (2.2.5):
     - BlocksKit/Core
     - BlocksKit/DynamicDelegate
-  - CocoaLumberjack (2.0.1):
-    - CocoaLumberjack/Default (= 2.0.1)
-    - CocoaLumberjack/Extensions (= 2.0.1)
-  - CocoaLumberjack/Core (2.0.1)
-  - CocoaLumberjack/Default (2.0.1):
+  - CocoaLumberjack (2.2.0):
+    - CocoaLumberjack/Default (= 2.2.0)
+    - CocoaLumberjack/Extensions (= 2.2.0)
+  - CocoaLumberjack/Core (2.2.0)
+  - CocoaLumberjack/Default (2.2.0):
     - CocoaLumberjack/Core
-  - CocoaLumberjack/Extensions (2.0.1):
+  - CocoaLumberjack/Extensions (2.2.0):
     - CocoaLumberjack/Default
   - DateTools (1.7.0)
   - ECSlidingViewController (2.0.3)
+  - FMDB/common (2.5)
+  - FMDB/standard (2.5):
+    - FMDB/common
   - Kiwi (2.4.0)
   - MBProgressHUD (0.9.1)
   - NSDate+TimeAgo (1.0.3)
@@ -83,7 +87,7 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   AppbotX:
-    :commit: 30a5eff623ceb68020f52c76eed3cefed20cc6c4
+    :commit: 9db50c784e20fd0d3ef07e725a007f1fe890289f
     :git: https://github.com/appbotx/appbotx.git
   WYPopoverController:
     :commit: f8e3881f124ff90012d5be31e903c4467d5541ef
@@ -91,12 +95,13 @@ CHECKOUT OPTIONS:
 
 SPEC CHECKSUMS:
   AFNetworking: 05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
-  Amplitude-iOS: 07875b822c2c935ea7f8021830d375ed4d812d31
-  AppbotX: 57bbefff2b359c9d0407a0d90588fd91cff45027
+  Amplitude-iOS: 6f82e97de436fd145ae9a205933b350fcdfbcddc
+  AppbotX: 4d617b2ea322dd5dd6157102134f64350ef14325
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
-  CocoaLumberjack: 019d1361244274a6138c788c6cb80baabc13fb8f
+  CocoaLumberjack: 17fe8581f84914d5d7e6360f7c70022b173c3ae0
   DateTools: 53288ee8b905fdc75897a1e6b5cc0144b14cba60
   ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
+  FMDB: 96e8f1bcc1329e269330f99770ad4285d9003e52
   Kiwi: f49c9d54b28917df5928fe44968a39ed198cb8a8
   MBProgressHUD: c47f2c166c126cf2ce36498d80f33e754d4e93ad
   NSDate+TimeAgo: 416f55d2696d3744c313091c5a9280d47f8238fe
