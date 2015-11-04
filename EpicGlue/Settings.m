@@ -4,15 +4,14 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <CocoaLumberjack/DDLogMacros.h>
-#import <CocoaLumberjack/DDLegacyMacros.h>
 #import "Settings.h"
+#import "DDLogMacros.h"
 
 int ddLogLevel =
 #ifdef DEBUG
-        LOG_LEVEL_VERBOSE;
+    DDLogFlagVerbose;
 #else
-LOG_LEVEL_ERROR;
+    DDLogFlagError;
 #endif
 
 @implementation Settings {
