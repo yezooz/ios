@@ -9,7 +9,8 @@
 #import "Counter.h"
 
 
-@implementation Source {
+@implementation Source
+{
 @private
     NSNumber *_sourceId;
     NSString *_name;
@@ -36,7 +37,8 @@
 @synthesize counter = _counter;
 @synthesize isLocked = _isLocked;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id) initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _sourceId = json[@"id"];
     _name = json[@"name"];
@@ -51,7 +53,8 @@
     _counter = [[Counter alloc] initWithValue:@0];
 
     NSMutableArray *subs = [[NSMutableArray alloc] init];
-    for (NSDictionary *subDict in json[@"subscriptions"]) {
+    for (NSDictionary *subDict in json[@"subscriptions"])
+    {
         Subscription *s = [Subscription fromJSON:subDict];
 
         [s.counter addObserver:self forKeyPath:@"value" options:NSKeyValueObservingOptionNew context:nil];
@@ -64,15 +67,18 @@
     return self;
 }
 
-+ (Source *)fromJSON:(NSDictionary *)json {
++ (Source *) fromJSON:(NSDictionary *)json
+{
     return [[Source alloc] initWithJSON:json];
 }
 
-- (void)observeValueForKeyPath:(NSString *)keyPath
-                      ofObject:(id)object
-                        change:(NSDictionary *)change
-                       context:(void *)context {
-    if ([keyPath isEqualToString:@"value"]) {
+- (void) observeValueForKeyPath:(NSString *)keyPath
+                       ofObject:(id)object
+                         change:(NSDictionary *)change
+                        context:(void *)context
+{
+    if ([keyPath isEqualToString:@"value"])
+    {
 //        DDLogInfo(@"source|changed to %@", change[NSKeyValueChangeNewKey]);
 
         self.counter.value = (NSNumber *) change[NSKeyValueChangeNewKey];

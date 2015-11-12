@@ -18,7 +18,8 @@
 #import "Media.h"
 #import "Image.h"
 
-@interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate> {
+@interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate>
+{
     NSURL *_url;
     NSString *strtitle, *strServiceName, *strAvatarName;
 }
@@ -31,29 +32,31 @@
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelDescription;
 @property(strong, nonatomic) IBOutlet UILabel *labelDate;
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelTitle;
-@property (strong, nonatomic) IBOutlet UILabel *labelComment;
-@property (strong, nonatomic) IBOutlet UILabel *labelLike;
-@property (strong, nonatomic) IBOutlet UIButton *buttonRetry;
+@property(strong, nonatomic) IBOutlet UILabel *labelComment;
+@property(strong, nonatomic) IBOutlet UILabel *labelLike;
+@property(strong, nonatomic) IBOutlet UIButton *buttonRetry;
 
 
 - (IBAction)videoPlaybutton:(UIButton *)sender;
 
 @end
 
-@implementation CollectionViewCell {
+@implementation CollectionViewCell
+{
     IBOutlet NSLayoutConstraint *constraintAspectRatio;
     NSLayoutConstraint *constraintImageContainerZeroHeight;
-    
+
     NSString *strdescription;
     IBOutlet NSLayoutConstraint *constraintTitleTop;
     IBOutlet NSLayoutConstraint *constraintDescriptionTop;
 }
 
-- (void)awakeFromNib {
+- (void) awakeFromNib
+{
     [super awakeFromNib];
-    
+
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
-    
+
     CALayer *layer = [self.viewInternalContentView layer];
     layer.shadowColor = [[UIColor blackColor] CGColor];
     layer.shadowOffset = CGSizeMake(0, 10);
@@ -61,144 +64,159 @@
     layer.masksToBounds = NO;
     //    layer.shouldRasterize = YES;
     layer.shadowRadius = 2.0f;
-    
+
     [layer setCornerRadius:10.0f];
-    
+
     [layer setBorderWidth:1.0f];
-    
+
     //    self.buttonAuthorImage.clipsToBounds = YES;
     //    self.buttonAuthorImage.layer.cornerRadius = self.buttonAuthorImage.frame.size.width / 2;
-    
+
     self.imageAvatar.clipsToBounds = YES;
     self.imageAvatar.layer.cornerRadius = self.imageAvatar.frame.size.width / 2;
-    
+
     // For LabeDescription
     NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
     linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
     linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
     linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
-    
+
     self.labelDescription.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelDescription.delegate = self;
     self.labelDescription.linkAttributes = linkattributedDesc;
-    
+
     // For LabelTitle
     NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
     linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
     linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
     linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
-    
+
     self.labelTitle.linkAttributes = linkattributedTitle;
     self.labelTitle.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelTitle.delegate = self;
-    
+
     // For LabelUrl
-    
+
     // For LabelTitle
     NSMutableDictionary *linkattributedUrl = [NSMutableDictionary dictionary];
     linkattributedUrl[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
     linkattributedUrl[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
     linkattributedUrl[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
-    
+
     self.labelUrl.linkAttributes = linkattributedUrl;
     self.labelUrl.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelUrl.delegate = self;
-    
+
 }
 
-- (void)setItem:(Item *)item {
+- (void) setItem:(Item *)item
+{
 //    DDLogInfo(@"setItem:%@", item.itemId);
 
     _item = item;
     [self.labelComment setText:[NSString stringWithFormat:@" %d", [item.comments intValue]]];
     [self.labelLike setText:[NSString stringWithFormat:@" %d", [item.points intValue]]];
 
-    if (![item.title isEqual:[NSNull null]]) {
+    if (![item.title isEqual:[NSNull null]])
+    {
         [self.labelTitle setText:item.title];
-    } else {
+    } else
+    {
         [self.labelTitle setText:@""];
     }
-    
-    if (![item.description isEqual:[NSNull null]]) {
+
+    if (![item.description isEqual:[NSNull null]])
+    {
         [self.labelDescription setText:item.description];
-    } else {
+    } else
+    {
         [self.labelDescription setText:@""];
     }
-    
+
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
     [self.labelUrl setText:item.url];
     strtitle = item.title;
     _url = [NSURL URLWithString:item.url];
-    
+
     [self.labelDate setText:[item.createdAt dateTimeAgo]];
     strAvatarName = item.author;
     strServiceName = item.service;
-    
-    if (![item.title isEqual:[NSNull null]]) {
+
+    if (![item.title isEqual:[NSNull null]])
+    {
         NSString *strTitle = item.title;
         NSError *error = nil;
-        
+
         NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:&error];
         NSArray *matches = [mentionExpression matchesInString:strTitle options:0 range:NSMakeRange(0, [strTitle length])];
-        
-        for (NSTextCheckingResult *match in matches) {
+
+        for (NSTextCheckingResult *match in matches)
+        {
             NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
             NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
             NSDictionary *linkAttributes = @{keys : objects};
             [self.labelTitle addLinkWithTextCheckingResult:match attributes:linkAttributes];
         }
     }
-    
+
     // Author Image
-    if ([item.authorMedia numberOfImages] == 0) {
+    if ([item.authorMedia numberOfImages] == 0)
+    {
         [self.imageAvatar setImage:[UIImage imageNamed:@"AuthorImage"]];
-    } else {
+    } else
+    {
         Image *img = [item.authorMedia largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
-        
-        [self.imageAvatar setImageWithURL:urlImage completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageURL) {
+
+        [self.imageAvatar setImageWithURL:urlImage completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageURL)
+        {
         }     usingActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
     }
-    
+
     //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
-    
+
     self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service] CGColor];
 
-    if (item.isRead) {
+    if (item.isRead)
+    {
         self.viewInternalContentView.backgroundColor = [UIColor grayColor];
-    } else {
+    } else
+    {
         self.viewInternalContentView.backgroundColor = [UIColor whiteColor];
     }
-    
+
     __weak typeof(self) weakSelf = self;
 
     // for Image URL and Video URL
-    if ([item.media numberOfVideos] > 0) {
+    if ([item.media numberOfVideos] > 0)
+    {
         Image *img = [item.media largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
-        
+
         // XlImageView
 //        [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
-        
+
         self.buttonRetry.hidden = YES;
-        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image)
+        {
 
 //            NSLog(@"Success:%@",urlImage);
             weakSelf.buttonPlayVideo.hidden = NO;
 
-            
-        } failure:^(NSError *error) {
-        
-            NSLog(@"Fail: %@\nError: %@",urlImage,error);
+
+        }                                           failure:^(NSError *error)
+        {
+
+            NSLog(@"Fail: %@\nError: %@", urlImage, error);
 
             weakSelf.buttonRetry.hidden = NO;
             weakSelf.buttonPlayVideo.hidden = YES;
 
         }];
-        
+
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
-        
+
         float imageHeight = [img.height floatValue];
         float imageWidth = [img.width floatValue];
         constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
@@ -208,42 +226,49 @@
                                                              attribute:NSLayoutAttributeWidth
                                                             multiplier:imageHeight / imageWidth
                                                               constant:0];
-        
+
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
         [self.viewImageContentView addConstraint:constraintAspectRatio];
-    } else if ([item.media numberOfImages] > 0) {
+    } else if ([item.media numberOfImages] > 0)
+    {
         Image *img = [item.media largeImage];
-        
-        if (img.height == nil || img.width == nil) {
+
+        if (img.height == nil || img.width == nil)
+        {
             self.imageView.image = nil;
             [self.viewImageContentView removeConstraint:constraintAspectRatio];
             [self.viewImageContentView addConstraint:constraintImageContainerZeroHeight];
             self.buttonPlayVideo.hidden = YES;
-        } else {
+        } else
+        {
             NSURL *urlImage = [NSURL URLWithString:img.URL];
-            
+
 //            [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
-            
+
             self.buttonRetry.hidden = YES;
-            [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
-                
-            } failure:^(NSError *error) {
+            [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image)
+            {
+
+            }                                           failure:^(NSError *error)
+            {
                 weakSelf.buttonRetry.hidden = NO;
 
-                NSLog(@"Fail: %@\nError: %@",urlImage,error);
+                NSLog(@"Fail: %@\nError: %@", urlImage, error);
             }];
 
-            
+
             [self.imageView setUserInteractionEnabled:YES];
-            
+
             // MHFaceBook ImageView
             [self.imageView setupImageViewer];
-            [self.imageView setupImageViewerWithCompletionOnOpen:^{
-            }                                            onClose:^{
+            [self.imageView setupImageViewerWithCompletionOnOpen:^
+            {
+            }                                            onClose:^
+            {
             }];
-            
+
             [self.viewImageContentView removeConstraint:constraintAspectRatio];
-            
+
             float imageHeight = [img.height floatValue];
             float imageWidth = [img.width floatValue];
             constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
@@ -253,119 +278,145 @@
                                                                  attribute:NSLayoutAttributeWidth
                                                                 multiplier:imageHeight / imageWidth
                                                                   constant:0];
-            
+
             [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
             [self.viewImageContentView addConstraint:constraintAspectRatio];
         }
-        
+
         self.buttonPlayVideo.hidden = YES;
     }
-    else {
+    else
+    {
         self.imageView.image = nil;
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.viewImageContentView addConstraint:constraintImageContainerZeroHeight];
         self.buttonRetry.hidden = YES;
         self.buttonPlayVideo.hidden = YES;
     }
-    
+
     constraintTitleTop.constant = ([self.labelTitle.text length]) ? 5 : 0;
     constraintDescriptionTop.constant = ([self.labelDescription.text length]) ? 5 : 0;
 }
 
 #pragma mark - Actions Buttons
 
-- (IBAction)retryAction:(UIButton *)sender {
-    
+- (IBAction)retryAction:(UIButton *)sender
+{
+
     __weak typeof(self) weakSelf = self;
 
     // for Image URL and Video URL
-    if ([_item.media numberOfVideos] > 0) {
+    if ([_item.media numberOfVideos] > 0)
+    {
         Image *img = [_item.media largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
-        
+
         self.buttonRetry.hidden = YES;
-        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image)
+        {
             weakSelf.buttonRetry.hidden = YES;
             weakSelf.buttonPlayVideo.hidden = NO;
-        } failure:^(NSError *error) {
+        }                                           failure:^(NSError *error)
+        {
             weakSelf.buttonRetry.hidden = NO;
             weakSelf.buttonPlayVideo.hidden = YES;
         }];
 
-    } else if ([_item.media numberOfImages] > 0) {
+    } else if ([_item.media numberOfImages] > 0)
+    {
         Image *img = [_item.media largeImage];
-        
+
         NSURL *urlImage = [NSURL URLWithString:img.URL];
-        
+
         self.buttonRetry.hidden = YES;
-        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image)
+        {
             weakSelf.buttonRetry.hidden = YES;
-        } failure:^(NSError *error) {
+        }                                           failure:^(NSError *error)
+        {
             weakSelf.buttonRetry.hidden = NO;
         }];
     }
-    else {
+    else
+    {
         self.buttonRetry.hidden = YES;
     }
 }
 
-- (IBAction)videoPlaybutton:(UIButton *)sender {
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedVideoPlay:item:)]) {
+- (IBAction)videoPlaybutton:(UIButton *)sender
+{
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedVideoPlay:item:)])
+    {
         [self.delegate clickedVideoPlay:self item:self.item];
     }
 }
 
 #pragma mark - TTTextAttributedLabelText Delegate Method
 
-- (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url {
+- (void) attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
+{
     _url = url;
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)]) {
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
+    {
         [self.delegate clickedURLLink:url title:strtitle];
     }
 }
 
 - (void)            attributedLabel:(TTTAttributedLabel *)label
-didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result {
+didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
+{
     NSRange range = [result rangeAtIndex:0];
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedHashtagAndMention:)]) {
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedHashtagAndMention:)])
+    {
         [self.delegate clickedHashtagAndMention:[strtitle substringWithRange:range]];
     }
 }
 
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    if (buttonIndex != [actionSheet cancelButtonIndex]) {
+- (void) actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+    if (buttonIndex != [actionSheet cancelButtonIndex])
+    {
         [[UIApplication sharedApplication] openURL:_url];
     }
 }
 
-- (IBAction)btnarrowDown:(UIButton *)sender {
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:)]) {
+- (IBAction)btnarrowDown:(UIButton *)sender
+{
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:)])
+    {
         [self.delegate clickedArrowDown:self];
     }
 }
 
-- (IBAction)buttonAvatarName:(UIButton *)sender {
+- (IBAction)buttonAvatarName:(UIButton *)sender
+{
     NSString *avatarNameStr = [NSString stringWithFormat:@"@%@", strAvatarName];
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickAuthor:)]) {
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickAuthor:)])
+    {
         [self.delegate clickAuthor:avatarNameStr];
     }
 }
 
-- (IBAction)buttonServiceName:(UIButton *)sender {
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedServiceName:)]) {
+- (IBAction)buttonServiceName:(UIButton *)sender
+{
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedServiceName:)])
+    {
         [self.delegate clickedServiceName:strServiceName];
     }
 }
 
-- (NSInteger)numberImagesForImageViewer:(MHFacebookImageViewer *)imageViewer {
+- (NSInteger) numberImagesForImageViewer:(MHFacebookImageViewer *)imageViewer
+{
     return 0;
 }
 
-- (NSURL *)imageURLAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer {
+- (NSURL *) imageURLAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer
+{
     return nil;
 }
 
-- (UIImage *)imageDefaultAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer {
+- (UIImage *) imageDefaultAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer
+{
     return nil;
 }
 

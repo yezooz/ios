@@ -20,7 +20,8 @@
 #import "UnsubscribeResponse.h"
 
 
-@implementation SubscriptionManager {
+@implementation SubscriptionManager
+{
 
 @private
     SubscriptionList *_everythingList;
@@ -33,11 +34,14 @@
 
 @synthesize counter = _counter;
 
-+ (SubscriptionManager *)instance {
++ (SubscriptionManager *) instance
+{
     static SubscriptionManager *_instance = nil;
 
-    @synchronized (self) {
-        if (_instance == nil) {
+    @synchronized (self)
+    {
+        if (_instance == nil)
+        {
             _instance = [[self alloc] init];
             _instance.everythingList = [[SubscriptionList alloc] init];
             _instance.usersList = [[SubscriptionList alloc] init];
@@ -50,17 +54,21 @@
     return _instance;
 }
 
-- (void)setNotifications {
+- (void) setNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscribeRequest
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
+                                                  usingBlock:^(NSNotification *notification)
+                                                  {
                                                       DDLogInfo(@"%@", ENSubscribeRequest);
 
-                                                      if ([notification.object isKindOfClass:[SubscribeRequest class]]) {
+                                                      if ([notification.object isKindOfClass:[SubscribeRequest class]])
+                                                      {
                                                           SubscribeRequest *req = notification.object;
                                                           [[SubscriptionClient instance] subscribeTo:req.sourceId withValue:req.value andProfile:req.profileId];
-                                                      } else {
+                                                      } else
+                                                      {
                                                           DDLogError(@"%@", @"Object is not SubscribeResponse");
                                                       }
 
@@ -69,12 +77,15 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscribeSuccess
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
+                                                  usingBlock:^(NSNotification *notification)
+                                                  {
                                                       DDLogInfo(@"%@", ENSubscribeSuccess);
-                                                      if ([notification.object isKindOfClass:[SubscribeResponse class]]) {
+                                                      if ([notification.object isKindOfClass:[SubscribeResponse class]])
+                                                      {
 //                                                          SubscribeResponse *res = notification.object;
                                                           [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-                                                      } else {
+                                                      } else
+                                                      {
                                                           DDLogError(@"%@", @"Object is not SubscribeResponse");
                                                       }
                                                   }];
@@ -82,13 +93,16 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:ENUnsubscribeRequest
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
+                                                  usingBlock:^(NSNotification *notification)
+                                                  {
                                                       DDLogInfo(@"%@", ENUnsubscribeRequest);
 
-                                                      if ([notification.object isKindOfClass:[UnsubscribeRequest class]]) {
+                                                      if ([notification.object isKindOfClass:[UnsubscribeRequest class]])
+                                                      {
                                                           UnsubscribeRequest *req = notification.object;
                                                           [[SubscriptionClient instance] unsubscribe:[req.userSubId unsignedIntegerValue]];
-                                                      } else {
+                                                      } else
+                                                      {
                                                           DDLogError(@"%@", @"Object is not SubscribeResponse");
                                                       }
 
@@ -97,12 +111,15 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:ENUnsubscribeSuccess
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
+                                                  usingBlock:^(NSNotification *notification)
+                                                  {
                                                       DDLogInfo(@"%@", ENUnsubscribeSuccess);
-                                                      if ([notification.object isKindOfClass:[UnsubscribeResponse class]]) {
+                                                      if ([notification.object isKindOfClass:[UnsubscribeResponse class]])
+                                                      {
 //                                                          UnsubscribeResponse *res = notification.object;
                                                           [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-                                                      } else {
+                                                      } else
+                                                      {
                                                           DDLogError(@"%@", @"Object is not UnsubscribeResponse");
                                                       }
                                                   }];
@@ -110,7 +127,8 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:ENReloadSubscriptionLists
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
+                                                  usingBlock:^(NSNotification *notification)
+                                                  {
                                                       DDLogInfo(@"%@", ENReloadSubscriptionLists);
                                                       [[SubscriptionClient instance] getLists];
                                                   }];
@@ -118,26 +136,32 @@
 
 #pragma mark Fetch Subscriptions
 
-- (void)fetch {
+- (void) fetch
+{
     [[SubscriptionClient instance] getLists];
 }
 
-- (void)parseSubscriptions:(JSONResponse *)json {
+- (void) parseSubscriptions:(JSONResponse *)json
+{
     self.everythingList = [[SubscriptionList alloc] init];
     self.usersList = [[SubscriptionList alloc] init];
     self.counter = [[Counter alloc] initWithValue:@0];
 
-    for (NSDictionary *dict in json.array) {
+    for (NSDictionary *dict in json.array)
+    {
         Service *service = [Service fromJSON:dict];
         int emptyCount = 0;
 
-        for (Source *source in [service sources]) {
-            if ([source.subscriptions count] == 0) {
+        for (Source *source in [service sources])
+        {
+            if ([source.subscriptions count] == 0)
+            {
                 emptyCount++;
             }
         }
 
-        if (emptyCount != [[service sources] count]) {
+        if (emptyCount != [[service sources] count])
+        {
             [service.counter addObserver:[SubscriptionManager instance] forKeyPath:@"value" options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld context:nil];
             [self.usersList addService:service];
         }
@@ -145,11 +169,14 @@
     }
 
     long total = 0;
-    for (Service *service in self.usersList.list) {
+    for (Service *service in self.usersList.list)
+    {
         long serviceTotal = 0;
-        for (Source *src in service.sources) {
+        for (Source *src in service.sources)
+        {
             long sourceTotal = 0;
-            for (Subscription *sub in src.subscriptions) {
+            for (Subscription *sub in src.subscriptions)
+            {
                 sourceTotal += [sub.counter.value longValue];
             }
             src.counter.value = @(sourceTotal);
@@ -164,24 +191,30 @@
     [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:self.everythingList];
 }
 
-- (void)observeValueForKeyPath:(NSString *)keyPath
-                      ofObject:(id)object
-                        change:(NSDictionary *)change
-                       context:(void *)context {
-    if ([keyPath isEqualToString:@"value"]) {
+- (void) observeValueForKeyPath:(NSString *)keyPath
+                       ofObject:(id)object
+                         change:(NSDictionary *)change
+                        context:(void *)context
+{
+    if ([keyPath isEqualToString:@"value"])
+    {
         NSNumber *old = @0;
-        if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
+        if (change[NSKeyValueChangeOldKey] != [NSNull null])
+        {
             old = (NSNumber *) change[NSKeyValueChangeOldKey];
         }
         NSNumber *new = (NSNumber *) change[NSKeyValueChangeNewKey];
 
-        if ([old longValue] == [new longValue]) {
+        if ([old longValue] == [new longValue])
+        {
             return;
         }
 
-        if ([self.counter.value longValue] == 0) {
+        if ([self.counter.value longValue] == 0)
+        {
             self.counter.value = @([new longValue]);
-        } else {
+        } else
+        {
             self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
         }
     }
@@ -189,21 +222,29 @@
 
 #pragma mark Counters
 
-- (void)fetchCounters {
+- (void) fetchCounters
+{
     [[SubscriptionClient instance] getCounters];
 }
 
-- (void)parseCounters:(NSDictionary *)json {
+- (void) parseCounters:(NSDictionary *)json
+{
     BOOL hasUpdated = NO;
 
-    for (NSString *key in [json allKeys]) {
+    for (NSString *key in [json allKeys])
+    {
         NSNumber *value = json[key];
 
-        for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
-            for (Source *source in service.sources) {
-                for (Subscription *subscription in source.subscriptions) {
-                    if ([[subscription.subscriptionId stringValue] isEqualToString:key]) {
-                        if (![subscription.counter.value isEqualToNumber:value]) {
+        for (Service *service in [[[SubscriptionManager instance] usersList] list])
+        {
+            for (Source *source in service.sources)
+            {
+                for (Subscription *subscription in source.subscriptions)
+                {
+                    if ([[subscription.subscriptionId stringValue] isEqualToString:key])
+                    {
+                        if (![subscription.counter.value isEqualToNumber:value])
+                        {
                             subscription.counter.value = value;
 
                             hasUpdated = YES;
@@ -216,13 +257,17 @@
         }
     }
 
-    if (hasUpdated) {
+    if (hasUpdated)
+    {
         long total = 0;
-        for (Service *service in self.usersList.list) {
+        for (Service *service in self.usersList.list)
+        {
             long serviceTotal = 0;
-            for (Source *src in service.sources) {
+            for (Source *src in service.sources)
+            {
                 long sourceTotal = 0;
-                for (Subscription *sub in src.subscriptions) {
+                for (Subscription *sub in src.subscriptions)
+                {
                     sourceTotal += [sub.counter.value longValue];
                 }
                 src.counter.value = @(sourceTotal);

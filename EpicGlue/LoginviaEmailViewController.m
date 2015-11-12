@@ -17,75 +17,81 @@
 #import "LoginByEmailRequest.h"
 #import "APIError.h"
 
-@interface LoginviaEmailViewController ()<UITextFieldDelegate>
+@interface LoginviaEmailViewController () <UITextFieldDelegate>
 {
-    
+
     IBOutlet UILabel *labelError;
-    
+
     IBOutlet UITextField *textfieldEmail;
     IBOutlet UITextField *textfieldPassword;
-    
+
     IBOutlet NSLayoutConstraint *viewContraint;
 }
 @end
 
 @implementation LoginviaEmailViewController
 
-- (void)viewDidLoad {
+- (void) viewDidLoad
+{
     [super viewDidLoad];
     labelError.hidden = YES;
-    
+
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
-    
+
     [self.view addGestureRecognizer:tap];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillChangeFrame:) name:UIKeyboardWillShowNotification object:nil];
-    
+
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardDidChangeFrame:) name:UIKeyboardWillHideNotification object:nil];
 
     [self setNotifications];
 }
 
-- (void)keyboardWillChangeFrame:(NSNotification*)notification
+- (void) keyboardWillChangeFrame:(NSNotification *)notification
 {
     CGFloat height = [notification.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size.height;
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
-    NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
+    NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue] << 16;
 
-    [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^{
+    [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^
+    {
         viewContraint.constant = height;
         [textfieldEmail setNeedsLayout];
         [textfieldEmail layoutIfNeeded];
         [textfieldPassword setNeedsLayout];
         [textfieldPassword layoutIfNeeded];
 
-    }                completion:^(BOOL finished) {
+    }                completion:^(BOOL finished)
+    {
     }];
 }
 
-- (void)keyboardDidChangeFrame:(NSNotification*)notification
+- (void) keyboardDidChangeFrame:(NSNotification *)notification
 {
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
-    NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue]<<16;
+    NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue] << 16;
 
-    [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^{
+    [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^
+    {
         viewContraint.constant = 0;
         [textfieldEmail setNeedsLayout];
         [textfieldEmail layoutIfNeeded];
         [textfieldPassword setNeedsLayout];
         [textfieldPassword layoutIfNeeded];
 
-    }                completion:^(BOOL finished) {
+    }                completion:^(BOOL finished)
+    {
     }];
 }
 
-- (void)dismissKeyboard
+- (void) dismissKeyboard
 {
     [textfieldEmail resignFirstResponder];
     [textfieldPassword resignFirstResponder];
 }
 
 #pragma mark - ButtonActions
+
 - (IBAction)buttonLogin:(UIButton *)sender
 {
     NSString *emailRegex = @"[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}";
@@ -103,15 +109,15 @@
     {
         messagealert = @"Password field is required !";
     }
-    else if ([textfieldPassword.text length]<8)
+    else if ([textfieldPassword.text length] < 8)
     {
         messagealert = @"Password must be 8 characters";
     }
     else
     {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailRequest object:[LoginByEmailRequest fromJSON:@{
-                @"email": textfieldEmail.text,
-                @"password": textfieldPassword.text
+                @"email" : textfieldEmail.text,
+                @"password" : textfieldPassword.text
         }]];
     }
 
@@ -128,19 +134,21 @@
     [self.navigationController pushViewController:registerController animated:YES];
 }
 
-- (BOOL)textFieldShouldReturn:(UITextField *)textField
+- (BOOL) textFieldShouldReturn:(UITextField *)textField
 {
     [textfieldEmail resignFirstResponder];
     [textfieldPassword resignFirstResponder];
-    
+
     return YES;
 }
 
-- (void)setNotifications {
+- (void) setNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailSuccess
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
+                                                  usingBlock:^(NSNotification *notification)
+                                                  {
                                                       DDLogInfo(@"%@", ENLoginByEmailSuccess);
 
                                                       [self transition];
@@ -149,7 +157,8 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailFailure
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
+                                                  usingBlock:^(NSNotification *notification)
+                                                  {
                                                       DDLogInfo(@"%@", ENLoginByEmailFailure);
 
                                                       APIError *err = notification.object;
@@ -159,32 +168,38 @@
                                                   }];
 }
 
-- (void)transition {
+- (void) transition
+{
     // Check iPad and iPhone
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = (UINavigationController *)[storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
     NSArray *viewControllers = rootViewController.viewControllers;
 
     ItemCollectionViewController *itemVewController = [viewControllers firstObject];
     RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
 
-    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
+    {
         // For iPad Only...
 
         UISplitViewController *_splitController = [[UISplitViewController alloc] init];
         _splitController.viewControllers = @[rootViewController, rightViewController];
 
-        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)]){
+        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
+        {
             _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
 
-            if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+            if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
+            {
                 UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-                if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
+                if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+                {
                     // portrait
                     _splitController.preferredPrimaryColumnWidthFraction = 0.65;
                     _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
                 }
-                else {
+                else
+                {
                     // landscape
                     _splitController.preferredPrimaryColumnWidthFraction = 0.74;
                     _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;

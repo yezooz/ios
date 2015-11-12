@@ -17,16 +17,16 @@
 
 @property(atomic) Counter *counter;
 
-+ (SubscriptionManager *)instance;
++ (SubscriptionManager *) instance;
 
-- (void)setNotifications;
+- (void) setNotifications;
 
-- (void)fetch;
+- (void) fetch;
 
-- (void)parseSubscriptions:(JSONResponse *)json;
+- (void) parseSubscriptions:(JSONResponse *)json;
 
-- (void)fetchCounters;
+- (void) fetchCounters;
 
-- (void)parseCounters:(NSDictionary *)json;
+- (void) parseCounters:(NSDictionary *)json;
 
 @end

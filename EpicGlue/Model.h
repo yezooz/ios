@@ -8,6 +8,6 @@
 
 @interface Model : NSObject
 
-- (id)initWithJSON:(NSDictionary *)json;
+- (id) initWithJSON:(NSDictionary *)json;
 
 @end

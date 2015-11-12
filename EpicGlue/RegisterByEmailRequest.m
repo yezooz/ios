@@ -6,7 +6,8 @@
 #import "RegisterByEmailRequest.h"
 
 
-@implementation RegisterByEmailRequest {
+@implementation RegisterByEmailRequest
+{
 
 @private
     NSString *_password;
@@ -15,11 +16,13 @@
 @synthesize password = _password;
 @synthesize email = _email;
 
-+ (id)fromJSON:(NSDictionary *)json {
++ (id) fromJSON:(NSDictionary *)json
+{
     return [[RegisterByEmailRequest alloc] initWithJSON:json];
 }
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id) initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _email = json[@"email"];
     _password = json[@"password"];
@@ -27,7 +30,8 @@
     return self;
 }
 
-- (BOOL)isValid {
+- (BOOL) isValid
+{
     return [self.email length] > 0 && [self.password length] > 0;
 }
 

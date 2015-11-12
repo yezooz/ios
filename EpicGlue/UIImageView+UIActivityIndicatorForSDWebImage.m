@@ -13,7 +13,7 @@ static char TAG_ACTIVITY_INDICATOR;
 
 @interface UIImageView (Private)
 
-- (void)addActivityIndicatorWithStyle:(UIActivityIndicatorViewStyle)activityStyle;
+- (void) addActivityIndicatorWithStyle:(UIActivityIndicatorViewStyle)activityStyle;
 
 @end
 
@@ -21,36 +21,44 @@ static char TAG_ACTIVITY_INDICATOR;
 
 @dynamic activityIndicator;
 
-- (UIActivityIndicatorView *)activityIndicator {
+- (UIActivityIndicatorView *) activityIndicator
+{
     return (UIActivityIndicatorView *) objc_getAssociatedObject(self, &TAG_ACTIVITY_INDICATOR);
 }
 
-- (void)setActivityIndicator:(UIActivityIndicatorView *)activityIndicator {
+- (void) setActivityIndicator:(UIActivityIndicatorView *)activityIndicator
+{
     objc_setAssociatedObject(self, &TAG_ACTIVITY_INDICATOR, activityIndicator, OBJC_ASSOCIATION_RETAIN);
 }
 
-- (void)addActivityIndicatorWithStyle:(UIActivityIndicatorViewStyle)activityStyle {
+- (void) addActivityIndicatorWithStyle:(UIActivityIndicatorViewStyle)activityStyle
+{
 
-    if (!self.activityIndicator) {
+    if (!self.activityIndicator)
+    {
         self.activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:activityStyle];
 
         self.activityIndicator.autoresizingMask = UIViewAutoresizingNone;
 
         [self updateActivityIndicatorFrame];
 
-        dispatch_async(dispatch_get_main_queue(), ^(void) {
+        dispatch_async(dispatch_get_main_queue(), ^(void)
+        {
             [self addSubview:self.activityIndicator];
         });
     }
 
-    dispatch_async(dispatch_get_main_queue(), ^(void) {
+    dispatch_async(dispatch_get_main_queue(), ^(void)
+    {
         [self.activityIndicator startAnimating];
     });
 
 }
 
-- (void)updateActivityIndicatorFrame {
-    if (self.activityIndicator) {
+- (void) updateActivityIndicatorFrame
+{
+    if (self.activityIndicator)
+    {
         CGRect activityIndicatorBounds = self.activityIndicator.bounds;
         float x = (self.frame.size.width - activityIndicatorBounds.size.width) / 2.0;
         float y = (self.frame.size.height - activityIndicatorBounds.size.height) / 2.0;
@@ -58,14 +66,17 @@ static char TAG_ACTIVITY_INDICATOR;
     }
 }
 
-- (void)removeActivityIndicator {
-    if (self.activityIndicator) {
+- (void) removeActivityIndicator
+{
+    if (self.activityIndicator)
+    {
         [self.activityIndicator removeFromSuperview];
         self.activityIndicator = nil;
     }
 }
 
-- (void)layoutSubviews {
+- (void) layoutSubviews
+{
     [super layoutSubviews];
 
     [self updateActivityIndicatorFrame];
@@ -73,31 +84,38 @@ static char TAG_ACTIVITY_INDICATOR;
 
 #pragma mark - Methods
 
-- (void)setImageWithURL:(NSURL *)url usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle {
+- (void) setImageWithURL:(NSURL *)url usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle
+{
     [self setImageWithURL:url placeholderImage:nil options:0 progress:nil completed:nil usingActivityIndicatorStyle:activityStyle];
 }
 
-- (void)setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStye {
+- (void) setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStye
+{
     [self setImageWithURL:url placeholderImage:placeholder options:0 progress:nil completed:nil usingActivityIndicatorStyle:activityStye];
 }
 
-- (void)setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder options:(SDWebImageOptions)options usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle {
+- (void) setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder options:(SDWebImageOptions)options usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle
+{
     [self setImageWithURL:url placeholderImage:placeholder options:options progress:nil completed:nil usingActivityIndicatorStyle:activityStyle];
 }
 
-- (void)setImageWithURL:(NSURL *)url completed:(SDWebImageCompletionBlock)completedBlock usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle {
+- (void) setImageWithURL:(NSURL *)url completed:(SDWebImageCompletionBlock)completedBlock usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle
+{
     [self setImageWithURL:url placeholderImage:nil options:0 progress:nil completed:completedBlock usingActivityIndicatorStyle:activityStyle];
 }
 
-- (void)setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder completed:(SDWebImageCompletionBlock)completedBlock usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle {
+- (void) setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder completed:(SDWebImageCompletionBlock)completedBlock usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle
+{
     [self setImageWithURL:url placeholderImage:placeholder options:0 progress:nil completed:completedBlock usingActivityIndicatorStyle:activityStyle];
 }
 
-- (void)setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder options:(SDWebImageOptions)options completed:(SDWebImageCompletionBlock)completedBlock usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle {
+- (void) setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder options:(SDWebImageOptions)options completed:(SDWebImageCompletionBlock)completedBlock usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle
+{
     [self setImageWithURL:url placeholderImage:placeholder options:options progress:nil completed:completedBlock usingActivityIndicatorStyle:activityStyle];
 }
 
-- (void)setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder options:(SDWebImageOptions)options progress:(SDWebImageDownloaderProgressBlock)progressBlock completed:(SDWebImageCompletionBlock)completedBlock usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle {
+- (void) setImageWithURL:(NSURL *)url placeholderImage:(UIImage *)placeholder options:(SDWebImageOptions)options progress:(SDWebImageDownloaderProgressBlock)progressBlock completed:(SDWebImageCompletionBlock)completedBlock usingActivityIndicatorStyle:(UIActivityIndicatorViewStyle)activityStyle
+{
 
     [self addActivityIndicatorWithStyle:activityStyle];
 
@@ -106,8 +124,10 @@ static char TAG_ACTIVITY_INDICATOR;
             placeholderImage:placeholder
                      options:options
                     progress:progressBlock
-                   completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageUrl) {
-                       if (completedBlock) {
+                   completed:^(UIImage *image, NSError *error, SDImageCacheType cacheType, NSURL *imageUrl)
+                   {
+                       if (completedBlock)
+                       {
                            completedBlock(image, error, cacheType, imageUrl);
                        }
                        [weakSelf removeActivityIndicator];

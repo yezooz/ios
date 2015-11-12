@@ -1,10 +1,8 @@
 #import "APIError.h"
-#import "APIError.h"//
 // Created by Marek Mikuliszyn on 19/09/15.
 // Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
-#import <CocoaLumberjack/DDLogMacros.h>
 #import "UserClient.h"
 #import "JSONResponse.h"
 #import "Settings.h"
@@ -14,15 +12,19 @@
 #import "RegisterByEmailResponse.h"
 
 
-@implementation UserClient {
+@implementation UserClient
+{
 
 }
 
-+ (UserClient *)instance {
++ (UserClient *) instance
+{
     static UserClient *_instance = nil;
 
-    @synchronized (self) {
-        if (_instance == nil) {
+    @synchronized (self)
+    {
+        if (_instance == nil)
+        {
             _instance = [[self alloc] init];
         }
     }
@@ -30,33 +32,46 @@
     return _instance;
 }
 
-- (void)me {
-    [self GET:[self getURLWithSuffix:@"me"] onSuccess:^(JSONResponse *json) {
+- (void) me
+{
+    [self   GET:[self getURLWithSuffix:@"me"] onSuccess:^(JSONResponse *json)
+    {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileSuccess object:[RefreshProfileResponse fromJSON:json]];
-    } onFailure:^(APIError *error) {
+    } onFailure:^(APIError *error)
+    {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:error];
-    } notify:nil];
+    }    notify:nil];
 }
 
-- (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password {
-    Payload *payload = [Payload withDictionary:@{@"email": email, @"password": password}];
+- (void) loginViaEmail:(NSString *)email andPassword:(NSString *)password
+{
+    Payload *payload = [Payload withDictionary:@{@"email" : email, @"password" : password}];
 
-    [self POST:[self getURLWithSuffix:@"login"] withPayload:payload onSuccess:^(JSONResponse *json) {
+    [self  POST:[self getURLWithSuffix:@"login"] withPayload:payload onSuccess:^(JSONResponse *json)
+    {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:[LoginByEmailResponse fromJSON:json]];
-    } onFailure:^(APIError *error) {
+    } onFailure:^(APIError *error)
+    {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailFailure object:error];
-    } notify:nil];
+    }    notify:nil];
 }
 
-- (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password {
-    Payload *payload = [Payload withDictionary:@{@"email": email, @"password": password}];
+- (void) registerViaEmail:(NSString *)email andPassword:(NSString *)password
+{
+    Payload *payload = [Payload withDictionary:@{@"email" : email, @"password" : password}];
 
-    [self POST:[self getURLWithSuffix:@"register/email"] withPayload:payload onSuccess:^(JSONResponse *json) {
+    [self  POST:[self getURLWithSuffix:@"register/email"] withPayload:payload onSuccess:^(JSONResponse *json)
+    {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:[RegisterByEmailResponse fromJSON:json]];
-    } onFailure:^(APIError *error) {
+    } onFailure:^(APIError *error)
+    {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailFailure object:error];
-    } notify:nil];
+    }    notify:nil];
 }
 
+- (void) registerViaDeviceId:(NSString *)deviceId
+{
+
+}
 
 @end

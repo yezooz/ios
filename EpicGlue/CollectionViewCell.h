@@ -13,17 +13,17 @@
 
 @protocol CollectionViewCellDelegate <NSObject>
 
-- (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item;
+- (void) clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item;
 
-- (void)clickedURLLink:(NSURL *)url title:(NSString *)title;
+- (void) clickedURLLink:(NSURL *)url title:(NSString *)title;
 
-- (void)clickedArrowDown:(CollectionViewCell *)cell;
+- (void) clickedArrowDown:(CollectionViewCell *)cell;
 
-- (void)clickedHashtagAndMention:(NSString *)tagString;
+- (void) clickedHashtagAndMention:(NSString *)tagString;
 
-- (void)clickAuthor:(NSString *)name;
+- (void) clickAuthor:(NSString *)name;
 
-- (void)clickedServiceName:(NSString *)service;
+- (void) clickedServiceName:(NSString *)service;
 
 @end
 

@@ -16,8 +16,8 @@
 @property(readonly) NSString *ttlDescription;
 @property(readonly) NSNumber *price;
 
-+ (Plan *)fromJSON:(NSDictionary *)json;
++ (Plan *) fromJSON:(NSDictionary *)json;
 
-- (id)initWithJSON:(NSDictionary *)json;
+- (id) initWithJSON:(NSDictionary *)json;
 
 @end

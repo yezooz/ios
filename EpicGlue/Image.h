@@ -14,6 +14,6 @@
 @property(readonly) NSNumber *width;
 @property(readonly) NSNumber *height;
 
-+ (Image *)fromJSON:(NSDictionary *)j;
++ (Image *) fromJSON:(NSDictionary *)j;
 
 @end

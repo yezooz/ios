@@ -12,7 +12,7 @@
 
 @protocol ArrowPopViewDelegate <NSObject>
 
-- (void)clickedSelectedIndex:(NSInteger)index;
+- (void) clickedSelectedIndex:(NSInteger)index;
 
 @end
 

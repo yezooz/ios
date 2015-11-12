@@ -6,7 +6,8 @@
 #import "Plan.h"
 
 
-@implementation Plan {
+@implementation Plan
+{
 
 @private
     NSString *_name;
@@ -23,7 +24,8 @@
 @synthesize ttlDescription = _ttlDescription;
 @synthesize price = _price;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id) initWithJSON:(NSDictionary *)json
+{
     self = [super init];
 
     _name = json[@"name"];
@@ -36,7 +38,8 @@
     return self;
 }
 
-+ (Plan *)fromJSON:(NSDictionary *)json {
++ (Plan *) fromJSON:(NSDictionary *)json
+{
     return [[Plan alloc] initWithJSON:json];
 }
 

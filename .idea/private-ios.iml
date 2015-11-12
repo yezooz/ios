@@ -95,6 +95,10 @@
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RefreshProfileRequest.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RefreshProfileResponse.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RefreshProfileResponse.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByDeviceIdRequest.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByDeviceIdRequest.m" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByDeviceIdResponse.h" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByDeviceIdResponse.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByEmailRequest.h" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByEmailRequest.m" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/EpicGlue/RegisterByEmailResponse.h" isTestSource="false" />

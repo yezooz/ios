@@ -7,7 +7,7 @@
 #import "Response.h"
 
 
-@interface LoginByEmailResponse : NSObject<Response>
+@interface LoginByEmailResponse : NSObject <Response>
 
 @property(readonly) NSString *token;
 

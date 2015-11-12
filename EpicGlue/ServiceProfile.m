@@ -4,11 +4,10 @@
 //
 
 #import "ServiceProfile.h"
-#import "Service.h"
-#import "User.h"
 
 
-@implementation ServiceProfile {
+@implementation ServiceProfile
+{
 
 @private
     NSString *_identifier;
@@ -20,7 +19,8 @@
 
 @synthesize profileId = _profileId;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id) initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _profileId = json[@"id"];
     _identifier = json[@"identifier"];
@@ -29,7 +29,8 @@
     return self;
 }
 
-+ (ServiceProfile *)fromJSON:(NSDictionary *)json {
++ (ServiceProfile *) fromJSON:(NSDictionary *)json
+{
     return [[ServiceProfile alloc] initWithJSON:json];
 }
 

@@ -36,8 +36,8 @@
 @property(readonly) NSDate *createdAt;
 @property(readonly) NSDate *updatedAt;
 
-+ (Item *)fromJSON:(NSDictionary *)json;
++ (Item *) fromJSON:(NSDictionary *)json;
 
-- (NSString *)getSourceDescription;
+- (NSString *) getSourceDescription;
 
 @end

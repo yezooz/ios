@@ -16,8 +16,8 @@
 @property(nonatomic) NSArray *visibleServices;
 @property(nonatomic, copy) NSIndexPath *selected;
 
-- (void)setNotifications;
+- (void) setNotifications;
 
-- (void)sectionSelected:(UIGestureRecognizer *)gestureRecognizer;
+- (void) sectionSelected:(UIGestureRecognizer *)gestureRecognizer;
 
 @end

@@ -15,8 +15,8 @@ FOUNDATION_EXPORT int const MAX_CONCURRENT_TASKS;
 @property(nonatomic, strong) NSOperationQueue *queue;
 
 
-+ (TaskQueue *)makeQueue;
++ (TaskQueue *) makeQueue;
 
-- (void)addTask:(Task *)task;
+- (void) addTask:(Task *)task;
 
 @end

@@ -12,12 +12,12 @@
 #import "PopViewController.h"
 #import "MBProgressHUD.h"
 #import "ArrowPopViewController.h"
-#import "Constants.h"
 
 #import "NJKWebViewProgressView.h"
 
 
-@interface WebViewController () <WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate> {
+@interface WebViewController () <WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate>
+{
     NSString *urlStr;
     IBOutlet UIView *viewTitle;
     IBOutlet UILabel *labelTitle;
@@ -25,10 +25,10 @@
     WYPopoverController *popover;
     MBProgressHUD *hud;
     PopViewController *popOverView;
-    
+
     NJKWebViewProgressView *_progressView;
     NJKWebViewProgress *_progressProxy;
-    
+
     CGRect rectButton;
 
 
@@ -37,7 +37,8 @@
 
 @implementation WebViewController
 
-- (void)viewDidLoad {
+- (void) viewDidLoad
+{
     [super viewDidLoad];
 
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
@@ -61,7 +62,7 @@
         [self.webView loadRequest:[NSURLRequest requestWithURL:_webUrl]];
 
     }
-    
+
     //NJKWebview ProgressBar
     _progressProxy = [[NJKWebViewProgress alloc] init];
     _webView.delegate = _progressProxy;
@@ -72,11 +73,11 @@
     CGRect barFrame = CGRectMake(0, navigationBarBounds.size.height - progressBarHeight, navigationBarBounds.size.width, progressBarHeight);
     _progressView = [[NJKWebViewProgressView alloc] initWithFrame:barFrame];
     _progressView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
-    
+
     [self.navigationController.navigationBar addSubview:_progressView];
-    
-    
-    rectButton=CGRectMake(450, -30, 400, 100);
+
+
+    rectButton = CGRectMake(450, -30, 400, 100);
     [popover presentPopoverFromRect:rectButton
                              inView:self.view
            permittedArrowDirections:WYPopoverArrowDirectionDown | WYPopoverArrowDirectionRight
@@ -86,20 +87,21 @@
 
 #pragma mark - NJKWebViewProgressDelegate
 
-- (void)webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress
+- (void) webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress
 {
     [_progressView setProgress:progress animated:YES];
     labelTitle.text = [_webView stringByEvaluatingJavaScriptFromString:@"document.title"];
 }
 
-- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error
+- (void) webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error
 {
     NSLog(@"Failed Webview loading Time ");
 
 }
+
 #pragma mark - PopViewDelegate
 
-- (void)popviewController
+- (void) popviewController
 {
     [popover dismissPopoverAnimated:YES];
     [popOverView dismissViewControllerAnimated:YES completion:Nil];
@@ -113,24 +115,26 @@
     hud.labelText = @"Copied";
     [hud show:YES];
     [hud hide:YES afterDelay:3];
-    
-    
+
 
 }
 
 #pragma mark - Orientaions Method
 
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+- (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
+{
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
 }
 
-- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+- (void) didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
+{
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
 }
 
 #pragma mark - Done Actions
 
-- (IBAction)buttonDone:(UIBarButtonItem *)sender {
+- (IBAction)buttonDone:(UIBarButtonItem *)sender
+{
     ArrowPopViewController *arrowpopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowpopView.delegate = self;
 
@@ -152,13 +156,15 @@
 
 }
 
-- (IBAction)buttonCancel:(UIBarButtonItem *)sender {
+- (IBAction)buttonCancel:(UIBarButtonItem *)sender
+{
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark - Label Action
 
-- (void)labelAction {
+- (void) labelAction
+{
     popOverView = (PopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([PopViewController class])];
 
     popOverView.delegate = self;
@@ -187,32 +193,38 @@
 
 #pragma mark -  ArrowPopViewController Delegate method
 
-- (void)clickedSelectedIndex:(NSInteger)index {
-    switch (index) {
+- (void) clickedSelectedIndex:(NSInteger)index
+{
+    switch (index)
+    {
         case 0:
 //            DDLogInfo(@"PIN");
             break;
 
-        case 1: {
+        case 1:
+        {
             [[UIApplication sharedApplication] openURL:[NSURL URLWithString:urlStr]];
         }
             break;
-        case 2: {
+        case 2:
+        {
             NSArray *activityItems = @[urlStr];
             NSArray *excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage, UIActivityTypePostToFacebook, UIActivityTypePostToFlickr];
 
             UIActivityViewController *activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];
             activityController.excludedActivityTypes = excludeActivities;
 
-            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone) {
+            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
+            {
                 [self presentViewController:activityController animated:YES completion:nil];
             }
-            else {
+            else
+            {
                 UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
                 [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 
- 
-                
+
+
 //                 [popUp presentPopoverFromBarButtonItem:self.buttonSave permittedArrowDirections:UIPopoverArrowDirectionDown animated:YES];
             }
         }

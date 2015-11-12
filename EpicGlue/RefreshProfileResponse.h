@@ -9,7 +9,7 @@
 @class User;
 
 
-@interface RefreshProfileResponse : NSObject<Response>
+@interface RefreshProfileResponse : NSObject <Response>
 
 @property(readonly) User *user;
 @property(readonly) NSDictionary *userJSON;

@@ -8,7 +8,8 @@
 #import "DateParser.h"
 #import "Media.h"
 
-@implementation Item {
+@implementation Item
+{
 
 @private
     NSString *_itemId;
@@ -63,7 +64,8 @@
 
 @synthesize subs = _subs;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id) initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _itemId = json[@"id"];
     _author = json[@"author"];
@@ -85,29 +87,35 @@
     _createdAt = [DateParser dateFromString:json[@"created_at"]];
     _updatedAt = [DateParser dateFromString:json[@"updated_at"]];
 
-    if (json[@"media"] != nil) {
+    if (json[@"media"] != nil)
+    {
         _media = [Media fromJSON:json[@"media"]];
     }
 
-    if (json[@"author_media"] != nil) {
+    if (json[@"author_media"] != nil)
+    {
         _authorMedia = [Media fromJSON:json[@"author_media"]];
     }
 
-    if (json[@"lat"] != nil) {
+    if (json[@"lat"] != nil)
+    {
         _lat = [json[@"lat"] floatValue];
     }
-    if (json[@"lon"] != nil) {
+    if (json[@"lon"] != nil)
+    {
         _lat = [json[@"lon"] floatValue];
     }
 
     return self;
 }
 
-+ (Item *)fromJSON:(NSDictionary *)j {
++ (Item *) fromJSON:(NSDictionary *)j
+{
     return [[Item alloc] initWithJSON:j];
 }
 
-- (NSString *)getSourceDescription {
+- (NSString *) getSourceDescription
+{
     return @"Some Source Description";
 }
 

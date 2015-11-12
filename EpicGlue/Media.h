@@ -15,22 +15,22 @@
 @property(readonly) NSArray *images;
 @property(readonly) NSArray *videos;
 
-+ (Media *)fromJSON:(NSDictionary *)j;
++ (Media *) fromJSON:(NSDictionary *)j;
 
-- (int)numberOfImages;
+- (int) numberOfImages;
 
-- (int)numberOfVideos;
+- (int) numberOfVideos;
 
-- (Image *)largeImage;
+- (Image *) largeImage;
 
-- (Image *)mediumImage;
+- (Image *) mediumImage;
 
-- (Image *)smallImage;
+- (Image *) smallImage;
 
-- (Video *)largeVideo;
+- (Video *) largeVideo;
 
-- (Video *)mediumVideo;
+- (Video *) mediumVideo;
 
-- (Video *)smallVideo;
+- (Video *) smallVideo;
 
 @end

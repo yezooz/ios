@@ -10,8 +10,8 @@
 
 @interface SubscribeViewCell : UITableViewCell
 
-@property (strong, nonatomic) IBOutlet UILabel *labelSubscription;
+@property(strong, nonatomic) IBOutlet UILabel *labelSubscription;
 
-@property (strong, nonatomic) IBOutlet UISwitch *switchSubscription;
+@property(strong, nonatomic) IBOutlet UISwitch *switchSubscription;
 
 @end

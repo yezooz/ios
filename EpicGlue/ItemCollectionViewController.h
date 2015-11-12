@@ -17,16 +17,17 @@
 @property(atomic) BOOL viewInTransition;
 @property(nonatomic) CGFloat lastContentOffset;
 
-- (void)scrollToTop;
+- (void) scrollToTop;
 
-- (void)onTimer;
+- (void) onTimer;
 
-- (void)syncReadItems;
+- (void) syncReadItems;
 
-- (void)setNotifications;
+- (void) setNotifications;
 
-- (void)loadLatest;
-@property (strong, nonatomic) UISplitViewController *splitViewController;
+- (void) loadLatest;
+
+@property(strong, nonatomic) UISplitViewController *splitViewController;
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentTitle;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMagnifying;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMenu;

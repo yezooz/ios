@@ -13,6 +13,6 @@
 @property(readonly) NSString *name;
 @property(readonly) NSString *icon;
 
-+ (ServiceCategory *)fromJSON:(NSDictionary *)json;
++ (ServiceCategory *) fromJSON:(NSDictionary *)json;
 
 @end

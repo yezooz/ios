@@ -8,8 +8,9 @@
 
 #import <UIKit/UIKit.h>
 #import "NJKWebViewProgress.h"
-@interface WebViewController : UIViewController <UIWebViewDelegate,NJKWebViewProgressDelegate>
-@property (weak, nonatomic) IBOutlet UIWebView *webView;
+
+@interface WebViewController : UIViewController <UIWebViewDelegate, NJKWebViewProgressDelegate>
+@property(weak, nonatomic) IBOutlet UIWebView *webView;
 
 @property(strong, nonatomic) NSString *strTitle;
 @property(strong, nonatomic) NSURL *webUrl;

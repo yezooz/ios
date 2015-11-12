@@ -20,17 +20,19 @@ extern const float NJKInteractiveProgressValue;
 extern const float NJKFinalProgressValue;
 
 typedef void (^NJKWebViewProgressBlock)(float progress);
-@protocol NJKWebViewProgressDelegate;
-@interface NJKWebViewProgress : NSObject<UIWebViewDelegate>
-@property (nonatomic, njk_weak) id<NJKWebViewProgressDelegate>progressDelegate;
-@property (nonatomic, njk_weak) id<UIWebViewDelegate>webViewProxyDelegate;
-@property (nonatomic, copy) NJKWebViewProgressBlock progressBlock;
-@property (nonatomic, readonly) float progress; // 0.0..1.0
 
-- (void)reset;
+@protocol NJKWebViewProgressDelegate;
+
+@interface NJKWebViewProgress : NSObject <UIWebViewDelegate>
+@property(nonatomic, njk_weak) id <NJKWebViewProgressDelegate> progressDelegate;
+@property(nonatomic, njk_weak) id <UIWebViewDelegate> webViewProxyDelegate;
+@property(nonatomic, copy) NJKWebViewProgressBlock progressBlock;
+@property(nonatomic, readonly) float progress; // 0.0..1.0
+
+- (void) reset;
 @end
 
 @protocol NJKWebViewProgressDelegate <NSObject>
-- (void)webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress;
+- (void) webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress;
 @end
 

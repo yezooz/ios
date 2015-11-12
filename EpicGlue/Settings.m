@@ -9,15 +9,17 @@
 
 int ddLogLevel =
 #ifdef DEBUG
-    DDLogFlagVerbose;
+        DDLogFlagVerbose;
 #else
-    DDLogFlagError;
+DDLogFlagError;
 #endif
 
-@implementation Settings {
+@implementation Settings
+{
 
 }
-+ (UIColor *)colorForServiceName:(NSString *)name {
++ (UIColor *) colorForServiceName:(NSString *)name
+{
     NSDictionary *colors = @{
             Instagram : [UIColor colorWithRed:(CGFloat) (97.0 / 255.0) green:(CGFloat) (48.0 / 255.0) blue:(CGFloat) (35.0 / 255.0) alpha:1.0],
             HackerNews : [UIColor colorWithRed:(CGFloat) (246.0 / 255.0) green:(CGFloat) (132.0 / 255.0) blue:(CGFloat) (35.0 / 255.0) alpha:1.0],
@@ -27,7 +29,8 @@ int ddLogLevel =
             Reddit : [UIColor colorWithRed:(CGFloat) (0.0 / 255.0) green:(CGFloat) (0.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0]
     };
 
-    if (colors[name] != nil) {
+    if (colors[name] != nil)
+    {
         return colors[name];
     }
 

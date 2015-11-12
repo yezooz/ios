@@ -6,19 +6,23 @@
 #import "SubscribeResponse.h"
 
 
-@implementation SubscribeResponse {
+@implementation SubscribeResponse
+{
 
 }
 
-+ (id)fromJSON:(JSONResponse *)json {
++ (id) fromJSON:(JSONResponse *)json
+{
     return [[SubscribeResponse alloc] init];
 }
 
-- (id)initWithJSON:(JSONResponse *)json {
+- (id) initWithJSON:(JSONResponse *)json
+{
     return nil;
 }
 
-- (BOOL)isValid {
+- (BOOL) isValid
+{
     return NO;
 }
 

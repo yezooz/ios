@@ -10,8 +10,8 @@
 
 @interface RegisterViewController : UIViewController
 
-- (void)setNotifications;
+- (void) setNotifications;
 
-- (void)transition;
+- (void) transition;
 
 @end

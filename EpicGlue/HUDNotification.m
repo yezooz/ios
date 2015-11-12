@@ -8,21 +8,25 @@
 #import "MBProgressHUD.h"
 
 
-@implementation HUDNotification {
+@implementation HUDNotification
+{
 
 @private
     UIView *_view;
 }
 @synthesize view = _view;
 
-- (HUDNotification *)initWithView:(UIView *)view {
+- (HUDNotification *) initWithView:(UIView *)view
+{
     self = [super init];
     self.view = view;
     return self;
 }
 
-- (void)display {
-    if (self.hud == nil) {
+- (void) display
+{
+    if (self.hud == nil)
+    {
         self.hud = [[MBProgressHUD alloc] initWithView:self.view];
         [self.view addSubview:self.hud];
     }
@@ -30,16 +34,21 @@
     [self.hud hide:YES afterDelay:10];
 }
 
-- (void)hide {
-    if (self.hud == nil) {
+- (void) hide
+{
+    if (self.hud == nil)
+    {
         [MBProgressHUD hideHUDForView:self.view animated:YES];
-    } else {
+    } else
+    {
         [self.hud hide:YES];
     }
 }
 
-- (void)displayMessage:(NSString *)msg {
-    if (self.hud == nil) {
+- (void) displayMessage:(NSString *)msg
+{
+    if (self.hud == nil)
+    {
         self.hud = [[MBProgressHUD alloc] initWithView:self.view];
         [self.view addSubview:self.hud];
     }

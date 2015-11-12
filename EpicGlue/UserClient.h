@@ -9,10 +9,14 @@
 
 @interface UserClient : APIClient
 
-+ (UserClient *)instance;
++ (UserClient *) instance;
 
-- (void)me;
-- (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password;
-- (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password;
+- (void) me;
+
+- (void) loginViaEmail:(NSString *)email andPassword:(NSString *)password;
+
+- (void) registerViaEmail:(NSString *)email andPassword:(NSString *)password;
+
+- (void) registerViaDeviceId:(NSString *)deviceId;
 
 @end

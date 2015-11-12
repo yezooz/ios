@@ -7,5 +7,5 @@
 #import "Request.h"
 
 
-@interface RefreshProfileRequest : NSObject<Request>
+@interface RefreshProfileRequest : NSObject <Request>
 @end

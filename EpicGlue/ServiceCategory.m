@@ -7,7 +7,8 @@
 #import "ServiceCategory.h"
 
 
-@implementation ServiceCategory {
+@implementation ServiceCategory
+{
 
 @private
     NSString *_name;
@@ -18,7 +19,8 @@
 
 @synthesize categoryId = _categoryId;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id) initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _categoryId = json[@"id"];
     _name = json[@"name"];
@@ -27,7 +29,8 @@
     return self;
 }
 
-+ (ServiceCategory *)fromJSON:(NSDictionary *)json {
++ (ServiceCategory *) fromJSON:(NSDictionary *)json
+{
     return [[ServiceCategory alloc] initWithJSON:json];
 }
 

@@ -6,7 +6,8 @@
 #import "Location.h"
 
 
-@implementation Location {
+@implementation Location
+{
 
 @private
     float _lat;

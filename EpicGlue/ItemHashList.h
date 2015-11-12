@@ -11,16 +11,16 @@
 
 @property(nonatomic) NSMutableArray *array;
 
-- (void)addHash:(NSString *)hash;
+- (void) addHash:(NSString *)hash;
 
-- (BOOL)hasHash:(NSString *)hash;
+- (BOOL) hasHash:(NSString *)hash;
 
-- (void)addHashList:(NSArray *)list;
+- (void) addHashList:(NSArray *)list;
 
-- (void)removeHash:(NSString *)hash;
+- (void) removeHash:(NSString *)hash;
 
-- (NSArray *)getList;
+- (NSArray *) getList;
 
-- (int)count;
+- (int) count;
 
 @end

@@ -8,7 +8,8 @@
 #import "ServiceProfile.h"
 
 
-@implementation UserStat {
+@implementation UserStat
+{
 
 @private
     User *_user;
@@ -27,7 +28,8 @@
 @synthesize createdAt = _createdAt;
 @synthesize updatedAt = _updatedAt;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id) initWithJSON:(NSDictionary *)json
+{
     return nil;
 }
 

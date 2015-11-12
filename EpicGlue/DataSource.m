@@ -12,7 +12,8 @@
 #import "Settings.h"
 
 
-@implementation DataSource {
+@implementation DataSource
+{
 
 @private
     NSMutableArray *_itemIDs;
@@ -33,9 +34,11 @@
 
 @synthesize itemIDs = _itemIDs;
 
-- (id)init {
+- (id) init
+{
     self = [super init];
-    if (self) {
+    if (self)
+    {
         _itemIDs = [NSMutableArray array];
         _blacklistItemIDs = [NSMutableArray array];
         _services = [NSMutableArray array];
@@ -57,107 +60,133 @@
     return self;
 }
 
-- (void)addItem:(Item *)item {
+- (void) addItem:(Item *)item
+{
     [self addItemHash:item.itemId];
 }
 
-- (void)addItemHash:(NSString *)hash {
+- (void) addItemHash:(NSString *)hash
+{
     [self.itemIDs addObject:hash];
 }
 
-- (void)addItemToBlacklist:(Item *)item {
+- (void) addItemToBlacklist:(Item *)item
+{
     [self addItemHashToBlacklist:item.itemId];
 }
 
-- (void)addItemHashToBlacklist:(NSString *)hash {
+- (void) addItemHashToBlacklist:(NSString *)hash
+{
     [self.blacklistItemIDs addObject:hash];
 }
 
-- (void)removeItemHashFromBlacklist:(NSString *)hash {
+- (void) removeItemHashFromBlacklist:(NSString *)hash
+{
     [self.blacklistItemIDs removeObject:hash];
 }
 
-- (void)addService:(Service *)service {
+- (void) addService:(Service *)service
+{
     [self.services addObject:service.shortName];
 }
 
-- (void)addSubscription:(Subscription *)subscription {
+- (void) addSubscription:(Subscription *)subscription
+{
     [self.subscriptions addObject:[NSString stringWithFormat:@"%ld", (long) [subscription.subscriptionId integerValue]]];
 }
 
-- (void)addSearchQuery:(NSString *)query {
+- (void) addSearchQuery:(NSString *)query
+{
     [self.searchQueries addObject:query];
 }
 
-- (void)addTag:(NSString *)tag {
+- (void) addTag:(NSString *)tag
+{
     [self.tags addObject:tag];
 }
 
-- (void)addAuthor:(NSString *)author {
+- (void) addAuthor:(NSString *)author
+{
     [self.authors addObject:author];
 }
 
-- (void)addMediaType:(NSString *)mediaType {
+- (void) addMediaType:(NSString *)mediaType
+{
     [self.mediaTypes addObject:mediaType];
 }
 
-- (NSString *)buildFilter {
+- (NSString *) buildFilter
+{
     NSMutableArray *filters = [NSMutableArray array];
 
-    if ([self.itemIDs count] > 0) {
+    if ([self.itemIDs count] > 0)
+    {
 //        DDLogDebug(@"Set ID");
         [filters addObject:[NSString stringWithFormat:@"id:%@", [self.itemIDs componentsJoinedByString:@","]]];
     }
-    if ([self.blacklistItemIDs count] > 0) {
+    if ([self.blacklistItemIDs count] > 0)
+    {
 //        DDLogDebug(@"Set BLACKLIST");
         [filters addObject:[NSString stringWithFormat:@"blacklist:%@", [self.blacklistItemIDs componentsJoinedByString:@","]]];
     }
-    if ([self.services count] > 0) {
+    if ([self.services count] > 0)
+    {
 //        DDLogDebug(@"Set Service");
         [filters addObject:[NSString stringWithFormat:@"service:%@", [self.services componentsJoinedByString:@","]]];
     }
-    if ([self.subscriptions count] > 0) {
+    if ([self.subscriptions count] > 0)
+    {
 //        DDLogDebug(@"Set Subscription");
         [filters addObject:[NSString stringWithFormat:@"sub:%@", [self.subscriptions componentsJoinedByString:@","]]];
     }
-    if ([self.searchQueries count] > 0) {
+    if ([self.searchQueries count] > 0)
+    {
 //        DDLogDebug(@"Set Search");
         [filters addObject:[NSString stringWithFormat:@"search:%@", [self.searchQueries componentsJoinedByString:@","]]];
     }
-    if ([self.tags count] > 0) {
+    if ([self.tags count] > 0)
+    {
 //        DDLogDebug(@"Set Tag");
         [filters addObject:[NSString stringWithFormat:@"tag:%@", [self.tags componentsJoinedByString:@","]]];
     }
-    if ([self.authors count] > 0) {
+    if ([self.authors count] > 0)
+    {
 //        DDLogDebug(@"Set Author");
         [filters addObject:[NSString stringWithFormat:@"author:%@", [self.authors componentsJoinedByString:@","]]];
     }
-    if ([self.mediaTypes count] > 0) {
+    if ([self.mediaTypes count] > 0)
+    {
 //        DDLogDebug(@"Set Media Type");
         [filters addObject:[NSString stringWithFormat:@"media:%@", [self.mediaTypes componentsJoinedByString:@","]]];
     }
 
-    if (self.before != nil) {
+    if (self.before != nil)
+    {
 //        DDLogDebug(@"Set Before");
         [filters addObject:[NSString stringWithFormat:@"before:%d", (int) [self.before timeIntervalSince1970]]];
-    } else if (self.after != nil) {
+    } else if (self.after != nil)
+    {
 //        DDLogDebug(@"Set After");
         [filters addObject:[NSString stringWithFormat:@"after:%d", (int) [self.after timeIntervalSince1970]]];
     }
 
-    if (self.onlyRead) {
+    if (self.onlyRead)
+    {
 //        DDLogDebug(@"Set READ");
         [filters addObject:@"read"];
     }
-    if (self.onlyNotRead) {
+    if (self.onlyNotRead)
+    {
 //        DDLogDebug(@"Set NOT READ");
         [filters addObject:@"unread"];
     }
-    if (self.onlyPinned) {
+    if (self.onlyPinned)
+    {
 //        DDLogDebug(@"Set PIN");
         [filters addObject:@"pin"];
     }
-    if (self.onlyNotPinned) {
+    if (self.onlyNotPinned)
+    {
 //        DDLogDebug(@"Set NOT PIN");
         [filters addObject:@"not_pin"];
     }

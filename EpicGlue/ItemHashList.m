@@ -6,43 +6,52 @@
 #import "ItemHashList.h"
 
 
-@implementation ItemHashList {
+@implementation ItemHashList
+{
 
 @private
     NSMutableArray *_array;
 }
 @synthesize array = _array;
 
-- (id)init {
+- (id) init
+{
     self = [super init];
-    if (self) {
+    if (self)
+    {
         self.array = [NSMutableArray array];
     }
 
     return self;
 }
 
-- (void)addHash:(NSString *)hash {
+- (void) addHash:(NSString *)hash
+{
     [self.array addObject:hash];
 }
 
-- (BOOL)hasHash:(NSString *)hash {
+- (BOOL) hasHash:(NSString *)hash
+{
     return [self.array indexOfObject:hash] != NSNotFound;
 }
 
-- (void)addHashList:(NSArray *)list {
+- (void) addHashList:(NSArray *)list
+{
     [self.array addObjectsFromArray:list];
 }
 
-- (void)removeHash:(NSString *)hash {
+- (void) removeHash:(NSString *)hash
+{
     [self.array removeObject:hash];
 }
 
-- (NSArray *)getList {
+- (NSArray *) getList
+{
     return self.array;
 }
 
-- (int)count {
+- (int) count
+{
     return (int) [self.array count];
 }
 

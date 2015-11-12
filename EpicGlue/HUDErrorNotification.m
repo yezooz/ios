@@ -8,12 +8,15 @@
 #import "APIError.h"
 
 
-@implementation HUDErrorNotification {
+@implementation HUDErrorNotification
+{
 
 }
 
-- (void)displayError:(APIError *)error {
-    if (self.hud == nil) {
+- (void) displayError:(APIError *)error
+{
+    if (self.hud == nil)
+    {
         self.hud = [[MBProgressHUD alloc] initWithView:self.view];
         [self.view addSubview:self.hud];
     }

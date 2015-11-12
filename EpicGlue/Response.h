@@ -9,9 +9,10 @@
 
 @protocol Response <NSObject>
 
-+ (id)fromJSON:(JSONResponse *)json;
-- (id)initWithJSON:(JSONResponse *)json;
++ (id) fromJSON:(JSONResponse *)json;
 
-- (BOOL)isValid;
+- (id) initWithJSON:(JSONResponse *)json;
+
+- (BOOL) isValid;
 
 @end

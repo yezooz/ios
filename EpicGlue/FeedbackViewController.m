@@ -8,8 +8,9 @@
 
 #import "FeedbackViewController.h"
 
-static NSString * const kTextViewKey = @"Write here.";
-@interface FeedbackViewController ()<UITextViewDelegate>
+static NSString *const kTextViewKey = @"Write here.";
+
+@interface FeedbackViewController () <UITextViewDelegate>
 {
 
     IBOutlet UIView *borderView;
@@ -20,30 +21,31 @@ static NSString * const kTextViewKey = @"Write here.";
 
 @implementation FeedbackViewController
 
-- (void)viewDidLoad {
+- (void) viewDidLoad
+{
     [super viewDidLoad];
     // Do any additional setup after loading the view.
-    
+
     // BorderView Layer
     borderView.layer.cornerRadius = 5;
     borderView.layer.masksToBounds = YES;
-    borderView.layer.borderWidth  = 2;
+    borderView.layer.borderWidth = 2;
     borderView.layer.borderColor = [UIColor darkGrayColor].CGColor;
 
     // TextView layer
     textViewFeedback.layer.cornerRadius = 5;
     textViewFeedback.layer.masksToBounds = YES;
-    textViewFeedback.layer.borderWidth  = 2;
+    textViewFeedback.layer.borderWidth = 2;
     textViewFeedback.layer.borderColor = [UIColor darkGrayColor].CGColor;
-   [textViewFeedback becomeFirstResponder];
+    [textViewFeedback becomeFirstResponder];
     if ([textViewFeedback.text isEqualToString:@""])
     {
         buttonSubmit.enabled = NO;
-    }else
+    } else
     {
         buttonSubmit.enabled = YES;
     }
-    
+
     // Button layer
 
     [buttonSubmit.layer setShadowOffset:CGSizeMake(5, 5)];
@@ -51,7 +53,8 @@ static NSString * const kTextViewKey = @"Write here.";
     [buttonSubmit.layer setShadowColor:[UIColor blackColor].CGColor];
 }
 
-- (void)didReceiveMemoryWarning {
+- (void) didReceiveMemoryWarning
+{
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
 }
@@ -72,33 +75,36 @@ static NSString * const kTextViewKey = @"Write here.";
 {
     [textViewFeedback resignFirstResponder];
     [self dismissViewControllerAnimated:YES completion:nil];
-    
+
 }
+
 - (IBAction)buttondismiss:(UIButton *)sender
 {
     [textViewFeedback resignFirstResponder];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
+
 #pragma mark -  TextView Delegate method
 
-- (void)textViewDidBeginEditing:(UITextView *)textView
+- (void) textViewDidBeginEditing:(UITextView *)textView
 {
     if ([textViewFeedback.text isEqualToString:@""])
     {
         buttonSubmit.enabled = NO;
-    }else
+    } else
     {
         buttonSubmit.enabled = YES;
     }
-    
+
 }
-- (void)textViewDidEndEditing:(UITextView *)textView
+
+- (void) textViewDidEndEditing:(UITextView *)textView
 {
     if ([textViewFeedback.text isEqualToString:@""])
     {
         buttonSubmit.enabled = NO;
-        
-    }else
+
+    } else
     {
         buttonSubmit.enabled = YES;
     }
@@ -106,7 +112,7 @@ static NSString * const kTextViewKey = @"Write here.";
 
 }
 
-- (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text
+- (BOOL) textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text
 {
     if ([text isEqualToString:@"\n"])
     {

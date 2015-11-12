@@ -6,11 +6,13 @@
 #import "Model.h"
 
 
-@implementation Model {
+@implementation Model
+{
 
 }
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id) initWithJSON:(NSDictionary *)json
+{
     return nil;
 }
 

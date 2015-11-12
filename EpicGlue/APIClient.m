@@ -8,7 +8,6 @@
 #import "APIClient.h"
 #import "APIError.h"
 #import "Payload.h"
-#import "Response.h"
 #import "Notification.h"
 #import "JSONResponse.h"
 #import "Analytics.h"
@@ -17,7 +16,8 @@
 #import "AMPDeviceInfo.h"
 
 
-@implementation APIClient {
+@implementation APIClient
+{
 
 @private
     AFHTTPRequestOperationManager *_manager;
@@ -29,11 +29,14 @@
 
 @synthesize inFlight = _inFlight;
 
-+ (APIClient *)instance {
++ (APIClient *) instance
+{
     static APIClient *_instance = nil;
 
-    @synchronized (self) {
-        if (_instance == nil) {
+    @synchronized (self)
+    {
+        if (_instance == nil)
+        {
             _instance = [[self alloc] init];
 
             _instance.inFlight = 0;
@@ -43,48 +46,57 @@
     return _instance;
 }
 
-- (AFHTTPRequestOperationManager *)newManager {
+- (AFHTTPRequestOperationManager *) newManager
+{
     _manager = [AFHTTPRequestOperationManager manager];
     _manager.requestSerializer = [AFJSONRequestSerializer serializer];
     _manager.requestSerializer.HTTPMethodsEncodingParametersInURI = [NSSet setWithObjects:@"GET", @"HEAD", nil];
     _manager.requestSerializer.timeoutInterval = 5;
     _manager.responseSerializer.acceptableContentTypes = [NSSet setWithObjects:@"application/json", @"text/plain", nil];
-    if ([[UserManager instance] token] != nil) {
+    if ([[UserManager instance] token] != nil)
+    {
         [_manager.requestSerializer setValue:[[UserManager instance] token] forHTTPHeaderField:@"Token"];
     }
 
     return _manager;
 }
 
-- (NSURL *)getURL {
+- (NSURL *) getURL
+{
     return nil;
 }
 
-- (NSURL *)getURLWithSuffix:(NSString *)suffix {
+- (NSURL *) getURLWithSuffix:(NSString *)suffix
+{
     return [NSURL URLWithString:[NSString stringWithFormat:@"%@/%@/%@", ApiServer, ApiVersion, suffix]];
 }
 
-- (void)GET:(NSURL *)url
-  onSuccess:(void (^)(JSONResponse *json))success
-  onFailure:(void (^)(APIError *error))failure {
+- (void) GET:(NSURL *)url
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+{
     [self GET:url onSuccess:success onFailure:failure notify:nil];
 }
 
-- (void)GET:(NSURL *)url
-  onSuccess:(void (^)(JSONResponse *json))success
-  onFailure:(void (^)(APIError *error))failure
-     notify:(id <Notification>)notification {
+- (void) GET:(NSURL *)url
+   onSuccess:(void (^)(JSONResponse *json))success
+   onFailure:(void (^)(APIError *error))failure
+      notify:(id <Notification>)notification
+{
 
-    if (notification != nil) {
+    if (notification != nil)
+    {
         [notification display];
     }
 
     NSString *joinKey = @"&";
-    if ([[url absoluteString] rangeOfString:@"?"].location == NSNotFound) {
+    if ([[url absoluteString] rangeOfString:@"?"].location == NSNotFound)
+    {
         joinKey = @"?";
     }
 
-    if (_deviceInfo == nil) {
+    if (_deviceInfo == nil)
+    {
         _deviceInfo = [[AMPDeviceInfo alloc] init];
     }
 
@@ -107,50 +119,61 @@
     [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
     [self newManager];
-    [self.manager GET:[NSString stringWithFormat:@"%@%@%@", [url absoluteString], joinKey, strUrl] parameters:nil success:^(AFHTTPRequestOperation *operation, id json) {
-        if (success != nil) {
+    [self.manager GET:[NSString stringWithFormat:@"%@%@%@", [url absoluteString], joinKey, strUrl] parameters:nil success:^(AFHTTPRequestOperation *operation, id json)
+    {
+        if (success != nil)
+        {
             success([JSONResponse fromJSON:json]);
         }
 
-        if (notification != nil) {
+        if (notification != nil)
+        {
             [notification hide];
         }
 
         self.inFlight--;
-        if (self.inFlight == 0) {
+        if (self.inFlight == 0)
+        {
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        if (failure != nil) {
+    }         failure:^(AFHTTPRequestOperation *operation, NSError *error)
+    {
+        if (failure != nil)
+        {
             failure((APIError *) error);
         }
 
-        if (notification != nil) {
+        if (notification != nil)
+        {
             [notification hide];
         }
 
         self.inFlight--;
-        if (self.inFlight == 0) {
+        if (self.inFlight == 0)
+        {
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
         [Analytics event:EVAPIFail];
     }];
 }
 
-- (void)POST:(NSURL *)url
- withPayload:(Payload *)payload
-   onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure {
+- (void) POST:(NSURL *)url
+  withPayload:(Payload *)payload
+    onSuccess:(void (^)(JSONResponse *json))success
+    onFailure:(void (^)(APIError *error))failure
+{
     [self POST:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
 }
 
-- (void)POST:(NSURL *)url
- withPayload:(Payload *)payload
-   onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure
-      notify:(id <Notification>)notification {
+- (void) POST:(NSURL *)url
+  withPayload:(Payload *)payload
+    onSuccess:(void (^)(JSONResponse *json))success
+    onFailure:(void (^)(APIError *error))failure
+       notify:(id <Notification>)notification
+{
 
-    if (notification != nil) {
+    if (notification != nil)
+    {
         [notification display];
     }
 
@@ -159,58 +182,71 @@
     [self newManager];
 
     NSDictionary *dictPayload = nil;
-    if (payload != nil) {
+    if (payload != nil)
+    {
         dictPayload = payload.dict;
     }
 
     self.inFlight++;
     [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
-    [self.manager POST:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json) {
-        if (success != nil) {
+    [self.manager POST:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json)
+    {
+        if (success != nil)
+        {
             success([JSONResponse fromJSON:json]);
         }
 
-        if (notification != nil) {
+        if (notification != nil)
+        {
             [notification hide];
         }
 
-        if (self.inFlight-- == 0) {
+        if (self.inFlight-- == 0)
+        {
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        if (failure != nil && operation.responseObject != nil) {
-            APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey: [operation.responseObject objectForKey:@"error"]}];
+    }          failure:^(AFHTTPRequestOperation *operation, NSError *error)
+    {
+        if (failure != nil && operation.responseObject != nil)
+        {
+            APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
             failure(err);
-        } else if (failure != nil) {
+        } else if (failure != nil)
+        {
             failure(error);
         }
 
-        if (notification != nil) {
+        if (notification != nil)
+        {
             [notification hide];
         }
 
-        if (self.inFlight-- == 0) {
+        if (self.inFlight-- == 0)
+        {
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
         [Analytics event:EVAPIFail];
     }];
 }
 
-- (void)PUT:(NSURL *)url
+- (void) PUT:(NSURL *)url
  withPayload:(Payload *)payload
    onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure {
+   onFailure:(void (^)(APIError *error))failure
+{
     [self PUT:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
 }
 
-- (void)PUT:(NSURL *)url
+- (void) PUT:(NSURL *)url
  withPayload:(Payload *)payload
    onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
-      notify:(id <Notification>)notification {
+      notify:(id <Notification>)notification
+{
 
-    if (notification != nil) {
+    if (notification != nil)
+    {
         [notification display];
     }
 
@@ -219,58 +255,71 @@
     [self newManager];
 
     NSDictionary *dictPayload = nil;
-    if (payload != nil) {
+    if (payload != nil)
+    {
         dictPayload = payload.dict;
     }
 
     self.inFlight++;
     [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
-    [self.manager PUT:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json) {
-        if (success != nil) {
+    [self.manager PUT:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json)
+    {
+        if (success != nil)
+        {
             success([JSONResponse fromJSON:json]);
         }
 
-        if (notification != nil) {
+        if (notification != nil)
+        {
             [notification hide];
         }
 
-        if (self.inFlight-- == 0) {
+        if (self.inFlight-- == 0)
+        {
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        if (failure != nil && operation.responseObject != nil) {
-            APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey: [operation.responseObject objectForKey:@"error"]}];
+    }         failure:^(AFHTTPRequestOperation *operation, NSError *error)
+    {
+        if (failure != nil && operation.responseObject != nil)
+        {
+            APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
             failure(err);
-        } else if (failure != nil) {
+        } else if (failure != nil)
+        {
             failure(error);
         }
 
-        if (notification != nil) {
+        if (notification != nil)
+        {
             [notification hide];
         }
 
-        if (self.inFlight-- == 0) {
+        if (self.inFlight-- == 0)
+        {
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
         [Analytics event:EVAPIFail];
     }];
 }
 
-- (void)DELETE:(NSURL *)url
- withPayload:(Payload *)payload
-   onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure {
+- (void) DELETE:(NSURL *)url
+    withPayload:(Payload *)payload
+      onSuccess:(void (^)(JSONResponse *json))success
+      onFailure:(void (^)(APIError *error))failure
+{
     [self DELETE:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
 }
 
-- (void)DELETE:(NSURL *)url
- withPayload:(Payload *)payload
-   onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure
-      notify:(id <Notification>)notification {
+- (void) DELETE:(NSURL *)url
+    withPayload:(Payload *)payload
+      onSuccess:(void (^)(JSONResponse *json))success
+      onFailure:(void (^)(APIError *error))failure
+         notify:(id <Notification>)notification
+{
 
-    if (notification != nil) {
+    if (notification != nil)
+    {
         [notification display];
     }
 
@@ -279,37 +328,46 @@
     [self newManager];
 
     NSDictionary *dictPayload = nil;
-    if (payload != nil) {
+    if (payload != nil)
+    {
         dictPayload = payload.dict;
     }
 
     self.inFlight++;
     [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
-    [self.manager DELETE:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json) {
-        if (success != nil) {
+    [self.manager DELETE:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json)
+    {
+        if (success != nil)
+        {
             success(json);
         }
 
-        if (notification != nil) {
+        if (notification != nil)
+        {
             [notification hide];
         }
 
-        if (self.inFlight-- == 0) {
+        if (self.inFlight-- == 0)
+        {
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
-    }          failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+    }            failure:^(AFHTTPRequestOperation *operation, NSError *error)
+    {
         DDLogInfo(@"Error: %@", error);
 
-        if (failure != nil) {
+        if (failure != nil)
+        {
             failure((APIError *) error);
         }
 
-        if (notification != nil) {
+        if (notification != nil)
+        {
             [notification hide];
         }
 
-        if (self.inFlight-- == 0) {
+        if (self.inFlight-- == 0)
+        {
             [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
         }
 
@@ -317,7 +375,8 @@
     }];
 }
 
-- (NSURL *)buildURLWith:(NSString *)path {
+- (NSURL *) buildURLWith:(NSString *)path
+{
     return [NSURL URLWithString:[NSString stringWithFormat:@"%@%@", ApiServer, path]];
 }
 

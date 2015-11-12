@@ -6,7 +6,8 @@
 #import "Task.h"
 
 
-@implementation Task {
+@implementation Task
+{
 
 }
 @end

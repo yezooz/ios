@@ -10,8 +10,8 @@
 
 @interface ServiceViewCell : UITableViewCell
 
-@property (weak, nonatomic) IBOutlet UILabel *labelService;
+@property(weak, nonatomic) IBOutlet UILabel *labelService;
 
-@property (weak, nonatomic) IBOutlet UIButton *buttonLockUnlock;
+@property(weak, nonatomic) IBOutlet UIButton *buttonLockUnlock;
 
 @end
