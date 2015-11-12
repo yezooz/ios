@@ -10,6 +10,7 @@
 {
 
 }
+
 + (id) fromJSON:(NSDictionary *)json
 {
     return [[RefreshProfileRequest alloc] init];

@@ -1,166 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="Refactoring">
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/RegisterByDeviceIdRequest.h" />
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/RegisterByDeviceIdRequest.m" />
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/RegisterByDeviceIdResponse.h" />
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/EpicGlue/RegisterByDeviceIdResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/private-ios.iml" afterPath="$PROJECT_DIR$/.idea/private-ios.iml" />
+    <list default="true" id="4aaebb0f-97ee-4a46-b014-b8c54faf6d20" name="Default" comment="Reformatting">
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" afterPath="$PROJECT_DIR$/EpicGlue.xcodeproj/project.pbxproj" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/APIClient.h" afterPath="$PROJECT_DIR$/EpicGlue/APIClient.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/APIClient.m" afterPath="$PROJECT_DIR$/EpicGlue/APIClient.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/APIError.m" afterPath="$PROJECT_DIR$/EpicGlue/APIError.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Analytics.h" afterPath="$PROJECT_DIR$/EpicGlue/Analytics.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Analytics.m" afterPath="$PROJECT_DIR$/EpicGlue/Analytics.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/AppDelegate.h" afterPath="$PROJECT_DIR$/EpicGlue/AppDelegate.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/AppDelegate.m" afterPath="$PROJECT_DIR$/EpicGlue/AppDelegate.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ArrowPopViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/ArrowPopViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ArrowPopViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/ArrowPopViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.h" afterPath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/CollectionViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Constants.m" afterPath="$PROJECT_DIR$/EpicGlue/Constants.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Counter.h" afterPath="$PROJECT_DIR$/EpicGlue/Counter.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Counter.m" afterPath="$PROJECT_DIR$/EpicGlue/Counter.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSession.h" afterPath="$PROJECT_DIR$/EpicGlue/CurrentSession.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/CurrentSession.m" afterPath="$PROJECT_DIR$/EpicGlue/CurrentSession.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/DataSource.h" afterPath="$PROJECT_DIR$/EpicGlue/DataSource.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/DataSource.m" afterPath="$PROJECT_DIR$/EpicGlue/DataSource.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/DateParser.h" afterPath="$PROJECT_DIR$/EpicGlue/DateParser.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/DateParser.m" afterPath="$PROJECT_DIR$/EpicGlue/DateParser.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/FeedbackViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/FeedbackViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/HUDErrorNotification.m" afterPath="$PROJECT_DIR$/EpicGlue/HUDErrorNotification.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/HUDNotification.h" afterPath="$PROJECT_DIR$/EpicGlue/HUDNotification.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/HUDNotification.m" afterPath="$PROJECT_DIR$/EpicGlue/HUDNotification.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/HomeViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/HomeViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Image.h" afterPath="$PROJECT_DIR$/EpicGlue/Image.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Image.m" afterPath="$PROJECT_DIR$/EpicGlue/Image.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/Exit.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/Exit.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/Lock.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/Lock.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/Unlock.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/Unlock.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/agree_disable.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/agree_disable.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/comment.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/comment.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/cross.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/cross.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/delete.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/delete.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/like.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/like.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/logout.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/logout.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/play.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/play.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Images.xcassets/retry.imageset/Contents.json" afterPath="$PROJECT_DIR$/EpicGlue/Images.xcassets/retry.imageset/Contents.json" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Item.h" afterPath="$PROJECT_DIR$/EpicGlue/Item.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Item.m" afterPath="$PROJECT_DIR$/EpicGlue/Item.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemClient.h" afterPath="$PROJECT_DIR$/EpicGlue/ItemClient.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemClient.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemClient.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemCollectionViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemFetchError.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemFetchError.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemHashList.h" afterPath="$PROJECT_DIR$/EpicGlue/ItemHashList.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemHashList.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemHashList.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemList.h" afterPath="$PROJECT_DIR$/EpicGlue/ItemList.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemList.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemList.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemManager.h" afterPath="$PROJECT_DIR$/EpicGlue/ItemManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemManager.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ItemSyncError.m" afterPath="$PROJECT_DIR$/EpicGlue/ItemSyncError.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/JSONResponse.h" afterPath="$PROJECT_DIR$/EpicGlue/JSONResponse.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/JSONResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/JSONResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Location.m" afterPath="$PROJECT_DIR$/EpicGlue/Location.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/LoginByEmailRequest.h" afterPath="$PROJECT_DIR$/EpicGlue/LoginByEmailRequest.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/LoginByEmailRequest.m" afterPath="$PROJECT_DIR$/EpicGlue/LoginByEmailRequest.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/LoginByEmailResponse.h" afterPath="$PROJECT_DIR$/EpicGlue/LoginByEmailResponse.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/LoginByEmailResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/LoginByEmailResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/LoginviaEmailViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/LoginviaEmailViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/LoginviaEmailViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/LoginviaEmailViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Media.h" afterPath="$PROJECT_DIR$/EpicGlue/Media.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Media.m" afterPath="$PROJECT_DIR$/EpicGlue/Media.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Model.h" afterPath="$PROJECT_DIR$/EpicGlue/Model.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Model.m" afterPath="$PROJECT_DIR$/EpicGlue/Model.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/NJKWebViewProgress.h" afterPath="$PROJECT_DIR$/EpicGlue/NJKWebViewProgress.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/NJKWebViewProgress.m" afterPath="$PROJECT_DIR$/EpicGlue/NJKWebViewProgress.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/NJKWebViewProgressView.h" afterPath="$PROJECT_DIR$/EpicGlue/NJKWebViewProgressView.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/NJKWebViewProgressView.m" afterPath="$PROJECT_DIR$/EpicGlue/NJKWebViewProgressView.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/NavigationViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/NavigationViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Notification.h" afterPath="$PROJECT_DIR$/EpicGlue/Notification.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/PayViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/PayViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Payload.h" afterPath="$PROJECT_DIR$/EpicGlue/Payload.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Payload.m" afterPath="$PROJECT_DIR$/EpicGlue/Payload.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Plan.h" afterPath="$PROJECT_DIR$/EpicGlue/Plan.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Plan.m" afterPath="$PROJECT_DIR$/EpicGlue/Plan.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/PopViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/PopViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/PopViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/PopViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RefreshProfileRequest.h" afterPath="$PROJECT_DIR$/EpicGlue/RefreshProfileRequest.h" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RefreshProfileRequest.m" afterPath="$PROJECT_DIR$/EpicGlue/RefreshProfileRequest.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RefreshProfileResponse.h" afterPath="$PROJECT_DIR$/EpicGlue/RefreshProfileResponse.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RefreshProfileResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/RefreshProfileResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RegisterByEmailRequest.h" afterPath="$PROJECT_DIR$/EpicGlue/RegisterByEmailRequest.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RegisterByEmailRequest.m" afterPath="$PROJECT_DIR$/EpicGlue/RegisterByEmailRequest.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RegisterByEmailResponse.h" afterPath="$PROJECT_DIR$/EpicGlue/RegisterByEmailResponse.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RegisterByEmailResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/RegisterByEmailResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RegisterViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/RegisterViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RegisterViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/RegisterViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Request.h" afterPath="$PROJECT_DIR$/EpicGlue/Request.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Response.h" afterPath="$PROJECT_DIR$/EpicGlue/Response.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RightMenuViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/RightMenuViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/RightMenuViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SearchViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/SearchViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Service.h" afterPath="$PROJECT_DIR$/EpicGlue/Service.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Service.m" afterPath="$PROJECT_DIR$/EpicGlue/Service.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceCategory.h" afterPath="$PROJECT_DIR$/EpicGlue/ServiceCategory.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceCategory.m" afterPath="$PROJECT_DIR$/EpicGlue/ServiceCategory.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceProfile.h" afterPath="$PROJECT_DIR$/EpicGlue/ServiceProfile.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceProfile.m" afterPath="$PROJECT_DIR$/EpicGlue/ServiceProfile.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceViewCell.h" afterPath="$PROJECT_DIR$/EpicGlue/ServiceViewCell.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/ServiceViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/ServiceViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Settings.h" afterPath="$PROJECT_DIR$/EpicGlue/Settings.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Settings.m" afterPath="$PROJECT_DIR$/EpicGlue/Settings.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Source.h" afterPath="$PROJECT_DIR$/EpicGlue/Source.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Source.m" afterPath="$PROJECT_DIR$/EpicGlue/Source.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SourcesViewCell.h" afterPath="$PROJECT_DIR$/EpicGlue/SourcesViewCell.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SourcesViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/SourcesViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeRequest.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeRequest.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeViewCell.h" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeViewCell.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeViewCell.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeViewCell.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscribeViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscribeViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Subscription.h" afterPath="$PROJECT_DIR$/EpicGlue/Subscription.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Subscription.m" afterPath="$PROJECT_DIR$/EpicGlue/Subscription.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionClient.h" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionClient.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionClient.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionClient.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionList.h" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionList.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionList.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionList.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionManager.h" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SubscriptionManager.m" afterPath="$PROJECT_DIR$/EpicGlue/SubscriptionManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SyncItemClient.h" afterPath="$PROJECT_DIR$/EpicGlue/SyncItemClient.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SyncItemClient.m" afterPath="$PROJECT_DIR$/EpicGlue/SyncItemClient.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/SyncableItemList.h" afterPath="$PROJECT_DIR$/EpicGlue/SyncableItemList.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/APIRequestTask.m" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/APIRequestTask.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/LoadOlderItemsTask.m" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/LoadOlderItemsTask.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/PinItemTask.m" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/PinItemTask.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/RequestTask.m" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/RequestTask.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/SearchForNewerItemsTask.m" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/SearchForNewerItemsTask.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/ShredItemTask.m" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/ShredItemTask.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/Task.m" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/Task.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/TaskQueue.h" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/TaskQueue.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Tasks/TaskQueue.m" afterPath="$PROJECT_DIR$/EpicGlue/Tasks/TaskQueue.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Token.m" afterPath="$PROJECT_DIR$/EpicGlue/Token.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.h" afterPath="$PROJECT_DIR$/EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.m" afterPath="$PROJECT_DIR$/EpicGlue/UIImageView+UIActivityIndicatorForSDWebImage.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UnsubscribeRequest.m" afterPath="$PROJECT_DIR$/EpicGlue/UnsubscribeRequest.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UnsubscribeResponse.m" afterPath="$PROJECT_DIR$/EpicGlue/UnsubscribeResponse.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/User.h" afterPath="$PROJECT_DIR$/EpicGlue/User.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/User.m" afterPath="$PROJECT_DIR$/EpicGlue/User.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserClient.h" afterPath="$PROJECT_DIR$/EpicGlue/UserClient.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserClient.m" afterPath="$PROJECT_DIR$/EpicGlue/UserClient.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserManager.h" afterPath="$PROJECT_DIR$/EpicGlue/UserManager.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserManager.m" afterPath="$PROJECT_DIR$/EpicGlue/UserManager.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserSocialProfile.m" afterPath="$PROJECT_DIR$/EpicGlue/UserSocialProfile.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/UserStat.m" afterPath="$PROJECT_DIR$/EpicGlue/UserStat.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Video.h" afterPath="$PROJECT_DIR$/EpicGlue/Video.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/Video.m" afterPath="$PROJECT_DIR$/EpicGlue/Video.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/WebViewController.h" afterPath="$PROJECT_DIR$/EpicGlue/WebViewController.h" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/WebViewController.m" afterPath="$PROJECT_DIR$/EpicGlue/WebViewController.m" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/EpicGlue/main.m" afterPath="$PROJECT_DIR$/EpicGlue/main.m" />
     </list>
     <ignored path="private-ios.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -201,10 +44,10 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="RegisterByDeviceIdRequest.m" pinned="false" current-in-tab="false">
+      <file leaf-file-name="RegisterByDeviceIdRequest.m" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/EpicGlue/RegisterByDeviceIdRequest.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.0">
+            <state vertical-scroll-proportion="0.22123894">
               <caret line="10" column="0" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
               <folding />
             </state>
@@ -225,17 +68,17 @@
         <entry file="file://$PROJECT_DIR$/EpicGlue/SubscribeRequest.m">
           <provider selected="true" editor-type-id="text-editor">
             <state vertical-scroll-proportion="0.0">
-              <caret line="38" column="31" selection-start-line="38" selection-start-column="31" selection-end-line="38" selection-end-column="31" />
+              <caret line="15" column="1" selection-start-line="15" selection-start-column="1" selection-end-line="15" selection-end-column="1" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="RefreshProfileRequest.m" pinned="false" current-in-tab="true">
+      <file leaf-file-name="RefreshProfileRequest.m" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/EpicGlue/RefreshProfileRequest.m">
           <provider selected="true" editor-type-id="text-editor">
-            <state vertical-scroll-proportion="0.3529412">
-              <caret line="16" column="0" selection-start-line="16" selection-start-column="0" selection-end-line="16" selection-end-column="0" />
+            <state vertical-scroll-proportion="0.0">
+              <caret line="12" column="0" selection-start-line="12" selection-start-column="0" selection-end-line="12" selection-end-column="0" />
               <folding />
             </state>
           </provider>
@@ -431,257 +274,7 @@
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
             <PATH_ELEMENT>
-              <option name="myItemId" value="ViewControllers" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="ViewControllers" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Cells" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="UserManager" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="SubscriptionManager" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
               <option name="myItemId" value="Client" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Client" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="UserClient" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Client" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="UserClient" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="RegisterByEmail" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Client" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="UserClient" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="RegisterByDeviceId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Client" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="UserClient" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="RefreshProfile" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Client" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="SubscriptionClient" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Client" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="SubscriptionClient" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Unsubscribe" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-          </PATH>
-          <PATH>
-            <PATH_ELEMENT>
-              <option name="myItemId" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeRootNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeProjectNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="EpicGlue" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Client" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="SubscriptionClient" />
-              <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
-            </PATH_ELEMENT>
-            <PATH_ELEMENT>
-              <option name="myItemId" value="Subscribe" />
               <option name="myItemType" value="com.jetbrains.cidr.projectView.XcodeViewNode" />
             </PATH_ELEMENT>
           </PATH>
@@ -892,7 +485,13 @@
       <option name="project" value="LOCAL" />
       <updated>1443649587932</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Reformatting">
+      <created>1447335208655</created>
+      <option name="number" value="00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1447335208655</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TestHistory">
@@ -910,6 +509,7 @@
       <window_info id="Designer" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
       <window_info id="Project" active="true" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.26320133" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
+      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.28470254" sideWeight="0.49370277" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Palette&#9;" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.3064972" sideWeight="0.50629723" order="7" side_tool="true" content_ui="tabs" />
       <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.23512748" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
@@ -919,7 +519,6 @@
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="2" side_tool="true" content_ui="tabs" />
       <window_info id="Changes" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="7" side_tool="false" content_ui="tabs" />
       <window_info id="Cvs" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="4" side_tool="false" content_ui="tabs" />
-      <window_info id="Messages" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.28470254" sideWeight="0.49370277" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Message" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
       <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="SLIDING" type="SLIDING" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
       <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
@@ -945,7 +544,8 @@
     <option name="CHECK_NEW_TODO" value="false" />
     <MESSAGE value="Fix" />
     <MESSAGE value="Refactoring" />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactoring" />
+    <MESSAGE value="Reformatting" />
+    <option name="LAST_COMMIT_MESSAGE" value="Reformatting" />
     <option name="OPTIMIZE_IMPORTS_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REARRANGE_BEFORE_PROJECT_COMMIT" value="true" />
@@ -1252,22 +852,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/LoginByEmailRequest.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/RegisterByDeviceIdRequest.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="10" column="0" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/UserClient.m">
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
@@ -1276,18 +860,10 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/EpicGlue/SubscribeRequest.m">
-      <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.0">
-          <caret line="38" column="31" selection-start-line="38" selection-start-column="31" selection-end-line="38" selection-end-column="31" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/EpicGlue/RefreshProfileRequest.m">
       <provider selected="true" editor-type-id="text-editor">
-        <state vertical-scroll-proportion="0.3529412">
-          <caret line="16" column="0" selection-start-line="16" selection-start-column="0" selection-end-line="16" selection-end-column="0" />
+        <state vertical-scroll-proportion="0.0">
+          <caret line="12" column="0" selection-start-line="12" selection-start-column="0" selection-end-line="12" selection-end-column="0" />
           <folding />
         </state>
       </provider>
@@ -1320,6 +896,30 @@
       <provider selected="true" editor-type-id="text-editor">
         <state vertical-scroll-proportion="0.0">
           <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/SubscribeRequest.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="15" column="1" selection-start-line="15" selection-start-column="1" selection-end-line="15" selection-end-column="1" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/LoginByEmailRequest.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.0">
+          <caret line="0" column="0" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/EpicGlue/RegisterByDeviceIdRequest.m">
+      <provider selected="true" editor-type-id="text-editor">
+        <state vertical-scroll-proportion="0.22123894">
+          <caret line="10" column="0" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
           <folding />
         </state>
       </provider>
