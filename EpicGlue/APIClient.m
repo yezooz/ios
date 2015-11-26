@@ -40,6 +40,8 @@
             _instance = [[self alloc] init];
 
             _instance.inFlight = 0;
+
+            [_instance addObserver:self forKeyPath:@"inFlight" options:NSKeyValueObservingOptionNew context:nil];
         }
     }
 
@@ -61,14 +63,50 @@
     return _manager;
 }
 
-- (NSURL *) getURL
-{
-    return nil;
-}
-
 - (NSURL *) getURLWithSuffix:(NSString *)suffix
 {
     return [NSURL URLWithString:[NSString stringWithFormat:@"%@/%@/%@", ApiServer, ApiVersion, suffix]];
+}
+
+- (NSString *) buildGETQueryFromURL:(NSURL *)url
+{
+    NSString *joinKey = @"&";
+    if ([[url absoluteString] rangeOfString:@"?"].location == NSNotFound)
+    {
+        joinKey = @"?";
+    }
+
+    if (_deviceInfo == nil)
+    {
+        _deviceInfo = [[AMPDeviceInfo alloc] init];
+    }
+
+    NSDictionary *values = @{
+            @"device_id" : [[NSUUID UUID] UUIDString],
+            @"platform" : @"ios",
+            @"os_name" : [_deviceInfo osName],
+            @"os_version" : [_deviceInfo osVersion],
+            @"app_version" : [_deviceInfo appVersion],
+            @"device_model" : [_deviceInfo model],
+            @"device_manufacturer" : [_deviceInfo manufacturer],
+            @"country" : [_deviceInfo country],
+            @"language" : [_deviceInfo language],
+    };
+
+    NSString *strUrl = @"";
+    for (NSString *key in values)
+    {
+        strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, key, values[key]];
+    }
+
+    if ([_deviceInfo carrier] != nil)
+    {
+        strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"carrier", [_deviceInfo carrier]];
+    }
+
+    strUrl = [strUrl stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet URLQueryAllowedCharacterSet]];
+
+    return [NSString stringWithFormat:@"%@%@%@", [url absoluteString], joinKey, strUrl];
 }
 
 - (void) GET:(NSURL *)url
@@ -89,37 +127,12 @@
         [notification display];
     }
 
-    NSString *joinKey = @"&";
-    if ([[url absoluteString] rangeOfString:@"?"].location == NSNotFound)
-    {
-        joinKey = @"?";
-    }
-
-    if (_deviceInfo == nil)
-    {
-        _deviceInfo = [[AMPDeviceInfo alloc] init];
-    }
-
-    NSString *strUrl = @"";
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"device_id", [[NSUUID UUID] UUIDString]];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"platform", @"ios"];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"os_name", [_deviceInfo osName]];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"os_version", [_deviceInfo osVersion]];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"app_version", [_deviceInfo appVersion]];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"device_model", [_deviceInfo model]];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"device_manufacturer", [_deviceInfo manufacturer]];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"carrier", [_deviceInfo carrier]];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@&", strUrl, @"country", [_deviceInfo country]];
-    strUrl = [NSString stringWithFormat:@"%@%@=%@", strUrl, @"language", [_deviceInfo language]];
-    strUrl = [strUrl stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet URLQueryAllowedCharacterSet]];
-
     DDLogInfo(@"GET %@", url);
 
     self.inFlight++;
-    [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
     [self newManager];
-    [self.manager GET:[NSString stringWithFormat:@"%@%@%@", [url absoluteString], joinKey, strUrl] parameters:nil success:^(AFHTTPRequestOperation *operation, id json)
+    [self.manager GET:[self buildGETQueryFromURL:url] parameters:nil success:^(AFHTTPRequestOperation *operation, id json)
     {
         if (success != nil)
         {
@@ -132,10 +145,6 @@
         }
 
         self.inFlight--;
-        if (self.inFlight == 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
     }         failure:^(AFHTTPRequestOperation *operation, NSError *error)
     {
         if (failure != nil)
@@ -149,10 +158,7 @@
         }
 
         self.inFlight--;
-        if (self.inFlight == 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
+
         [Analytics event:EVAPIFail];
     }];
 }
@@ -188,7 +194,6 @@
     }
 
     self.inFlight++;
-    [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
     [self.manager POST:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json)
     {
@@ -201,18 +206,14 @@
         {
             [notification hide];
         }
-
-        if (self.inFlight-- == 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
     }          failure:^(AFHTTPRequestOperation *operation, NSError *error)
     {
         if (failure != nil && operation.responseObject != nil)
         {
             APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
             failure(err);
-        } else if (failure != nil)
+        }
+        else if (failure != nil)
         {
             failure(error);
         }
@@ -222,10 +223,6 @@
             [notification hide];
         }
 
-        if (self.inFlight-- == 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
         [Analytics event:EVAPIFail];
     }];
 }
@@ -244,7 +241,6 @@
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification
 {
-
     if (notification != nil)
     {
         [notification display];
@@ -261,46 +257,40 @@
     }
 
     self.inFlight++;
-    [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
-    [self.manager PUT:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json)
-    {
-        if (success != nil)
+    [self.manager
+            PUT:[url absoluteString]
+     parameters:dictPayload
+        success:^(AFHTTPRequestOperation *operation, id json)
         {
-            success([JSONResponse fromJSON:json]);
-        }
+            if (success != nil)
+            {
+                success([JSONResponse fromJSON:json]);
+            }
 
-        if (notification != nil)
-        {
-            [notification hide];
+            if (notification != nil)
+            {
+                [notification hide];
+            }
         }
+        failure:^(AFHTTPRequestOperation *operation, NSError *error)
+        {
+            if (failure != nil && operation.responseObject != nil)
+            {
+                APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
+                failure(err);
+            } else if (failure != nil)
+            {
+                failure(error);
+            }
 
-        if (self.inFlight-- == 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
-    }         failure:^(AFHTTPRequestOperation *operation, NSError *error)
-    {
-        if (failure != nil && operation.responseObject != nil)
-        {
-            APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
-            failure(err);
-        } else if (failure != nil)
-        {
-            failure(error);
-        }
+            if (notification != nil)
+            {
+                [notification hide];
+            }
 
-        if (notification != nil)
-        {
-            [notification hide];
-        }
-
-        if (self.inFlight-- == 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
-        [Analytics event:EVAPIFail];
-    }];
+            [Analytics event:EVAPIFail];
+        }];
 }
 
 - (void) DELETE:(NSURL *)url
@@ -334,51 +324,57 @@
     }
 
     self.inFlight++;
-    [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
 
     [self.manager DELETE:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json)
-    {
-        if (success != nil)
-        {
-            success(json);
-        }
+            {
+                if (success != nil)
+                {
+                    success(json);
+                }
 
-        if (notification != nil)
-        {
-            [notification hide];
-        }
+                if (notification != nil)
+                {
+                    [notification hide];
+                }
 
-        if (self.inFlight-- == 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
-    }            failure:^(AFHTTPRequestOperation *operation, NSError *error)
-    {
-        DDLogInfo(@"Error: %@", error);
+                self.inFlight--;
+            }
+                 failure:^(AFHTTPRequestOperation *operation, NSError *error)
+                 {
+                     DDLogInfo(@"Error: %@", error);
 
-        if (failure != nil)
-        {
-            failure((APIError *) error);
-        }
+                     if (failure != nil)
+                     {
+                         failure((APIError *) error);
+                     }
 
-        if (notification != nil)
-        {
-            [notification hide];
-        }
+                     if (notification != nil)
+                     {
+                         [notification hide];
+                     }
 
-        if (self.inFlight-- == 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
+                     self.inFlight--;
 
-        [Analytics event:EVAPIFail];
-    }];
+                     [Analytics event:EVAPIFail];
+                 }];
 }
 
-- (NSURL *) buildURLWith:(NSString *)path
+- (void) observeValueForKeyPath:(NSString *)keyPath
+                       ofObject:(id)object
+                         change:(NSDictionary *)change
+                        context:(void *)context
 {
-    return [NSURL URLWithString:[NSString stringWithFormat:@"%@%@", ApiServer, path]];
+    if ([keyPath isEqualToString:@"inFlight"])
+    {
+        if ((int) change[NSKeyValueChangeNewKey] > 0)
+        {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
+        }
+        else
+        {
+            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
+        }
+    }
 }
-
 
 @end

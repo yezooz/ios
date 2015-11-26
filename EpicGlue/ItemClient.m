@@ -46,11 +46,13 @@
         {
             [[NSNotificationCenter defaultCenter] postNotificationName:NewerItemsAvailableNotification object:items];
             [Analytics event:EVGetNewerItems];
-        } else if ([query rangeOfString:@"after:"].location != NSNotFound)
+        }
+        else if ([query rangeOfString:@"after:"].location != NSNotFound)
         {
             [[NSNotificationCenter defaultCenter] postNotificationName:OlderItemsAvailableNotification object:items];
             [Analytics event:EVGetOlderItems];
-        } else
+        }
+        else
         {
             [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:items];
             [Analytics event:EVGetItems];
@@ -62,7 +64,7 @@
         }
     } onFailure:^(APIError *error)
     {
-        DDLogInfo(@"failed %@", error.localizedDescription);
+        DDLogInfo(@"Failed %@", error.localizedDescription);
 
         if (failure != nil)
         {

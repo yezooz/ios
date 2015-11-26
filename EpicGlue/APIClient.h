@@ -23,9 +23,9 @@
 
 + (APIClient *) instance;
 
-- (NSURL *) getURL;
-
 - (NSURL *) getURLWithSuffix:(NSString *)suffix;
+
+- (NSString *) buildGETQueryFromURL:(NSURL *)url;
 
 - (AFHTTPRequestOperationManager *) newManager;
 
@@ -70,7 +70,5 @@
       onSuccess:(void (^)(JSONResponse *json))success
       onFailure:(void (^)(APIError *error))failure
          notify:(id <Notification>)notification;
-
-- (NSURL *) buildURLWith:(NSString *)path;
 
 @end

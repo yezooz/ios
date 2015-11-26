@@ -17,4 +17,5 @@
 @synthesize lat = _lat;
 @synthesize lon = _lon;
 @synthesize name = _name;
+
 @end
