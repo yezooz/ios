@@ -366,14 +366,7 @@
 {
     if ([keyPath isEqualToString:@"inFlight"])
     {
-        if ((int) change[NSKeyValueChangeNewKey] > 0)
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
-        }
-        else
-        {
-            [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:NO];
-        }
+        [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:(int) change[NSKeyValueChangeNewKey] > 0];
     }
 }
 

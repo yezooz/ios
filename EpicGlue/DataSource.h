@@ -12,6 +12,8 @@
 
 @interface DataSource : NSObject
 
+@property(nonatomic) NSMutableArray *filters;
+
 @property(nonatomic) NSMutableArray *itemIDs;
 @property(nonatomic) NSMutableArray *blacklistItemIDs;
 @property(nonatomic) NSMutableArray *services;

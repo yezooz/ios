@@ -1,0 +1,29 @@
+//
+// Created by Marek Mikuliszyn on 29/12/15.
+// Copyright (c) 2015 Only Epic Apps. All rights reserved.
+//
+
+#import "Filter.h"
+
+
+@implementation Filter
+{
+
+}
+
+- (id) getValue
+{
+    return nil;
+}
+
+- (void) setValues:(id)value
+{
+
+}
+
+- (void) setValue:(id)value
+{
+
+}
+
+@end

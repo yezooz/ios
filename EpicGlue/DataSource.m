@@ -30,6 +30,7 @@
     BOOL _onlyNotRead;
     BOOL _onlyPinned;
     BOOL _onlyNotPinned;
+
 }
 
 @synthesize itemIDs = _itemIDs;

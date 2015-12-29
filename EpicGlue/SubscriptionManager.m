@@ -67,7 +67,8 @@
                                                       {
                                                           SubscribeRequest *req = notification.object;
                                                           [[SubscriptionClient instance] subscribeTo:req.sourceId withValue:req.value andProfile:req.profileId];
-                                                      } else
+                                                      }
+                                                      else
                                                       {
                                                           DDLogError(@"%@", @"Object is not SubscribeResponse");
                                                       }
@@ -84,7 +85,8 @@
                                                       {
 //                                                          SubscribeResponse *res = notification.object;
                                                           [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-                                                      } else
+                                                      }
+                                                      else
                                                       {
                                                           DDLogError(@"%@", @"Object is not SubscribeResponse");
                                                       }
@@ -101,7 +103,8 @@
                                                       {
                                                           UnsubscribeRequest *req = notification.object;
                                                           [[SubscriptionClient instance] unsubscribe:[req.userSubId unsignedIntegerValue]];
-                                                      } else
+                                                      }
+                                                      else
                                                       {
                                                           DDLogError(@"%@", @"Object is not SubscribeResponse");
                                                       }
@@ -118,7 +121,8 @@
                                                       {
 //                                                          UnsubscribeResponse *res = notification.object;
                                                           [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-                                                      } else
+                                                      }
+                                                      else
                                                       {
                                                           DDLogError(@"%@", @"Object is not UnsubscribeResponse");
                                                       }
@@ -213,7 +217,8 @@
         if ([self.counter.value longValue] == 0)
         {
             self.counter.value = @([new longValue]);
-        } else
+        }
+        else
         {
             self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
         }

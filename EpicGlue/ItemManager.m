@@ -62,10 +62,12 @@
             if (session.selectedTopBarOption == 0)
             {
                 _instance.selectedTab = TabUnread;
-            } else if (session.selectedTopBarOption == 1)
+            }
+            else if (session.selectedTopBarOption == 1)
             {
                 _instance.selectedTab = TabPin;
-            } else
+            }
+            else
             {
                 _instance.selectedTab = TabSearch;
             }
@@ -74,11 +76,13 @@
             {
                 Subscription *s = [[Subscription alloc] initWithJSON:@{@"id" : @(session.selectedSubscriptionId)}];
                 [_instance setNewDataSourceWithSubscription:s];
-            } else if (session.selectedServiceShortName != nil)
+            }
+            else if (session.selectedServiceShortName != nil)
             {
                 Service *s = [[Service alloc] initWithJSON:@{@"short_name" : session.selectedServiceShortName}];
                 [_instance setNewDataSourceWithService:s];
-            } else
+            }
+            else
             {
                 _instance.dataSource = [[DataSource alloc] init];
                 [_instance.dataSource setOnlyNotRead:YES];
@@ -95,7 +99,6 @@
 {
 
 }
-
 
 - (int) count
 {
