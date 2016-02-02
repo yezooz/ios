@@ -223,12 +223,14 @@
     else
     {
         // For iphone Only..
-        ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-        slidingController.underRightViewController = rightViewController;
+        _slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
+         _slidingController.underRightViewController = rightViewController;
         // configure anchored layout
-        slidingController.anchorLeftRevealAmount = 250;
-        [rootViewController.view addGestureRecognizer:slidingController.panGesture];
-        self.window.rootViewController = slidingController;
+        _slidingController.anchorRightPeekAmount=100;
+        _slidingController.anchorLeftRevealAmount = 250;
+        
+        [rootViewController.view addGestureRecognizer:_slidingController.panGesture];
+        self.window.rootViewController = _slidingController;
     }
 }
 

@@ -62,12 +62,19 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
-
-    self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
+        self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
-
-    self.labelUsername.text = @"";
-    self.labelCurrentPlan.text = @"";
+    
+    NSString *usreName=@"John";
+    NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:usreName]];
+    [userNameString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 6)];
+    
+    NSString *currentPlan=@"Primium";
+    NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[@"Your Plan is " stringByAppendingString:currentPlan]];
+    [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 12)];
+    
+    self.labelUsername.attributedText = userNameString;
+    self.labelCurrentPlan.attributedText = currentPlanString;
 
     // TabelView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
@@ -77,12 +84,19 @@
     [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
     [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
     [self.buttonUpgrade.layer setShadowOpacity:0.5];
+    
+    
 
     [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
 
     [self setNotifications];
 }
-
+-(void)viewDidLayoutSubviews
+{
+    
+    self.buttonUpgrade.layer.cornerRadius=self.buttonUpgrade.frame.size.height/2;
+    
+}
 #pragma mark - Source
 
 - (void) setNotifications

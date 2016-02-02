@@ -241,6 +241,8 @@
         // configure anchored layout
         //        slidingController.anchorRightPeekAmount  = 100;
         slidingController.anchorLeftRevealAmount = 250;
+
+        
         [rootViewController.view addGestureRecognizer:slidingController.panGesture];
         slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
         [self presentViewController:slidingController animated:YES completion:nil];

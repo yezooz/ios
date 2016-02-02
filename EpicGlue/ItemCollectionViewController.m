@@ -326,6 +326,20 @@
     }
     else
     {
+        if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation))
+        {
+            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
+            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+           
+
+        }
+        else
+        {
+            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
+            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+           
+
+        }
 
     }
 
@@ -352,8 +366,25 @@
     }
     else
     {
-
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown)
+        {
+            // portrait
+            CGRect screen=[UIScreen mainScreen].bounds;
+            
+            appdelegate.slidingController.anchorLeftRevealAmount=screen.size.width * 0.75;
+        }
+        else
+        {
+            //             landscape
+            CGRect screen=[UIScreen mainScreen].bounds;
+            
+            appdelegate.slidingController.anchorLeftRevealAmount=screen.size.width * 0.75;
+            
+        }
+    
     }
+    [self.collectionView reloadData];
 }
 
 #pragma mark - CollectionViewDelegate Method

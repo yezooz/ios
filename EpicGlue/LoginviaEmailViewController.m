@@ -35,6 +35,8 @@
 {
     [super viewDidLoad];
     labelError.hidden = YES;
+    textfieldEmail.text=@"marek.mikuliszyn@gmail.com";
+    textfieldPassword.text=@"dupadupa";
 
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
@@ -46,6 +48,7 @@
 
     [self setNotifications];
 }
+
 
 - (void) keyboardWillChangeFrame:(NSNotification *)notification
 {
@@ -177,6 +180,7 @@
 
     ItemCollectionViewController *itemVewController = [viewControllers firstObject];
     RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+    
 
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {
@@ -197,6 +201,8 @@
                     // portrait
                     _splitController.preferredPrimaryColumnWidthFraction = 0.65;
                     _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
+
+
                 }
                 else
                 {
@@ -216,10 +222,13 @@
     {
         // For iphone Only..
         ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
+      
         slidingController.underRightViewController = rightViewController;
         // configure anchored layout
-        //        slidingController.anchorRightPeekAmount  = 100;
+//                slidingController.anchorRightPeekAmount  = 100;
+     
         slidingController.anchorLeftRevealAmount = 250;
+//        slidingController.anchorLeftRevealAmount=rightViewController.view.frame.size.width * 0.75 ;
         [rootViewController.view addGestureRecognizer:slidingController.panGesture];
         slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
         [self presentViewController:slidingController animated:YES completion:nil];
