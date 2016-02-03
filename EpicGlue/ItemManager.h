@@ -5,6 +5,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Constants.h"
 
 @class ItemList;
 @class ItemHashList;
@@ -23,7 +24,7 @@
 // All read items in current view, used to prevent backend propagation errors
 @property(atomic) ItemHashList *currentReadItemList;
 
-@property(nonatomic) NSString *selectedTab;
+@property(nonatomic) SelectedTab selectedTab;
 
 + (ItemManager *) instance;
 

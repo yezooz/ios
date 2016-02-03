@@ -32,7 +32,7 @@
     ItemList *_currentItemList;
     ItemHashList *_readItems;
     DataSource *_dataSource;
-    NSString *_selectedTab;
+    SelectedTab _selectedTab;
     ItemHashList *_currentReadItemList;
 }
 
@@ -61,15 +61,11 @@
             CurrentSession *session = [CurrentSession instance];
             if (session.selectedTopBarOption == 0)
             {
-                _instance.selectedTab = TabUnread;
-            }
-            else if (session.selectedTopBarOption == 1)
-            {
-                _instance.selectedTab = TabPin;
+                _instance.selectedTab = Unread;
             }
             else
             {
-                _instance.selectedTab = TabSearch;
+                _instance.selectedTab = Glued;
             }
 
             if (session.selectedSubscriptionId != 0)
@@ -256,15 +252,12 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if ([self.selectedTab isEqualToString:TabUnread])
+    if (self.selectedTab == Unread)
     {
         [ds setOnlyNotRead:YES];
-    } else if ([self.selectedTab isEqualToString:TabPin])
+    } else if (self.selectedTab == Glued)
     {
         [ds setOnlyPinned:YES];
-    } else
-    {
-
     }
 
     [self setDataSource:ds];
@@ -280,15 +273,12 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if ([self.selectedTab isEqualToString:TabUnread])
+    if (self.selectedTab == Unread)
     {
         [ds setOnlyNotRead:YES];
-    } else if ([self.selectedTab isEqualToString:TabPin])
+    } else if (self.selectedTab == Glued)
     {
         [ds setOnlyPinned:YES];
-    } else
-    {
-
     }
     [ds addSubscription:subscription];
 
@@ -305,15 +295,12 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if ([self.selectedTab isEqualToString:TabUnread])
+    if (self.selectedTab == Unread)
     {
         [ds setOnlyNotRead:YES];
-    } else if ([self.selectedTab isEqualToString:TabPin])
+    } else if (self.selectedTab == Glued)
     {
         [ds setOnlyPinned:YES];
-    } else
-    {
-
     }
     [ds addService:service];
 
@@ -329,15 +316,12 @@
     [self.dataSource setOnlyNotRead:NO];
     [self.dataSource setOnlyPinned:NO];
 
-    if ([selectedTab isEqualToString:TabUnread])
+    if (selectedTab == Unread)
     {
         [self.dataSource setOnlyNotRead:YES];
-    } else if ([selectedTab isEqualToString:TabPin])
+    } else if (selectedTab == Glued)
     {
         [self.dataSource setOnlyPinned:YES];
-    } else
-    {
-
     }
 }
 

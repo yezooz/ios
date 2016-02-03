@@ -9,18 +9,6 @@
 
 @interface Constants : NSObject
 
-#if DEBUG
-#define ApiServer = @"http://192.168.1.103:7000";
-#define AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
-#define UserAgent = @"Epic Glue App [DEV]";
-#else
-#define ApiServer = @"http://api.epicglue.com";
-#define AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
-#define UserAgent = @"Epic Glue App";
-#endif
-
-#define ApiVersion = @"v1";
-
 #define LoadMoreWhenLessThan 30
 
 #define Instagram @"instagram"
@@ -36,14 +24,7 @@ typedef NS_ENUM(NSInteger, SelectedTab)
     Glued
 };
 
-typedef NS_ENUM(NSInteger, ImageSize)
-{
-    Small,
-    Medium,
-    Large
-};
-
-typedef NS_ENUM(NSInteger, VideoSize)
+typedef NS_ENUM(NSInteger, MediaSize)
 {
     Small,
     Medium,
@@ -65,7 +46,10 @@ typedef NS_ENUM(NSInteger, NotificationName)
     // ... etc
 };
 
-
+FOUNDATION_EXPORT NSString *const AnalyticsTokenAmplitude;
+FOUNDATION_EXPORT NSString *const ApiServer;
+FOUNDATION_EXPORT NSString *const ApiVersion;
+FOUNDATION_EXPORT NSString *const UserAgent;
 
 // Epic Notifications
 // *Request takes XRequest object

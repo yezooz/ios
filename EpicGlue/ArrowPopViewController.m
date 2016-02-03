@@ -23,7 +23,7 @@
 {
     [super viewDidLoad];
 
-    if ([[[ItemManager instance] selectedTab] isEqualToString:TabPin])
+    if ([ItemManager instance].selectedTab == Glued)
     {
         self.arrayData = @[@"Unpin", @"Open in Safari", @"Share"];
     } else

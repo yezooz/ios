@@ -10,7 +10,7 @@
 {
 
 @private
-    NSString *_sizeName;
+    MediaSize _sizeName;
     NSString *_URL;
     NSNumber *_width;
     NSNumber *_height;
@@ -24,7 +24,17 @@
 {
     self = [super init];
 
-    _sizeName = json[@"size_name"];
+    if ([json[@"size_name"] isEqualToString:@"large"])
+    {
+        _sizeName = Large;
+    } else if ([json[@"size_name"] isEqualToString:@"medium"])
+    {
+        _sizeName = Medium;
+    } else
+    {
+        _sizeName = Small;
+    }
+
     _URL = json[@"url"];
     _width = json[@"width"];
     _height = json[@"height"];
