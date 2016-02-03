@@ -5,7 +5,7 @@ target 'EpicGlue' do
   pod 'ECSlidingViewController', '~> 2.0.3'
   pod 'MBProgressHUD', '~> 0.9'
   pod 'SDWebImage', '~> 3.7.2'
-  pod 'AppbotX', :git => 'https://github.com/appbotx/appbotx.git'
+  # pod 'AppbotX', :git => 'https://github.com/appbotx/appbotx.git'
   pod 'BlocksKit', '~> 2.2.5'
   pod 'DateTools'
   pod 'NSDate+TimeAgo'
@@ -16,6 +16,6 @@ target 'EpicGlue' do
   pod 'RMStore', '~> 0.7'
 end
 
-target 'EpicGlueTests', :exclusive => true do
+target 'EpicGlueTests' do
   pod 'Kiwi'
 end

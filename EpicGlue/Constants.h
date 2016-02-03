@@ -9,19 +9,63 @@
 
 @interface Constants : NSObject
 
-FOUNDATION_EXPORT NSString *const ApiServer;
-FOUNDATION_EXPORT NSString *const ApiVersion;
-FOUNDATION_EXPORT NSString *const AnalyticsTokenAmplitude;
-FOUNDATION_EXPORT NSString *const UserAgent;
+#if DEBUG
+#define ApiServer = @"http://192.168.1.103:7000";
+#define AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
+#define UserAgent = @"Epic Glue App [DEV]";
+#else
+#define ApiServer = @"http://api.epicglue.com";
+#define AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
+#define UserAgent = @"Epic Glue App";
+#endif
 
-FOUNDATION_EXPORT int const LoadMoreWhenLessThan;
+#define ApiVersion = @"v1";
 
-FOUNDATION_EXPORT NSString *const Instagram;
-FOUNDATION_EXPORT NSString *const Twitter;
-FOUNDATION_EXPORT NSString *const ProductHunt;
-FOUNDATION_EXPORT NSString *const Kickstarter;
-FOUNDATION_EXPORT NSString *const HackerNews;
-FOUNDATION_EXPORT NSString *const Reddit;
+#define LoadMoreWhenLessThan 30
+
+#define Instagram @"instagram"
+#define Twitter @"twitter"
+#define ProductHunt @"product_hunt"
+#define Kickstarter @"kickstarter"
+#define HackerNews @"hacker_news"
+#define Reddit @"reddit"
+
+typedef NS_ENUM(NSInteger, SelectedTab)
+{
+    Unread,
+    Glued
+};
+
+typedef NS_ENUM(NSInteger, ImageSize)
+{
+    Small,
+    Medium,
+    Large
+};
+
+typedef NS_ENUM(NSInteger, VideoSize)
+{
+    Small,
+    Medium,
+    Large
+};
+
+// FIGURE OUT HOW TO USE IT?
+/*
+ Create abstraction class on top of NSNotificationCenter ?
+ That would let me use NotificationName type
+
+ Maybe even something cooler than that!
+*/
+typedef NS_ENUM(NSInteger, NotificationName)
+{
+    ReloadItemsRequest,
+    ReloadItemsSuccess,
+    ReloadItemsFailure
+    // ... etc
+};
+
+
 
 // Epic Notifications
 // *Request takes XRequest object
@@ -152,13 +196,5 @@ FOUNDATION_EXPORT NSString *const EGOnboardingComplete;
 FOUNDATION_EXPORT NSString *const EGSelectedTopBarOption;
 FOUNDATION_EXPORT NSString *const EGSelectedSideBarOption;
 FOUNDATION_EXPORT NSString *const EGReadItemIds;
-
-FOUNDATION_EXPORT NSString *const SizeNameLarge;
-FOUNDATION_EXPORT NSString *const SizeNameMedium;
-FOUNDATION_EXPORT NSString *const SizeNameSmall;
-
-FOUNDATION_EXPORT NSString *const TabUnread;
-FOUNDATION_EXPORT NSString *const TabPin;
-FOUNDATION_EXPORT NSString *const TabSearch;
 
 @end

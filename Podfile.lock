@@ -22,7 +22,6 @@ PODS:
     - AFNetworking/NSURLSession
   - Amplitude-iOS (3.2.0):
     - FMDB/standard (~> 2.5)
-  - AppbotX (1.1.0)
   - BlocksKit (2.2.5):
     - BlocksKit/All (= 2.2.5)
   - BlocksKit/All (2.2.5):
@@ -66,7 +65,6 @@ PODS:
 DEPENDENCIES:
   - AFNetworking (~> 2.5.4)
   - Amplitude-iOS
-  - AppbotX (from `https://github.com/appbotx/appbotx.git`)
   - BlocksKit (~> 2.2.5)
   - CocoaLumberjack
   - DateTools
@@ -80,15 +78,10 @@ DEPENDENCIES:
   - WYPopoverController (from `https://github.com/sammcewan/WYPopoverController.git`)
 
 EXTERNAL SOURCES:
-  AppbotX:
-    :git: https://github.com/appbotx/appbotx.git
   WYPopoverController:
     :git: https://github.com/sammcewan/WYPopoverController.git
 
 CHECKOUT OPTIONS:
-  AppbotX:
-    :commit: 9db50c784e20fd0d3ef07e725a007f1fe890289f
-    :git: https://github.com/appbotx/appbotx.git
   WYPopoverController:
     :commit: f8e3881f124ff90012d5be31e903c4467d5541ef
     :git: https://github.com/sammcewan/WYPopoverController.git
@@ -96,7 +89,6 @@ CHECKOUT OPTIONS:
 SPEC CHECKSUMS:
   AFNetworking: 05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
   Amplitude-iOS: 6f82e97de436fd145ae9a205933b350fcdfbcddc
-  AppbotX: 4d617b2ea322dd5dd6157102134f64350ef14325
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
   CocoaLumberjack: 17fe8581f84914d5d7e6360f7c70022b173c3ae0
   DateTools: 53288ee8b905fdc75897a1e6b5cc0144b14cba60
@@ -110,4 +102,6 @@ SPEC CHECKSUMS:
   TTTAttributedLabel: 0a2ac7b2dd726d32a070dafb01446026b11e624f
   WYPopoverController: 0623061c1023ae825acbe4491dc283d906304805
 
-COCOAPODS: 0.39.0
+PODFILE CHECKSUM: 19fa1f15e70f93cbe062086f2898d1966a977908
+
+COCOAPODS: 1.0.0.beta.3
