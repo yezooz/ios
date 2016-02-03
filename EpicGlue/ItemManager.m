@@ -36,14 +36,6 @@
     ItemHashList *_currentReadItemList;
 }
 
-@synthesize currentItemList = _currentItemList;
-@synthesize currentReadItemList = _currentReadItemList;
-@synthesize readItems = _readItems;
-@synthesize dataSource = _dataSource;
-
-@synthesize selectedTab = _selectedTab;
-
-
 + (ItemManager *) instance
 {
     static ItemManager *_instance = nil;
@@ -307,19 +299,19 @@
     [self setDataSource:ds];
 }
 
-- (void) setSelectedTab:(NSString *)selectedTab
+- (void) setSelectedTab:(SelectedTab)newSelectedTab
 {
-    _selectedTab = selectedTab;
+    _selectedTab = newSelectedTab;
 
     [self.dataSource setBefore:nil];
     [self.dataSource setAfter:nil];
     [self.dataSource setOnlyNotRead:NO];
     [self.dataSource setOnlyPinned:NO];
 
-    if (selectedTab == Unread)
+    if (_selectedTab == Unread)
     {
         [self.dataSource setOnlyNotRead:YES];
-    } else if (selectedTab == Glued)
+    } else if (_selectedTab == Glued)
     {
         [self.dataSource setOnlyPinned:YES];
     }
