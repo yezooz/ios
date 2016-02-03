@@ -4,13 +4,14 @@
 //
 
 #import "Image.h"
+#import "Helpers.h"
 
 
 @implementation Image
 {
 
 @private
-    NSString *_sizeName;
+    MediaSize _sizeName;
     NSString *_URL;
     NSNumber *_width;
     NSNumber *_height;
@@ -24,7 +25,7 @@
 {
     self = [super init];
 
-    _sizeName = json[@"size_name"];
+    _sizeName = [Helpers mediaSizeByString:json[@"size_name"]];
     _URL = json[@"url"];
     _width = json[@"width"];
     _height = json[@"height"];
