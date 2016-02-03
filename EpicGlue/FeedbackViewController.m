@@ -13,9 +13,12 @@ static NSString *const kTextViewKey = @"Write here.";
 @interface FeedbackViewController () <UITextViewDelegate>
 {
 
+    IBOutlet UIBarButtonItem *submitButton;
+    IBOutlet UIBarButtonItem *backButton;
+    IBOutlet NSLayoutConstraint *bottomConstraint;
     IBOutlet UIView *borderView;
     IBOutlet UITextView *textViewFeedback;
-    IBOutlet UIButton *buttonSubmit;
+//    IBOutlet UIButton *buttonSubmit;
 }
 @end
 
@@ -24,33 +27,61 @@ static NSString *const kTextViewKey = @"Write here.";
 - (void) viewDidLoad
 {
     [super viewDidLoad];
+
+    self.navigationController.navigationBar.titleTextAttributes = [NSDictionary dictionaryWithObject:[UIColor whiteColor] forKey:NSForegroundColorAttributeName];
+    
+    
+    
+    self.navigationItem.titleView.tintColor = [UIColor whiteColor];
+    
     // Do any additional setup after loading the view.
 
     // BorderView Layer
-    borderView.layer.cornerRadius = 5;
-    borderView.layer.masksToBounds = YES;
-    borderView.layer.borderWidth = 2;
-    borderView.layer.borderColor = [UIColor darkGrayColor].CGColor;
+//    borderView.layer.cornerRadius = 5;
+//    borderView.layer.masksToBounds = YES;
+//    borderView.layer.borderWidth = 2;
+//    borderView.layer.borderColor = [UIColor darkGrayColor].CGColor;
 
     // TextView layer
-    textViewFeedback.layer.cornerRadius = 5;
+    textViewFeedback.layer.cornerRadius = 15;
     textViewFeedback.layer.masksToBounds = YES;
-    textViewFeedback.layer.borderWidth = 2;
-    textViewFeedback.layer.borderColor = [UIColor darkGrayColor].CGColor;
+//    textViewFeedback.layer.borderWidth = 2;
+//    textViewFeedback.layer.borderColor = [UIColor darkGrayColor].CGColor;
     [textViewFeedback becomeFirstResponder];
     if ([textViewFeedback.text isEqualToString:@""])
     {
-        buttonSubmit.enabled = NO;
+//        buttonSubmit.enabled = NO;
+        submitButton.enabled = NO;
+        
+        
     } else
     {
-        buttonSubmit.enabled = YES;
+//        buttonSubmit.enabled = YES;
+        submitButton.enabled = YES;
     }
 
     // Button layer
 
-    [buttonSubmit.layer setShadowOffset:CGSizeMake(5, 5)];
-    [buttonSubmit.layer setShadowOpacity:0.5];
-    [buttonSubmit.layer setShadowColor:[UIColor blackColor].CGColor];
+//    [buttonSubmit.layer setShadowOffset:CGSizeMake(5, 5)];
+//    [buttonSubmit.layer setShadowOpacity:0.5];
+//    [buttonSubmit.layer setShadowColor:[UIColor blackColor].CGColor];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(keyboardWillShow:)
+                                                 name:UIKeyboardWillShowNotification
+                                               object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(keyboardDidHide:)
+                                                 name:UIKeyboardWillHideNotification
+                                               object:nil];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(keyboardWillShow:)
+                                                 name:UIKeyboardWillChangeFrameNotification
+                                               object:nil];  // end //
+
+    
 }
 
 - (void) didReceiveMemoryWarning
@@ -71,29 +102,40 @@ static NSString *const kTextViewKey = @"Write here.";
 
 #pragma mark - Button Actions
 
-- (IBAction)buttonSubmit:(UIButton *)sender
+//- (IBAction)buttonSubmit:(UIButton *)sender
+//{
+//    [textViewFeedback resignFirstResponder];
+//    [self dismissViewControllerAnimated:YES completion:nil];
+//}
+
+- (IBAction)buttonSubmitFeedBack:(id)sender
 {
     [textViewFeedback resignFirstResponder];
     [self dismissViewControllerAnimated:YES completion:nil];
-
 }
 
-- (IBAction)buttondismiss:(UIButton *)sender
+//- (IBAction)buttondismiss:(UIButton *)sender
+//{
+//    [textViewFeedback resignFirstResponder];
+//    [self dismissViewControllerAnimated:YES completion:nil];
+//}
+
+- (IBAction)buttonDismiss:(id)sender
 {
     [textViewFeedback resignFirstResponder];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
-
 #pragma mark -  TextView Delegate method
 
 - (void) textViewDidBeginEditing:(UITextView *)textView
 {
     if ([textViewFeedback.text isEqualToString:@""])
     {
-        buttonSubmit.enabled = NO;
-    } else
+        submitButton.enabled = NO;
+    }
+    else
     {
-        buttonSubmit.enabled = YES;
+        submitButton.enabled = YES;
     }
 
 }
@@ -102,11 +144,11 @@ static NSString *const kTextViewKey = @"Write here.";
 {
     if ([textViewFeedback.text isEqualToString:@""])
     {
-        buttonSubmit.enabled = NO;
+        submitButton.enabled = NO;
 
     } else
     {
-        buttonSubmit.enabled = YES;
+        submitButton.enabled = YES;
     }
     [textView resignFirstResponder];
 
@@ -114,10 +156,44 @@ static NSString *const kTextViewKey = @"Write here.";
 
 - (BOOL) textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text
 {
-    if ([text isEqualToString:@"\n"])
+   
+    
+    if (range.location >0)
     {
-        [textView resignFirstResponder];
+        submitButton.enabled = YES;
+    }
+    else
+    {
+        submitButton.enabled = NO;
     }
     return YES;
 }
+
+
+- (void) keyboardWillShow:(NSNotification *)note
+{
+    NSDictionary *userInfo = [note userInfo];
+    CGSize kbSize = [[userInfo objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue].size;
+    NSLog(@"Keyboard Height: %f Width: %f", kbSize.height, kbSize.width);
+    
+    [UIView animateWithDuration:0.3 animations:^{
+        bottomConstraint.constant = kbSize.height+20;
+        [self.view setNeedsLayout];
+        [borderView setNeedsLayout];
+        [self.view layoutIfNeeded];
+        [borderView layoutIfNeeded];
+    }];
+}
+
+- (void) keyboardDidHide:(NSNotification *)note
+{
+    [UIView animateWithDuration:0.3 animations:^{
+        bottomConstraint.constant = 30;
+        [self.view setNeedsLayout];
+        [borderView setNeedsLayout];
+        [self.view layoutIfNeeded];
+        [borderView layoutIfNeeded];
+    }];
+}
+
 @end
