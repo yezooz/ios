@@ -4,6 +4,7 @@
 //
 
 #import "Image.h"
+#import "Helpers.h"
 
 
 @implementation Image
@@ -24,17 +25,7 @@
 {
     self = [super init];
 
-    if ([json[@"size_name"] isEqualToString:@"large"])
-    {
-        _sizeName = Large;
-    } else if ([json[@"size_name"] isEqualToString:@"medium"])
-    {
-        _sizeName = Medium;
-    } else
-    {
-        _sizeName = Small;
-    }
-
+    _sizeName = [Helpers mediaSizeByString:json[@"size_name"]];
     _URL = json[@"url"];
     _width = json[@"width"];
     _height = json[@"height"];

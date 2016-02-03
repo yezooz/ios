@@ -17,6 +17,7 @@
 #import "Settings.h"
 #import "Media.h"
 #import "Image.h"
+#import "ItemColors.h"
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate>
 {
@@ -175,7 +176,7 @@
 
     //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
 
-    self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service] CGColor];
+    self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service].buttonNormal CGColor];
 
     if (item.isRead)
     {
