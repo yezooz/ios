@@ -9,12 +9,14 @@
 #import <UIKit/UIKit.h>
 #import <CoreData/CoreData.h>
 #import <ECSlidingViewController/ECSlidingViewController.h>
-
+#import "RightMenuViewController.h"
 @interface AppDelegate : UIResponder <UIApplicationDelegate, UISplitViewControllerDelegate>
 
 @property(strong, nonatomic) UIWindow *window;
+@property(strong,nonatomic) UINavigationController *rootViewController;
 
 @property(strong,nonatomic) UISplitViewController *splitController;
+@property (strong,nonatomic)  RightMenuViewController *rightViewController ;
 @property(readonly, strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 @property(readonly, strong, nonatomic) NSManagedObjectModel *managedObjectModel;
 @property(readonly, strong, nonatomic) NSPersistentStoreCoordinator *persistentStoreCoordinator;

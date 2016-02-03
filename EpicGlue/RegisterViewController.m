@@ -15,6 +15,7 @@
 #import "DDLogMacros.h"
 #import "Settings.h"
 #import "APIError.h"
+#import "AppDelegate.h"
 
 @interface RegisterViewController () <UITextFieldDelegate>
 {
@@ -193,6 +194,9 @@
 
 - (void) transition
 {
+    
+     AppDelegate *appdelegate =(AppDelegate *)[[UIApplication sharedApplication]delegate];
+    
     // Check iPad and iPhone
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
@@ -200,7 +204,8 @@
 
     ItemCollectionViewController *itemVewController = [viewControllers firstObject];
     RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
-
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenwidth = screenRect.size.width;
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {
         // For iPad Only...
@@ -237,12 +242,17 @@
     {
         // For iphone Only..
         ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-        slidingController.underRightViewController = rightViewController;
-        // configure anchored layout
-        //        slidingController.anchorRightPeekAmount  = 100;
-        slidingController.anchorLeftRevealAmount = 250;
-
+        slidingController.underRightViewController = appdelegate.rightViewController;
         
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+        {
+             slidingController.anchorLeftRevealAmount = screenwidth *.75;
+        }
+        else
+        {
+            slidingController.anchorLeftRevealAmount = screenwidth *.45;
+        }
         [rootViewController.view addGestureRecognizer:slidingController.panGesture];
         slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
         [self presentViewController:slidingController animated:YES completion:nil];

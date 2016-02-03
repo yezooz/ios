@@ -9,7 +9,6 @@
 #import <CocoaLumberjack/CocoaLumberjack.h>
 #import <ECSlidingViewController/ECSlidingViewController.h>
 #import "AppDelegate.h"
-#import "RightMenuViewController.h"
 #import "Settings.h"
 #import "Amplitude.h"
 #import "Analytics.h"
@@ -20,7 +19,9 @@
 #import "OnboardingViewController.h"
 
 @interface AppDelegate ()
-
+{
+    UIStoryboard *storyboard ;
+}
 @end
 
 @implementation AppDelegate
@@ -32,6 +33,12 @@
 
     [[UINavigationBar appearance] setTintColor:[UIColor colorWithRed:0.137 green:0.347 blue:0.559 alpha:1.000]];
 
+    storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+    _rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    _rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+    
+    
+    
     // Initialize managers
     [ItemManager instance];
     [SubscriptionManager instance];
@@ -70,6 +77,7 @@
 
         [Analytics event:EVAppOpenAnonymous];
     }
+    
 
     return YES;
 }
@@ -207,15 +215,16 @@
 
 - (void) navigateToItemsScreens
 {
-    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
-    RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+    
 
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenwidth = screenRect.size.width;
+    
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {
         // For iPad Only...
         _splitController = [[UISplitViewController alloc] init];
-        _splitController.viewControllers = @[rootViewController, rightViewController];
+        _splitController.viewControllers = @[_rootViewController, _rightViewController];
         if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
             _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
         self.window.rootViewController = _splitController;
@@ -223,13 +232,23 @@
     else
     {
         // For iphone Only..
-        _slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-         _slidingController.underRightViewController = rightViewController;
-        // configure anchored layout
-        _slidingController.anchorRightPeekAmount=100;
-        _slidingController.anchorLeftRevealAmount = 250;
+        _slidingController = [ECSlidingViewController slidingWithTopViewController:_rootViewController];
         
-        [rootViewController.view addGestureRecognizer:_slidingController.panGesture];
+        _slidingController.underRightViewController = _rightViewController;
+        
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+        {
+            _slidingController.anchorLeftRevealAmount = screenwidth *.75;
+        }
+        else
+        {
+            _slidingController.anchorLeftRevealAmount = screenwidth *.45;
+        }
+        // configure anchored layout
+//        _slidingController.anchorRightPeekAmount= 80.0;
+//        _slidingController.anchorLeftRevealAmount =0;
+        [_rootViewController.view addGestureRecognizer:_slidingController.panGesture];
         self.window.rootViewController = _slidingController;
     }
 }
@@ -239,6 +258,8 @@
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateInitialViewController];
     self.window.rootViewController = rootViewController;
+          
+    
 }
 
 #pragma mark - UserOnboard

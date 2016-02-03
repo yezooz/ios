@@ -29,6 +29,7 @@
 #import "PayViewController.h"
 #import "FeedbackViewController.h"
 #import "CurrentSession.h"
+#import "AppDelegate.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate>
 {
@@ -62,6 +63,7 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
+    
         self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
     
@@ -81,10 +83,9 @@
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
     // Upgrade Button
-    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
-    [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
-    [self.buttonUpgrade.layer setShadowOpacity:0.5];
-    
+//    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
+//    [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
+//    [self.buttonUpgrade.layer setShadowOpacity:0.5];
     
 
     [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
@@ -93,6 +94,28 @@
 }
 -(void)viewDidLayoutSubviews
 {
+    [super viewDidLayoutSubviews];
+//    self.view.frame=CGRectMake(80, 0, 240  ,self.view.frame.size.height);
+    AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
+    
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenwidth = screenRect.size.width;
+   
+    
+    UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+    if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+    {
+        self.view.frame=CGRectMake(screenwidth *.25, 0, screenwidth *.75  ,self.view.frame.size.height);
+        appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
+    
+    }
+    else
+    {
+        self.view.frame=CGRectMake(screenwidth *.55, 0, screenwidth *.45  ,self.view.frame.size.height);
+        appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.45;
+    }
+    
+
     
     self.buttonUpgrade.layer.cornerRadius=self.buttonUpgrade.frame.size.height/2;
     

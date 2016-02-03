@@ -24,6 +24,7 @@
 #import "SubscriptionManager.h"
 #import "CurrentSession.h"
 #import "ItemHashList.h"
+#import "RightMenuViewController.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate>
 {
@@ -121,6 +122,14 @@
            permittedArrowDirections:WYPopoverArrowDirectionNone
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
+    
+    // View Shadow
+
+    
+    [self.view.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.00]CGColor]];
+    [self.view.layer setShadowOffset:CGSizeMake(0, 5)];
+    [self.view.layer setShadowOpacity:0.5];
+    
 }
 
 - (void) viewWillAppear:(BOOL)animated
@@ -322,21 +331,6 @@
         {
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
-        }
-    }
-    else
-    {
-        if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation))
-        {
-            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
-            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
-           
-
-        }
-        else
-        {
-            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
-            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
            
 
         }
@@ -366,22 +360,6 @@
     }
     else
     {
-        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-        if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown)
-        {
-            // portrait
-            CGRect screen=[UIScreen mainScreen].bounds;
-            
-            appdelegate.slidingController.anchorLeftRevealAmount=screen.size.width * 0.75;
-        }
-        else
-        {
-            //             landscape
-            CGRect screen=[UIScreen mainScreen].bounds;
-            
-            appdelegate.slidingController.anchorLeftRevealAmount=screen.size.width * 0.75;
-            
-        }
     
     }
     [self.collectionView reloadData];

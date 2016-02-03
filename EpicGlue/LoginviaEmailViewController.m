@@ -16,6 +16,8 @@
 #import "Settings.h"
 #import "LoginByEmailRequest.h"
 #import "APIError.h"
+#import "AppDelegate.h"
+
 
 @interface LoginviaEmailViewController () <UITextFieldDelegate>
 {
@@ -35,8 +37,8 @@
 {
     [super viewDidLoad];
     labelError.hidden = YES;
-    textfieldEmail.text=@"marek.mikuliszyn@gmail.com";
-    textfieldPassword.text=@"dupadupa";
+    textfieldEmail.text=@"";
+    textfieldPassword.text=@"";
 
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
@@ -174,20 +176,24 @@
 - (void) transition
 {
     // Check iPad and iPhone
+    
+    AppDelegate *appdelegate =(AppDelegate *)[[UIApplication sharedApplication]delegate];
+    
+    
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
     NSArray *viewControllers = rootViewController.viewControllers;
 
     ItemCollectionViewController *itemVewController = [viewControllers firstObject];
-    RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
-    
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenwidth = screenRect.size.width;
 
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {
         // For iPad Only...
 
         UISplitViewController *_splitController = [[UISplitViewController alloc] init];
-        _splitController.viewControllers = @[rootViewController, rightViewController];
+        _splitController.viewControllers = @[rootViewController, appdelegate.rightViewController];
 
         if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
         {
@@ -223,12 +229,19 @@
         // For iphone Only..
         ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
       
-        slidingController.underRightViewController = rightViewController;
+        slidingController.underRightViewController =appdelegate.rightViewController;
         // configure anchored layout
-//                slidingController.anchorRightPeekAmount  = 100;
-     
-        slidingController.anchorLeftRevealAmount = 250;
-//        slidingController.anchorLeftRevealAmount=rightViewController.view.frame.size.width * 0.75 ;
+//        
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+        {
+            slidingController.anchorLeftRevealAmount = screenwidth *.75;
+        }
+        else
+        {
+             slidingController.anchorLeftRevealAmount = screenwidth *.45;
+        }
+
         [rootViewController.view addGestureRecognizer:slidingController.panGesture];
         slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
         [self presentViewController:slidingController animated:YES completion:nil];
