@@ -1,0 +1,213 @@
+>-
+  PODS:
+  - >-
+    AFNetworking (2.5.4):
+    - >-
+      AFNetworking/NSURLConnection (= 2.5.4)
+    - >-
+      AFNetworking/NSURLSession (= 2.5.4)
+    - >-
+      AFNetworking/Reachability (= 2.5.4)
+    - >-
+      AFNetworking/Security (= 2.5.4)
+    - >-
+      AFNetworking/Serialization (= 2.5.4)
+    - >-
+      AFNetworking/UIKit (= 2.5.4)
+  - >-
+    AFNetworking/NSURLConnection (2.5.4):
+    - >-
+      AFNetworking/Reachability
+    - >-
+      AFNetworking/Security
+    - >-
+      AFNetworking/Serialization
+  - >-
+    AFNetworking/NSURLSession (2.5.4):
+    - >-
+      AFNetworking/Reachability
+    - >-
+      AFNetworking/Security
+    - >-
+      AFNetworking/Serialization
+  - >-
+    AFNetworking/Reachability (2.5.4)
+  - >-
+    AFNetworking/Security (2.5.4)
+  - >-
+    AFNetworking/Serialization (2.5.4)
+  - >-
+    AFNetworking/UIKit (2.5.4):
+    - >-
+      AFNetworking/NSURLConnection
+    - >-
+      AFNetworking/NSURLSession
+  - >-
+    Amplitude-iOS (3.5.0)
+  - >-
+    BlocksKit (2.2.5):
+    - >-
+      BlocksKit/All (= 2.2.5)
+  - >-
+    BlocksKit/All (2.2.5):
+    - >-
+      BlocksKit/Core
+    - >-
+      BlocksKit/DynamicDelegate
+    - >-
+      BlocksKit/MessageUI
+    - >-
+      BlocksKit/UIKit
+  - >-
+    BlocksKit/Core (2.2.5)
+  - >-
+    BlocksKit/DynamicDelegate (2.2.5)
+  - >-
+    BlocksKit/MessageUI (2.2.5):
+    - >-
+      BlocksKit/Core
+    - >-
+      BlocksKit/DynamicDelegate
+  - >-
+    BlocksKit/UIKit (2.2.5):
+    - >-
+      BlocksKit/Core
+    - >-
+      BlocksKit/DynamicDelegate
+  - >-
+    CocoaLumberjack (2.2.0):
+    - >-
+      CocoaLumberjack/Default (= 2.2.0)
+    - >-
+      CocoaLumberjack/Extensions (= 2.2.0)
+  - >-
+    CocoaLumberjack/Core (2.2.0)
+  - >-
+    CocoaLumberjack/Default (2.2.0):
+    - >-
+      CocoaLumberjack/Core
+  - >-
+    CocoaLumberjack/Extensions (2.2.0):
+    - >-
+      CocoaLumberjack/Default
+  - >-
+    DateTools (1.7.0)
+  - >-
+    ECSlidingViewController (2.0.3)
+  - >-
+    Kiwi (2.4.0)
+  - >-
+    MBProgressHUD (0.9.2)
+  - >-
+    NSDate+TimeAgo (1.0.3)
+  - >-
+    RMStore (0.7.1):
+    - >-
+      RMStore/Core (= 0.7.1)
+  - >-
+    RMStore/Core (0.7.1)
+  - >-
+    SDWebImage (3.7.5):
+    - >-
+      SDWebImage/Core (= 3.7.5)
+  - >-
+    SDWebImage/Core (3.7.5)
+  - >-
+    TTTAttributedLabel (1.13.4)
+  - >-
+    WYPopoverController (0.3.9)
+
+>-
+  DEPENDENCIES:
+  - >-
+    AFNetworking (~> 2.5.4)
+  - >-
+    Amplitude-iOS
+  - >-
+    BlocksKit (~> 2.2.5)
+  - >-
+    CocoaLumberjack
+  - >-
+    DateTools
+  - >-
+    ECSlidingViewController (~> 2.0.3)
+  - >-
+    Kiwi
+  - >-
+    MBProgressHUD (~> 0.9)
+  - >-
+    NSDate+TimeAgo
+  - >-
+    RMStore (~> 0.7)
+  - >-
+    SDWebImage (~> 3.7.2)
+  - >-
+    TTTAttributedLabel
+  - >-
+    WYPopoverController (from `https://github.com/sammcewan/WYPopoverController.git`)
+
+>-
+  EXTERNAL SOURCES:
+  >-
+    WYPopoverController:
+    :git: >-
+      https://github.com/sammcewan/WYPopoverController.git
+
+>-
+  CHECKOUT OPTIONS:
+  >-
+    WYPopoverController:
+    :commit: >-
+      92402a38c4e5de2cef39bb91a7220aa0afe9d65b
+    :git: >-
+      https://github.com/sammcewan/WYPopoverController.git
+
+>-
+  SPEC CHECKSUMS:
+  >-
+    AFNetworking: >-
+    05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
+  >-
+    Amplitude-iOS: >-
+    06d4f103728b15e95487b77a16749ae373f970a3
+  >-
+    BlocksKit: >-
+    7f422b971407001178d181a43b99014ea2591fe6
+  >-
+    CocoaLumberjack: >-
+    17fe8581f84914d5d7e6360f7c70022b173c3ae0
+  >-
+    DateTools: >-
+    53288ee8b905fdc75897a1e6b5cc0144b14cba60
+  >-
+    ECSlidingViewController: >-
+    6485c14f23b4487e9946535421ca8f111f86cc53
+  >-
+    Kiwi: >-
+    f49c9d54b28917df5928fe44968a39ed198cb8a8
+  >-
+    MBProgressHUD: >-
+    1569cf7ace17a8bac47aabfbb8580a49690386d1
+  >-
+    NSDate+TimeAgo: >-
+    416f55d2696d3744c313091c5a9280d47f8238fe
+  >-
+    RMStore: >-
+    64ba13a9c040e3b7572765d169f77175cd3243e5
+  >-
+    SDWebImage: >-
+    69c6303e3348fba97e03f65d65d4fbc26740f461
+  >-
+    TTTAttributedLabel: >-
+    0a2ac7b2dd726d32a070dafb01446026b11e624f
+  >-
+    WYPopoverController: >-
+    a9db25ac2841a686acdc0f3a99bdb21545db32f4
+
+>-
+  PODFILE CHECKSUM: >-
+  176bcbc7113afa1b2c28108369d7763c22b57946
+
+>-
+  COCOAPODS: >-
+  1.0.0.beta.3
