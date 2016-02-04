@@ -43,11 +43,11 @@ static NSString *const kTextViewKey = @"Write here.";
 //    borderView.layer.borderColor = [UIColor darkGrayColor].CGColor;
 
     // TextView layer
-    textViewFeedback.layer.cornerRadius = 15;
-    textViewFeedback.layer.masksToBounds = YES;
+    borderView.layer.cornerRadius = 10;
+    borderView.layer.masksToBounds = YES;
+    
 //    textViewFeedback.layer.borderWidth = 2;
 //    textViewFeedback.layer.borderColor = [UIColor darkGrayColor].CGColor;
-    [textViewFeedback becomeFirstResponder];
     if ([textViewFeedback.text isEqualToString:@""])
     {
 //        buttonSubmit.enabled = NO;
@@ -80,25 +80,17 @@ static NSString *const kTextViewKey = @"Write here.";
                                              selector:@selector(keyboardWillShow:)
                                                  name:UIKeyboardWillChangeFrameNotification
                                                object:nil];  // end //
-
-    
 }
 
-- (void) didReceiveMemoryWarning
+-(void)viewWillAppear:(BOOL)animated
 {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
-}
+    [super viewWillAppear:animated];
 
-/*
-#pragma mark - Navigation
+    [self.view setNeedsLayout];
+    [self.view layoutIfNeeded];
 
-// In a storyboard-based application, you will often want to do a little preparation before navigation
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
+    [textViewFeedback becomeFirstResponder];
 }
-*/
 
 #pragma mark - Button Actions
 

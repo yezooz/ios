@@ -986,7 +986,7 @@
         <!--FEEDBACK-->
         <scene sceneID="TPS-g8-vyF">
             <objects>
-                <viewController id="vuI-Ip-EPL" customClass="FeedbackViewController" sceneMemberID="viewController">
+                <viewController automaticallyAdjustsScrollViewInsets="NO" id="vuI-Ip-EPL" customClass="FeedbackViewController" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="fsV-Tf-Fni"/>
                         <viewControllerLayoutGuide type="bottom" id="ALe-Uk-x2V"/>
@@ -999,8 +999,7 @@
                                 <rect key="frame" x="30" y="94" width="540" height="476"/>
                                 <subviews>
                                     <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oMp-fv-Q2M">
-                                        <rect key="frame" x="0.0" y="0.0" width="540" height="476"/>
-                                        <color key="backgroundColor" red="1" green="0.89803921568627454" blue="0.49803921568627452" alpha="1" colorSpace="calibratedRGB"/>
+                                        <rect key="frame" x="5" y="5" width="530" height="466"/>
                                         <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
@@ -1012,22 +1011,29 @@
                                         </connections>
                                     </textView>
                                 </subviews>
+                                <color key="backgroundColor" red="1" green="0.8980392157" blue="0.49803921569999998" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
-                                    <constraint firstAttribute="trailing" secondItem="oMp-fv-Q2M" secondAttribute="trailing" id="5yJ-0c-sNf"/>
-                                    <constraint firstAttribute="bottom" secondItem="oMp-fv-Q2M" secondAttribute="bottom" id="Hfh-ik-mop"/>
-                                    <constraint firstItem="oMp-fv-Q2M" firstAttribute="top" secondItem="hvK-DO-N24" secondAttribute="top" id="Qes-Gt-f1N"/>
-                                    <constraint firstItem="oMp-fv-Q2M" firstAttribute="leading" secondItem="hvK-DO-N24" secondAttribute="leading" id="c2b-pd-689"/>
+                                    <constraint firstAttribute="trailing" secondItem="oMp-fv-Q2M" secondAttribute="trailing" constant="5" id="5yJ-0c-sNf"/>
+                                    <constraint firstAttribute="bottom" secondItem="oMp-fv-Q2M" secondAttribute="bottom" constant="5" id="Hfh-ik-mop"/>
+                                    <constraint firstItem="oMp-fv-Q2M" firstAttribute="top" secondItem="hvK-DO-N24" secondAttribute="top" constant="5" id="Qes-Gt-f1N"/>
+                                    <constraint firstItem="oMp-fv-Q2M" firstAttribute="leading" secondItem="hvK-DO-N24" secondAttribute="leading" constant="5" id="c2b-pd-689"/>
                                 </constraints>
                             </view>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <constraints>
-                            <constraint firstItem="hvK-DO-N24" firstAttribute="leading" secondItem="d82-ND-HO4" secondAttribute="leading" constant="30" id="IOY-RC-0zh"/>
-                            <constraint firstItem="hvK-DO-N24" firstAttribute="top" secondItem="fsV-Tf-Fni" secondAttribute="bottom" constant="30" id="OV4-Pc-snT"/>
+                            <constraint firstItem="hvK-DO-N24" firstAttribute="leading" secondItem="d82-ND-HO4" secondAttribute="leading" constant="30" id="IOY-RC-0zh">
+                                <variation key="widthClass=compact" constant="20"/>
+                            </constraint>
+                            <constraint firstItem="hvK-DO-N24" firstAttribute="top" secondItem="fsV-Tf-Fni" secondAttribute="bottom" constant="30" id="OV4-Pc-snT">
+                                <variation key="widthClass=compact" constant="20"/>
+                            </constraint>
                             <constraint firstItem="ALe-Uk-x2V" firstAttribute="top" secondItem="hvK-DO-N24" secondAttribute="bottom" constant="30" id="de3-4Y-5Wz">
                                 <variation key="heightClass=regular" constant="30"/>
                             </constraint>
-                            <constraint firstAttribute="trailing" secondItem="hvK-DO-N24" secondAttribute="trailing" constant="30" id="lL7-Ix-4sQ"/>
+                            <constraint firstAttribute="trailing" secondItem="hvK-DO-N24" secondAttribute="trailing" constant="30" id="lL7-Ix-4sQ">
+                                <variation key="widthClass=compact" constant="20"/>
+                            </constraint>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="FEEDBACK" id="sTk-ZF-wWH">

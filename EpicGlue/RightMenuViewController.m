@@ -515,8 +515,6 @@
 - (IBAction)buttonFeedback:(UIButton *)sender
 {
     FeedbackViewController *feedController = (FeedbackViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
-    feedController.modalPresentationStyle = UIModalPresentationOverFullScreen;
-    feedController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:feedController animated:YES completion:nil];
 
 }
