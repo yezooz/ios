@@ -37,8 +37,8 @@
 {
     [super viewDidLoad];
     labelError.hidden = YES;
-    textfieldEmail.text=@"";
-    textfieldPassword.text=@"";
+    textfieldEmail.text=@"marek.mikuliszyn@gmail.com";
+    textfieldPassword.text=@"dupadupa";
 
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];

@@ -174,24 +174,25 @@
 
 - (NSInteger) numberOfSectionsInTableView:(UITableView *)tableView
 {
-    NSMutableArray *arr = [NSMutableArray array];
-    for (int i = 0; i < [[[SubscriptionManager instance] usersList] count]; ++i)
-    {
-        Service *s = [[[SubscriptionManager instance] usersList] serviceAtIndex:i];
-        if (self.selectedAll)
-        {
-            [arr addObject:s];
-        } else
-        {
-            if ([s.counter.value intValue] > 0)
-            {
-                [arr addObject:s];
-            }
-        }
-    }
-    self.visibleServices = arr;
-
-    return [arr count] + 1;
+//    NSMutableArray *arr = [NSMutableArray array];
+//    for (int i = 0; i < [[[SubscriptionManager instance] usersList] count]; ++i)
+//    {
+//        Service *s = [[[SubscriptionManager instance] usersList] serviceAtIndex:i];
+//        if (self.selectedAll)
+//        {
+//            [arr addObject:s];
+//        } else
+//        {
+//            if ([s.counter.value intValue] > 0)
+//            {
+//                [arr addObject:s];
+//            }
+//        }
+//    }
+//    self.visibleServices = arr;
+//
+//    return [arr count] + 1;
+    return 2;
 }
 
 // HeaderView
@@ -203,9 +204,11 @@
         headerView.delegate = self;
         headerView.buttonExpand.tag = section;
         headerView.labelName.textAlignment = NSTextAlignmentLeft;
-        headerView.labelName.text = @"Everything";
-        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
-
+        headerView.colorView.layer.cornerRadius=6;
+        headerView.colorView.backgroundColor=[UIColor redColor];
+//        headerView.labelName.text = @"Everything";
+//        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
+        headerView.labelName.text=@"INSTAGRAM";
         [headerView setTag:section];
         [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
 
@@ -220,7 +223,36 @@
 
         return headerView;
     }
+    //new code
+    if (section == 1)
+    {
+       
+        HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
+        headerView.delegate = self;
+        headerView.buttonExpand.tag = section;
+        headerView.labelName.textAlignment = NSTextAlignmentLeft;
+        headerView.colorView.layer.cornerRadius=6;
+        headerView.colorView.backgroundColor=[UIColor yellowColor];
+        //        headerView.labelName.text = @"Everything";
+        //        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
+        headerView.labelName.text=@"LOREN";
+        [headerView setTag:section];
+        [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+        
+        if ([[SubscriptionManager instance].counter.value longValue] >= 1000)
+        {
+            headerView.labelCount.textAlignment = NSTextAlignmentLeft;
+            headerView.labelCount.text = @"999+";
+        } else
+        {
+            headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [[SubscriptionManager instance].counter.value longValue]];
+        }
+        
+        return headerView;
+    }
 
+//end
+    
     Service *service = self.visibleServices[(NSUInteger) (section - 1)];
 
     HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
@@ -255,9 +287,12 @@
 {
     if (section == 0)
     {
+        return (NSInteger) 2;
+    }
+    if (section == 1)
+    {
         return (NSInteger) 0;
     }
-
     Service *s = self.visibleServices[(NSUInteger) (section - 1)];
     int count = 0;
     for (Source *source in s.sources)
@@ -277,6 +312,8 @@
         }
     }
     return count;
+    
+
 }
 
 - (UITableViewCell *) tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -312,8 +349,9 @@
     }
 
     RightMenuViewCell *cell = (RightMenuViewCell *) [tableView dequeueReusableCellWithIdentifier:cellId];
-
-    cell.labelName.text = source.name;
+    cell.colorView.backgroundColor=[UIColor redColor];
+    cell.labelName.text=@"LIMARK";
+//    cell.labelName.text = source.name;
     if ([subscription.counter.value longValue] > 1000)
     {
         cell.labelCount.text = @"999+";
