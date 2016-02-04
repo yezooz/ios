@@ -6,7 +6,6 @@
 #import "Media.h"
 #import "Image.h"
 #import "Video.h"
-#import "Constants.h"
 
 
 @implementation Media
@@ -58,7 +57,7 @@
 {
     for (Image *img in self.images)
     {
-        if ([img.sizeName isEqualToString:SizeNameLarge])
+        if (img.sizeName == Large)
         {
             return img;
         }
@@ -71,7 +70,7 @@
 {
     for (Image *img in self.images)
     {
-        if ([img.sizeName isEqualToString:SizeNameMedium])
+        if (img.sizeName == Medium)
         {
             return img;
         }
@@ -84,7 +83,7 @@
 {
     for (Image *img in self.images)
     {
-        if ([img.sizeName isEqualToString:SizeNameSmall])
+        if (img.sizeName == Small)
         {
             return img;
         }
@@ -97,7 +96,7 @@
 {
     for (Video *vid in self.videos)
     {
-        if ([vid.sizeName isEqualToString:SizeNameLarge])
+        if (vid.sizeName == Large)
         {
             return vid;
         }
@@ -110,7 +109,7 @@
 {
     for (Video *vid in self.videos)
     {
-        if ([vid.sizeName isEqualToString:SizeNameMedium])
+        if (vid.sizeName == Medium)
         {
             return vid;
         }
@@ -123,7 +122,7 @@
 {
     for (Video *vid in self.videos)
     {
-        if ([vid.sizeName isEqualToString:SizeNameSmall])
+        if (vid.sizeName == Small)
         {
             return vid;
         }

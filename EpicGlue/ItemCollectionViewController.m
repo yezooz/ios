@@ -460,7 +460,7 @@
     {
         case 0:
         {
-            if ([[[ItemManager instance] selectedTab] isEqualToString:TabPin])
+            if ([ItemManager instance].selectedTab == Glued)
             {
                 DDLogInfo(@"UNPIN");
 
@@ -673,18 +673,19 @@
     {
         [self hideSearchBar];
 
-        [ItemManager instance].selectedTab = TabUnread;
+        [ItemManager instance].selectedTab = Unread;
     }
     else if (self.segmentTitle.selectedSegmentIndex == 1)
     {
         [self hideSearchBar];
 
-        [ItemManager instance].selectedTab = TabPin;
+        [ItemManager instance].selectedTab = Glued;
     } else
     {
+        // TODO: to remove
         [self setShowSearchBar];
 
-        [ItemManager instance].selectedTab = TabSearch;
+        [ItemManager instance].selectedTab = Glued;
     }
 
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];

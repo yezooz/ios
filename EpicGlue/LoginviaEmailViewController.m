@@ -208,7 +208,6 @@
                     _splitController.preferredPrimaryColumnWidthFraction = 0.65;
                     _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
 
-
                 }
                 else
                 {

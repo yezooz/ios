@@ -8,11 +8,12 @@
 #import "Constants.h"
 
 @class UIColor;
+@class ItemColors;
 
 extern int ddLogLevel;
 
 @interface Settings : NSObject
 
-+ (UIColor *) colorForServiceName:(NSString *)name;
++ (ItemColors *) colorForServiceName:(NSString *)name;
 
 @end

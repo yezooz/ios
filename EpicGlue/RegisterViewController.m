@@ -194,7 +194,6 @@
 
 - (void) transition
 {
-    
      AppDelegate *appdelegate =(AppDelegate *)[[UIApplication sharedApplication]delegate];
     
     // Check iPad and iPhone
