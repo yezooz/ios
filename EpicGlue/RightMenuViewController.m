@@ -46,6 +46,7 @@
 
 @implementation RightMenuViewController
 {
+    NSMutableArray *colorArray;
 @private
     NSIndexPath *_selected;
     BOOL _selectedAll;
@@ -64,7 +65,9 @@
 {
     [super viewDidLoad];
     
-        self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
+    colorArray =[NSMutableArray arrayWithObjects:[self colorWithHexString:@"#5B696F"],[self colorWithHexString:@"#4A565A"], nil];
+    
+    self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
     
     NSString *usreName=@"John";
@@ -91,6 +94,15 @@
     [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
 
     [self setNotifications];
+    
+}
+-(UIColor* )colorWithHexString:(NSString*)string
+{
+    NSString *stringColor = string;
+    NSUInteger red, green, blue;
+    sscanf([stringColor UTF8String], "#%2lX%2lX%2lX", &red, &green, &blue);
+    
+    return [UIColor colorWithRed:red/255.0 green:green/255.0 blue:blue/255.0 alpha:1];
 }
 -(void)viewDidLayoutSubviews
 {
@@ -205,7 +217,7 @@
         headerView.buttonExpand.tag = section;
         headerView.labelName.textAlignment = NSTextAlignmentLeft;
         headerView.colorView.layer.cornerRadius=6;
-        headerView.colorView.backgroundColor=[UIColor redColor];
+        headerView.colorView.backgroundColor=[UIColor greenColor];
 //        headerView.labelName.text = @"Everything";
 //        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
         headerView.labelName.text=@"INSTAGRAM";
@@ -218,7 +230,7 @@
             headerView.labelCount.text = @"999+";
         } else
         {
-            headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [[SubscriptionManager instance].counter.value longValue]];
+            headerView.labelCount.text = [NSString stringWithFormat:@"( %ld )", [[SubscriptionManager instance].counter.value longValue]];
         }
 
         return headerView;
@@ -232,7 +244,7 @@
         headerView.buttonExpand.tag = section;
         headerView.labelName.textAlignment = NSTextAlignmentLeft;
         headerView.colorView.layer.cornerRadius=6;
-        headerView.colorView.backgroundColor=[UIColor yellowColor];
+        headerView.colorView.backgroundColor=[UIColor blueColor];
         //        headerView.labelName.text = @"Everything";
         //        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
         headerView.labelName.text=@"LOREN";
@@ -245,7 +257,7 @@
             headerView.labelCount.text = @"999+";
         } else
         {
-            headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [[SubscriptionManager instance].counter.value longValue]];
+            headerView.labelCount.text = [NSString stringWithFormat:@"( %ld )", [[SubscriptionManager instance].counter.value longValue]];
         }
         
         return headerView;
@@ -270,7 +282,7 @@
         headerView.labelCount.text = @"999+";
     } else
     {
-        headerView.labelCount.text = [NSString stringWithFormat:@" %ld ", [service.counter.value longValue]];
+        headerView.labelCount.text = [NSString stringWithFormat:@"( %ld )", [service.counter.value longValue]];
     }
 
     return headerView;
@@ -291,7 +303,7 @@
     }
     if (section == 1)
     {
-        return (NSInteger) 0;
+        return (NSInteger) 2;
     }
     Service *s = self.visibleServices[(NSUInteger) (section - 1)];
     int count = 0;
@@ -349,15 +361,29 @@
     }
 
     RightMenuViewCell *cell = (RightMenuViewCell *) [tableView dequeueReusableCellWithIdentifier:cellId];
-    cell.colorView.backgroundColor=[UIColor redColor];
-    cell.labelName.text=@"LIMARK";
+//new code
+            cell.cellBackgroundView.backgroundColor = [colorArray objectAtIndex:indexPath.row];
+    cell.labelName.text=@"LIMARK MERIN";
+  
+
+    if (indexPath.section ==0)
+    {
+         cell.colorView.backgroundColor=[UIColor greenColor];
+    }
+    else
+    {
+        cell.colorView.backgroundColor=[UIColor blueColor];
+    }
+   
+    
+//end
 //    cell.labelName.text = source.name;
     if ([subscription.counter.value longValue] > 1000)
     {
         cell.labelCount.text = @"999+";
     } else
     {
-        cell.labelCount.text = [NSString stringWithFormat:@" %ld ", [subscription.counter.value longValue]];
+        cell.labelCount.text = [NSString stringWithFormat:@"( %ld )", [subscription.counter.value longValue]];
     }
 
     if ([subscription.value length] > 0)
@@ -374,52 +400,52 @@
         [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
     }
 
-    cell.selectionStyle = UITableViewCellSelectionStyleGray;
+//    cell.selectionStyle = UITableViewCellSelectionStyleGray;
     return cell;
 }
 
 - (void) tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    Service *service = self.visibleServices[(NSUInteger) (indexPath.section - 1)];
-    Source *source = nil;
-    Subscription *subscription = nil;
-
-    int total = 0;
-    for (Source *src in service.sources)
-    {
-        for (Subscription *sub in src.subscriptions)
-        {
-            if (!self.selectedAll && [sub.counter.value intValue] == 0)
-            {
-                continue;
-            }
-
-            if (total++ == indexPath.row)
-            {
-                source = src;
-                subscription = sub;
-
-                break;
-            }
-        }
-    }
-
-    [[ItemManager instance] setNewDataSourceWithSubscription:subscription];
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
-
-    self.selected = indexPath;
-
-    [self.slidingViewController resetTopViewAnimated:YES];
-
-    [[UserManager instance] setSelectedSourceId:(NSUInteger) [source.sourceId integerValue]
-                                        service:service.shortName
-                              andSubscriptionId:(NSUInteger) [subscription.subscriptionId integerValue]];
-
-    [Analytics event:EVSelectSubscription withProperties:@{
-            @"service" : service.name,
-            @"source" : source.name,
-            @"subscription" : subscription.subscriptionId
-    }];
+//    Service *service = self.visibleServices[(NSUInteger) (indexPath.section - 1)];
+//    Source *source = nil;
+//    Subscription *subscription = nil;
+//
+//    int total = 0;
+//    for (Source *src in service.sources)
+//    {
+//        for (Subscription *sub in src.subscriptions)
+//        {
+//            if (!self.selectedAll && [sub.counter.value intValue] == 0)
+//            {
+//                continue;
+//            }
+//
+//            if (total++ == indexPath.row)
+//            {
+//                source = src;
+//                subscription = sub;
+//
+//                break;
+//            }
+//        }
+//    }
+//
+//    [[ItemManager instance] setNewDataSourceWithSubscription:subscription];
+//    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+//
+//    self.selected = indexPath;
+//
+//    [self.slidingViewController resetTopViewAnimated:YES];
+//
+//    [[UserManager instance] setSelectedSourceId:(NSUInteger) [source.sourceId integerValue]
+//                                        service:service.shortName
+//                              andSubscriptionId:(NSUInteger) [subscription.subscriptionId integerValue]];
+//
+//    [Analytics event:EVSelectSubscription withProperties:@{
+//            @"service" : service.name,
+//            @"source" : source.name,
+//            @"subscription" : subscription.subscriptionId
+//    }];
 }
 
 #pragma mark - Actions
@@ -467,6 +493,23 @@
 
         return;
     }
+    //New Code
+    else if (sender.view.tag == 1)
+    {
+        [[ItemManager instance] setNewDataSource];
+        [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+        
+        [self.slidingViewController resetTopViewAnimated:YES];
+        
+        [[UserManager instance] setSelectedSourceId:0
+                                            service:nil
+                                  andSubscriptionId:0];
+        
+        [Analytics event:EVSelectAll];
+        
+        return;
+    }
+    //end
 
     Service *service = self.visibleServices[(NSUInteger) (sender.view.tag - 1)];
 

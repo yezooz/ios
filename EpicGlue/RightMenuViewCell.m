@@ -13,7 +13,7 @@
 - (void) awakeFromNib
 {
     [super awakeFromNib];
-    self.colorView.layer.cornerRadius=6;
+    self.colorView.layer.cornerRadius=5;
 }
 
 - (void) setSelected:(BOOL)selected animated:(BOOL)animated

@@ -18,5 +18,6 @@
 @property(strong, nonatomic) IBOutlet UILabel *labelDescription;
 @property(strong, nonatomic) IBOutlet UIImageView *imageIcon;
 @property (strong, nonatomic) IBOutlet UIView *colorView;
+@property (strong, nonatomic) IBOutlet UIView *cellBackgroundView;
 
 @end
