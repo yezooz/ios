@@ -138,7 +138,6 @@
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                 <constraints>
-                                    <constraint firstAttribute="trailing" secondItem="lhg-jA-lky" secondAttribute="trailing" id="6Zx-qR-oMh"/>
                                     <constraint firstItem="ehu-IW-beH" firstAttribute="height" secondItem="lhg-jA-lky" secondAttribute="height" id="DDA-ZB-dI3"/>
                                     <constraint firstAttribute="bottom" secondItem="ehu-IW-beH" secondAttribute="bottom" id="FO0-4G-8kt"/>
                                     <constraint firstItem="ehu-IW-beH" firstAttribute="centerY" secondItem="lhg-jA-lky" secondAttribute="centerY" id="PhW-0p-EPx"/>
@@ -146,11 +145,6 @@
                                     <constraint firstItem="lhg-jA-lky" firstAttribute="leading" secondItem="ehu-IW-beH" secondAttribute="trailing" id="v5R-Fc-xv2"/>
                                     <constraint firstItem="ehu-IW-beH" firstAttribute="top" secondItem="57Q-r5-fvF" secondAttribute="top" id="yNy-MN-1F9"/>
                                 </constraints>
-                                <variation key="default">
-                                    <mask key="constraints">
-                                        <exclude reference="6Zx-qR-oMh"/>
-                                    </mask>
-                                </variation>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PXY-n1-2fL">
                                 <rect key="frame" x="200" y="394" width="90" height="25"/>
