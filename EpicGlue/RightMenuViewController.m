@@ -70,7 +70,7 @@
     self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
     
-    NSString *usreName=@"John";
+    NSString *usreName=@"Johnny!";
     NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:usreName]];
     [userNameString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 6)];
     
@@ -108,29 +108,36 @@
 {
     [super viewDidLayoutSubviews];
 //    self.view.frame=CGRectMake(80, 0, 240  ,self.view.frame.size.height);
+
+    [self UpdateMenu];
+}
+
+- (void) UpdateMenu
+{
     AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
     
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
-   
+    
     
     UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
     if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
     {
         self.view.frame=CGRectMake(screenwidth *.25, 0, screenwidth *.75  ,self.view.frame.size.height);
         appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
-    
+        
     }
     else
     {
         self.view.frame=CGRectMake(screenwidth *.55, 0, screenwidth *.45  ,self.view.frame.size.height);
+        
         appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.45;
     }
     
-
+    
     
     self.buttonUpgrade.layer.cornerRadius=self.buttonUpgrade.frame.size.height/2;
-    
+
 }
 #pragma mark - Source
 
@@ -216,8 +223,8 @@
         headerView.delegate = self;
         headerView.buttonExpand.tag = section;
         headerView.labelName.textAlignment = NSTextAlignmentLeft;
-        headerView.colorView.layer.cornerRadius=6;
-        headerView.colorView.backgroundColor=[UIColor greenColor];
+        headerView.colorView.layer.cornerRadius=8;
+        headerView.colorView.backgroundColor=[UIColor colorWithRed:247/255.0 green:172/255.0 blue:17/255.0 alpha:1.0];
 //        headerView.labelName.text = @"Everything";
 //        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
         headerView.labelName.text=@"INSTAGRAM";
@@ -243,7 +250,7 @@
         headerView.delegate = self;
         headerView.buttonExpand.tag = section;
         headerView.labelName.textAlignment = NSTextAlignmentLeft;
-        headerView.colorView.layer.cornerRadius=6;
+        headerView.colorView.layer.cornerRadius=8;
         headerView.colorView.backgroundColor=[UIColor blueColor];
         //        headerView.labelName.text = @"Everything";
         //        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
@@ -361,14 +368,15 @@
     }
 
     RightMenuViewCell *cell = (RightMenuViewCell *) [tableView dequeueReusableCellWithIdentifier:cellId];
-//new code
+
+    //new code for cell place holder
             cell.cellBackgroundView.backgroundColor = [colorArray objectAtIndex:indexPath.row];
     cell.labelName.text=@"LIMARK MERIN";
   
 
     if (indexPath.section ==0)
     {
-         cell.colorView.backgroundColor=[UIColor greenColor];
+         cell.colorView.backgroundColor=[UIColor colorWithRed:247/255.0 green:172/255.0 blue:17/255.0 alpha:1.0];
     }
     else
     {
@@ -380,7 +388,7 @@
 //    cell.labelName.text = source.name;
     if ([subscription.counter.value longValue] > 1000)
     {
-        cell.labelCount.text = @"999+";
+        cell.labelCount.text = @"( 999+ )";
     } else
     {
         cell.labelCount.text = [NSString stringWithFormat:@"( %ld )", [subscription.counter.value longValue]];
@@ -516,7 +524,7 @@
     [[ItemManager instance] setNewDataSourceWithService:service];
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
-    [self.slidingViewController resetTopViewAnimated:YES];
+//    [self.slidingViewController resetTopViewAnimated:YES];
 
     [[UserManager instance] setSelectedSourceId:0
                                         service:service.shortName
