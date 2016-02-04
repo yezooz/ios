@@ -29,27 +29,53 @@
                     </collectionView>
                     <navigationItem key="navigationItem" id="xSy-51-DbT">
                         <nil key="title"/>
-                        <barButtonItem key="leftBarButtonItem" systemItem="refresh" id="SLI-c4-R0t">
-                            <color key="tintColor" red="0.17254901960784313" green="0.42745098039215684" blue="0.63137254901960782" alpha="1" colorSpace="calibratedRGB"/>
+                        <barButtonItem key="leftBarButtonItem" image="accept-1" id="SLI-c4-R0t">
+                            <color key="tintColor" red="1" green="0.94117647059999998" blue="0.0" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
                                 <action selector="markAllAsRead:" destination="oZD-CW-XSU" id="EfU-1Z-l5B"/>
                             </connections>
                         </barButtonItem>
-                        <segmentedControl key="titleView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="fill" contentVerticalAlignment="fill" segmentControlStyle="bar" selectedSegmentIndex="0" id="iwo-pD-ASp">
-                            <rect key="frame" x="55" y="7" width="478" height="30"/>
+                        <view key="titleView" contentMode="scaleToFill" id="OBL-Ce-ysD">
+                            <rect key="frame" x="215" y="7" width="170" height="30"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            <segments>
-                                <segment title="Unread"/>
-                                <segment title="" image="Pin"/>
-                                <segment title="" image="search"/>
-                            </segments>
-                            <color key="tintColor" red="0.21568627450980393" green="0.50588235294117645" blue="0.69019607843137254" alpha="1" colorSpace="deviceRGB"/>
-                            <connections>
-                                <action selector="segmentTitle:" destination="oZD-CW-XSU" eventType="valueChanged" id="qbV-TV-ISa"/>
-                            </connections>
-                        </segmentedControl>
-                        <barButtonItem key="rightBarButtonItem" image="menu" id="0SN-Ao-9aZ">
-                            <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oHc-MV-xzz">
+                                    <rect key="frame" x="115" y="0.0" width="55" height="34"/>
+                                    <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="16"/>
+                                    <state key="normal" title="GLUED">
+                                        <color key="titleColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="gluedButtonAction:" destination="oZD-CW-XSU" eventType="touchUpInside" id="RlU-AA-j89"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eyS-7L-ZIK">
+                                    <rect key="frame" x="0.0" y="0.0" width="69" height="34"/>
+                                    <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="16"/>
+                                    <state key="normal" title="UNREAD">
+                                        <color key="titleColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="unReadButtonAction:" destination="oZD-CW-XSU" eventType="touchUpInside" id="ggg-um-ymQ"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                            <constraints>
+                                <constraint firstAttribute="trailing" secondItem="oHc-MV-xzz" secondAttribute="trailing" id="EY8-tP-FcU"/>
+                                <constraint firstItem="oHc-MV-xzz" firstAttribute="top" secondItem="OBL-Ce-ysD" secondAttribute="top" id="ORa-rf-WBE"/>
+                                <constraint firstItem="eyS-7L-ZIK" firstAttribute="leading" secondItem="OBL-Ce-ysD" secondAttribute="leading" id="R7E-qi-eZw"/>
+                                <constraint firstItem="oHc-MV-xzz" firstAttribute="leading" secondItem="eyS-7L-ZIK" secondAttribute="trailing" constant="20" id="hTw-dH-dNg"/>
+                                <constraint firstItem="eyS-7L-ZIK" firstAttribute="top" secondItem="OBL-Ce-ysD" secondAttribute="top" id="y0F-ht-Z2Y"/>
+                            </constraints>
+                            <variation key="default">
+                                <mask key="constraints">
+                                    <exclude reference="hTw-dH-dNg"/>
+                                </mask>
+                            </variation>
+                        </view>
+                        <barButtonItem key="rightBarButtonItem" image="hamburger-1" id="0SN-Ao-9aZ">
+                            <color key="tintColor" red="1" green="0.94117647059999998" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                             <connections>
                                 <action selector="menuButton:" destination="oZD-CW-XSU" id="LIw-hR-cJL"/>
                             </connections>
@@ -59,7 +85,8 @@
                         <outlet property="buttonMagnifying" destination="SLI-c4-R0t" id="C4G-x4-cfi"/>
                         <outlet property="buttonMenu" destination="0SN-Ao-9aZ" id="bYy-kY-ytY"/>
                         <outlet property="collectionView" destination="ToN-yE-KYu" id="2lO-cC-rbW"/>
-                        <outlet property="segmentTitle" destination="iwo-pD-ASp" id="HcD-We-Iff"/>
+                        <outlet property="gluedButton" destination="oHc-MV-xzz" id="GVe-PJ-AC1"/>
+                        <outlet property="unreadButton" destination="eyS-7L-ZIK" id="6f8-cG-m21"/>
                         <segue destination="p3H-23-EKU" kind="modal" identifier="WebViewController" id="ZZN-n8-AwM"/>
                     </connections>
                 </collectionViewController>
@@ -1736,9 +1763,12 @@
             <objects>
                 <navigationController storyboardIdentifier="ItemCollectionViewController" automaticallyAdjustsScrollViewInsets="NO" id="7YE-5x-qrM" customClass="NavigationViewController" sceneMemberID="viewController">
                     <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="VUf-DN-Q0F">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" barStyle="black" id="VUf-DN-Q0F">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <color key="tintColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                        <color key="barTintColor" red="0.019607843137254902" green="0.76470588235294112" blue="0.32941176470588235" alpha="1" colorSpace="calibratedRGB"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
@@ -1896,15 +1926,14 @@
     <resources>
         <image name="AuthorImage" width="278" height="278"/>
         <image name="Lock" width="30" height="30"/>
-        <image name="Pin" width="25" height="25"/>
         <image name="_logo" width="409" height="88"/>
+        <image name="accept-1" width="20" height="20"/>
         <image name="add" width="30" height="30"/>
         <image name="arrow_down" width="20" height="20"/>
         <image name="cancel20" width="20" height="20"/>
         <image name="delete" width="30" height="30"/>
+        <image name="hamburger-1" width="20" height="20"/>
         <image name="logout" width="30" height="30"/>
-        <image name="menu" width="30" height="30"/>
-        <image name="search" width="24" height="24"/>
         <image name="send" width="20" height="20"/>
     </resources>
 </document>

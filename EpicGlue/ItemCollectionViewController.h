@@ -31,5 +31,7 @@
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentTitle;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMagnifying;
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMenu;
+@property (strong, nonatomic) IBOutlet UIButton *unreadButton;
+@property (strong, nonatomic) IBOutlet UIButton *gluedButton;
 
 @end

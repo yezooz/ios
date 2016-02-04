@@ -262,17 +262,11 @@
             </view>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
             <constraints>
-                <constraint firstAttribute="bottom" secondItem="jTR-3s-WJz" secondAttribute="bottom" id="2yY-MB-Cxb"/>
                 <constraint firstAttribute="trailing" secondItem="jTR-3s-WJz" secondAttribute="trailing" id="Kk3-L0-N4O"/>
                 <constraint firstItem="jTR-3s-WJz" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="anE-P1-0Vv"/>
                 <constraint firstItem="jTR-3s-WJz" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="bRI-Pu-UZQ"/>
             </constraints>
             <size key="customSize" width="227" height="556"/>
-            <variation key="default">
-                <mask key="constraints">
-                    <exclude reference="2yY-MB-Cxb"/>
-                </mask>
-            </variation>
             <connections>
                 <outlet property="buttonArrow" destination="F7t-wW-U61" id="uR8-f8-Rvw"/>
                 <outlet property="buttonAvatarName" destination="g6g-kQ-Etd" id="aAH-DZ-qbk"/>

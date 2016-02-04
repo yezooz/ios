@@ -65,6 +65,9 @@
     [super viewDidLoad];
 
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
+    [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+
 
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
     _splitViewController = appdelegate.splitController;
@@ -664,6 +667,37 @@
 }
 
 #pragma mark - Actions
+- (IBAction)unReadButtonAction:(id)sender
+{
+    [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+    self.unreadButton.userInteractionEnabled=NO;
+     self.gluedButton.userInteractionEnabled=YES;
+    
+    [[CurrentSession instance] setSelectedTopBarOption:(NSUInteger)0];
+    
+    [self hideSearchBar];
+    [ItemManager instance].selectedTab = Unread;
+    
+    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+
+}
+- (IBAction)gluedButtonAction:(id)sender
+{
+    [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+     self.unreadButton.userInteractionEnabled=YES;
+     self.gluedButton.userInteractionEnabled=NO;
+     
+    [[CurrentSession instance] setSelectedTopBarOption:(NSUInteger)1];
+    
+    [self hideSearchBar];
+    [ItemManager instance].selectedTab = Glued;
+    
+    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+
+
+}
 
 - (IBAction)segmentTitle:(UISegmentedControl *)sender
 {

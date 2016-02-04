@@ -113,18 +113,36 @@
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
    
-    
-    UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-    if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
-        self.view.frame=CGRectMake(screenwidth *.25, 0, screenwidth *.75  ,self.view.frame.size.height);
-        appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
-    
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown)
+        {
+            // portrait
+
+            self.view.frame=CGRectMake(screenwidth *.65, 0, screenwidth *.35  ,self.view.frame.size.height);
+        }
+        else
+        {
+            //             landscape
+           self.view.frame=CGRectMake(screenwidth *.74, 0, screenwidth *.26  ,self.view.frame.size.height);
+        }
     }
     else
     {
-        self.view.frame=CGRectMake(screenwidth *.55, 0, screenwidth *.45  ,self.view.frame.size.height);
-        appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.45;
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+        {
+            self.view.frame=CGRectMake(screenwidth *.25, 0, screenwidth *.75  ,self.view.frame.size.height);
+            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
+            
+        }
+        else
+        {
+            self.view.frame=CGRectMake(screenwidth *.55, 0, screenwidth *.45  ,self.view.frame.size.height);
+            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.45;
+        }
+
     }
     
 
