@@ -1920,6 +1920,7 @@
     <resources>
         <image name="AuthorImage" width="278" height="278"/>
         <image name="Lock" width="30" height="30"/>
+        <image name="Setting" width="30" height="30"/>
         <image name="_logo" width="250" height="54"/>
         <image name="accept-1" width="20" height="20"/>
         <image name="add" width="30" height="30"/>
