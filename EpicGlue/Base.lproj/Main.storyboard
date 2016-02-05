@@ -403,14 +403,14 @@
                                             </constraints>
                                         </view>
                                         <view key="tableFooterView" contentMode="scaleToFill" id="OY4-l6-Rq2">
-                                            <rect key="frame" x="0.0" y="198" width="250" height="100"/>
+                                            <rect key="frame" x="0.0" y="198" width="250" height="143"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="c9G-RL-BRD">
-                                                    <rect key="frame" x="0.0" y="50" width="250" height="50"/>
+                                                    <rect key="frame" x="0.0" y="72" width="250" height="71"/>
                                                     <subviews>
                                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QHe-Ql-OqB">
-                                                            <rect key="frame" x="0.0" y="0.0" width="250" height="50"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="250" height="71"/>
                                                             <state key="normal">
                                                                 <color key="titleColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                                                 <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
@@ -420,13 +420,13 @@
                                                             </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="253" verticalHuggingPriority="253" horizontalCompressionResistancePriority="752" verticalCompressionResistancePriority="752" text="FEEDBACK" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d9E-x1-kOz">
-                                                            <rect key="frame" x="20" y="16" width="140" height="18"/>
+                                                            <rect key="frame" x="20" y="26" width="119" height="18"/>
                                                             <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
                                                             <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
                                                         <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="send" translatesAutoresizingMaskIntoConstraints="NO" id="8vg-RQ-jEy">
-                                                            <rect key="frame" x="200" y="10" width="30" height="30"/>
+                                                            <rect key="frame" x="179" y="10" width="51" height="51"/>
                                                             <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" secondItem="8vg-RQ-jEy" secondAttribute="height" multiplier="1:1" id="YkU-Vm-HLY"/>
@@ -454,16 +454,16 @@
                                                     </variation>
                                                 </view>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="I4Y-kE-bKV">
-                                                    <rect key="frame" x="0.0" y="0.0" width="250" height="50"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="250" height="72"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="MANAGE" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ohh-CS-RAl">
-                                                            <rect key="frame" x="20" y="16" width="140" height="18"/>
+                                                            <rect key="frame" x="20" y="27" width="140" height="18"/>
                                                             <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
                                                             <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
                                                         <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Setting" translatesAutoresizingMaskIntoConstraints="NO" id="Rem-QY-6Xd">
-                                                            <rect key="frame" x="200" y="10" width="30" height="30"/>
+                                                            <rect key="frame" x="200" y="21" width="30" height="30"/>
                                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                                             <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                             <constraints>
@@ -1989,7 +1989,8 @@
     <resources>
         <image name="AuthorImage" width="278" height="278"/>
         <image name="Lock" width="30" height="30"/>
-        <image name="_logo" width="409" height="88"/>
+        <image name="Setting" width="30" height="30"/>
+        <image name="_logo" width="250" height="54"/>
         <image name="accept-1" width="20" height="20"/>
         <image name="add" width="30" height="30"/>
         <image name="arrow_down" width="20" height="20"/>
