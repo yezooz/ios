@@ -36,11 +36,18 @@
     UIRefreshControl *refreshControl;
     CGRect rectButton;
     CGRect rectButtonPopUPIPad;
-
     Item *_item;
     NSUInteger _index;
-
+    
     UIView *viewCell;
+
+    BOOL isGlue;
+    IBOutlet UIView *glueViewShow;
+    IBOutlet UIView *glueView;
+    IBOutlet UIButton *gluedButton;
+    IBOutlet UIButton *unreadButton;
+    UIImageView *imageViewGlude ;
+    UIImageView *ImageViewCorocodilteeth;
 }
 @end
 
@@ -63,10 +70,13 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
+    isGlue = NO;
+    imageViewGlude = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"glued"]];
     
+    UIImage *image = [[UIImage imageNamed:@"zigzag"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
     
-    
-
+    ImageViewCorocodilteeth = [[UIImageView alloc]initWithImage:image];
+     [self navigationButtonView];
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
@@ -136,11 +146,52 @@
     [self.view.layer setShadowOffset:CGSizeMake(0, 5)];
     [self.view.layer setShadowOpacity:0.5];
     
+    
+    self.view.layer.shadowOpacity = 1.0f;
+    self.view.layer.shadowRadius = 10.0f;
+    self.view.layer.shadowColor = [UIColor redColor].CGColor;
+    
 }
+
+//new code of show crocodileTeeth and show image
+- (void)viewDidLayoutSubviews
+{
+    [self navigationButtonView];
+}
+-(void)navigationButtonView
+{
+    CGSize makesize = self.navigationController.navigationBar.frame.size;
+    int width = makesize.width*.6;
+    _navigationView.frame = CGRectMake(makesize.width*.2, 0, width, makesize.height);
+    
+    if (isGlue == YES)
+    {
+        [self showImageGlue];
+    }
+}
+-(void)showImageGlue
+{
+    [imageViewGlude removeFromSuperview];
+    float glueHeight = glueView.frame.size.height;
+    imageViewGlude.frame =CGRectMake(glueViewShow.frame.origin.x,glueHeight, glueViewShow.frame.size.width, 60);
+    [_navigationView addSubview:imageViewGlude];
+}
+-(void)showImageCorocodilteeth
+{
+     [ImageViewCorocodilteeth removeFromSuperview];
+    float crocodileHeight = _navigationView.frame.size.height;
+    CGSize makesize = self.navigationController.navigationBar.frame.size;
+    ImageViewCorocodilteeth.frame = CGRectMake(0-makesize.width*.2,crocodileHeight-10, makesize.width,10);
+//    ImageViewCorocodilteeth.frame = CGRectMake(-screenRect.size.width,crocodileHeight-10, screenRect.size.width*3,10);
+    [_navigationView addSubview:ImageViewCorocodilteeth];
+}
+/////end
 
 - (void) viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
+//    [self navigationButtonView];
+
     // For Orientation.
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
@@ -672,6 +723,10 @@
 #pragma mark - Actions
 - (IBAction)unReadButtonAction:(id)sender
 {
+    [imageViewGlude removeFromSuperview];
+    [self showImageCorocodilteeth];
+    isGlue = NO;
+    
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled=NO;
@@ -687,6 +742,10 @@
 }
 - (IBAction)gluedButtonAction:(id)sender
 {
+    [ImageViewCorocodilteeth removeFromSuperview];
+    [self showImageGlue];
+    isGlue = YES;
+    
     [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
      self.unreadButton.userInteractionEnabled=YES;

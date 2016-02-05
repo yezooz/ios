@@ -16,12 +16,12 @@
     CGSize newSize;
     if (size.height ==0)
     {
-        newSize = CGSizeMake(screenwidth,140);
+        newSize = CGSizeMake(screenwidth,54);
     }
     else
     {
-        newSize = CGSizeMake(320, 45);
+        newSize = size;
     }
-        return newSize;
+    return newSize;
 }
 @end

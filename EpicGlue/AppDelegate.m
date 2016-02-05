@@ -17,6 +17,8 @@
 #import "UserManager.h"
 #import "User.h"
 #import "OnboardingViewController.h"
+#import "ItemCollectionViewController.h"
+
 
 @interface AppDelegate ()
 {
@@ -35,8 +37,29 @@
 
     storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     _rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    
+    
+    
     _rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
     
+    
+    
+//    SetHeightOfNavigationView
+    ItemCollectionViewController *itemCollectionView = [_rootViewController.viewControllers firstObject];
+    CGSize makeSize = _rootViewController.navigationController.navigationBar.frame.size;
+        int width = makeSize.width*.6;
+    itemCollectionView.navigationView.frame = CGRectMake(makeSize.width*.2, 0, width, makeSize.height);
+//    ItemCollectionViewController *itemCollectionView ;
+//    = [_rootViewController.viewControllers firstObject];
+
+//    UICollectionViewController *rootViewController = (UICollectionViewController *)[storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+//    NSArray *viewContrlls=[[NSArray alloc] initWithArray:[_rootViewController viewControllers]];
+//
+//    //
+//    CGSize makesize = self.navigationController.navigationBar.frame.size;
+//    int width = makesize.width*.6;
+//    _navigationView.frame = CGRectMake(makesize.width*.2, 0, width, makesize.height);
+//    //
     
     
     // Initialize managers
@@ -215,8 +238,9 @@
 
 - (void) navigateToItemsScreens
 {
-    
 
+    
+    
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
     
@@ -235,6 +259,11 @@
         _slidingController = [ECSlidingViewController slidingWithTopViewController:_rootViewController];
         
         _slidingController.underRightViewController = _rightViewController;
+        _slidingController.underLeftViewController.view.layer.shadowColor = [UIColor redColor].CGColor;
+        _slidingController.underLeftViewController.view.layer.shadowRadius = 10.0f;
+        _slidingController.underLeftViewController.view.layer.shadowOpacity = 0.75f;
+
+        
         
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
