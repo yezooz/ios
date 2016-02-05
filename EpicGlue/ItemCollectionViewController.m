@@ -63,6 +63,9 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
+    
+    
+    
 
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
     //navigation bar item
