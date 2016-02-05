@@ -19,18 +19,18 @@ extension DDLogFlag {
     public static func fromLogLevel(logLevel: DDLogLevel) -> DDLogFlag {
         return DDLogFlag(rawValue: logLevel.rawValue)
     }
-
-    public init(_ logLevel: DDLogLevel) {
+	
+	public init(_ logLevel: DDLogLevel) {
         self = DDLogFlag(rawValue: logLevel.rawValue)
-    }
-
+	}
+    
     ///returns the log level, or the lowest equivalant.
     public func toLogLevel() -> DDLogLevel {
         if let ourValid = DDLogLevel(rawValue: self.rawValue) {
             return ourValid
         } else {
-            let logFlag: DDLogFlag = self
-
+            let logFlag:DDLogFlag = self
+            
             if logFlag.contains(.Verbose) {
                 return .Verbose
             } else if logFlag.contains(.Debug) {
