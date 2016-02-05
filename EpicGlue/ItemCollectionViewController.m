@@ -65,8 +65,12 @@
     [super viewDidLoad];
 
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
-    [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+    //navigation bar item
+    {
+        [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+        [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+    }
+    
 
 
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
