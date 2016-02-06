@@ -41,6 +41,7 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllandUnread;
+@property (strong, nonatomic) IBOutlet UIButton *buttonLogout;
 
 @end
 
@@ -80,6 +81,10 @@
     
     self.labelUsername.attributedText = userNameString;
     self.labelCurrentPlan.attributedText = currentPlanString;
+    
+    //Hide logout Button
+    self.buttonLogout.hidden=YES;
+    
 
     // TabelView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
@@ -114,10 +119,11 @@
 
 - (void) UpdateMenu
 {
-    AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
+//    AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
     
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
+    int widthValue=screenwidth;
    
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
@@ -139,14 +145,14 @@
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
         {
-            self.view.frame=CGRectMake(screenwidth *.25, 0, screenwidth *.75  ,self.view.frame.size.height);
-            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
+            self.view.frame=CGRectMake(widthValue/4, 0, widthValue-(widthValue/4)  ,self.view.frame.size.height);
+//            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
             
         }
         else
         {
-            self.view.frame=CGRectMake(screenwidth *.55, 0, screenwidth *.45  ,self.view.frame.size.height);
-            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.45;
+            self.view.frame=CGRectMake(widthValue/4, 0, widthValue-(widthValue/4) ,self.view.frame.size.height);
+//            appdelegate.slidingController.anchorLeftRevealAmount =widthValue -(widthValue/4);
         }
 
     }

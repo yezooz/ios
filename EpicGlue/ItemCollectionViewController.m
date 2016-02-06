@@ -58,6 +58,7 @@
     BOOL _viewInTransition;
     CGFloat _lastContentOffset;
     UICollectionView *_collectionView;
+
 }
 
 @synthesize timer = _timer;
@@ -70,6 +71,9 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
+    //navigation bar item
+    {
+
     isGlue = NO;
     isTeeth = NO;
     imageViewGlude = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"glued"]];
@@ -82,8 +86,10 @@
     
     [self navigationButtonView];
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
-    [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+            [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+        [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+    }
+    
 
 
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
@@ -202,6 +208,8 @@
 //    [self navigationButtonView];
 
     // For Orientation.
+   
+
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
@@ -219,6 +227,7 @@
         }
         self.navigationItem.rightBarButtonItem = nil;
     }
+    
 
     [self.collectionView reloadData];
 }
@@ -384,8 +393,7 @@
 - (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {
     //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
-
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
+        if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
 
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation))
@@ -402,13 +410,36 @@
         }
 
     }
+    else
+    {
+      
+        
+//                UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+//                if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+//                {
+//                    NSLog(@"hello");
+//        
+//                    
+//        
+//                }
+//                else
+//                {
+//        
+//                }
+    }
+
+    
 
     [self.collectionViewLayout invalidateLayout];
 }
 
 - (void) didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
 {
-    [self.collectionView reloadData];
+//    [self.collectionView reloadData];
+//AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenwidth = screenRect.size.width;
+    int widthValue=screenwidth;
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
@@ -426,7 +457,20 @@
     }
     else
     {
-    
+//        
+//        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+//        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
+//        {
+//            NSLog(@"hello");
+//           
+//                        appdelegate.slidingController.anchorLeftRevealAmount =widthValue ;
+//            
+//        }
+//        else
+//        {
+//           
+//                                 appdelegate.slidingController.anchorLeftRevealAmount =widthValue ;
+//        }
     }
     [self.collectionView reloadData];
 }

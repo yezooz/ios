@@ -38,8 +38,6 @@
     storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     _rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
     
-    
-    
     _rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
     
     
@@ -243,6 +241,7 @@
     
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
+    int widthValue=screenwidth;
     
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {
@@ -257,7 +256,6 @@
     {
         // For iphone Only..
         _slidingController = [ECSlidingViewController slidingWithTopViewController:_rootViewController];
-        
         _slidingController.underRightViewController = _rightViewController;
         _slidingController.underLeftViewController.view.layer.shadowColor = [UIColor redColor].CGColor;
         _slidingController.underLeftViewController.view.layer.shadowRadius = 10.0f;
@@ -268,15 +266,14 @@
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
         {
-            _slidingController.anchorLeftRevealAmount = screenwidth *.75;
+            _slidingController.anchorLeftRevealAmount = widthValue - (widthValue/4);
         }
         else
         {
-            _slidingController.anchorLeftRevealAmount = screenwidth *.45;
+            _slidingController.anchorLeftRevealAmount = widthValue -(widthValue/4);
         }
         // configure anchored layout
-//        _slidingController.anchorRightPeekAmount= 80.0;
-//        _slidingController.anchorLeftRevealAmount =0;
+
         [_rootViewController.view addGestureRecognizer:_slidingController.panGesture];
         self.window.rootViewController = _slidingController;
     }
