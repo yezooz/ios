@@ -36,41 +36,90 @@
                             </connections>
                         </barButtonItem>
                         <view key="titleView" contentMode="scaleToFill" id="OBL-Ce-ysD">
-                            <rect key="frame" x="215" y="7" width="170" height="30"/>
+                            <rect key="frame" x="215" y="-10" width="170" height="64"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <subviews>
-                                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oHc-MV-xzz">
-                                    <rect key="frame" x="115" y="0.0" width="55" height="34"/>
-                                    <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="16"/>
-                                    <state key="normal" title="GLUED">
-                                        <color key="titleColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
-                                    </state>
-                                    <connections>
-                                        <action selector="gluedButtonAction:" destination="oZD-CW-XSU" eventType="touchUpInside" id="RlU-AA-j89"/>
-                                    </connections>
-                                </button>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eyS-7L-ZIK">
-                                    <rect key="frame" x="0.0" y="0.0" width="69" height="34"/>
-                                    <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="16"/>
-                                    <state key="normal" title="UNREAD">
-                                        <color key="titleColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
-                                    </state>
-                                    <connections>
-                                        <action selector="unReadButtonAction:" destination="oZD-CW-XSU" eventType="touchUpInside" id="ggg-um-ymQ"/>
-                                    </connections>
-                                </button>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3Dq-eU-OmO" userLabel="UnReadView">
+                                    <rect key="frame" x="0.0" y="0.0" width="85" height="64"/>
+                                    <subviews>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eyS-7L-ZIK">
+                                            <rect key="frame" x="8" y="0.0" width="69" height="64"/>
+                                            <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="16"/>
+                                            <state key="normal" title="UNREAD">
+                                                <color key="titleColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                            </state>
+                                            <connections>
+                                                <action selector="unReadButtonAction:" destination="oZD-CW-XSU" eventType="touchUpInside" id="ggg-um-ymQ"/>
+                                            </connections>
+                                        </button>
+                                    </subviews>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                    <constraints>
+                                        <constraint firstItem="eyS-7L-ZIK" firstAttribute="centerY" secondItem="3Dq-eU-OmO" secondAttribute="centerY" id="0jf-Sz-irm"/>
+                                        <constraint firstAttribute="bottom" secondItem="eyS-7L-ZIK" secondAttribute="bottom" id="GUM-zl-3e9"/>
+                                        <constraint firstItem="eyS-7L-ZIK" firstAttribute="top" secondItem="3Dq-eU-OmO" secondAttribute="top" id="ZBX-ca-9iL"/>
+                                        <constraint firstItem="eyS-7L-ZIK" firstAttribute="centerX" secondItem="3Dq-eU-OmO" secondAttribute="centerX" id="awN-PX-zvz"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Jg0-2f-Xep" userLabel="GlueView">
+                                    <rect key="frame" x="85" y="0.0" width="85" height="64"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8Ka-bY-ldN">
+                                            <rect key="frame" x="15" y="15" width="55" height="34"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oHc-MV-xzz">
+                                                    <rect key="frame" x="0.0" y="0.0" width="55" height="34"/>
+                                                    <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="16"/>
+                                                    <state key="normal" title="GLUED">
+                                                        <color key="titleColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="gluedButtonAction:" destination="oZD-CW-XSU" eventType="touchUpInside" id="RlU-AA-j89"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                            <constraints>
+                                                <constraint firstAttribute="bottom" secondItem="oHc-MV-xzz" secondAttribute="bottom" id="17v-sY-1JK"/>
+                                                <constraint firstItem="oHc-MV-xzz" firstAttribute="top" secondItem="8Ka-bY-ldN" secondAttribute="top" id="L6z-of-eoZ"/>
+                                                <constraint firstAttribute="trailing" secondItem="oHc-MV-xzz" secondAttribute="trailing" id="Y7T-V3-CDt"/>
+                                                <constraint firstItem="oHc-MV-xzz" firstAttribute="leading" secondItem="8Ka-bY-ldN" secondAttribute="leading" id="i5u-Rr-u9S"/>
+                                            </constraints>
+                                        </view>
+                                    </subviews>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                    <constraints>
+                                        <constraint firstItem="8Ka-bY-ldN" firstAttribute="centerY" secondItem="Jg0-2f-Xep" secondAttribute="centerY" id="6FK-9O-hwc"/>
+                                        <constraint firstItem="8Ka-bY-ldN" firstAttribute="centerX" secondItem="Jg0-2f-Xep" secondAttribute="centerX" id="qAH-Hx-GBq"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3Xj-nY-Px2" userLabel="glueViewShow">
+                                    <rect key="frame" x="100" y="64" width="55" height="0.0"/>
+                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" id="67z-b9-ykB"/>
+                                    </constraints>
+                                </view>
                             </subviews>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                             <constraints>
-                                <constraint firstAttribute="trailing" secondItem="oHc-MV-xzz" secondAttribute="trailing" id="EY8-tP-FcU"/>
-                                <constraint firstItem="oHc-MV-xzz" firstAttribute="top" secondItem="OBL-Ce-ysD" secondAttribute="top" id="ORa-rf-WBE"/>
-                                <constraint firstItem="eyS-7L-ZIK" firstAttribute="leading" secondItem="OBL-Ce-ysD" secondAttribute="leading" id="R7E-qi-eZw"/>
-                                <constraint firstItem="oHc-MV-xzz" firstAttribute="leading" secondItem="eyS-7L-ZIK" secondAttribute="trailing" constant="20" id="hTw-dH-dNg"/>
-                                <constraint firstItem="eyS-7L-ZIK" firstAttribute="top" secondItem="OBL-Ce-ysD" secondAttribute="top" id="y0F-ht-Z2Y"/>
+                                <constraint firstItem="Jg0-2f-Xep" firstAttribute="top" secondItem="OBL-Ce-ysD" secondAttribute="top" id="0bU-21-Fr1"/>
+                                <constraint firstItem="Jg0-2f-Xep" firstAttribute="leading" secondItem="3Dq-eU-OmO" secondAttribute="trailing" id="24E-tz-QK8"/>
+                                <constraint firstAttribute="trailing" secondItem="Jg0-2f-Xep" secondAttribute="trailing" id="2z3-xU-MsQ"/>
+                                <constraint firstItem="3Xj-nY-Px2" firstAttribute="top" secondItem="OBL-Ce-ysD" secondAttribute="top" id="FEb-ZB-bb0"/>
+                                <constraint firstItem="oHc-MV-xzz" firstAttribute="trailing" secondItem="3Xj-nY-Px2" secondAttribute="trailing" id="HxI-cL-UyG"/>
+                                <constraint firstAttribute="bottom" secondItem="3Dq-eU-OmO" secondAttribute="bottom" id="LWz-we-iDD"/>
+                                <constraint firstAttribute="bottom" secondItem="3Xj-nY-Px2" secondAttribute="bottom" id="Sos-62-E8A"/>
+                                <constraint firstItem="Jg0-2f-Xep" firstAttribute="width" secondItem="3Dq-eU-OmO" secondAttribute="width" id="TXA-9F-Z2P"/>
+                                <constraint firstItem="oHc-MV-xzz" firstAttribute="leading" secondItem="3Xj-nY-Px2" secondAttribute="leading" id="Z5y-0d-WEW"/>
+                                <constraint firstItem="Jg0-2f-Xep" firstAttribute="leading" secondItem="3Dq-eU-OmO" secondAttribute="trailing" id="j6n-iV-UgJ"/>
+                                <constraint firstItem="3Dq-eU-OmO" firstAttribute="top" secondItem="OBL-Ce-ysD" secondAttribute="top" id="nw1-kt-rBz"/>
+                                <constraint firstItem="3Dq-eU-OmO" firstAttribute="leading" secondItem="OBL-Ce-ysD" secondAttribute="leading" id="pWq-pu-Dd4"/>
+                                <constraint firstAttribute="bottom" secondItem="Jg0-2f-Xep" secondAttribute="bottom" id="tHx-Ky-hxC"/>
                             </constraints>
                             <variation key="default">
                                 <mask key="constraints">
-                                    <exclude reference="hTw-dH-dNg"/>
+                                    <exclude reference="FEb-ZB-bb0"/>
                                 </mask>
                             </variation>
                         </view>
@@ -94,7 +143,7 @@
                 </collectionViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Lt9-2L-yg3" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4338" y="55"/>
+            <point key="canvasLocation" x="4253" y="46"/>
         </scene>
         <!--Table View Controller-->
         <scene sceneID="E1z-kn-CcE">

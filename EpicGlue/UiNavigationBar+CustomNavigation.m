@@ -20,8 +20,8 @@
     }
     else
     {
-        newSize = CGSizeMake(320, 45);
+        newSize = size;
     }
-        return newSize;
+    return newSize;
 }
 @end

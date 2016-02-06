@@ -33,5 +33,6 @@
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMenu;
 @property (strong, nonatomic) IBOutlet UIButton *unreadButton;
 @property (strong, nonatomic) IBOutlet UIButton *gluedButton;
+@property (strong, nonatomic) IBOutlet UIView *navigationView;
 
 @end
