@@ -188,6 +188,7 @@
     float crocodileHeight = _navigationView.frame.size.height;
     CGSize makesize = self.navigationController.navigationBar.frame.size;
     ImageViewCorocodilteeth.frame = CGRectMake(0-makesize.width*.2,crocodileHeight, makesize.width,10);
+    
 //    ImageViewCorocodilteeth.frame = CGRectMake(-screenRect.size.width,crocodileHeight-10, screenRect.size.width*3,10);
     [_navigationView addSubview:ImageViewCorocodilteeth];
 }
@@ -386,7 +387,6 @@
     //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
         if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
-
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation))
         {
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
@@ -396,12 +396,8 @@
         {
             _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
             _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
-           
-
         }
-
     }
-
     [self.collectionViewLayout invalidateLayout];
 }
 
@@ -500,7 +496,6 @@
            permittedArrowDirections:WYPopoverArrowDirectionUp | WYPopoverArrowDirectionDown
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
-
 }
 
 #pragma mark - UIScrollViewDelegate
@@ -536,8 +531,6 @@
                 {
 
                 }];
-
-
                 [[ItemManager instance] unpinItem:_item];
 
             } else
@@ -753,9 +746,6 @@
     isGlue = YES;
     isTeeth = NO;
     
-    [self animationImage];
-
-    
     [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
      self.unreadButton.userInteractionEnabled=YES;
@@ -767,8 +757,6 @@
     [ItemManager instance].selectedTab = Glued;
     
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
-
-
 }
 
 - (IBAction)segmentTitle:(UISegmentedControl *)sender

@@ -15,7 +15,7 @@
                 <rect key="frame" x="0.0" y="0.0" width="300" height="600"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jTR-3s-WJz">
-                        <rect key="frame" x="0.0" y="0.0" width="300" height="475"/>
+                        <rect key="frame" x="0.0" y="10" width="300" height="475"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dbP-Ba-yNh">
                                 <rect key="frame" x="10" y="10" width="50" height="50"/>
@@ -230,7 +230,7 @@
                                                 <rect key="frame" x="0.0" y="0.0" width="280" height="30"/>
                                             </button>
                                             <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ArrowUp" translatesAutoresizingMaskIntoConstraints="NO" id="l5N-SF-1bE">
-                                                <rect key="frame" x="131" y="8" width="13" height="14"/>
+                                                <rect key="frame" x="132" y="7" width="16" height="16"/>
                                                 <color key="tintColor" red="0.1647058824" green="0.19215686269999999" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
                                             </imageView>
                                         </subviews>
@@ -308,7 +308,7 @@
             <constraints>
                 <constraint firstAttribute="trailing" secondItem="jTR-3s-WJz" secondAttribute="trailing" id="Kk3-L0-N4O"/>
                 <constraint firstItem="jTR-3s-WJz" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="anE-P1-0Vv"/>
-                <constraint firstItem="jTR-3s-WJz" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="bRI-Pu-UZQ"/>
+                <constraint firstItem="jTR-3s-WJz" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="bRI-Pu-UZQ"/>
             </constraints>
             <size key="customSize" width="227" height="556"/>
             <connections>
