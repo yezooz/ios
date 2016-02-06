@@ -363,8 +363,7 @@
     }
 }
 
-- (void)            attributedLabel:(TTTAttributedLabel *)label
-didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
+- (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
 {
     NSRange range = [result rangeAtIndex:0];
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedHashtagAndMention:)])

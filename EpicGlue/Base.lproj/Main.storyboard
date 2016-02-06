@@ -82,10 +82,12 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
+                        <outlet property="barView" destination="OBL-Ce-ysD" id="Ipi-FY-fdf"/>
                         <outlet property="buttonMagnifying" destination="SLI-c4-R0t" id="C4G-x4-cfi"/>
                         <outlet property="buttonMenu" destination="0SN-Ao-9aZ" id="bYy-kY-ytY"/>
                         <outlet property="collectionView" destination="ToN-yE-KYu" id="2lO-cC-rbW"/>
                         <outlet property="gluedButton" destination="oHc-MV-xzz" id="GVe-PJ-AC1"/>
+                        <outlet property="navigationBar" destination="xSy-51-DbT" id="eNx-r2-Cy0"/>
                         <outlet property="unreadButton" destination="eyS-7L-ZIK" id="6f8-cG-m21"/>
                         <segue destination="p3H-23-EKU" kind="modal" identifier="WebViewController" id="ZZN-n8-AwM"/>
                     </connections>
@@ -272,12 +274,21 @@
                                                     <constraint firstAttribute="bottom" secondItem="YX4-gN-ZkE" secondAttribute="bottom" constant="20" id="8CN-zu-GDH"/>
                                                     <constraint firstItem="YX4-gN-ZkE" firstAttribute="top" secondItem="iGU-K4-ztb" secondAttribute="bottom" constant="10" id="Hmf-2k-oAM"/>
                                                     <constraint firstAttribute="trailing" secondItem="YX4-gN-ZkE" secondAttribute="trailing" constant="20" id="JPF-xa-8Xv"/>
+                                                    <constraint firstItem="YX4-gN-ZkE" firstAttribute="centerX" secondItem="iGU-K4-ztb" secondAttribute="centerX" id="X8L-CB-6CR"/>
                                                     <constraint firstItem="2zp-cC-qQZ" firstAttribute="top" secondItem="fG6-ef-O2L" secondAttribute="top" id="XDV-Ib-Rvt"/>
                                                     <constraint firstItem="cUd-sj-uNf" firstAttribute="top" secondItem="fG6-ef-O2L" secondAttribute="top" constant="5" id="gIn-6Z-msJ"/>
+                                                    <constraint firstItem="YX4-gN-ZkE" firstAttribute="leading" secondItem="fG6-ef-O2L" secondAttribute="leading" constant="20" id="gsL-cs-UBJ"/>
                                                     <constraint firstItem="iGU-K4-ztb" firstAttribute="trailing" secondItem="cUd-sj-uNf" secondAttribute="trailing" id="qYP-HH-eKb"/>
+                                                    <constraint firstAttribute="trailing" secondItem="YX4-gN-ZkE" secondAttribute="trailing" constant="20" id="wZX-63-S3I"/>
                                                     <constraint firstAttribute="trailing" secondItem="2zp-cC-qQZ" secondAttribute="trailing" constant="10" id="wyZ-mg-tfM"/>
                                                     <constraint firstItem="cUd-sj-uNf" firstAttribute="leading" secondItem="fG6-ef-O2L" secondAttribute="leading" constant="10" id="z0g-Ga-99p"/>
                                                 </constraints>
+                                                <variation key="default">
+                                                    <mask key="constraints">
+                                                        <exclude reference="89j-Zw-Ov6"/>
+                                                        <exclude reference="JPF-xa-8Xv"/>
+                                                    </mask>
+                                                </variation>
                                             </view>
                                         </subviews>
                                         <color key="backgroundColor" red="1" green="0.89803921568627454" blue="0.49803921568627452" alpha="1" colorSpace="calibratedRGB"/>
@@ -1920,7 +1931,6 @@
     <resources>
         <image name="AuthorImage" width="278" height="278"/>
         <image name="Lock" width="30" height="30"/>
-        <image name="Setting" width="30" height="30"/>
         <image name="_logo" width="250" height="54"/>
         <image name="accept-1" width="20" height="20"/>
         <image name="add" width="30" height="30"/>

@@ -219,6 +219,7 @@
 
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
+    int widthValue=screenwidth;
     
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {
@@ -233,21 +234,19 @@
     {
         // For iphone Only..
         _slidingController = [ECSlidingViewController slidingWithTopViewController:_rootViewController];
-        
         _slidingController.underRightViewController = _rightViewController;
         
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
         {
-            _slidingController.anchorLeftRevealAmount = screenwidth *.75;
+            _slidingController.anchorLeftRevealAmount = widthValue - (widthValue/4);
         }
         else
         {
-            _slidingController.anchorLeftRevealAmount = screenwidth *.45;
+            _slidingController.anchorLeftRevealAmount = widthValue -(widthValue/4);
         }
         // configure anchored layout
-//        _slidingController.anchorRightPeekAmount= 80.0;
-//        _slidingController.anchorLeftRevealAmount =0;
+
         [_rootViewController.view addGestureRecognizer:_slidingController.panGesture];
         self.window.rootViewController = _slidingController;
     }

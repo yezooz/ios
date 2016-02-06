@@ -114,10 +114,11 @@
 
 - (void) UpdateMenu
 {
-    AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
+//    AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
     
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
+    int widthValue=screenwidth;
    
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
@@ -139,14 +140,14 @@
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
         {
-            self.view.frame=CGRectMake(screenwidth *.25, 0, screenwidth *.75  ,self.view.frame.size.height);
-            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
+            self.view.frame=CGRectMake(widthValue/4, 0, widthValue-(widthValue/4)  ,self.view.frame.size.height);
+//            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
             
         }
         else
         {
-            self.view.frame=CGRectMake(screenwidth *.55, 0, screenwidth *.45  ,self.view.frame.size.height);
-            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.45;
+            self.view.frame=CGRectMake(widthValue/4, 0, widthValue-(widthValue/4) ,self.view.frame.size.height);
+//            appdelegate.slidingController.anchorLeftRevealAmount =widthValue -(widthValue/4);
         }
 
     }

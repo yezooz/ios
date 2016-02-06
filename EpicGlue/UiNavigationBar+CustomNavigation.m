@@ -16,7 +16,7 @@
     CGSize newSize;
     if (size.height ==0)
     {
-        newSize = CGSizeMake(screenwidth,140);
+        newSize = CGSizeMake(screenwidth,64);
     }
     else
     {
