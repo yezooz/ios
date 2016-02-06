@@ -9,5 +9,10 @@
 #import "HeaderView.h"
 
 @implementation HeaderView
+- (void) awakeFromNib
+{
+    [super awakeFromNib];
+    self.colorView.layer.cornerRadius=5;
+}
 
 @end

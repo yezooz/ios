@@ -146,22 +146,16 @@
                             options:WYPopoverAnimationOptionFadeWithScale];
     
     // View Shadow
-
-    
-    [self.view.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.00]CGColor]];
-    [self.view.layer setShadowOffset:CGSizeMake(0, 5)];
-    [self.view.layer setShadowOpacity:0.5];
-    
-    
-    self.view.layer.shadowOpacity = 1.0f;
-    self.view.layer.shadowRadius = 10.0f;
-    self.view.layer.shadowColor = [UIColor redColor].CGColor;
+//    self.view.layer.shadowOpacity = 1.0f;
+//    self.view.layer.shadowRadius = 50.0f;
+//    self.view.layer.shadowColor = [UIColor redColor].CGColor;
     
 }
 
 //new code of show crocodileTeeth and show image
 - (void)viewDidLayoutSubviews
 {
+    appdelegate.slidingController.anchorLeftRevealAmount=appdelegate.slidingController.view.frame.size.width-(appdelegate.slidingController.view.frame.size.width/4);
     [self navigationButtonView];
 }
 -(void)navigationButtonView
@@ -401,37 +395,15 @@
         }
 
     }
-    else
-    {
-      
-        
-//                UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-//                if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
-//                {
-//                    NSLog(@"hello");
-//        
-//                    
-//        
-//                }
-//                else
-//                {
-//        
-//                }
-    }
-
-    
 
     [self.collectionViewLayout invalidateLayout];
 }
 
 - (void) didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
 {
-//    [self.collectionView reloadData];
-//AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
-    CGRect screenRect = [[UIScreen mainScreen] bounds];
-    CGFloat screenwidth = screenRect.size.width;
-    int widthValue=screenwidth;
+    [self.collectionView reloadData];
 
+    
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
@@ -446,24 +418,6 @@
             rectButtonPopUPIPad = CGRectMake(700, 100, 10, 10);
         }
     }
-    else
-    {
-//        
-//        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-//        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
-//        {
-//            NSLog(@"hello");
-//           
-//                        appdelegate.slidingController.anchorLeftRevealAmount =widthValue ;
-//            
-//        }
-//        else
-//        {
-//           
-//                                 appdelegate.slidingController.anchorLeftRevealAmount =widthValue ;
-//        }
-    }
-    [self.collectionView reloadData];
 }
 
 #pragma mark - CollectionViewDelegate Method
@@ -754,6 +708,7 @@
 
 - (IBAction)menuButton:(UIBarButtonItem *)sender
 {
+   
     if (self.slidingViewController.currentTopViewPosition == ECSlidingViewControllerTopViewPositionCentered)
     {
         [self.slidingViewController anchorTopViewToLeftAnimated:YES];

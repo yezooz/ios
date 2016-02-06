@@ -46,7 +46,7 @@
 @end
 
 @implementation RightMenuViewController
-{
+{AppDelegate *appdelegate;
     NSMutableArray *colorArray;
 @private
     NSIndexPath *_selected;
@@ -83,21 +83,20 @@
     self.labelCurrentPlan.attributedText = currentPlanString;
     
     //Hide logout Button
-    self.buttonLogout.hidden=YES;
+    self.buttonLogout.hidden=NO;
     
-
+    
     // TabelView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
-
-    // Upgrade Button
-//    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
-//    [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
-//    [self.buttonUpgrade.layer setShadowOpacity:0.5];
     
-
+    // Upgrade Button
+    //    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
+    //    [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
+    //    [self.buttonUpgrade.layer setShadowOpacity:0.5];
+    
     [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-
+    
     [self setNotifications];
     
 }
@@ -112,14 +111,12 @@
 -(void)viewDidLayoutSubviews
 {
     [super viewDidLayoutSubviews];
-//    self.view.frame=CGRectMake(80, 0, 240  ,self.view.frame.size.height);
 
     [self UpdateMenu];
 }
 
 - (void) UpdateMenu
 {
-//    AppDelegate *appdelegate = (AppDelegate*)[[UIApplication sharedApplication] delegate];
     
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
@@ -133,6 +130,7 @@
             // portrait
 
             self.view.frame=CGRectMake(screenwidth *.65, 0, screenwidth *.35  ,self.view.frame.size.height);
+            
         }
         else
         {
@@ -146,13 +144,10 @@
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
         {
             self.view.frame=CGRectMake(widthValue/4, 0, widthValue-(widthValue/4)  ,self.view.frame.size.height);
-//            appdelegate.slidingController.anchorLeftRevealAmount =screenwidth *.75;
-            
         }
         else
         {
             self.view.frame=CGRectMake(widthValue/4, 0, widthValue-(widthValue/4) ,self.view.frame.size.height);
-//            appdelegate.slidingController.anchorLeftRevealAmount =widthValue -(widthValue/4);
         }
 
     }
@@ -246,7 +241,7 @@
         headerView.delegate = self;
         headerView.buttonExpand.tag = section;
         headerView.labelName.textAlignment = NSTextAlignmentLeft;
-        headerView.colorView.layer.cornerRadius=8;
+//        headerView.colorView.layer.cornerRadius=8;
         headerView.colorView.backgroundColor=[UIColor colorWithRed:247/255.0 green:172/255.0 blue:17/255.0 alpha:1.0];
 //        headerView.labelName.text = @"Everything";
 //        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];
@@ -273,7 +268,7 @@
         headerView.delegate = self;
         headerView.buttonExpand.tag = section;
         headerView.labelName.textAlignment = NSTextAlignmentLeft;
-        headerView.colorView.layer.cornerRadius=8;
+//        headerView.colorView.layer.cornerRadius=8;
         headerView.colorView.backgroundColor=[UIColor blueColor];
         //        headerView.labelName.text = @"Everything";
         //        [headerView.ImageViewIcon setImageWithURL:[NSURL URLWithString:@"https://cdn3.iconfinder.com/data/icons/glypho-free/64/home-128.png"]];

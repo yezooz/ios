@@ -15,12 +15,12 @@
                     <rect key="frame" x="0.0" y="0.0" width="400" height="40"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="252" horizontalCompressionResistancePriority="754" verticalCompressionResistancePriority="753" text="Count" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c1G-Gk-Huu">
-                            <rect key="frame" x="119" y="12" width="38" height="16"/>
+                            <rect key="frame" x="117" y="12" width="38" height="16"/>
                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
                             <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="253" horizontalCompressionResistancePriority="755" verticalCompressionResistancePriority="751" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2tX-G8-II3">
+                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="253" horizontalCompressionResistancePriority="755" verticalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2tX-G8-II3">
                             <rect key="frame" x="360" y="9" width="10" height="22"/>
                             <color key="tintColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
                             <state key="normal" image="activedark-1">
@@ -28,15 +28,15 @@
                             </state>
                         </button>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rj4-6R-ZJU">
-                            <rect key="frame" x="20" y="14" width="12" height="12"/>
+                            <rect key="frame" x="20" y="15" width="10" height="10"/>
                             <color key="backgroundColor" red="0.96862745098039216" green="0.67450980392156867" blue="0.066666666666666666" alpha="1" colorSpace="calibratedRGB"/>
                             <constraints>
-                                <constraint firstAttribute="width" constant="12" id="CBK-NU-mdJ"/>
-                                <constraint firstAttribute="height" constant="12" id="Yyy-vA-NqR"/>
+                                <constraint firstAttribute="width" constant="10" id="CBK-NU-mdJ"/>
+                                <constraint firstAttribute="height" constant="10" id="Yyy-vA-NqR"/>
                             </constraints>
                         </view>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" text="Everything " lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1hS-cs-dyU">
-                            <rect key="frame" x="42" y="11" width="72" height="18"/>
+                            <rect key="frame" x="40" y="11" width="72" height="18"/>
                             <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
                             <nil key="highlightedColor"/>
                         </label>

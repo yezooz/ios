@@ -240,21 +240,27 @@
     else
     {
         // For iphone Only..
-        ECSlidingViewController *slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-        slidingController.underRightViewController = appdelegate.rightViewController;
+        appdelegate.slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
+        appdelegate.slidingController.underRightViewController = appdelegate.rightViewController;
+        
+        rootViewController.view.layer.shadowOpacity = 1.0f;
+        rootViewController.view.layer.shadowRadius = 10.0f;
+        rootViewController.view.layer.shadowColor = [UIColor blackColor].CGColor;
         
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
         {
-             slidingController.anchorLeftRevealAmount = screenwidth *.75;
+            appdelegate.slidingController.anchorLeftRevealAmount=appdelegate.slidingController.view.frame.size.width-(appdelegate.slidingController.view.frame.size.width/4);
         }
         else
         {
-            slidingController.anchorLeftRevealAmount = screenwidth *.45;
+            appdelegate.slidingController.anchorLeftRevealAmount=appdelegate.slidingController.view.frame.size.width-(appdelegate.slidingController.view.frame.size.width/4);
         }
-        [rootViewController.view addGestureRecognizer:slidingController.panGesture];
-        slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-        [self presentViewController:slidingController animated:YES completion:nil];
+        
+        [rootViewController.view addGestureRecognizer:appdelegate.slidingController.panGesture];
+        appdelegate.slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+        [self presentViewController:appdelegate.slidingController animated:YES completion:nil];
+       
     }
 }
 

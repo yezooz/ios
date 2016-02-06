@@ -236,13 +236,10 @@
 
 - (void) navigateToItemsScreens
 {
+    _rootViewController.view.layer.shadowOpacity = 1.0f;
+    _rootViewController.view.layer.shadowRadius = 50.0f;
+    _rootViewController.view.layer.shadowColor = [UIColor darkGrayColor].CGColor;
 
-    
-    
-    CGRect screenRect = [[UIScreen mainScreen] bounds];
-    CGFloat screenwidth = screenRect.size.width;
-    int widthValue=screenwidth;
-    
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {
         // For iPad Only...
@@ -251,26 +248,27 @@
         if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
             _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
         self.window.rootViewController = _splitController;
+        
+        
     }
     else
     {
         // For iphone Only..
         _slidingController = [ECSlidingViewController slidingWithTopViewController:_rootViewController];
         _slidingController.underRightViewController = _rightViewController;
-        _slidingController.underLeftViewController.view.layer.shadowColor = [UIColor redColor].CGColor;
-        _slidingController.underLeftViewController.view.layer.shadowRadius = 10.0f;
-        _slidingController.underLeftViewController.view.layer.shadowOpacity = 0.75f;
-
         
-        
+        _rootViewController.view.layer.shadowOpacity = 1.0f;
+        _rootViewController.view.layer.shadowRadius = 10.0f;
+        _rootViewController.view.layer.shadowColor = [UIColor blackColor].CGColor;
+       
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
         {
-            _slidingController.anchorLeftRevealAmount = widthValue - (widthValue/4);
+            _slidingController.anchorLeftRevealAmount=_slidingController.view.frame.size.width-(_slidingController.view.frame.size.width/4);
         }
         else
         {
-            _slidingController.anchorLeftRevealAmount = widthValue -(widthValue/4);
+           _slidingController.anchorLeftRevealAmount=_slidingController.view.frame.size.width-(_slidingController.view.frame.size.width/4);
         }
         // configure anchored layout
 
