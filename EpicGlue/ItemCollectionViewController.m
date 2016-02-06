@@ -41,7 +41,7 @@
     
     UIView *viewCell;
 
-    BOOL isGlue;
+    BOOL isGlue,isTeeth;
     IBOutlet UIView *glueViewShow;
     IBOutlet UIView *glueView;
     IBOutlet UIButton *gluedButton;
@@ -71,12 +71,16 @@
 {
     [super viewDidLoad];
     isGlue = NO;
+    isTeeth = NO;
     imageViewGlude = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"glued"]];
     
-    UIImage *image = [[UIImage imageNamed:@"zigzag"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
     
+    UIImage *image = [[UIImage imageNamed:@"zigzag"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
     ImageViewCorocodilteeth = [[UIImageView alloc]initWithImage:image];
-     [self navigationButtonView];
+    
+    
+    
+    [self navigationButtonView];
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
@@ -168,6 +172,11 @@
     {
         [self showImageGlue];
     }
+    if (isTeeth == YES)
+    {
+        [self showImageCorocodilteeth];
+    }
+    
 }
 -(void)showImageGlue
 {
@@ -726,6 +735,7 @@
     [imageViewGlude removeFromSuperview];
     [self showImageCorocodilteeth];
     isGlue = NO;
+    isTeeth = YES;
     
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
@@ -745,6 +755,7 @@
     [ImageViewCorocodilteeth removeFromSuperview];
     [self showImageGlue];
     isGlue = YES;
+    isTeeth = NO;
     
     [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
