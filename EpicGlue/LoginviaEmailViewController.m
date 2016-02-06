@@ -247,6 +247,4 @@
         [self presentViewController:appdelegate.slidingController animated:YES completion:nil];
     }
 }
-
-
 @end

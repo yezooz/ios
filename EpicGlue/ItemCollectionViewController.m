@@ -7,6 +7,8 @@
 //
 
 #import <CocoaLumberjack/DDLogMacros.h>
+#import <QuartzCore/QuartzCore.h>
+
 #import "ItemCollectionViewController.h"
 #import "ItemList.h"
 #import "ItemManager.h"
@@ -26,6 +28,7 @@
 #import "ItemHashList.h"
 #import "RightMenuViewController.h"
 
+
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate>
 {
     AppDelegate *appdelegate;
@@ -41,7 +44,7 @@
     
     UIView *viewCell;
 
-    BOOL isGlue;
+    BOOL isGlue,isTeeth;
     IBOutlet UIView *glueViewShow;
     IBOutlet UIView *glueView;
     IBOutlet UIButton *gluedButton;
@@ -73,20 +76,18 @@
     [super viewDidLoad];
     //navigation bar item
     {
-
     isGlue = NO;
+    isTeeth = NO;
     imageViewGlude = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"glued"]];
     
-    UIImage *image = [[UIImage imageNamed:@"zigzag"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
-    
+    UIImage *image = [[UIImage imageNamed:@"tooth-img"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
     ImageViewCorocodilteeth = [[UIImageView alloc]initWithImage:image];
-     [self navigationButtonView];
+    
+    [self navigationButtonView];
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
             [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
         [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
     }
-    
-
 
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
     _splitViewController = appdelegate.splitController;
@@ -168,12 +169,17 @@
     {
         [self showImageGlue];
     }
+    if (isTeeth == YES)
+    {
+        [self showImageCorocodilteeth];
+    }
+    
 }
 -(void)showImageGlue
 {
     [imageViewGlude removeFromSuperview];
     float glueHeight = glueView.frame.size.height;
-    imageViewGlude.frame =CGRectMake(glueViewShow.frame.origin.x,glueHeight, glueViewShow.frame.size.width, 60);
+    imageViewGlude.frame =CGRectMake(glueViewShow.frame.origin.x,glueHeight+10, glueViewShow.frame.size.width, 60);
     [_navigationView addSubview:imageViewGlude];
 }
 -(void)showImageCorocodilteeth
@@ -181,7 +187,7 @@
      [ImageViewCorocodilteeth removeFromSuperview];
     float crocodileHeight = _navigationView.frame.size.height;
     CGSize makesize = self.navigationController.navigationBar.frame.size;
-    ImageViewCorocodilteeth.frame = CGRectMake(0-makesize.width*.2,crocodileHeight-10, makesize.width,10);
+    ImageViewCorocodilteeth.frame = CGRectMake(0-makesize.width*.2,crocodileHeight, makesize.width,10);
 //    ImageViewCorocodilteeth.frame = CGRectMake(-screenRect.size.width,crocodileHeight-10, screenRect.size.width*3,10);
     [_navigationView addSubview:ImageViewCorocodilteeth];
 }
@@ -722,10 +728,11 @@
 #pragma mark - Actions
 - (IBAction)unReadButtonAction:(id)sender
 {
+    
     [imageViewGlude removeFromSuperview];
     [self showImageCorocodilteeth];
     isGlue = NO;
-    
+    isTeeth = YES;
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled=NO;
@@ -744,6 +751,10 @@
     [ImageViewCorocodilteeth removeFromSuperview];
     [self showImageGlue];
     isGlue = YES;
+    isTeeth = NO;
+    
+    [self animationImage];
+
     
     [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
@@ -875,5 +886,4 @@
     [self hideSearchBar];
     [searchBar resignFirstResponder];
 }
-
 @end

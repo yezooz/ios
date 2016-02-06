@@ -9,6 +9,5 @@
 #import <UIKit/UIKit.h>
 
 @interface UINavigationBar (customNav)
-- (CGSize)changeHeight:(CGSize)size;
 @end
 
