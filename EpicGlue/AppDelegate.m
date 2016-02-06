@@ -47,17 +47,6 @@
     CGSize makeSize = _rootViewController.navigationController.navigationBar.frame.size;
         int width = makeSize.width*.6;
     itemCollectionView.navigationView.frame = CGRectMake(makeSize.width*.2, 0, width, makeSize.height);
-//    ItemCollectionViewController *itemCollectionView ;
-//    = [_rootViewController.viewControllers firstObject];
-
-//    UICollectionViewController *rootViewController = (UICollectionViewController *)[storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
-//    NSArray *viewContrlls=[[NSArray alloc] initWithArray:[_rootViewController viewControllers]];
-//
-//    //
-//    CGSize makesize = self.navigationController.navigationBar.frame.size;
-//    int width = makesize.width*.6;
-//    _navigationView.frame = CGRectMake(makesize.width*.2, 0, width, makesize.height);
-//    //
     
     
     // Initialize managers

@@ -9,6 +9,8 @@
 #import "UiNavigationBar+CustomNavigation.h"
 
 @implementation UINavigationBar (customNav)
+
+
 - (CGSize)sizeThatFits:(CGSize)size
 {
     CGRect screenRect = [[UIScreen mainScreen] bounds];
