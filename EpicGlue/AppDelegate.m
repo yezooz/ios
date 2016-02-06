@@ -38,8 +38,6 @@
     storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     _rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
     
-    
-    
     _rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
     
     

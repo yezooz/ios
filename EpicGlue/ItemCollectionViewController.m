@@ -40,8 +40,14 @@
     NSUInteger _index;
     
     UIView *viewCell;
-    IBOutlet UINavigationItem *navigationBar;
-    IBOutlet UIView *barView;
+
+    BOOL isGlue;
+    IBOutlet UIView *glueViewShow;
+    IBOutlet UIView *glueView;
+    IBOutlet UIButton *gluedButton;
+    IBOutlet UIButton *unreadButton;
+    UIImageView *imageViewGlude ;
+    UIImageView *ImageViewCorocodilteeth;
 }
 @end
 
@@ -52,7 +58,7 @@
     BOOL _viewInTransition;
     CGFloat _lastContentOffset;
     UICollectionView *_collectionView;
-    UIImageView *imageViewGlude;
+
 }
 
 @synthesize timer = _timer;
@@ -65,20 +71,18 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
+    //navigation bar item
+    {
+
     isGlue = NO;
     imageViewGlude = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"glued"]];
     
-    imageViewGlude = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"teeth"]];
-//    [imageViewGlude removeFromSuperview];
-//float glueHeight = navigationBar.view.frame.size.height;
-//    float glueHeight = barView.frame.size.height;
-    imageViewGlude.frame =CGRectMake(self.navigationController.view.frame.origin.x,35, 320, 10);
-    [barView addSubview:imageViewGlude];
-
+    UIImage *image = [[UIImage imageNamed:@"zigzag"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
+    
+    ImageViewCorocodilteeth = [[UIImageView alloc]initWithImage:image];
+     [self navigationButtonView];
     self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
-    //navigation bar item
-    {
-        [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+            [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
         [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
     }
     

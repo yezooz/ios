@@ -41,6 +41,7 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllandUnread;
+@property (strong, nonatomic) IBOutlet UIButton *buttonLogout;
 
 @end
 
@@ -80,6 +81,10 @@
     
     self.labelUsername.attributedText = userNameString;
     self.labelCurrentPlan.attributedText = currentPlanString;
+    
+    //Hide logout Button
+    self.buttonLogout.hidden=YES;
+    
 
     // TabelView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
