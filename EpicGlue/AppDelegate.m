@@ -40,15 +40,6 @@
     
     _rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
     
-    
-    
-//    SetHeightOfNavigationView
-    ItemCollectionViewController *itemCollectionView = [_rootViewController.viewControllers firstObject];
-    CGSize makeSize = _rootViewController.navigationController.navigationBar.frame.size;
-        int width = makeSize.width*.6;
-    itemCollectionView.navigationView.frame = CGRectMake(makeSize.width*.2, 0, width, makeSize.height);
-    
-    
     // Initialize managers
     [ItemManager instance];
     [SubscriptionManager instance];
@@ -232,13 +223,11 @@
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {
         // For iPad Only...
-        _splitController = [[UISplitViewController alloc] init];
-        _splitController.viewControllers = @[_rootViewController, _rightViewController];
-        if ([_splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
-            _splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
-        self.window.rootViewController = _splitController;
-        
-        
+        UISplitViewController *splitController = [[UISplitViewController alloc] init];
+        splitController.viewControllers = @[_rootViewController, _rightViewController];
+        if ([splitController respondsToSelector:@selector(setPreferredDisplayMode:)])
+            splitController.preferredDisplayMode = UISplitViewControllerDisplayModeAllVisible;
+        self.window.rootViewController = splitController;
     }
     else
     {

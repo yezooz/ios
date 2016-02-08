@@ -216,7 +216,6 @@
                 }
                 _splitController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
                 [self presentViewController:_splitController animated:YES completion:nil];
-                itemVewController.splitViewController = _splitController;
             }
 
         }
