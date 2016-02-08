@@ -83,7 +83,7 @@
     self.labelCurrentPlan.attributedText = currentPlanString;
     
     //Hide logout Button
-    self.buttonLogout.hidden=NO;
+    self.buttonLogout.hidden=YES;
     
     
     // TabelView

@@ -520,9 +520,8 @@
         self.lastContentOffset = scrollView.contentOffset.y;
     }
     
-    float translation = fmodf(scrollView.contentOffset.y/4.0, 20);
-    
-    imageViewCrocodileTeeth.transform = CGAffineTransformMakeTranslation(translation, 0);
+//    float translation = fmodf(scrollView.contentOffset.y/4.0, 20);
+//    imageViewCrocodileTeeth.transform = CGAffineTransformMakeTranslation(translation, 0);
 }
 
 #pragma mark -  ArrowPopViewController Delegate method
