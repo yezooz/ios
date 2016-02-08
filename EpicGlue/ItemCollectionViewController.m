@@ -522,7 +522,7 @@
     
     /////////
     CGRect frame = ImageViewCorocodilteeth.frame;
-    NSLog(@"X%f",frame.origin.x);
+//    NSLog(@"X%f",frame.origin.x);
     
     frame.origin.y= 64;
     frame.origin.x = - scrollView.contentOffset.y;

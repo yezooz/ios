@@ -36,8 +36,17 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonAvatarName;
 @property(strong, nonatomic) IBOutlet UIButton *buttonServiceImage;
 @property(strong, nonatomic) IBOutlet UIImageView *imageView;
+@property (strong, nonatomic) IBOutlet UIView *linkView;
+@property (strong, nonatomic) IBOutlet UIView *likeView;
+@property (strong, nonatomic) IBOutlet UIView *commentView;
 
 @property(nonatomic, strong) Item *item;
+@property (strong, nonatomic) IBOutlet UIImageView *likeImageView;
+@property (strong, nonatomic) IBOutlet UIView *colorView;
+@property (strong, nonatomic) IBOutlet UIButton *buttonGlueIt;
+@property (strong, nonatomic) IBOutlet UILabel *labelTime;
+@property (strong, nonatomic) IBOutlet UIView *bottomView;
+
 
 @property(unsafe_unretained) id <CollectionViewCellDelegate> delegate;
 
