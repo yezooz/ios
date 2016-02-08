@@ -32,10 +32,6 @@
 #import "AppDelegate.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate>
-{
-
-}
-
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;

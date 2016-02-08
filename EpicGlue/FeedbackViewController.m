@@ -148,8 +148,6 @@ static NSString *const kTextViewKey = @"Write here.";
 
 - (BOOL) textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text
 {
-   
-    
     if (range.location >0)
     {
         submitButton.enabled = YES;
