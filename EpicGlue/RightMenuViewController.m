@@ -61,7 +61,6 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
-    
     colorArray =[NSMutableArray arrayWithObjects:[self colorWithHexString:@"#5B696F"],[self colorWithHexString:@"#4A565A"], nil];
     
     self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];

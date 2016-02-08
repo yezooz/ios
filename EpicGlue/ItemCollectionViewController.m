@@ -71,7 +71,7 @@
             imageViewGlude.translatesAutoresizingMaskIntoConstraints = NO;
             [self.navigationController.navigationBar addSubview:imageViewGlude];
 
-            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:22];
+            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:32];
             
 
 
@@ -87,8 +87,17 @@
             [self.navigationController.navigationBar addSubview:crocodileTeethContainerView];
 
             UIImage *image = [[UIImage imageNamed:@"tooth-img"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
+            //
+            [[UIColor redColor] set];
+            //
             imageViewCrocodileTeeth = [[UIImageView alloc]initWithImage:image];
             imageViewCrocodileTeeth.translatesAutoresizingMaskIntoConstraints = NO;
+            
+            imageViewCrocodileTeeth.tintColor = [UIColor redColor];
+            
+            
+//            imageViewCrocodileTeeth.tintColor = [UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0];
+            
             [crocodileTeethContainerView addSubview:imageViewCrocodileTeeth];
 
             //crocodileTeethContainerView
