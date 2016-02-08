@@ -21,9 +21,9 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="253" horizontalCompressionResistancePriority="755" verticalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2tX-G8-II3">
-                            <rect key="frame" x="360" y="9" width="10" height="22"/>
+                            <rect key="frame" x="355" y="9" width="15" height="22"/>
                             <color key="tintColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
-                            <state key="normal" image="activedark-1">
+                            <state key="normal" image="downArrow">
                                 <color key="titleColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
                             </state>
                         </button>
@@ -73,6 +73,6 @@
         </view>
     </objects>
     <resources>
-        <image name="activedark-1" width="10" height="10"/>
+        <image name="downArrow" width="15" height="15"/>
     </resources>
 </document>

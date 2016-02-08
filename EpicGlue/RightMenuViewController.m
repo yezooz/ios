@@ -32,10 +32,6 @@
 #import "AppDelegate.h"
 
 @interface RightMenuViewController () <HeaderViewDelegate>
-{
-
-}
-
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
@@ -65,7 +61,6 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
-    
     colorArray =[NSMutableArray arrayWithObjects:[self colorWithHexString:@"#5B696F"],[self colorWithHexString:@"#4A565A"], nil];
     
     self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];

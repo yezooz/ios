@@ -42,33 +42,23 @@
     Item *_item;
     NSUInteger _index;
     
-    UIView *viewCell;
-
     BOOL isGlue,isTeeth;
-    IBOutlet UIView *glueViewShow;
-    IBOutlet UIView *glueView;
-    IBOutlet UIButton *gluedButton;
-    IBOutlet UIButton *unreadButton;
-    UIImageView *ImageViewCorocodilteeth,*newImage,*imageViewGlude;
     
+    UIImageView *imageViewCrocodileTeeth,*imageViewGlude;
 }
+
+@property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMagnifying;
+@property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMenu;
+@property (strong, nonatomic) IBOutlet UIButton *unreadButton;
+@property (strong, nonatomic) IBOutlet UIButton *gluedButton;
+
+@property(nonatomic) NSTimer *timer;
+@property(nonatomic) CGFloat lastContentOffset;
+
 @end
 
 @implementation ItemCollectionViewController
-{
-@private
-    NSTimer *_timer;
-    BOOL _viewInTransition;
-    CGFloat _lastContentOffset;
-    UICollectionView *_collectionView;
 
-}
-
-@synthesize timer = _timer;
-@synthesize viewInTransition = _viewInTransition;
-@synthesize lastContentOffset = _lastContentOffset;
-
-@synthesize collectionView = _collectionView;
 #pragma mark ItemListManager
 
 - (void) viewDidLoad
@@ -76,28 +66,108 @@
     [super viewDidLoad];
     //navigation bar item
     {
-    isGlue = NO;
-    isTeeth = NO;
-    imageViewGlude = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"glued"]];
-    
-    UIImage *image = [[UIImage imageNamed:@"tooth-img"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
-    ImageViewCorocodilteeth = [[UIImageView alloc]initWithImage:image];
-        newImage =[[UIImageView alloc]initWithImage:image];
-        
-        
-        [self.navigationController.navigationBar addSubview:newImage];
-        
-    [self navigationButtonView];
-    self.segmentTitle.selectedSegmentIndex = [[CurrentSession instance] selectedTopBarOption];
-            [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-        [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+        {
+            imageViewGlude = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"glued"]];
+            imageViewGlude.translatesAutoresizingMaskIntoConstraints = NO;
+            [self.navigationController.navigationBar addSubview:imageViewGlude];
+
+            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:32];
+            
+
+
+            NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
+            
+            [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTop]];
+        }
+
+        {
+            UIView *crocodileTeethContainerView = [[UIView alloc] init];
+            crocodileTeethContainerView.translatesAutoresizingMaskIntoConstraints = NO;
+            crocodileTeethContainerView.layer.masksToBounds = YES;
+            [self.navigationController.navigationBar addSubview:crocodileTeethContainerView];
+
+            UIImage *image = [[UIImage imageNamed:@"tooth-img"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
+            //
+            [[UIColor redColor] set];
+            //
+            imageViewCrocodileTeeth = [[UIImageView alloc]initWithImage:image];
+            imageViewCrocodileTeeth.translatesAutoresizingMaskIntoConstraints = NO;
+            
+            imageViewCrocodileTeeth.tintColor = [UIColor redColor];
+            
+            
+//            imageViewCrocodileTeeth.tintColor = [UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0];
+            
+            [crocodileTeethContainerView addSubview:imageViewCrocodileTeeth];
+
+            //crocodileTeethContainerView
+            {
+                NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeLeading multiplier:1.0 constant:0];
+                
+                NSLayoutConstraint *constraintTrailing = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeTrailing multiplier:1.0 constant:0];
+                
+                NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
+                
+                NSLayoutConstraint *constraintHeight = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:10];
+                
+                [crocodileTeethContainerView addConstraint:constraintHeight];
+                [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTrailing,constraintTop]];
+            }
+
+            //imageViewCrocodileTeeth
+            {
+                NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeLeading multiplier:1.0 constant:-20];
+                
+                NSLayoutConstraint *constraintTrailing = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeTrailing multiplier:1.0 constant:20];
+                
+                NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeTop multiplier:1.0 constant:0];
+                
+                NSLayoutConstraint *constraintBottom = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
+                
+                [crocodileTeethContainerView addConstraints:@[constraintLeading,constraintTrailing,constraintTop,constraintBottom]];
+            }
+        }
+
+        //Initial selection
+        {
+            if ([[CurrentSession instance] selectedTopBarOption] == 0)
+            {
+                imageViewGlude.hidden = YES;
+                imageViewCrocodileTeeth.hidden = NO;
+                
+                isGlue = NO;
+                isTeeth = YES;
+                [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+                [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+                self.unreadButton.userInteractionEnabled=NO;
+                self.gluedButton.userInteractionEnabled=YES;
+                
+                [ItemManager instance].selectedTab = Unread;
+                
+                [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+            }
+            else
+            {
+                imageViewGlude.hidden = NO;
+                imageViewCrocodileTeeth.hidden = YES;
+                
+                isGlue = YES;
+                isTeeth = NO;
+                
+                [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+                [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
+                self.unreadButton.userInteractionEnabled=YES;
+                self.gluedButton.userInteractionEnabled=NO;
+                
+                [ItemManager instance].selectedTab = Glued;
+                
+                [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+            }
+        }
     }
 
     appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
-    _splitViewController = appdelegate.splitController;
 
-    viewCell = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 100, 50)];
-    viewCell.hidden = YES;
     // SearchBar..
     {
         viewSearch = [[UIView alloc] initWithFrame:CGRectMake(0, -20, self.navigationController.navigationBar.frame.size.width, self.navigationController.navigationBar.frame.size.height + 20)];
@@ -157,94 +227,44 @@
     
 }
 
-//new code of show crocodileTeeth and show image
+////new code of show crocodileTeeth and show image
 - (void)viewDidLayoutSubviews
 {
-    appdelegate.slidingController.anchorLeftRevealAmount=appdelegate.slidingController.view.frame.size.width-(appdelegate.slidingController.view.frame.size.width/4);
-}
--(void)navigationButtonView
-{
-    CGSize makesize = self.navigationController.navigationBar.frame.size;
-    int width = makesize.width*.6;
-    _navigationView.frame = CGRectMake(makesize.width*.2, 0, width, makesize.height);
+    [super viewDidLayoutSubviews];
     
-    if (isGlue == YES)
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone)
     {
-        [self showImageGlue];
+        appdelegate.slidingController.anchorLeftRevealAmount=appdelegate.slidingController.view.frame.size.width-(appdelegate.slidingController.view.frame.size.width/4);
     }
-    if (isTeeth == YES)
-    {
-        [self showImageCorocodilteeth];
-    }
-    
 }
--(void)showImageGlue
-{
-    [imageViewGlude removeFromSuperview];
-    float glueHeight = glueView.frame.size.height;
-    imageViewGlude.frame =CGRectMake(glueViewShow.frame.origin.x,glueHeight+10, glueViewShow.frame.size.width, 60);
-    
-//    imageViewGlude.frame = CGRectMake(self.navigationController.navigationBar.frame.size.width*.20+glueViewShow.frame.origin.x, self.navigationController.navigationBar.frame.size.height, self.navigationController.navigationBar.frame.size.width, 10);
 
-    [self.navigationController.navigationBar addSubview:imageViewGlude];
-}
--(void)showImageCorocodilteeth
-{
-     [ImageViewCorocodilteeth removeFromSuperview];
-    float crocodileHeight = _navigationView.frame.size.height;
-    CGSize makesize = self.navigationController.navigationBar.frame.size;
-    ImageViewCorocodilteeth.frame = CGRectMake(0-makesize.width*.2,crocodileHeight, makesize.width,10);
-   
-    
-//    ImageViewCorocodilteeth.frame = CGRectMake(self.navigationController.navigationBar.frame.origin.x, self.navigationController.navigationBar.frame.size.height, self.navigationController.navigationBar.frame.size.width, 10);
-    
-//    ImageViewCorocodilteeth.frame = CGRectMake(-screenRect.size.width,crocodileHeight-10, screenRect.size.width*3,10);
-    
-    
-    [self.navigationController.navigationBar addSubview:ImageViewCorocodilteeth];
-}
 /////end
 
 - (void) viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-//    [self navigationButtonView];
 
     // For Orientation.
-   
-
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
         {
             // portrait
-            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
-            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+            self.splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
+            self.splitViewController.maximumPrimaryColumnWidth = self.splitViewController.view.frame.size.width;
         }
         else
         {
             //  landscape
-            _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
-            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+            self.splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
+            self.splitViewController.maximumPrimaryColumnWidth = self.splitViewController.view.frame.size.width;
         }
         self.navigationItem.rightBarButtonItem = nil;
     }
     
 
     [self.collectionView reloadData];
-}
-
-- (void) viewDidAppear:(BOOL)animated
-{
-    [super viewDidAppear:animated];
-
-    self.viewInTransition = FALSE;
-}
-
-- (void) viewWillDisappear:(BOOL)animated
-{
-    self.viewInTransition = TRUE;
 }
 
 - (void) onTimer
@@ -325,16 +345,8 @@
 //            [[ItemManager instance] loadLater];
 //        }
 
-        // Shredding
-        if (self.viewInTransition)
-        {
-//            DDLogDebug(@"IGNORED [TRANSITION]");
-            return;
-        }
-
         if (self.lastContentOffset > self.collectionView.contentOffset.y)
         {
-//            DDLogDebug(@"IGNORED [OFFSET]");
             return;
         }
 
@@ -371,7 +383,7 @@
     }
     else
     {
-        if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation))
+        if (self.view.bounds.size.width > self.view.bounds.size.height)
         {
             CGRect rect = cell.frame;
             rect.size.width = (self.view.frame.size.width - 40);
@@ -395,20 +407,18 @@
 
 - (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {
-   
-    [self navigationButtonView];
     //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
         if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation))
         {
-            _splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
-            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+            self.splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
+            self.splitViewController.maximumPrimaryColumnWidth = self.splitViewController.view.frame.size.width;
         }
         else
         {
-            _splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
-            _splitViewController.maximumPrimaryColumnWidth = _splitViewController.view.frame.size.width;
+            self.splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
+            self.splitViewController.maximumPrimaryColumnWidth = self.splitViewController.view.frame.size.width;
         }
     }
     [self.collectionViewLayout invalidateLayout];
@@ -418,7 +428,6 @@
 {
     [self.collectionView reloadData];
 
-    
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
@@ -520,24 +529,6 @@
         self.lastContentOffset = scrollView.contentOffset.y;
     }
     
-    /////////
-    CGRect frame = ImageViewCorocodilteeth.frame;
-//    NSLog(@"X%f",frame.origin.x);
-    
-    frame.origin.y= 64;
-    frame.origin.x = - scrollView.contentOffset.y;
-    ImageViewCorocodilteeth.frame = frame;
-    
-    if (frame.origin.x <600)
-    {
-        frame.origin.x = 600+ scrollView.contentOffset.y;
-    }
-    
-    ///By me
-        CGRect frameNew = ImageViewCorocodilteeth.frame;
-    newImage.frame = CGRectMake(0-scrollView.contentOffset.y,64,scrollView.contentOffset.y*2,10);
-    
-
     
 }
 
@@ -645,8 +636,6 @@
                                                   {
                                                       DDLogInfo(@"%@", NewItemsNotification);
 
-                                                      self.viewInTransition = YES;
-
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance] setCurrentItemList:itemList];
 
@@ -662,7 +651,6 @@
                                                       }
 
                                                       self.lastContentOffset = 0;
-                                                      self.viewInTransition = NO;
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:NewerItemsAvailableNotification
@@ -702,8 +690,6 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note)
     {
         DDLogInfo(@"UIApplicationWillEnterForegroundNotification");
-
-        self.viewInTransition = FALSE;
     }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note)
@@ -715,15 +701,11 @@
             [self refresh];
             [self scrollToTop];
         }
-
-        self.viewInTransition = FALSE;
     }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note)
     {
         DDLogInfo(@"UIApplicationDidEnterBackgroundNotification");
-
-        self.viewInTransition = TRUE;
     }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note)
@@ -752,11 +734,11 @@
 }
 
 #pragma mark - Actions
-- (IBAction)unReadButtonAction:(id)sender
+- (IBAction)unReadButtonAction:(UIButton*)sender
 {
-    
-    [imageViewGlude removeFromSuperview];
-    [self showImageCorocodilteeth];
+    imageViewGlude.hidden = YES;
+    imageViewCrocodileTeeth.hidden = NO;
+
     isGlue = NO;
     isTeeth = YES;
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
@@ -772,10 +754,11 @@
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
 }
-- (IBAction)gluedButtonAction:(id)sender
+- (IBAction)gluedButtonAction:(UIButton*)sender
 {
-    [ImageViewCorocodilteeth removeFromSuperview];
-    [self showImageGlue];
+    imageViewGlude.hidden = NO;
+    imageViewCrocodileTeeth.hidden = YES;
+
     isGlue = YES;
     isTeeth = NO;
     
@@ -789,32 +772,6 @@
     [self hideSearchBar];
     [ItemManager instance].selectedTab = Glued;
     
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
-}
-
-- (IBAction)segmentTitle:(UISegmentedControl *)sender
-{
-    [[CurrentSession instance] setSelectedTopBarOption:(NSUInteger) self.segmentTitle.selectedSegmentIndex];
-
-    if (self.segmentTitle.selectedSegmentIndex == 0)
-    {
-        [self hideSearchBar];
-
-        [ItemManager instance].selectedTab = Unread;
-    }
-    else if (self.segmentTitle.selectedSegmentIndex == 1)
-    {
-        [self hideSearchBar];
-
-        [ItemManager instance].selectedTab = Glued;
-    } else
-    {
-        // TODO: to remove
-        [self setShowSearchBar];
-
-        [ItemManager instance].selectedTab = Glued;
-    }
-
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 }
 
@@ -849,8 +806,6 @@
 {
     [UIView animateWithDuration:0.3 animations:^
     {
-
-        self.segmentTitle.hidden = YES;
         viewSearch.hidden = NO;
         _buttonMenu.enabled = NO;
         [searchBarNav becomeFirstResponder];
@@ -866,7 +821,6 @@
     [UIView animateWithDuration:0.3 animations:^
     {
         viewSearch.hidden = YES;
-        self.segmentTitle.hidden = NO;
         _buttonMagnifying.enabled = YES;
         _buttonMenu.enabled = YES;
 
