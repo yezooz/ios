@@ -73,7 +73,12 @@
 
             NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:32];
             
-
+            NSLog(@"%@",self.gluedButton);
+            
+            
+            
+            
+            
 
             NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
             
@@ -237,7 +242,23 @@
         appdelegate.slidingController.anchorLeftRevealAmount=appdelegate.slidingController.view.frame.size.width-(appdelegate.slidingController.view.frame.size.width/4);
     }
 }
+-(void)resizeGlue
+{
+    [self.view setNeedsLayout];
+    [self.navigationController.navigationBar setNeedsLayout];
+    [self.view layoutIfNeeded];
+    [self.navigationController.navigationBar layoutIfNeeded];
+    
+    float i =self.gluedButton.frame.origin.x;
+    
+    NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:i+10];
+    
+    NSLog(@"%@",self.gluedButton);
+    
+    NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
+     [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTop]];
 
+}
 /////end
 
 - (void) viewWillAppear:(BOOL)animated
@@ -408,6 +429,8 @@
 - (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {
     //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
+    
+    [self resizeGlue];
         if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation))
@@ -532,6 +555,48 @@
     
 }
 
+#pragma mark new code for glue it action
+- (void)  gluedCodeButtonAction:(CollectionViewCell *)cell
+{
+    if ([ItemManager instance].selectedTab == Glued)
+    {
+//        DDLogInfo(@"UNPIN");
+        
+        [self.collectionView performBatchUpdates:^
+         {
+             NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
+             
+             [[ItemManager instance].currentItemList removeItemAtIndex:i];
+             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
+             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
+         }                             completion:^(BOOL finished)
+         {
+             
+         }];
+        [[ItemManager instance] unpinItem:cell.item];
+        
+    }
+    else
+    {
+//        DDLogInfo(@"PIN");
+        
+        [self.collectionView performBatchUpdates:^
+         {
+             NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
+             
+             [[ItemManager instance].currentItemList removeItemAtIndex:i];
+             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
+             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
+         }                             completion:^(BOOL finished)
+         {
+             
+         }];
+        
+        [[ItemManager instance] addReadItem:cell.item];
+        [[ItemManager instance] pinItem:cell.item];
+    }
+}
+
 #pragma mark -  ArrowPopViewController Delegate method
 
 - (void) clickedSelectedIndex:(NSInteger)index
@@ -622,7 +687,6 @@
     }
     [popUpIPad dismissPopoverAnimated:YES];
     [popOver dismissPopoverAnimated:YES];
-
 }
 
 #pragma mark - Notifications

@@ -336,7 +336,6 @@
 
 - (IBAction)retryAction:(UIButton *)sender
 {
-
     __weak typeof(self) weakSelf = self;
 
     // for Image URL and Video URL
@@ -414,43 +413,7 @@
 }
 - (IBAction)buttonGlueIt:(id)sender
 {
-//    if ([ItemManager instance].selectedTab == Glued)
-//    {
-//        DDLogInfo(@"UNPIN");
-//        
-//        [self.collectionView performBatchUpdates:^
-//         {
-//             NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
-//             
-//             [[ItemManager instance].currentItemList removeItemAtIndex:i];
-//             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-//             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-//         }                             completion:^(BOOL finished)
-//         {
-//             
-//         }];
-//        [[ItemManager instance] unpinItem:_item];
-//        
-//     } else
-//     {
-//        DDLogInfo(@"PIN");
-//        
-//        [self.collectionView performBatchUpdates:^
-//         {
-//             NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
-//             
-//             [[ItemManager instance].currentItemList removeItemAtIndex:i];
-//             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-//             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-//         }                             completion:^(BOOL finished)
-//         {
-//             
-//         }];
-//        
-//        [[ItemManager instance] addReadItem:_item];
-//        [[ItemManager instance] pinItem:_item];
-//    }
-
+    [self.delegate gluedCodeButtonAction:self];
 }
 - (IBAction)buttonLinkAction:(id)sender
 {
@@ -467,9 +430,6 @@
 }
 - (IBAction)buttonBottomAction:(id)sender
 {
-    
-    
-    
      NSLog(@"Single tap action3");
 }
 

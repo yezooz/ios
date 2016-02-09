@@ -25,6 +25,8 @@
 
 - (void) clickedServiceName:(NSString *)service;
 
+- (void)  gluedCodeButtonAction:(CollectionViewCell *)cell;
+
 @end
 
 @interface CollectionViewCell : UICollectionViewCell
