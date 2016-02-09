@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="9531" systemVersion="14F27" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" initialViewController="DQk-c3-Hwn">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="9531" systemVersion="15D21" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" initialViewController="DQk-c3-Hwn">
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="9529"/>
@@ -1140,7 +1140,7 @@
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="nzR-4e-BRK">
                         <nil key="title"/>
-                        <barButtonItem key="leftBarButtonItem" image="cancel-1" id="L4G-Ow-YuV">
+                        <barButtonItem key="leftBarButtonItem" image="cancel" id="L4G-Ow-YuV">
                             <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
                                 <action selector="buttonCancel:" destination="vw5-W6-P5o" id="qNZ-6E-6FE"/>
@@ -1187,7 +1187,7 @@
                                 </mask>
                             </variation>
                         </view>
-                        <barButtonItem key="rightBarButtonItem" image="arrow_down" id="clg-ki-yb6">
+                        <barButtonItem key="rightBarButtonItem" image="downArrow" id="clg-ki-yb6">
                             <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
                                 <action selector="buttonDone:" destination="vw5-W6-P5o" id="lGi-Ej-vsV"/>
@@ -1937,11 +1937,10 @@
         <image name="Lock" width="30" height="30"/>
         <image name="add" width="30" height="30"/>
         <image name="addWhite" width="15" height="15"/>
-        <image name="arrow_down" width="20" height="20"/>
         <image name="cancel" width="15" height="15"/>
-        <image name="cancel-1" width="15" height="15"/>
         <image name="check" width="20" height="20"/>
         <image name="delete" width="30" height="30"/>
+        <image name="downArrow" width="15" height="15"/>
         <image name="hamBerger" width="20" height="20"/>
         <image name="logo" width="204" height="44"/>
         <image name="logout" width="30" height="30"/>

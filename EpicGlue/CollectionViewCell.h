@@ -13,27 +13,25 @@
 
 @protocol CollectionViewCellDelegate <NSObject>
 
-- (void) clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item;
+-(void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item;
 
-- (void) clickedURLLink:(NSURL *)url title:(NSString *)title;
+-(void)clickedURLLink:(NSURL *)url title:(NSString *)title;
 
-- (void) clickedArrowDown:(CollectionViewCell *)cell;
+-(void)clickedArrowDown:(CollectionViewCell *)cell;
 
-- (void) clickedHashtagAndMention:(NSString *)tagString;
+-(void)clickedHashtagAndMention:(NSString *)tagString;
 
-- (void) clickAuthor:(NSString *)name;
+-(void)clickAuthor:(NSString *)name;
 
-- (void) clickedServiceName:(NSString *)service;
+-(void)clickedServiceName:(NSString *)service;
 
-- (void) clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen;
+-(void)clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen;
 
--(void) actionForShareButton:(CollectionViewCell *)cell;
+-(void)actionForShareButton:(CollectionViewCell *)cell;
 
-- (void)gluedCodeButtonAction:(CollectionViewCell *)cell;
+-(void)gluedCodeButtonAction:(CollectionViewCell *)cell;
 
-
--(void) viewHeightDetail:(CollectionViewCell *)cell;
-
+-(void)collectionViewCell:(CollectionViewCell*)cell didExpand:(BOOL)expand;
 
 @end
 
@@ -44,9 +42,7 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonArrow;
 
 @property(strong, nonatomic) IBOutlet UIButton *buttonAvatarName;
-@property(strong, nonatomic) IBOutlet UIButton *buttonServiceImage;
 @property(strong, nonatomic) IBOutlet UIImageView *imageView;
-
 
 @property(nonatomic, strong) Item *item;
 @property (strong, nonatomic) IBOutlet UIImageView *likeImageView;
@@ -56,19 +52,13 @@
 @property (strong, nonatomic) IBOutlet UIView *bottomView;
 @property (strong, nonatomic) IBOutlet UIView *bottomHideView;
 
-@property (strong, nonatomic) IBOutlet NSLayoutConstraint *viewHeightConstraint;
-
 @property (strong, nonatomic) IBOutlet UIView *linkView;
 @property (strong, nonatomic) IBOutlet UIView *likeView;
 
 @property (strong, nonatomic) IBOutlet UIView *commentView;
 
-
-@property (strong,nonatomic) NSMutableDictionary *dict;
-
-
-
-
 @property(unsafe_unretained) id <CollectionViewCellDelegate> delegate;
+
+-(void)expand:(BOOL)shouldExpand;
 
 @end

@@ -43,9 +43,10 @@
     NSUInteger _index;
     BOOL isSelectedArrow;
     BOOL isGlue,isTeeth;
-    NSInteger viewDetailinteger;
     
     UIImageView *imageViewCrocodileTeeth,*imageViewGlude;
+    
+    NSMutableDictionary *dictExpanded;
 }
 
 @property(strong, nonatomic) IBOutlet UIBarButtonItem *buttonMagnifying;
@@ -66,6 +67,9 @@
 {
     [super viewDidLoad];
     isSelectedArrow = NO;
+
+    dictExpanded = [[NSMutableDictionary alloc] init];
+
     //navigation bar item
     {
         {
@@ -333,8 +337,9 @@
     cell.buttonArrow.tag = indexPath.item;
     cell.buttonAvatarName.tag = indexPath.item;
     cell.indexPath = indexPath;
-    cell.buttonServiceImage.tag = indexPath.item;
 
+    [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
+    
     return cell;
 }
 
@@ -401,21 +406,13 @@
 
     cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
     
+    [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
+    
     [cell.viewInternalContentView setNeedsLayout];
     [cell setNeedsLayout];
     [cell layoutIfNeeded];
-   
-    
-    
-    CGSize sizeForView = cell.viewInternalContentView.frame.size;
-    
-    isSelectedArrow = [cell.dict objectForKey:@"BottomView"];
-    if ( isSelectedArrow == YES)
-    {
-        sizeForView.height = sizeForView.height + 80;
-    }
-   
-     return sizeForView;
+
+    return cell.viewInternalContentView.frame.size;
 }
 
 - (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
@@ -461,7 +458,6 @@
 
 - (void) clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item
 {
-    item = [[ItemManager instance].currentItemList getItemAtIndex:cell.tag];
     Video *vid = [item.media largeVideo];
 
     NSURL *urlVideo = [NSURL URLWithString:vid.URL];
@@ -943,21 +939,11 @@
     [searchBar resignFirstResponder];
 }
 
-
--(void) viewHeightDetail:(CollectionViewCell *)cell
+-(void)collectionViewCell:(CollectionViewCell *)cell didExpand:(BOOL)expand
 {
+    [dictExpanded setObject:@(expand) forKey:cell.item.itemId];
   
-   viewDetailinteger = cell.buttonArrow.tag;
-//    cell.viewHeightConstraint.constant = 80;
-//    cell.frame = cell.bottomHideView.frame;
-    [cell.bottomHideView setNeedsLayout];
-    [cell setNeedsLayout];
-    [cell layoutIfNeeded];
-    
-    [UIView animateWithDuration:0 animations:^{
-        [self.collectionView performBatchUpdates:^{
-            [self.collectionView reloadItemsAtIndexPaths:[NSArray arrayWithObject:cell.indexPath]];
-        } completion:nil];
-    }];
+//    [self.collectionView reloadData];
+    [self.collectionView reloadItemsAtIndexPaths:@[cell.indexPath]];
 }
 @end
