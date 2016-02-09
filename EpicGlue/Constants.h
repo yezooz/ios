@@ -28,7 +28,8 @@ typedef NS_ENUM(NSInteger, MediaSize)
 {
     Small,
     Medium,
-    Large
+    Large,
+    Unknown
 };
 
 // FIGURE OUT HOW TO USE IT?

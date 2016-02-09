@@ -28,7 +28,7 @@
         return Small;
     }
 
-    return nil;
+    return Unknown;
 }
 
 @end
