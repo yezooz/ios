@@ -25,6 +25,10 @@
 
 - (void) clickedServiceName:(NSString *)service;
 
+- (void) clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen;
+
+-(void) actionForShareButton:(CollectionViewCell *)cell;
+
 @end
 
 @interface CollectionViewCell : UICollectionViewCell
@@ -46,6 +50,7 @@
 @property (strong, nonatomic) IBOutlet UIButton *buttonGlueIt;
 @property (strong, nonatomic) IBOutlet UILabel *labelTime;
 @property (strong, nonatomic) IBOutlet UIView *bottomView;
+@property (strong, nonatomic) IBOutlet UIView *bottomHideView;
 
 
 @property(unsafe_unretained) id <CollectionViewCellDelegate> delegate;

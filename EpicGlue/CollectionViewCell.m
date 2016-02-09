@@ -23,7 +23,7 @@
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate>
 {
-    NSURL *_url;
+    NSURL *_url,*_inUrl;
     NSString *strtitle, *strServiceName, *strAvatarName;
 }
 
@@ -48,10 +48,14 @@
 {
     IBOutlet NSLayoutConstraint *constraintAspectRatio;
     NSLayoutConstraint *constraintImageContainerZeroHeight;
-
+   
+    IBOutlet NSLayoutConstraint *constraintHeightBottomView;
+    NSLayoutConstraint *constraintHeightZero;
+    
     NSString *strdescription;
     IBOutlet NSLayoutConstraint *constraintTitleTop;
     IBOutlet NSLayoutConstraint *constraintDescriptionTop;
+    
 }
 
 - (void) awakeFromNib
@@ -59,6 +63,14 @@
     [super awakeFromNib];
 
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
+//    {
+//        constraintHeightZero = [NSLayoutConstraint constraintWithItem:self.bottomHideView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
+//        self.linkView.hidden=YES;
+//        self.likeView.hidden=YES;
+//        self.commentView.hidden=YES;
+//        [self.bottomHideView removeConstraint:constraintHeightBottomView];
+//        [self.bottomHideView addConstraint:constraintHeightZero];
+//    }
 
     CALayer *layer = [self.viewInternalContentView layer];
 //    layer.shadowColor = [[UIColor blackColor] CGColor];
@@ -159,10 +171,10 @@
     }
 
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
-    [self.labelUrl setText:item.url];
+//    [self.labelUrl setText:item.url];
     strtitle = item.title;
     _url = [NSURL URLWithString:item.url];
-    
+    _inUrl=[NSURL URLWithString:item.urlIn];
     
     //Added Code
     {
@@ -171,8 +183,6 @@
   
     }
     
-    
-    //    [self.labelDate setText:[item.createdAt dateTimeAgo]];
     strAvatarName = item.author;
     strServiceName = item.service;
 
@@ -387,15 +397,6 @@
 
 #pragma mark - TTTextAttributedLabelText Delegate Method
 
-//- (void) attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
-//{
-//    _url = url;
-//    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
-//    {
-//        [self.delegate clickedURLLink:url title:strtitle];
-//    }
-//}
-
 - (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
 {
     NSRange range = [result rangeAtIndex:0];
@@ -414,63 +415,76 @@
 }
 - (IBAction)buttonGlueIt:(id)sender
 {
-//    if ([ItemManager instance].selectedTab == Glued)
-//    {
-//        DDLogInfo(@"UNPIN");
-//        
-//        [self.collectionView performBatchUpdates:^
-//         {
-//             NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
-//             
-//             [[ItemManager instance].currentItemList removeItemAtIndex:i];
-//             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-//             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-//         }                             completion:^(BOOL finished)
-//         {
-//             
-//         }];
-//        [[ItemManager instance] unpinItem:_item];
-//        
-//     } else
-//     {
-//        DDLogInfo(@"PIN");
-//        
-//        [self.collectionView performBatchUpdates:^
-//         {
-//             NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
-//             
-//             [[ItemManager instance].currentItemList removeItemAtIndex:i];
-//             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-//             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-//         }                             completion:^(BOOL finished)
-//         {
-//             
-//         }];
-//        
-//        [[ItemManager instance] addReadItem:_item];
-//        [[ItemManager instance] pinItem:_item];
-//    }
 
 }
 - (IBAction)buttonLinkAction:(id)sender
 {
-    DDLogInfo(@"Open URL");
-    [[UIApplication sharedApplication] openURL:[[NSURL alloc] initWithString:_item.url]];
+    
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
+    {
+        [self.delegate clickedURLLink:_url title:strtitle];
+    }
 }
 - (IBAction)buttonLikeAction:(id)sender
 {
-    NSLog(@"Single tap action1");
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(actionForShareButton:)])
+    {
+       [self.delegate actionForShareButton:self];
+    }
+    
+
 }
 - (IBAction)buttonCommentAction:(id)sender
 {
-    NSLog(@"Single tap action2");
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
+    {
+        [self.delegate clickedURLLink:_inUrl title:strtitle];
+    }
+
 }
 - (IBAction)buttonBottomAction:(id)sender
 {
-    
-    
-    
+
      NSLog(@"Single tap action3");
+    
+//    {
+//        constraintHeightBottomView = [NSLayoutConstraint constraintWithItem:self.bottomHideView
+//                                                                  attribute:NSLayoutAttributeHeight
+//                                                                  relatedBy:NSLayoutRelationEqual
+//                                                                     toItem:self.bottomHideView
+//                                                                  attribute:NSLayoutAttributeWidth
+//                                                                 multiplier:80/ self.bottomHideView.frame.size.width
+//                                                                   constant:0];
+//        
+//        self.likeView.hidden=NO;
+//        self.linkView.hidden=NO;
+//        self.commentView.hidden=NO;
+//        [self.bottomHideView removeConstraint:constraintHeightZero];
+//        [self.bottomHideView addConstraint:constraintHeightBottomView];
+//        
+//        if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedAtBottomMenu:isOpen:)])
+//        {
+//            [self.delegate clickedAtBottomMenu:self   isOpen:YES];
+//        }
+//        
+//    }
+//   
+//    {
+//        constraintHeightZero = [NSLayoutConstraint constraintWithItem:self.bottomHideView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
+//        self.linkView.hidden=YES;
+//        self.likeView.hidden=YES;
+//        self.commentView.hidden=YES;
+//        [self.bottomHideView removeConstraint:constraintHeightBottomView];
+//        [self.bottomHideView addConstraint:constraintHeightZero];
+//       
+//        if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedAtBottomMenu:isOpen:)])
+//        {
+//            [self.delegate clickedAtBottomMenu:self   isOpen:NO];
+//        }
+//    }
+    
+
+    
 }
 
 

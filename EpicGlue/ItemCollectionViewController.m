@@ -519,6 +519,13 @@
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
 }
+- (void) clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen
+{
+    NSLog(@"LOAD ");
+//    [self.collectionView reloadData];
+    [self.collectionViewLayout invalidateLayout];
+
+}
 
 #pragma mark - UIScrollViewDelegate
 
@@ -624,7 +631,27 @@
     [popOver dismissPopoverAnimated:YES];
 
 }
+#pragma mark - ShareButton Action
+-(void)actionForShareButton:(CollectionViewCell *)cell
+{
+    
+    NSArray *activityItems = @[cell.item.url];
+    NSArray *excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage, UIActivityTypePostToFacebook, UIActivityTypePostToFlickr];
+    
+    UIActivityViewController *activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];
+    activityController.excludedActivityTypes = excludeActivities;
+    
+    if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
+    {
+        [self presentViewController:activityController animated:YES completion:nil];
+    }
+    else
+    {
+        UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
+        [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+    }
 
+}
 #pragma mark - Notifications
 
 - (void) setNotifications
