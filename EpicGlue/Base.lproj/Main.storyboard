@@ -378,6 +378,12 @@
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FuO-Ns-oOE">
                                                     <rect key="frame" x="0.0" y="50" width="250" height="50"/>
                                                     <subviews>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sb4-ki-iND">
+                                                            <rect key="frame" x="0.0" y="0.0" width="250" height="50"/>
+                                                            <connections>
+                                                                <action selector="showEveryThing:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="Q0O-UF-F6F"/>
+                                                            </connections>
+                                                        </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SHOW EVERYTHING" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RB1-xP-ZpZ">
                                                             <rect key="frame" x="20" y="16" width="129" height="18"/>
                                                             <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
@@ -387,6 +393,10 @@
                                                     </subviews>
                                                     <color key="backgroundColor" red="0.019607843137254902" green="0.76470588235294112" blue="0.32941176470588235" alpha="1" colorSpace="calibratedRGB"/>
                                                     <constraints>
+                                                        <constraint firstAttribute="trailing" secondItem="sb4-ki-iND" secondAttribute="trailing" id="4Qu-Wr-sus"/>
+                                                        <constraint firstAttribute="bottom" secondItem="sb4-ki-iND" secondAttribute="bottom" id="7aW-Ue-cZ5"/>
+                                                        <constraint firstItem="sb4-ki-iND" firstAttribute="leading" secondItem="FuO-Ns-oOE" secondAttribute="leading" id="DjN-BC-wJ2"/>
+                                                        <constraint firstItem="sb4-ki-iND" firstAttribute="top" secondItem="FuO-Ns-oOE" secondAttribute="top" id="NiU-bq-J7z"/>
                                                         <constraint firstItem="RB1-xP-ZpZ" firstAttribute="centerY" secondItem="FuO-Ns-oOE" secondAttribute="centerY" id="OKy-Qy-Lgy"/>
                                                         <constraint firstItem="RB1-xP-ZpZ" firstAttribute="leading" secondItem="FuO-Ns-oOE" secondAttribute="leading" constant="20" id="TCb-3P-MTG"/>
                                                     </constraints>
@@ -458,34 +468,34 @@
                                                             <rect key="frame" x="0.0" y="0.0" width="250" height="49"/>
                                                             <subviews>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="123" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ho5-sT-eSQ">
-                                                                    <rect key="frame" x="216" y="5" width="24" height="17"/>
-                                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                                                    <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                                                    <rect key="frame" x="98" y="5" width="23" height="16"/>
+                                                                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                                                    <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Description" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DTh-1d-CyT">
-                                                                    <rect key="frame" x="5" y="23" width="235" height="14"/>
+                                                                    <rect key="frame" x="60" y="24" width="61" height="14"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="11"/>
-                                                                    <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                                                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Yd-jE-BgJ">
-                                                                    <rect key="frame" x="5" y="5" width="206" height="17"/>
-                                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                                                    <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                                                    <rect key="frame" x="60" y="5" width="38" height="18"/>
+                                                                    <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
+                                                                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                             </subviews>
-                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                                            <color key="backgroundColor" red="0.29019607843137252" green="0.33725490196078434" blue="0.3529411764705882" alpha="1" colorSpace="calibratedRGB"/>
                                                             <constraints>
-                                                                <constraint firstAttribute="trailing" secondItem="Ho5-sT-eSQ" secondAttribute="trailing" constant="10" id="FcC-y0-H8v"/>
+                                                                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Ho5-sT-eSQ" secondAttribute="trailing" constant="40" id="FcC-y0-H8v"/>
                                                                 <constraint firstItem="Ho5-sT-eSQ" firstAttribute="top" secondItem="6Yd-jE-BgJ" secondAttribute="top" id="KsP-5a-Bbk"/>
                                                                 <constraint firstItem="DTh-1d-CyT" firstAttribute="top" secondItem="6Yd-jE-BgJ" secondAttribute="bottom" constant="1" id="KyO-vY-9TP"/>
                                                                 <constraint firstAttribute="height" constant="50" id="Qd6-G5-aki"/>
                                                                 <constraint firstItem="6Yd-jE-BgJ" firstAttribute="top" secondItem="ne0-aA-o4m" secondAttribute="top" constant="5" id="YAO-Nx-hc2"/>
-                                                                <constraint firstItem="6Yd-jE-BgJ" firstAttribute="leading" secondItem="ne0-aA-o4m" secondAttribute="leading" constant="5" id="fcV-tp-fHP"/>
+                                                                <constraint firstItem="6Yd-jE-BgJ" firstAttribute="leading" secondItem="ne0-aA-o4m" secondAttribute="leading" constant="60" id="fcV-tp-fHP"/>
                                                                 <constraint firstItem="Ho5-sT-eSQ" firstAttribute="trailing" secondItem="DTh-1d-CyT" secondAttribute="trailing" id="oTu-MZ-B6U"/>
-                                                                <constraint firstItem="Ho5-sT-eSQ" firstAttribute="leading" secondItem="6Yd-jE-BgJ" secondAttribute="trailing" constant="5" id="pHw-BB-x0g"/>
+                                                                <constraint firstItem="Ho5-sT-eSQ" firstAttribute="leading" secondItem="6Yd-jE-BgJ" secondAttribute="trailing" id="pHw-BB-x0g"/>
                                                                 <constraint firstItem="6Yd-jE-BgJ" firstAttribute="leading" secondItem="DTh-1d-CyT" secondAttribute="leading" id="pnF-H1-GCK"/>
                                                             </constraints>
                                                             <variation key="default">

@@ -71,7 +71,7 @@
             imageViewGlude.translatesAutoresizingMaskIntoConstraints = NO;
             [self.navigationController.navigationBar addSubview:imageViewGlude];
 
-            int glueXposition =33;
+            int glueXposition =34;
             if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
             { glueXposition = 42;}
             
