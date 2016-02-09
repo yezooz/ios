@@ -61,17 +61,22 @@
 - (void) awakeFromNib
 {
     [super awakeFromNib];
+//    [self hiddenViews:YES];
+//    self.viewHeightConstraint.constant = 0;
+    [self.dict setObject:[NSNumber numberWithBool:NO] forKey:@"BottomView"];
 
+    
+    
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
-//    {
-//        constraintHeightZero = [NSLayoutConstraint constraintWithItem:self.bottomHideView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
-//        self.linkView.hidden=YES;
-//        self.likeView.hidden=YES;
-//        self.commentView.hidden=YES;
-//        [self.bottomHideView removeConstraint:constraintHeightBottomView];
-//        [self.bottomHideView addConstraint:constraintHeightZero];
-//    }
-
+    {
+        self.viewHeightConstraint = [NSLayoutConstraint constraintWithItem:self.bottomHideView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
+        self.linkView.hidden=YES;
+        self.likeView.hidden=YES;
+        self.commentView.hidden=YES;
+        [self.bottomHideView removeConstraint:self.viewHeightConstraint];
+        [self.bottomHideView addConstraint:self.viewHeightConstraint];
+    }
+    
     CALayer *layer = [self.viewInternalContentView layer];
 //    layer.shadowColor = [[UIColor blackColor] CGColor];
 //    layer.shadowOffset = CGSizeMake(0, 10);
@@ -149,7 +154,6 @@
 - (void) setItem:(Item *)item
 {
 //    DDLogInfo(@"setItem:%@", item.itemId);
-
     _item = item;
     [self.labelComment setText:[NSString stringWithFormat:@"(%d)", [item.comments intValue]]];
     [self.labelLike setText:[NSString stringWithFormat:@"(%d)", [item.points intValue]]];
@@ -444,51 +448,51 @@
 }
 - (IBAction)buttonBottomAction:(id)sender
 {
+   
+//     [self hiddenViews:NO];
     
-//    {
-//        constraintHeightBottomView = [NSLayoutConstraint constraintWithItem:self.bottomHideView
-//                                                                  attribute:NSLayoutAttributeHeight
-//                                                                  relatedBy:NSLayoutRelationEqual
-//                                                                     toItem:self.bottomHideView
-//                                                                  attribute:NSLayoutAttributeWidth
-//                                                                 multiplier:80/ self.bottomHideView.frame.size.width
-//                                                                   constant:0];
-//        
-//        self.likeView.hidden=NO;
-//        self.linkView.hidden=NO;
-//        self.commentView.hidden=NO;
-//        [self.bottomHideView removeConstraint:constraintHeightZero];
-//        [self.bottomHideView addConstraint:constraintHeightBottomView];
-//        
-//        if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedAtBottomMenu:isOpen:)])
-//        {
-//            [self.delegate clickedAtBottomMenu:self   isOpen:YES];
-//        }
-//        
-//    }
-//    {
-//        constraintHeightZero = [NSLayoutConstraint constraintWithItem:self.bottomHideView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
-//        self.linkView.hidden=YES;
-//        self.likeView.hidden=YES;
-//        self.commentView.hidden=YES;
-//        [self.bottomHideView removeConstraint:constraintHeightBottomView];
-//        [self.bottomHideView addConstraint:constraintHeightZero];
-//       
-//        if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedAtBottomMenu:isOpen:)])
-//        {
-//            [self.delegate clickedAtBottomMenu:self   isOpen:NO];
-//        }
-//    }
+
+    BOOL isSelected = [self.dict objectForKey:@"BottomView"];
+    if (isSelected == NO) {
+
+        self.viewHeightConstraint = [NSLayoutConstraint constraintWithItem:self.bottomHideView
+                                                                 attribute:NSLayoutAttributeHeight
+                                                                 relatedBy:NSLayoutRelationEqual
+                                                                    toItem:self.bottomHideView
+                                                                 attribute:NSLayoutAttributeWidth
+                                                                multiplier:80
+                                                                  constant:0];
+        
+        [self.bottomHideView removeConstraint:self.viewHeightConstraint];
+        [self.bottomHideView addConstraint:self.viewHeightConstraint];
+        [self.dict setObject:[NSNumber numberWithBool:YES] forKey:@"BottomView"];
+    }
+    else
+    {
+        self.viewHeightConstraint = [NSLayoutConstraint constraintWithItem:self.bottomHideView
+                                                                 attribute:NSLayoutAttributeHeight
+                                                                 relatedBy:NSLayoutRelationEqual
+                                                                    toItem:self.bottomHideView
+                                                                 attribute:NSLayoutAttributeWidth
+                                                                multiplier:0
+                                                                  constant:0];
+        
+        [self.bottomHideView removeConstraint:self.viewHeightConstraint];
+        [self.bottomHideView addConstraint:self.viewHeightConstraint];
+        [self.dict setObject:[NSNumber numberWithBool:NO] forKey:@"BottomView"];
+    }
+    
+    [self.delegate viewHeightDetail:self ];
      NSLog(@"Single tap action3");
 }
 
 
 - (IBAction)btnarrowDown:(UIButton *)sender
 {
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:)])
-    {
-        [self.delegate clickedArrowDown:self];
-    }
+//    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedArrowDown:)])
+//    {
+//        [self.delegate clickedArrowDown:self];
+//    }
 }
 
 - (IBAction)buttonAvatarName:(UIButton *)sender
@@ -522,5 +526,18 @@
 {
     return nil;
 }
+
+#pragma mark viewHeid
+
+-(void)hiddenViews:(BOOL)isHidden
+{
+    self.linkView.hidden=isHidden;
+    self.likeView.hidden=isHidden;
+    self.commentView.hidden=isHidden;
+    self.bottomHideView.hidden = isHidden;
+}
+
+
+
 
 @end

@@ -32,10 +32,13 @@
 - (void)gluedCodeButtonAction:(CollectionViewCell *)cell;
 
 
+-(void) viewHeightDetail:(CollectionViewCell *)cell;
+
+
 @end
 
 @interface CollectionViewCell : UICollectionViewCell
-
+@property (strong,nonatomic) NSIndexPath *indexPath;
 @property(strong, nonatomic) IBOutlet UIView *viewInternalContentView;
 @property(strong, nonatomic) IBOutlet UIButton *buttonPlayVideo;
 @property(strong, nonatomic) IBOutlet UIButton *buttonArrow;
@@ -43,9 +46,7 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonAvatarName;
 @property(strong, nonatomic) IBOutlet UIButton *buttonServiceImage;
 @property(strong, nonatomic) IBOutlet UIImageView *imageView;
-@property (strong, nonatomic) IBOutlet UIView *linkView;
-@property (strong, nonatomic) IBOutlet UIView *likeView;
-@property (strong, nonatomic) IBOutlet UIView *commentView;
+
 
 @property(nonatomic, strong) Item *item;
 @property (strong, nonatomic) IBOutlet UIImageView *likeImageView;
@@ -54,6 +55,18 @@
 @property (strong, nonatomic) IBOutlet UILabel *labelTime;
 @property (strong, nonatomic) IBOutlet UIView *bottomView;
 @property (strong, nonatomic) IBOutlet UIView *bottomHideView;
+
+@property (strong, nonatomic) IBOutlet NSLayoutConstraint *viewHeightConstraint;
+
+@property (strong, nonatomic) IBOutlet UIView *linkView;
+@property (strong, nonatomic) IBOutlet UIView *likeView;
+
+@property (strong, nonatomic) IBOutlet UIView *commentView;
+
+
+@property (strong,nonatomic) NSMutableDictionary *dict;
+
+
 
 
 @property(unsafe_unretained) id <CollectionViewCellDelegate> delegate;

@@ -41,8 +41,9 @@
     CGRect rectButtonPopUPIPad;
     Item *_item;
     NSUInteger _index;
-    
+    BOOL isSelectedArrow;
     BOOL isGlue,isTeeth;
+    NSInteger viewDetailinteger;
     
     UIImageView *imageViewCrocodileTeeth,*imageViewGlude;
 }
@@ -64,6 +65,7 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
+    isSelectedArrow = NO;
     //navigation bar item
     {
         {
@@ -330,6 +332,7 @@
     cell.buttonPlayVideo.tag = indexPath.item;
     cell.buttonArrow.tag = indexPath.item;
     cell.buttonAvatarName.tag = indexPath.item;
+    cell.indexPath = indexPath;
     cell.buttonServiceImage.tag = indexPath.item;
 
     return cell;
@@ -397,12 +400,22 @@
     }
 
     cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
-
+    
     [cell.viewInternalContentView setNeedsLayout];
     [cell setNeedsLayout];
     [cell layoutIfNeeded];
-
-    return cell.viewInternalContentView.frame.size;
+   
+    
+    
+    CGSize sizeForView = cell.viewInternalContentView.frame.size;
+    
+    isSelectedArrow = [cell.dict objectForKey:@"BottomView"];
+    if ( isSelectedArrow == YES)
+    {
+        sizeForView.height = sizeForView.height + 80;
+    }
+   
+     return sizeForView;
 }
 
 - (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
@@ -475,20 +488,20 @@
 
 - (void) clickedHashtagAndMention:(NSString *)tagString
 {
-    [self setShowSearchBar];
-    searchBarNav.text = tagString;
+//    [self setShowSearchBar];
+//    searchBarNav.text = tagString;
 }
 
 - (void) clickAuthor:(NSString *)name
 {
-    [self setShowSearchBar];
-    searchBarNav.text = name;
+//    [self setShowSearchBar];
+//    searchBarNav.text = name;
 }
 
 - (void) clickedServiceName:(NSString *)service
 {
-    [self setShowSearchBar];
-    searchBarNav.text = service;
+//    [self setShowSearchBar];
+//    searchBarNav.text = service;
 }
 
 - (void) clickedArrowDown:(CollectionViewCell *)cell
@@ -928,5 +941,23 @@
 {
     [self hideSearchBar];
     [searchBar resignFirstResponder];
+}
+
+
+-(void) viewHeightDetail:(CollectionViewCell *)cell
+{
+  
+   viewDetailinteger = cell.buttonArrow.tag;
+//    cell.viewHeightConstraint.constant = 80;
+//    cell.frame = cell.bottomHideView.frame;
+    [cell.bottomHideView setNeedsLayout];
+    [cell setNeedsLayout];
+    [cell layoutIfNeeded];
+    
+    [UIView animateWithDuration:0 animations:^{
+        [self.collectionView performBatchUpdates:^{
+            [self.collectionView reloadItemsAtIndexPaths:[NSArray arrayWithObject:cell.indexPath]];
+        } completion:nil];
+    }];
 }
 @end
