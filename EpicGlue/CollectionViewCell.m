@@ -18,6 +18,8 @@
 #import "Media.h"
 #import "Image.h"
 #import "ItemColors.h"
+#import "ItemManager.h"
+
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate>
 {
@@ -59,16 +61,16 @@
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
 
     CALayer *layer = [self.viewInternalContentView layer];
-    layer.shadowColor = [[UIColor blackColor] CGColor];
-    layer.shadowOffset = CGSizeMake(0, 10);
-    layer.shadowOpacity = 1.0;
-    layer.masksToBounds = NO;
+//    layer.shadowColor = [[UIColor blackColor] CGColor];
+//    layer.shadowOffset = CGSizeMake(0, 10);
+//    layer.shadowOpacity = 1.0;
+//    layer.masksToBounds = NO;
     //    layer.shouldRasterize = YES;
-    layer.shadowRadius = 2.0f;
+//    layer.shadowRadius = 2.0f;
 
-    [layer setCornerRadius:10.0f];
+    [layer setCornerRadius:20.0f];
 
-    [layer setBorderWidth:1.0f];
+//    [layer setBorderWidth:1.0f];
 
     //    self.buttonAuthorImage.clipsToBounds = YES;
     //    self.buttonAuthorImage.layer.cornerRadius = self.buttonAuthorImage.frame.size.width / 2;
@@ -107,6 +109,28 @@
     self.labelUrl.linkAttributes = linkattributedUrl;
     self.labelUrl.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelUrl.delegate = self;
+    
+    
+    //New Code
+    {
+        self.linkView.layer.masksToBounds=YES;
+        self.linkView.layer.cornerRadius=self.linkView.frame.size.height/2;
+        self.likeView.layer.masksToBounds=YES;
+        self.likeView.layer.cornerRadius=self.linkView.frame.size.height/2;
+        self.commentView.layer.masksToBounds=YES;
+        self.commentView.layer.cornerRadius=self.linkView.frame.size.height/2;
+        self.likeImageView.tintColor=[UIColor whiteColor];
+        self.colorView.layer.cornerRadius=self.colorView.frame.size.height/2;
+        self.buttonGlueIt.layer.cornerRadius=self.buttonGlueIt.frame.size.height/2;
+        
+        
+       //Rounded Bottom corners
+//        CAShapeLayer * maskLayer = [CAShapeLayer layer];
+//        maskLayer.path = [UIBezierPath bezierPathWithRoundedRect: self.bottomView.bounds byRoundingCorners: UIRectCornerBottomLeft | UIRectCornerBottomRight cornerRadii: (CGSize){20.0f, 20.0f}].CGPath;
+//        self.bottomView.layer.mask = maskLayer;
+    
+        
+    }
 
 }
 
@@ -115,8 +139,8 @@
 //    DDLogInfo(@"setItem:%@", item.itemId);
 
     _item = item;
-    [self.labelComment setText:[NSString stringWithFormat:@" %d", [item.comments intValue]]];
-    [self.labelLike setText:[NSString stringWithFormat:@" %d", [item.points intValue]]];
+    [self.labelComment setText:[NSString stringWithFormat:@"(%d)", [item.comments intValue]]];
+    [self.labelLike setText:[NSString stringWithFormat:@"(%d)", [item.points intValue]]];
 
     if (![item.title isEqual:[NSNull null]])
     {
@@ -138,8 +162,17 @@
     [self.labelUrl setText:item.url];
     strtitle = item.title;
     _url = [NSURL URLWithString:item.url];
-
-    [self.labelDate setText:[item.createdAt dateTimeAgo]];
+    
+    
+    //Added Code
+    {
+//        [self.labelTime setText:[item.createdAt dateTimeAgo]];
+        self.labelTime.text=[NSString stringWithFormat:@"POSTED %@ BY %@",[item.createdAt dateTimeAgo],@"ADAM"];
+  
+    }
+    
+    
+    //    [self.labelDate setText:[item.createdAt dateTimeAgo]];
     strAvatarName = item.author;
     strServiceName = item.service;
 
@@ -176,15 +209,15 @@
 
     //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
 
-    self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service].buttonNormal CGColor];
-
-    if (item.isRead)
-    {
-        self.viewInternalContentView.backgroundColor = [UIColor grayColor];
-    } else
-    {
-        self.viewInternalContentView.backgroundColor = [UIColor whiteColor];
-    }
+//    self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service].buttonNormal CGColor];
+//
+//    if (item.isRead)
+//    {
+//        self.viewInternalContentView.backgroundColor = [UIColor grayColor];
+//    } else
+//    {
+//        self.viewInternalContentView.backgroundColor = [UIColor whiteColor];
+//    }
 
     __weak typeof(self) weakSelf = self;
 
@@ -354,14 +387,14 @@
 
 #pragma mark - TTTextAttributedLabelText Delegate Method
 
-- (void) attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
-{
-    _url = url;
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
-    {
-        [self.delegate clickedURLLink:url title:strtitle];
-    }
-}
+//- (void) attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
+//{
+//    _url = url;
+//    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
+//    {
+//        [self.delegate clickedURLLink:url title:strtitle];
+//    }
+//}
 
 - (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
 {
@@ -379,6 +412,67 @@
         [[UIApplication sharedApplication] openURL:_url];
     }
 }
+- (IBAction)buttonGlueIt:(id)sender
+{
+//    if ([ItemManager instance].selectedTab == Glued)
+//    {
+//        DDLogInfo(@"UNPIN");
+//        
+//        [self.collectionView performBatchUpdates:^
+//         {
+//             NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
+//             
+//             [[ItemManager instance].currentItemList removeItemAtIndex:i];
+//             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
+//             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
+//         }                             completion:^(BOOL finished)
+//         {
+//             
+//         }];
+//        [[ItemManager instance] unpinItem:_item];
+//        
+//     } else
+//     {
+//        DDLogInfo(@"PIN");
+//        
+//        [self.collectionView performBatchUpdates:^
+//         {
+//             NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
+//             
+//             [[ItemManager instance].currentItemList removeItemAtIndex:i];
+//             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
+//             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
+//         }                             completion:^(BOOL finished)
+//         {
+//             
+//         }];
+//        
+//        [[ItemManager instance] addReadItem:_item];
+//        [[ItemManager instance] pinItem:_item];
+//    }
+
+}
+- (IBAction)buttonLinkAction:(id)sender
+{
+    DDLogInfo(@"Open URL");
+    [[UIApplication sharedApplication] openURL:[[NSURL alloc] initWithString:_item.url]];
+}
+- (IBAction)buttonLikeAction:(id)sender
+{
+    NSLog(@"Single tap action1");
+}
+- (IBAction)buttonCommentAction:(id)sender
+{
+    NSLog(@"Single tap action2");
+}
+- (IBAction)buttonBottomAction:(id)sender
+{
+    
+    
+    
+     NSLog(@"Single tap action3");
+}
+
 
 - (IBAction)btnarrowDown:(UIButton *)sender
 {
