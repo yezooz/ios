@@ -27,7 +27,10 @@
 
 - (void) addHash:(NSString *)hash
 {
-    [self.array addObject:hash];
+    if (hash != nil)
+    {
+         [self.array addObject:hash];
+    }
 }
 
 - (BOOL) hasHash:(NSString *)hash

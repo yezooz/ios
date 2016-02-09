@@ -28,7 +28,7 @@ DDLogFlagError;
             Twitter : [UIColor colorWithRed:(CGFloat) (42.0 / 255.0) green:(CGFloat) (169.0 / 255.0) blue:(CGFloat) (224.0 / 255.0) alpha:1.0],
             ProductHunt : [UIColor colorWithRed:(CGFloat) (214.0 / 255.0) green:(CGFloat) (87.0 / 255.0) blue:(CGFloat) (61.0 / 255.0) alpha:1.0],
             Kickstarter : [UIColor colorWithRed:(CGFloat) (123.0 / 255.0) green:(CGFloat) (194.0 / 255.0) blue:(CGFloat) (66.0 / 255.0) alpha:1.0],
-            Reddit : [UIColor colorWithRed:(CGFloat) (0.0 / 255.0) green:(CGFloat) (0.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0]
+            Reddit : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (69.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0]
     };
 
     UIColor *baseColor = [UIColor whiteColor];
