@@ -25,12 +25,11 @@
 
 - (void) clickedServiceName:(NSString *)service;
 
-
 - (void) clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen;
 
 -(void) actionForShareButton:(CollectionViewCell *)cell;
 
-- (void)  gluedCodeButtonAction:(CollectionViewCell *)cell;
+- (void)gluedCodeButtonAction:(CollectionViewCell *)cell;
 
 
 @end

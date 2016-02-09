@@ -78,7 +78,10 @@
 
 - (void) addItemHashToBlacklist:(NSString *)hash
 {
-    [self.blacklistItemIDs addObject:hash];
+    if (hash !=nil)
+    {
+        [self.blacklistItemIDs addObject:hash];
+    }
 }
 
 - (void) removeItemHashFromBlacklist:(NSString *)hash

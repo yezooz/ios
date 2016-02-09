@@ -188,7 +188,6 @@
            permittedArrowDirections:WYPopoverArrowDirectionUp | WYPopoverArrowDirectionDown
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
-
 }
 
 #pragma mark -  ArrowPopViewController Delegate method
@@ -222,8 +221,6 @@
             {
                 UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
                 [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
-
-
 
 //                 [popUp presentPopoverFromBarButtonItem:self.buttonSave permittedArrowDirections:UIPopoverArrowDirectionDown animated:YES];
             }

@@ -414,10 +414,9 @@
 }
 - (IBAction)buttonGlueIt:(id)sender
 {
-
     [self.delegate gluedCodeButtonAction:self];
-
 }
+
 - (IBAction)buttonLinkAction:(id)sender
 {
     
@@ -445,9 +444,6 @@
 }
 - (IBAction)buttonBottomAction:(id)sender
 {
-
-
-     NSLog(@"Single tap action3");
     
 //    {
 //        constraintHeightBottomView = [NSLayoutConstraint constraintWithItem:self.bottomHideView
@@ -470,7 +466,6 @@
 //        }
 //        
 //    }
-//   
 //    {
 //        constraintHeightZero = [NSLayoutConstraint constraintWithItem:self.bottomHideView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
 //        self.linkView.hidden=YES;
@@ -484,12 +479,7 @@
 //            [self.delegate clickedAtBottomMenu:self   isOpen:NO];
 //        }
 //    }
-    
-
-    
-
      NSLog(@"Single tap action3");
-
 }
 
 

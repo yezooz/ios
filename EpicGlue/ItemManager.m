@@ -167,10 +167,10 @@
     {
         return;
     }
-
     [self.readItems addHash:item.itemId];
     [self.currentReadItemList addHash:item.itemId];
 
+    
     [self.dataSource addItemHashToBlacklist:item.itemId];
 
     // Decrement counters

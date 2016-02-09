@@ -71,17 +71,13 @@
             imageViewGlude.translatesAutoresizingMaskIntoConstraints = NO;
             [self.navigationController.navigationBar addSubview:imageViewGlude];
 
-            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:32];
+            int glueXposition =33;
+            if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
+            { glueXposition = 42;}
             
-            NSLog(@"%@",self.gluedButton);
+            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:glueXposition];
             
-            
-            
-            
-            
-
-            NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
-            
+              NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
             [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTop]];
         }
 
@@ -242,24 +238,7 @@
         appdelegate.slidingController.anchorLeftRevealAmount=appdelegate.slidingController.view.frame.size.width-(appdelegate.slidingController.view.frame.size.width/4);
     }
 }
--(void)resizeGlue
-{
-    [self.view setNeedsLayout];
-    [self.navigationController.navigationBar setNeedsLayout];
-    [self.view layoutIfNeeded];
-    [self.navigationController.navigationBar layoutIfNeeded];
-    
-    float i =self.gluedButton.frame.origin.x;
-    
-    NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:i+10];
-    
-    NSLog(@"%@",self.gluedButton);
-    
-    NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
-     [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTop]];
-
-}
-/////end
+///end
 
 - (void) viewWillAppear:(BOOL)animated
 {
@@ -429,8 +408,6 @@
 - (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {
     //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
-    
-    [self resizeGlue];
         if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation))
