@@ -414,11 +414,9 @@
 }
 - (IBAction)buttonGlueIt:(id)sender
 {
-<<<<<<< HEAD
 
-=======
     [self.delegate gluedCodeButtonAction:self];
->>>>>>> 18bdb5566ef48dd445a24bd99c6cbed88916a852
+
 }
 - (IBAction)buttonLinkAction:(id)sender
 {
@@ -447,7 +445,7 @@
 }
 - (IBAction)buttonBottomAction:(id)sender
 {
-<<<<<<< HEAD
+
 
      NSLog(@"Single tap action3");
     
@@ -489,9 +487,9 @@
     
 
     
-=======
+
      NSLog(@"Single tap action3");
->>>>>>> 18bdb5566ef48dd445a24bd99c6cbed88916a852
+
 }
 
 
