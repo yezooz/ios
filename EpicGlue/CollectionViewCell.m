@@ -154,6 +154,7 @@
 //        [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
 
         self.buttonRetry.hidden = YES;
+       
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image)
         {
 
@@ -186,6 +187,8 @@
 
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
         [self.viewImageContentView addConstraint:constraintAspectRatio];
+        
+        
     } else if ([item.media numberOfImages] > 0)
     {
         Image *img = [item.media largeImage];

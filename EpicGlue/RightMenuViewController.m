@@ -30,7 +30,8 @@
 #import "FeedbackViewController.h"
 #import "CurrentSession.h"
 #import "AppDelegate.h"
-#import "Model.h"
+#import "ItemColors.h"
+
 
 @interface RightMenuViewController () <HeaderViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
@@ -39,7 +40,7 @@
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllandUnread;
 @property (strong, nonatomic) IBOutlet UIButton *buttonLogout;
-@property(nonatomic, strong) Item *item;
+
 @end
 
 @implementation RightMenuViewController
@@ -50,6 +51,7 @@
     NSIndexPath *_selected;
     BOOL _selectedAll;
     NSArray *_visibleServices;
+   
 }
 
 #pragma mark - ViewLifeCycle
@@ -63,7 +65,6 @@
 - (void) viewDidLoad
 {
     [super viewDidLoad];
-//    colorArray =[NSMutableArray arrayWithObjects:[self colorWithHexString:@"#5B696F"],[self colorWithHexString:@"#4A565A"], nil];
     
     self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
@@ -97,14 +98,7 @@
     [self setNotifications];
     
 }
--(UIColor* )colorWithHexString:(NSString*)string
-{
-    NSString *stringColor = string;
-    NSUInteger red, green, blue;
-    sscanf([stringColor UTF8String], "#%2lX%2lX%2lX", &red, &green, &blue);
-    
-    return [UIColor colorWithRed:red/255.0 green:green/255.0 blue:blue/255.0 alpha:1];
-}
+
 -(void)viewDidLayoutSubviews
 {
     [super viewDidLayoutSubviews];
@@ -236,8 +230,10 @@
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
+    ItemColors *color=[Settings colorForServiceName:service.shortName];
     
-//    headerView.colorView.backgroundColor = [Settings colorForServiceName:@"reddit"];
+    
+    headerView.colorView.backgroundColor=[color buttonActive];
     
    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
     [headerView setTag:section];
@@ -290,6 +286,8 @@
 
 - (UITableViewCell *) tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    
+    
     Service *service = self.visibleServices[(NSUInteger) (indexPath.section )];
     Source *source = nil;
     Subscription *subscription = nil;
@@ -321,22 +319,10 @@
     }
 
     RightMenuViewCell *cell = (RightMenuViewCell *) [tableView dequeueReusableCellWithIdentifier:cellId];
-
-    //new code for cell place holder
-//            cell.cellBackgroundView.backgroundColor = [colorArray objectAtIndex:indexPath.row];
-//    cell.labelName.text=@"LIMARK MERIN";
-  
-//
-//    if (indexPath.section ==0)
-//    {
-//         cell.colorView.backgroundColor=[UIColor colorWithRed:247/255.0 green:172/255.0 blue:17/255.0 alpha:1.0];
-//    }
-//    else
-//    {
-//        cell.colorView.backgroundColor=[UIColor blueColor];
-//    }
-//end
     
+    ItemColors *color=[Settings colorForServiceName:service.shortName];
+    cell.colorView.backgroundColor=color.buttonActive;
+    cell.colorViewOnDiscription.backgroundColor=color.buttonActive;
     cell.labelName.text = source.name;
     if ([subscription.counter.value longValue] > 1000)
     {
@@ -360,7 +346,7 @@
         [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
     }
 
-    cell.selectionStyle = UITableViewCellSelectionStyleGray;
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
     return cell;
 }
 
@@ -415,8 +401,8 @@
     DDLogInfo(@"UPGRADE");
 
     PayViewController *payController = (PayViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
-    payController.modalPresentationStyle = UIModalPresentationOverFullScreen;
-    payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+//    payController.modalPresentationStyle = UIModalPresentationOverFullScreen;
+//    payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:payController animated:YES completion:nil];
 
 //    [self.slidingViewController resetTopViewAnimated:YES];
@@ -427,7 +413,7 @@
     DDLogInfo(@"SUBSCRIBE");
 
     UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
-    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+//    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:navController animated:YES completion:nil];
 }
 - (IBAction)showEveryThing:(id)sender
