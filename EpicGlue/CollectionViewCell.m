@@ -83,13 +83,6 @@
         self.colorView.layer.cornerRadius=self.colorView.frame.size.height/2;
         self.buttonGlueIt.layer.cornerRadius=self.buttonGlueIt.frame.size.height/2;
         
-        
-       //Rounded Bottom corners
-//        CAShapeLayer * maskLayer = [CAShapeLayer layer];
-//        maskLayer.path = [UIBezierPath bezierPathWithRoundedRect: self.bottomView.bounds byRoundingCorners: UIRectCornerBottomLeft | UIRectCornerBottomRight cornerRadii: (CGSize){20.0f, 20.0f}].CGPath;
-//        self.bottomView.layer.mask = maskLayer;
-    
-        
     }
 
 }
