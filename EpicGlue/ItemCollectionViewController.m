@@ -226,12 +226,7 @@
            permittedArrowDirections:WYPopoverArrowDirectionNone
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
-    
-    // View Shadow
-//    self.view.layer.shadowOpacity = 1.0f;
-//    self.view.layer.shadowRadius = 50.0f;
-//    self.view.layer.shadowColor = [UIColor redColor].CGColor;
-    
+
 }
 
 ////new code of show crocodileTeeth and show image
@@ -484,20 +479,20 @@
 
 - (void) clickedHashtagAndMention:(NSString *)tagString
 {
-//    [self setShowSearchBar];
-//    searchBarNav.text = tagString;
+    [self setShowSearchBar];
+    searchBarNav.text = tagString;
 }
 
 - (void) clickAuthor:(NSString *)name
 {
-//    [self setShowSearchBar];
-//    searchBarNav.text = name;
+    [self setShowSearchBar];
+    searchBarNav.text = name;
 }
 
 - (void) clickedServiceName:(NSString *)service
 {
-//    [self setShowSearchBar];
-//    searchBarNav.text = service;
+    [self setShowSearchBar];
+    searchBarNav.text = service;
 }
 
 - (void) clickedArrowDown:(CollectionViewCell *)cell
