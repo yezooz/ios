@@ -512,8 +512,8 @@
 
 - (void) clickedHashtagAndMention:(NSString *)tagString
 {
-    [self setShowSearchBar];
-    searchBarNav.text = tagString;
+//    [self setShowSearchBar];
+//    searchBarNav.text = tagString;
 }
 
 - (void) clickAuthor:(NSString *)name

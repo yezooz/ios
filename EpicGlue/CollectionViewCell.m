@@ -327,12 +327,12 @@
 }
 - (void) attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
 {
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
-    {
-//        NSURL *url = [NSURL URLWithString:self.item.url];
-        
-        [self.delegate clickedURLLink:url title:self.item.title];
-    }
+//    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
+//    {
+////        NSURL *url = [NSURL URLWithString:self.item.url];
+//        
+//        [self.delegate clickedURLLink:url title:self.item.title];
+//    }
 }
 - (void) actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
 {
