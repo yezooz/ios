@@ -400,6 +400,8 @@
         </collectionViewCell>
     </objects>
     <resources>
+        <image name="ArrowUp" width="16" height="16"/>
+        <image name="heart" width="20" height="20"/>
         <image name="downArrow" width="15" height="15"/>
         <image name="like" width="30" height="30"/>
         <image name="play" width="48" height="48"/>
