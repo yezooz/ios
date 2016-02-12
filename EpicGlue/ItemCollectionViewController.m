@@ -943,7 +943,20 @@
 {
     [dictExpanded setObject:@(expand) forKey:cell.item.itemId];
   
+    [self.collectionView performBatchUpdates:^{
+        [self.collectionView.collectionViewLayout invalidateLayout];
+    } completion:^(BOOL finished) {
+
+    }];
+    
+
+    [UIView animateWithDuration:0.3 animations:^{
+        [cell expand:expand];
+        [cell setNeedsLayout];
+        [cell layoutIfNeeded];
+    }];
+    
 //    [self.collectionView reloadData];
-    [self.collectionView reloadItemsAtIndexPaths:@[cell.indexPath]];
+//    [self.collectionView reloadItemsAtIndexPaths:@[cell.indexPath]];
 }
 @end

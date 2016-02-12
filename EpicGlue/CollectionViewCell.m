@@ -371,12 +371,12 @@
     if (shouldExpand)
     {
         constraintHeightBottomView.constant = 80;
-        self.buttonArrow.transform = CGAffineTransformIdentity;
+        [self.buttonArrow setImage:[UIImage imageNamed:@"upArrow"] forState:UIControlStateNormal];
     }
     else
     {
         constraintHeightBottomView.constant = 0;
-        self.buttonArrow.transform = CGAffineTransformMakeRotation(M_PI);
+        [self.buttonArrow setImage:[UIImage imageNamed:@"downArrow"] forState:UIControlStateNormal];
     }
 }
 
