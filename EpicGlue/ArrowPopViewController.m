@@ -30,7 +30,7 @@
     {
         self.arrayData = @[@"Pin", @"Open in Safari", @"Share"];
     }
-    arrayImage = @[@"Pin", @"Safari", @"share1"];
+    arrayImage = @[@"Pin", @"Safari", @"share"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
 }
 
