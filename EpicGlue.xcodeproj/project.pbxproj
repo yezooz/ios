@@ -856,7 +856,6 @@
 			children = (
 				EA544EF01AB45FC800B22EF6 /* Cells */,
 				4C9E06381BC7B2B100BFAA24 /* NavigationViewController.h */,
-				4CABB3151BC6AD3100BB6B7D /* SubscribeViewCell.m */,
 				4C9E06391BC7B2B100BFAA24 /* NavigationViewController.m */,
 				85ED82361C688191002D2A9E /* NavigationBar.h */,
 				85ED82371C688191002D2A9E /* NavigationBar.m */,
@@ -902,6 +901,7 @@
 				4CABB3111BC6AD1A00BB6B7D /* SourcesViewCell.h */,
 				4CABB3121BC6AD1A00BB6B7D /* SourcesViewCell.m */,
 				4CABB3141BC6AD3100BB6B7D /* SubscribeViewCell.h */,
+				4CABB3151BC6AD3100BB6B7D /* SubscribeViewCell.m */,
 				3CE730D71BCFE7D60008E2EE /* ServiceViewCell.h */,
 				3CE730D81BCFE7D60008E2EE /* ServiceViewCell.m */,
 			);

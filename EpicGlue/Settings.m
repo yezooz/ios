@@ -36,7 +36,7 @@ DDLogFlagError;
     {
         baseColor = colors[name];
     }
-
+    
     ItemColors *itemColors = [[ItemColors alloc] init];
     itemColors.background = [baseColor colorWithAlphaComponent:0.1];
     itemColors.detailsBackground = [baseColor colorWithAlphaComponent:0.75];

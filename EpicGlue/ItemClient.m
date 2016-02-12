@@ -41,6 +41,7 @@
     {
         ItemList *items = [[ItemList alloc] init];
         [items setItems:json.array];
+        NSLog(@"%@",json.array);
 
         if ([query rangeOfString:@"before:"].location != NSNotFound)
         {

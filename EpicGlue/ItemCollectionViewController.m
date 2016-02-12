@@ -27,7 +27,9 @@
 #import "CurrentSession.h"
 #import "ItemHashList.h"
 #import "RightMenuViewController.h"
-
+#import "ItemColors.h"
+#import "Item.h"
+#import "UIImage+Color.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate>
 {
@@ -226,12 +228,7 @@
            permittedArrowDirections:WYPopoverArrowDirectionNone
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
-    
-    // View Shadow
-//    self.view.layer.shadowOpacity = 1.0f;
-//    self.view.layer.shadowRadius = 50.0f;
-//    self.view.layer.shadowColor = [UIColor redColor].CGColor;
-    
+
 }
 
 ////new code of show crocodileTeeth and show image
@@ -327,6 +324,7 @@
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *) collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
+    
     // Cell
     CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
 
@@ -338,6 +336,37 @@
     cell.buttonAvatarName.tag = indexPath.item;
     cell.indexPath = indexPath;
 
+    
+    //cell colors By colorForServiceName method
+    //itemColors.background        //  itemColors.detailsBackground
+    //   itemColors.buttonNormal   //  itemColors.buttonActive 
+
+    ItemColors *color=[Settings colorForServiceName:cell.item.service];
+    cell.viewInternalContentView.backgroundColor = color.background;
+    cell.colorView.backgroundColor = color.buttonNormal;
+    
+    [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+    
+    
+    [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+    
+    
+    [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
+                               forState:UIControlStateSelected];
+   
+    [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+
+    
+    [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+    
+    cell.bottomHideView.backgroundColor = color.background;
+//    cell.bottomView.backgroundColor = color.buttonActive;
+    /// End color
     [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
     
     return cell;
@@ -381,7 +410,6 @@
     {
         cell = [[[NSBundle mainBundle] loadNibNamed:NSStringFromClass([CollectionViewCell class]) owner:nil options:nil] firstObject];
     }
-
     // Readjusting the cell according to orientation before calculating it's size;
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
@@ -484,20 +512,20 @@
 
 - (void) clickedHashtagAndMention:(NSString *)tagString
 {
-//    [self setShowSearchBar];
-//    searchBarNav.text = tagString;
+    [self setShowSearchBar];
+    searchBarNav.text = tagString;
 }
 
 - (void) clickAuthor:(NSString *)name
 {
-//    [self setShowSearchBar];
-//    searchBarNav.text = name;
+    [self setShowSearchBar];
+    searchBarNav.text = name;
 }
 
 - (void) clickedServiceName:(NSString *)service
 {
-//    [self setShowSearchBar];
-//    searchBarNav.text = service;
+    [self setShowSearchBar];
+    searchBarNav.text = service;
 }
 
 - (void) clickedArrowDown:(CollectionViewCell *)cell
@@ -545,7 +573,6 @@
         self.lastContentOffset = scrollView.contentOffset.y;
     }
     
-    
 }
 
 #pragma mark new code for glue it action
@@ -590,97 +617,6 @@
     }
 }
 
-#pragma mark -  ArrowPopViewController Delegate method
-
-- (void) clickedSelectedIndex:(NSInteger)index
-{
-    switch (index)
-    {
-        case 0:
-        {
-            if ([ItemManager instance].selectedTab == Glued)
-            {
-                DDLogInfo(@"UNPIN");
-
-                [self.collectionView performBatchUpdates:^
-                {
-                    NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
-
-                    [[ItemManager instance].currentItemList removeItemAtIndex:i];
-                    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-                    [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-                }                             completion:^(BOOL finished)
-                {
-
-                }];
-                [[ItemManager instance] unpinItem:_item];
-
-            } else
-            {
-                DDLogInfo(@"PIN");
-
-                [self.collectionView performBatchUpdates:^
-                {
-                    NSUInteger i = [[ItemManager instance].currentItemList findIndex:_item];
-
-                    [[ItemManager instance].currentItemList removeItemAtIndex:i];
-                    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-                    [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-                }                             completion:^(BOOL finished)
-                {
-
-                }];
-
-                [[ItemManager instance] addReadItem:_item];
-                [[ItemManager instance] pinItem:_item];
-            }
-        }
-            break;
-        case 1:
-        {
-//            UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
-//            NSArray *viewController = navController.viewControllers;
-//
-//            WebViewController *webController = [viewController firstObject];
-//            webController.webUrl = [[NSURL alloc] initWithString:_item.url];
-//            [self.navigationController presentViewController:navController animated:YES completion:nil];
-            DDLogInfo(@"Open URL");
-            [[UIApplication sharedApplication] openURL:[[NSURL alloc] initWithString:_item.url]];
-
-//        }
-//            break;
-//        case 2: {
-//            DDLogInfo(@"Open URL");
-//            [[UIApplication sharedApplication] openURL:[[NSURL alloc] initWithString:_item.url]];
-        }
-            break;
-        case 2:
-        {
-            DDLogInfo(@"Share");
-
-            NSArray *activityItems = @[_item.url];
-            NSArray *excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage, UIActivityTypePostToFacebook, UIActivityTypePostToFlickr];
-
-            UIActivityViewController *activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];
-            activityController.excludedActivityTypes = excludeActivities;
-
-            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
-            {
-                [self presentViewController:activityController animated:YES completion:nil];
-            }
-            else
-            {
-                UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
-                [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
-            }
-
-        }
-        default:
-            break;
-    }
-    [popUpIPad dismissPopoverAnimated:YES];
-    [popOver dismissPopoverAnimated:YES];
-}
 #pragma mark - ShareButton Action
 -(void)actionForShareButton:(CollectionViewCell *)cell
 {

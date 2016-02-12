@@ -82,13 +82,9 @@
         self.likeImageView.tintColor=[UIColor whiteColor];
         self.colorView.layer.cornerRadius=self.colorView.frame.size.height/2;
         self.buttonGlueIt.layer.cornerRadius=self.buttonGlueIt.frame.size.height/2;
+        self.buttonGlueIt.layer.masksToBounds = YES;
         
-        
-       //Rounded Bottom corners
-//        CAShapeLayer * maskLayer = [CAShapeLayer layer];
-//        maskLayer.path = [UIBezierPath bezierPathWithRoundedRect: self.bottomView.bounds byRoundingCorners: UIRectCornerBottomLeft | UIRectCornerBottomRight cornerRadii: (CGSize){20.0f, 20.0f}].CGPath;
-//        self.bottomView.layer.mask = maskLayer;
-    
+        self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height/2;
         
     }
 
@@ -140,7 +136,9 @@
     //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
 
 //    self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service].buttonNormal CGColor];
-//
+//     ItemColors *colors=[Settings colorForServiceName:item.service];
+//    self.viewInternalContentView.backgroundColor = colors.background;
+    //
 //    if (item.isRead)
 //    {
 //        self.viewInternalContentView.backgroundColor = [UIColor grayColor];
@@ -161,6 +159,7 @@
 //        [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
 
         self.buttonRetry.hidden = YES;
+       
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image)
         {
 
@@ -193,6 +192,8 @@
 
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
         [self.viewImageContentView addConstraint:constraintAspectRatio];
+        
+        
     } else if ([item.media numberOfImages] > 0)
     {
         Image *img = [item.media largeImage];
@@ -324,7 +325,15 @@
         [self.delegate clickedHashtagAndMention:[self.item.title substringWithRange:range]];
     }
 }
-
+- (void) attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
+{
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
+    {
+//        NSURL *url = [NSURL URLWithString:self.item.url];
+        
+        [self.delegate clickedURLLink:url title:self.item.title];
+    }
+}
 - (void) actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
 {
     if (buttonIndex != [actionSheet cancelButtonIndex])
@@ -333,6 +342,9 @@
         [[UIApplication sharedApplication] openURL:url];
     }
 }
+
+#pragma Buttons Action
+
 - (IBAction)buttonGlueIt:(id)sender
 {
     [self.delegate gluedCodeButtonAction:self];
