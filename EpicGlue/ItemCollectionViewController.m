@@ -27,7 +27,9 @@
 #import "CurrentSession.h"
 #import "ItemHashList.h"
 #import "RightMenuViewController.h"
-
+#import "ItemColors.h"
+#import "Item.h"
+#import "UIImage+Color.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate>
 {
@@ -322,6 +324,7 @@
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *) collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
+    
     // Cell
     CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
 
@@ -333,6 +336,37 @@
     cell.buttonAvatarName.tag = indexPath.item;
     cell.indexPath = indexPath;
 
+    
+    //cell colors By colorForServiceName method
+    //itemColors.background        //  itemColors.detailsBackground
+    //   itemColors.buttonNormal   //  itemColors.buttonActive 
+
+    ItemColors *color=[Settings colorForServiceName:cell.item.service];
+    cell.viewInternalContentView.backgroundColor = color.background;
+    cell.colorView.backgroundColor = color.buttonNormal;
+    
+    [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+    
+    
+    [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+    
+    
+    [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
+                               forState:UIControlStateSelected];
+   
+    [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+
+    
+    [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+    
+    cell.bottomHideView.backgroundColor = color.background;
+//    cell.bottomView.backgroundColor = color.buttonActive;
+    /// End color
     [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
     
     return cell;
@@ -376,7 +410,6 @@
     {
         cell = [[[NSBundle mainBundle] loadNibNamed:NSStringFromClass([CollectionViewCell class]) owner:nil options:nil] firstObject];
     }
-
     // Readjusting the cell according to orientation before calculating it's size;
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
     {
@@ -539,7 +572,6 @@
     {
         self.lastContentOffset = scrollView.contentOffset.y;
     }
-    
     
 }
 

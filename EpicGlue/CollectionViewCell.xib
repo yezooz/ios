@@ -28,7 +28,7 @@
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8LO-I3-ctk">
                                 <rect key="frame" x="225" y="15" width="100" height="40"/>
-                                <color key="backgroundColor" red="1" green="0.43137254901960786" blue="0.25098039215686274" alpha="1" colorSpace="calibratedRGB"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="cCk-dN-lqX"/>
                                     <constraint firstAttribute="width" constant="100" id="tg4-eS-zdR"/>
@@ -121,7 +121,7 @@
                                                                 </connections>
                                                             </button>
                                                         </subviews>
-                                                        <color key="backgroundColor" red="1" green="0.43137254899999999" blue="0.25098039220000001" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                                         <constraints>
                                                             <constraint firstAttribute="trailing" secondItem="9xY-Rh-BjK" secondAttribute="trailing" id="P7U-aj-P2X"/>
                                                             <constraint firstAttribute="width" constant="60" id="TpJ-sC-1Tt"/>
@@ -171,7 +171,7 @@
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                         </subviews>
-                                                        <color key="backgroundColor" red="1" green="0.43137254899999999" blue="0.25098039220000001" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                                         <constraints>
                                                             <constraint firstItem="3zq-0l-MnT" firstAttribute="leading" relation="lessThanOrEqual" secondItem="bzO-aR-YeJ" secondAttribute="trailing" constant="5" id="0Er-qZ-Sds"/>
                                                             <constraint firstItem="3zq-0l-MnT" firstAttribute="top" secondItem="IVq-Hc-4RT" secondAttribute="top" id="3Md-aQ-KqB"/>
@@ -215,7 +215,7 @@
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bEZ-ai-PPc">
                                                                 <rect key="frame" x="0.0" y="0.0" width="130" height="40"/>
-                                                                <color key="backgroundColor" red="1" green="0.43137254899999999" blue="0.25098039220000001" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                                                 <connections>
                                                                     <action selector="buttonCommentAction:" destination="gTV-IL-0wX" eventType="touchUpInside" id="ssj-NP-i54"/>
                                                                 </connections>
@@ -233,7 +233,7 @@
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                         </subviews>
-                                                        <color key="backgroundColor" red="1" green="0.43137254899999999" blue="0.25098039220000001" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                                         <constraints>
                                                             <constraint firstAttribute="bottom" secondItem="B09-ah-p55" secondAttribute="bottom" id="0F5-aK-7Ux"/>
                                                             <constraint firstAttribute="bottom" secondItem="bEZ-ai-PPc" secondAttribute="bottom" id="0hu-sN-5pR"/>
@@ -268,7 +268,7 @@
                                                 </variation>
                                             </view>
                                         </subviews>
-                                        <color key="backgroundColor" red="1" green="0.43137254899999999" blue="0.25098039220000001" alpha="0.75" colorSpace="calibratedRGB"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                         <constraints>
                                             <constraint firstAttribute="bottom" secondItem="Y0T-EA-EeU" secondAttribute="bottom" id="2Wd-lD-FnR"/>
                                             <constraint firstItem="21E-xV-Mrp" firstAttribute="top" secondItem="d08-9N-lHt" secondAttribute="top" id="58u-cL-dK5"/>
@@ -297,7 +297,7 @@
                                                 </connections>
                                             </button>
                                         </subviews>
-                                        <color key="backgroundColor" red="1" green="0.43137254899999999" blue="0.25098039220000001" alpha="1" colorSpace="calibratedRGB"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                         <constraints>
                                             <constraint firstAttribute="bottom" secondItem="zgA-QF-SLE" secondAttribute="bottom" id="5DN-R1-7cF"/>
                                             <constraint firstItem="zgA-QF-SLE" firstAttribute="top" secondItem="0OH-C3-JH7" secondAttribute="top" id="6u6-5s-4jj"/>
@@ -330,7 +330,7 @@
                                 </connections>
                             </button>
                         </subviews>
-                        <color key="backgroundColor" red="1" green="0.43137254901960786" blue="0.25098039215686274" alpha="0.10000000000000001" colorSpace="calibratedRGB"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="GYM-AT-V8u" secondAttribute="trailing" id="2GZ-YL-cQB"/>
                             <constraint firstItem="bKx-wu-PBx" firstAttribute="trailing" secondItem="8LO-I3-ctk" secondAttribute="trailing" id="9br-xC-U2m"/>
@@ -372,7 +372,10 @@
                 <outlet property="bottomView" destination="0OH-C3-JH7" id="N8t-yX-xWj"/>
                 <outlet property="buttonArrow" destination="zgA-QF-SLE" id="4jy-Vg-g2q"/>
                 <outlet property="buttonAvatarName" destination="g6g-kQ-Etd" id="aAH-DZ-qbk"/>
+                <outlet property="buttonComment" destination="bEZ-ai-PPc" id="34f-28-wAH"/>
                 <outlet property="buttonGlueIt" destination="8LO-I3-ctk" id="PmM-na-ezD"/>
+                <outlet property="buttonLike" destination="mHQ-LH-cFI" id="P5z-08-b8C"/>
+                <outlet property="buttonLink" destination="9xY-Rh-BjK" id="RnB-rS-uCe"/>
                 <outlet property="buttonPlayVideo" destination="AI6-0k-eqQ" id="W7y-dy-SYt"/>
                 <outlet property="buttonRetry" destination="5Dq-KN-g77" id="HDV-0s-n9D"/>
                 <outlet property="colorView" destination="Ln1-3X-2MJ" id="X1W-Nr-ytj"/>

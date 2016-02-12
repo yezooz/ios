@@ -82,6 +82,9 @@
         self.likeImageView.tintColor=[UIColor whiteColor];
         self.colorView.layer.cornerRadius=self.colorView.frame.size.height/2;
         self.buttonGlueIt.layer.cornerRadius=self.buttonGlueIt.frame.size.height/2;
+        self.buttonGlueIt.layer.masksToBounds = YES;
+        
+        self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height/2;
         
     }
 
@@ -133,7 +136,9 @@
     //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
 
 //    self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service].buttonNormal CGColor];
-//
+//     ItemColors *colors=[Settings colorForServiceName:item.service];
+//    self.viewInternalContentView.backgroundColor = colors.background;
+    //
 //    if (item.isRead)
 //    {
 //        self.viewInternalContentView.backgroundColor = [UIColor grayColor];
