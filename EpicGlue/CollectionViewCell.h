@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #import "Item.h"
+#import "TTTAttributedLabel.h"
 
 @class CollectionViewCell;
 
@@ -44,11 +45,16 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonAvatarName;
 @property(strong, nonatomic) IBOutlet UIImageView *imageView;
 
+@property(strong, nonatomic) IBOutlet UIView *viewImageContentView;
+@property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelDescription;
+@property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelTitle;
+
 @property(nonatomic, strong) Item *item;
 @property (strong, nonatomic) IBOutlet UIImageView *likeImageView;
 @property (strong, nonatomic) IBOutlet UIView *colorView;
 @property (strong, nonatomic) IBOutlet UIButton *buttonGlueIt;
 @property (strong, nonatomic) IBOutlet UILabel *labelTime;
+@property (weak, nonatomic) IBOutlet UIView *bottomContainerView;
 @property (strong, nonatomic) IBOutlet UIView *bottomView;
 @property (strong, nonatomic) IBOutlet UIView *bottomHideView;
 
@@ -61,9 +67,6 @@
 @property (strong, nonatomic) IBOutlet UIButton *buttonLink;
 @property (strong, nonatomic) IBOutlet UIButton *buttonLike;
 @property (strong, nonatomic) IBOutlet UIButton *buttonComment;
-
-
-
 
 @property(unsafe_unretained) id <CollectionViewCellDelegate> delegate;
 

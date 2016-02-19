@@ -164,7 +164,6 @@ static NSString *const kTextViewKey = @"Write here.";
 {
     NSDictionary *userInfo = [note userInfo];
     CGSize kbSize = [[userInfo objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue].size;
-    NSLog(@"Keyboard Height: %f Width: %f", kbSize.height, kbSize.width);
     
     [UIView animateWithDuration:0.3 animations:^{
         bottomConstraint.constant = kbSize.height+20;

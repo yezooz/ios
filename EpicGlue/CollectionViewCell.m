@@ -9,7 +9,6 @@
 #import <CocoaLumberjack/DDLogMacros.h>
 #import "CollectionViewCell.h"
 #import "NSDate+TimeAgo.h"
-#import "TTTAttributedLabel.h"
 #import "MHFacebookImageViewer.h"
 #import "UIImageView+MHFacebookImageViewer.h"
 #import "UIImageView+UIActivityIndicatorForSDWebImage.h"
@@ -23,9 +22,7 @@
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate>
 
-@property(strong, nonatomic) IBOutlet UIView *viewImageContentView;
-@property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelDescription;
-@property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelTitle;
+
 @property(strong, nonatomic) IBOutlet UILabel *labelComment;
 @property(strong, nonatomic) IBOutlet UILabel *labelLike;
 @property(strong, nonatomic) IBOutlet UIButton *buttonRetry;
@@ -114,7 +111,6 @@
     }
 
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
-    
     self.labelTime.text=[NSString stringWithFormat:@"POSTED %@ BY %@",[item.createdAt dateTimeAgo],[item author]];
 
     if (![item.title isEqual:[NSNull null]])
@@ -182,6 +178,7 @@
 
         float imageHeight = [img.height floatValue];
         float imageWidth = [img.width floatValue];
+
         constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
                                                              attribute:NSLayoutAttributeHeight
                                                              relatedBy:NSLayoutRelationEqual
