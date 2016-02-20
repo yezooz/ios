@@ -72,4 +72,6 @@
 
 -(void)expand:(BOOL)shouldExpand;
 
++(CGSize)cellSizeWithItem:(Item*)item forCellWidth:(CGFloat)cellWidth isExpanded:(BOOL)isExpanded;
+
 @end
