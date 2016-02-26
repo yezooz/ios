@@ -56,8 +56,17 @@
 
     self.labelDescription.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelDescription.delegate = self;
-    self.labelDescription.linkAttributes = [[self class]linkArttributtedDescription];
+    if (self.item != nil)
+        
+    {
+        
+        self.labelDescription.linkAttributes = [[self class]linkArttributtedDescription:self.item];
+        
+    }
+    
 
+    
+    
     // For LabelTitle
     NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
     linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
@@ -258,6 +267,11 @@
 
     constraintTitleTop.constant = ([self.labelTitle.text length]) ? 5 : 0;
     constraintDescriptionTop.constant = ([self.labelDescription.text length]) ? 5 : 0;
+    
+    
+    self.labelDescription.linkAttributes = [[self class]linkArttributtedDescription:self.item];
+    
+
 }
 
 #pragma mark - Actions Buttons
@@ -313,7 +327,6 @@
 }
 
 #pragma mark - TTTextAttributedLabelText Delegate Method
-
 - (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
 {
     NSRange range = [result rangeAtIndex:0];
@@ -322,15 +335,18 @@
         [self.delegate clickedHashtagAndMention:[self.item.title substringWithRange:range]];
     }
 }
+
 - (void) attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
 {
-//    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
-//    {
-////        NSURL *url = [NSURL URLWithString:self.item.url];
-//        
-//        [self.delegate clickedURLLink:url title:self.item.title];
-//    }
+    // by me
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
+    {
+        //        NSURL *url = [NSURL URLWithString:self.item.url];
+        [self.delegate clickedURLLink:url title:self.item.title];
+    }
 }
+
+
 - (void) actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
 {
     if (buttonIndex != [actionSheet cancelButtonIndex])
@@ -346,6 +362,20 @@
 {
     [self.delegate gluedCodeButtonAction:self];
 }
+
+
+- (IBAction)buttonShareAction:(id)sender
+{
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
+    {
+        NSURL *url = [NSURL URLWithString:self.item.url];
+        [self.delegate clickedURLLink:url title:self.item.title];
+    }
+}
+
+
+
+
 
 - (IBAction)buttonLinkAction:(id)sender
 {
@@ -408,13 +438,15 @@
     }
 }
 
+
+
 - (IBAction)buttonAvatarName:(UIButton *)sender
 {
-    NSString *avatarNameStr = [NSString stringWithFormat:@"@%@", self.item.author];
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickAuthor:)])
-    {
-        [self.delegate clickAuthor:avatarNameStr];
-    }
+    //    NSString *avatarNameStr = [NSString stringWithFormat:@"@%@", self.item.author];
+    //    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickAuthor:)])
+    //    {
+    //        [self.delegate clickAuthor:avatarNameStr];
+    //    }
 }
 
 - (IBAction)buttonServiceName:(UIButton *)sender
@@ -554,15 +586,17 @@
     return requiretitleHeight.height;
 }
 
-+(NSMutableDictionary *)linkArttributtedDescription
++(NSMutableDictionary *)linkArttributtedDescription:(Item *)item
 {
     NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
-    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+    ItemColors *colors=[Settings colorForServiceName:item.service];
+    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] =colors.buttonNormal;
+    //    [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
     linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
     linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
-
     return linkattributedDesc;
 }
+
 
 +(CGFloat)descriptionHeight:(NSMutableAttributedString *)descriptionAttributedString item:(Item *)item cellWidth:(CGFloat)width
 {
@@ -574,7 +608,7 @@
             for (NSTextCheckingResult *result in results) {
                 
                 if ([result resultType] == NSTextCheckingTypeLink) {
-                    [descriptionAttributedString setAttributes:[self linkArttributtedDescription] range:result.range];
+                    [descriptionAttributedString setAttributes:[self linkArttributtedDescription:item] range:result.range];
                 }
             }
         }

@@ -340,6 +340,11 @@
     cell.indexPath = indexPath;
 
     
+    
+    
+    //    cell.labelDescription.linkAttributes =
+    //    cell.labelDescription.linkAttributes = [self linkArttributtedDescription:cell.item];
+    
     //cell colors By colorForServiceName method
     //itemColors.background        //  itemColors.detailsBackground
     //   itemColors.buttonNormal   //  itemColors.buttonActive 
@@ -885,4 +890,16 @@
 //    [self.collectionView reloadData];
 //    [self.collectionView reloadItemsAtIndexPaths:@[cell.indexPath]];
 }
+
+
+
+-(void)linkArttributtedDescriptionColor:(Item *)item
+{
+    NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
+    ItemColors *colors=[Settings colorForServiceName:item.service];
+    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] =colors.buttonNormal;
+    linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
+}
+
 @end
