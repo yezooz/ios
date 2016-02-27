@@ -893,13 +893,14 @@
 
 
 
--(void)linkArttributtedDescriptionColor:(Item *)item
-{
-    NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
-    ItemColors *colors=[Settings colorForServiceName:item.service];
-    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] =colors.buttonNormal;
-    linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
-}
+//-(void)linkArttributtedDescriptionColor:(Item *)item
+//{
+//    NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
+//    ItemColors *colors=[Settings colorForServiceName:item.service];
+//    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] =colors.buttonNormal;
+//  
+//    linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+//    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
+//}
 
 @end

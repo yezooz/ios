@@ -63,10 +63,7 @@
         self.labelDescription.linkAttributes = [[self class]linkArttributtedDescription:self.item];
         
     }
-    
 
-    
-    
     // For LabelTitle
     NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
     linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
@@ -89,11 +86,9 @@
         self.colorView.layer.cornerRadius=self.colorView.frame.size.height/2;
         self.buttonGlueIt.layer.cornerRadius=self.buttonGlueIt.frame.size.height/2;
         self.buttonGlueIt.layer.masksToBounds = YES;
-        
-        self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height/2;
-        
-    }
 
+        self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height/2;
+    }
 }
 
 - (void) setItem:(Item *)item
@@ -374,9 +369,6 @@
 }
 
 
-
-
-
 - (IBAction)buttonLinkAction:(id)sender
 {
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)])
@@ -577,8 +569,7 @@
         NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
         
         NSDictionary *linkAttributes = @{keys : objects};
-        
-        [attibutedString setAttributes:linkAttributes range:result.range];
+       [attibutedString setAttributes:linkAttributes range:result.range];
     }
     
     CGSize requiretitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttrubutedString withConstraints:CGSizeMake(width-20, CGFLOAT_MAX) limitedToNumberOfLines:0];
@@ -589,14 +580,14 @@
 +(NSMutableDictionary *)linkArttributtedDescription:(Item *)item
 {
     NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
-    ItemColors *colors=[Settings colorForServiceName:item.service];
-    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] =colors.buttonNormal;
+    //    ItemColors *colors=[Settings colorForServiceName:item.service];
+    //    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] =colors.buttonNormal;
     //    [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
     linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
+    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont fontWithName:@"AvenirNext-DemiBold" size:12];
     return linkattributedDesc;
 }
-
 
 +(CGFloat)descriptionHeight:(NSMutableAttributedString *)descriptionAttributedString item:(Item *)item cellWidth:(CGFloat)width
 {
@@ -713,9 +704,7 @@
     //    [cell setNeedsLayout];
     //    [cell layoutIfNeeded];
     //-----------------------------------//
-    
-    
-    
+
     //        CGFloat differences = cell.viewInternalContentView.frame.size.height-height;
     //
     ////        if (differences > 1.0 || differences < -1.0)
