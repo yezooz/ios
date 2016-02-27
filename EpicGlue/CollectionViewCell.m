@@ -46,29 +46,29 @@
 
     self.viewInternalContentView.layer.cornerRadius = 10.0;
 
-    // For LabeDescription
-    NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
-    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-    linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
+    // For LabelDescription
+//    NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
+//    linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+//    linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+//    linkAttributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
 
     self.labelDescription.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelDescription.delegate = self;
     if (self.item != nil) {
-
         self.labelDescription.linkAttributes = [[self class] linkArttributtedDescription:self.item];
-
     }
 
     // For LabelTitle
-    NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
-    linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-    linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-    linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
+//    NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
+//    linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+//    linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+//    linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
 
-    self.labelTitle.linkAttributes = [[self class] linkAttributedTitle];
     self.labelTitle.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelTitle.delegate = self;
+    if (self.item != nil) {
+        self.labelTitle.linkAttributes = [[self class] linkAttributedTitle:self.item];
+    }
 
     //New Code
     {
@@ -243,8 +243,6 @@
 
 
     self.labelDescription.linkAttributes = [[self class] linkArttributtedDescription:self.item];
-
-
 }
 
 #pragma mark - Actions Buttons
@@ -469,11 +467,14 @@
     return [NSString stringWithFormat:@"POSTED %@ BY %@", [item.createdAt dateTimeAgo], [item author]];
 }
 
-+ (NSMutableDictionary *)linkAttributedTitle {
++ (NSMutableDictionary *)linkAttributedTitle:(Item *)item {
     NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
-    linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+    linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
     linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-    linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
+
+    ItemColors *colors = [Settings colorForServiceName:item.service];
+    linkattributedTitle[NSUnderlineColorAttributeName] = colors.buttonNormal;
+    linkattributedTitle[NSUnderlineStyleAttributeName] = @3;
 
     return linkattributedTitle;
 }
@@ -488,7 +489,7 @@
     for (NSTextCheckingResult *result in results) {
 
         if ([result resultType] == NSTextCheckingTypeLink) {
-            [attibutedString setAttributes:[self linkAttributedTitle] range:result.range];
+            [attibutedString setAttributes:[self linkAttributedTitle:item] range:result.range];
         }
     }
 
@@ -509,14 +510,15 @@
 }
 
 + (NSMutableDictionary *)linkArttributtedDescription:(Item *)item {
-    NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
-    //    ItemColors *colors=[Settings colorForServiceName:item.service];
-    //    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] =colors.buttonNormal;
-    //    [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
-    linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont fontWithName:@"AvenirNext-DemiBold" size:12];
-    return linkattributedDesc;
+    NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
+    linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
+    linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+
+    ItemColors *colors = [Settings colorForServiceName:item.service];
+    linkAttributedDesc[NSUnderlineColorAttributeName] = colors.buttonNormal;
+    linkAttributedDesc[NSUnderlineStyleAttributeName] = @3;
+
+    return linkAttributedDesc;
 }
 
 + (CGFloat)descriptionHeight:(NSMutableAttributedString *)descriptionAttributedString item:(Item *)item cellWidth:(CGFloat)width {
