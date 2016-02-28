@@ -108,7 +108,6 @@
 
 - (void) UpdateMenu
 {
-    
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
     int widthValue=screenwidth;
@@ -145,6 +144,7 @@
     self.buttonUpgrade.layer.cornerRadius=self.buttonUpgrade.frame.size.height/2;
 
 }
+
 #pragma mark - Source
 
 - (void) setNotifications

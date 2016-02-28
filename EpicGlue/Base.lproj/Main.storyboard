@@ -1065,8 +1065,40 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hvK-DO-N24">
                                 <rect key="frame" x="30" y="94" width="540" height="476"/>
                                 <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8oH-yy-c4i">
+                                        <rect key="frame" x="0.0" y="0.0" width="540" height="31"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Choose message Topic" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WfA-sP-7rN">
+                                                <rect key="frame" x="5" y="5" width="475" height="21"/>
+                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="koZ-Yc-okc">
+                                                <rect key="frame" x="485" y="5" width="50" height="22"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="50" id="uj4-kb-ang"/>
+                                                </constraints>
+                                                <color key="tintColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                                                <state key="normal" image="downArrow"/>
+                                                <connections>
+                                                    <action selector="buttonupdownArrow:" destination="vuI-Ip-EPL" eventType="touchUpInside" id="QRW-Cy-dxh"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="koZ-Yc-okc" secondAttribute="trailing" constant="5" id="BvJ-FM-Iej"/>
+                                            <constraint firstAttribute="bottom" secondItem="WfA-sP-7rN" secondAttribute="bottom" constant="5" id="GcI-FS-rB8"/>
+                                            <constraint firstItem="koZ-Yc-okc" firstAttribute="leading" secondItem="WfA-sP-7rN" secondAttribute="trailing" constant="5" id="fZi-oR-rmk"/>
+                                            <constraint firstItem="WfA-sP-7rN" firstAttribute="top" secondItem="8oH-yy-c4i" secondAttribute="top" constant="5" id="lIt-Pu-hbC"/>
+                                            <constraint firstItem="koZ-Yc-okc" firstAttribute="centerY" secondItem="WfA-sP-7rN" secondAttribute="centerY" id="n2d-Rt-Yml"/>
+                                            <constraint firstItem="WfA-sP-7rN" firstAttribute="leading" secondItem="8oH-yy-c4i" secondAttribute="leading" constant="5" id="nHM-gT-r2T"/>
+                                        </constraints>
+                                    </view>
                                     <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oMp-fv-Q2M">
-                                        <rect key="frame" x="5" y="5" width="530" height="466"/>
+                                        <rect key="frame" x="5" y="31" width="530" height="440"/>
                                         <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
@@ -1077,13 +1109,40 @@
                                             <outlet property="delegate" destination="vuI-Ip-EPL" id="6Lu-gA-zsR"/>
                                         </connections>
                                     </textView>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="3uO-PK-ufF">
+                                        <rect key="frame" x="0.0" y="31" width="540" height="130"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="130" id="UlT-9E-Ofo"/>
+                                        </constraints>
+                                        <prototypes>
+                                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="Cell" id="0i7-Jl-Znl">
+                                                <rect key="frame" x="0.0" y="28" width="540" height="44"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="0i7-Jl-Znl" id="2zc-Vh-I9a">
+                                                    <rect key="frame" x="0.0" y="0.0" width="540" height="43"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                </tableViewCellContentView>
+                                            </tableViewCell>
+                                        </prototypes>
+                                        <connections>
+                                            <outlet property="dataSource" destination="vuI-Ip-EPL" id="xOF-CY-xqa"/>
+                                            <outlet property="delegate" destination="vuI-Ip-EPL" id="W06-Os-BSE"/>
+                                        </connections>
+                                    </tableView>
                                 </subviews>
                                 <color key="backgroundColor" red="1" green="0.8980392157" blue="0.49803921569999998" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
+                                    <constraint firstItem="3uO-PK-ufF" firstAttribute="trailing" secondItem="8oH-yy-c4i" secondAttribute="trailing" id="0sg-QM-OWa"/>
+                                    <constraint firstItem="3uO-PK-ufF" firstAttribute="leading" secondItem="8oH-yy-c4i" secondAttribute="leading" id="1AI-Pl-Jo0"/>
                                     <constraint firstAttribute="trailing" secondItem="oMp-fv-Q2M" secondAttribute="trailing" constant="5" id="5yJ-0c-sNf"/>
+                                    <constraint firstItem="oMp-fv-Q2M" firstAttribute="top" secondItem="8oH-yy-c4i" secondAttribute="bottom" id="7Dd-cX-h0e"/>
                                     <constraint firstAttribute="bottom" secondItem="oMp-fv-Q2M" secondAttribute="bottom" constant="5" id="Hfh-ik-mop"/>
-                                    <constraint firstItem="oMp-fv-Q2M" firstAttribute="top" secondItem="hvK-DO-N24" secondAttribute="top" constant="5" id="Qes-Gt-f1N"/>
+                                    <constraint firstItem="8oH-yy-c4i" firstAttribute="top" secondItem="hvK-DO-N24" secondAttribute="top" id="VOY-DK-fdA"/>
                                     <constraint firstItem="oMp-fv-Q2M" firstAttribute="leading" secondItem="hvK-DO-N24" secondAttribute="leading" constant="5" id="c2b-pd-689"/>
+                                    <constraint firstItem="3uO-PK-ufF" firstAttribute="top" secondItem="8oH-yy-c4i" secondAttribute="bottom" id="cZd-kU-eLc"/>
+                                    <constraint firstItem="8oH-yy-c4i" firstAttribute="leading" secondItem="hvK-DO-N24" secondAttribute="leading" id="k4f-98-EMU"/>
+                                    <constraint firstAttribute="trailing" secondItem="8oH-yy-c4i" secondAttribute="trailing" id="pnF-Dh-Wtg"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -1121,7 +1180,9 @@
                         <outlet property="backButton" destination="xsz-fd-TEA" id="yYJ-bt-tat"/>
                         <outlet property="borderView" destination="hvK-DO-N24" id="UDp-t0-ohZ"/>
                         <outlet property="bottomConstraint" destination="de3-4Y-5Wz" id="67x-Dp-fLP"/>
+                        <outlet property="buttonUpDown" destination="koZ-Yc-okc" id="yH0-fT-QiT"/>
                         <outlet property="submitButton" destination="S2g-tX-RG0" id="39L-Lx-qoo"/>
+                        <outlet property="tableViewText" destination="3uO-PK-ufF" id="e5J-Y9-zU5"/>
                         <outlet property="textViewFeedback" destination="oMp-fv-Q2M" id="leo-RL-voT"/>
                     </connections>
                 </viewController>
