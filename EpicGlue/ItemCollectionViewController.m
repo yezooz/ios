@@ -33,8 +33,9 @@
 #import "UIImage+Color.h"
 #import "TTTAttributedLabel.h"
 #import "NSDate+TimeAgo.h"
+#import "EmptyViewCell.h"
 
-@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate>
+@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate,EmptyCellDelegate>
 {
     AppDelegate *appdelegate;
     WYPopoverController *popOver;
@@ -212,7 +213,10 @@
         [refreshControl addTarget:self action:@selector(loadLatest) forControlEvents:UIControlEventValueChanged];
     }
 
+    // Cells
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
+    
+    [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([EmptyViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class])];
 
     [self setNotifications];
 
@@ -316,7 +320,8 @@
 - (NSInteger) collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section
 {
 //    DDLogDebug(@"currentItemList count = %ld", (long)[[[ItemManager instance] currentItemList] count]);
-    return [[[ItemManager instance] currentItemList] count];
+    return MAX([[[ItemManager instance] currentItemList] count], 1);
+//    return [[[ItemManager instance] currentItemList] count];
 }
 
 - (UIEdgeInsets) collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section
@@ -328,58 +333,55 @@
 - (UICollectionViewCell *) collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
     
-    // Cell
-    CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
-
-    cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
-    cell.delegate = self;
-    cell.tag = indexPath.item;
-    cell.buttonPlayVideo.tag = indexPath.item;
-    cell.buttonArrow.tag = indexPath.item;
-    cell.buttonAvatarName.tag = indexPath.item;
-    cell.indexPath = indexPath;
-
-    
-    
-    
-    //    cell.labelDescription.linkAttributes =
-    //    cell.labelDescription.linkAttributes = [self linkArttributtedDescription:cell.item];
-    
-    //cell colors By colorForServiceName method
-    //itemColors.background        //  itemColors.detailsBackground
-    //   itemColors.buttonNormal   //  itemColors.buttonActive 
-
-    ItemColors *color=[Settings colorForServiceName:cell.item.service];
-    cell.viewInternalContentView.backgroundColor = color.background;
-    cell.colorView.backgroundColor = color.buttonNormal;
-    
-    [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-    [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-    
-    
-    [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-    [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-    
-    
-    [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-    [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
-                               forState:UIControlStateSelected];
-   
-    [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-    [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-
-    
-    [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-    [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-    
-    cell.bottomHideView.backgroundColor = color.background;
-//    cell.bottomView.backgroundColor = color.buttonActive;
-    /// End color
-    [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
-    
-    return cell;
+    if ([[[ItemManager instance] currentItemList] count]>0)
+    {
+        CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
+        
+        cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
+        cell.delegate = self;
+        cell.tag = indexPath.item;
+        cell.buttonPlayVideo.tag = indexPath.item;
+        cell.buttonArrow.tag = indexPath.item;
+        cell.buttonAvatarName.tag = indexPath.item;
+        cell.indexPath = indexPath;
+        ItemColors *color=[Settings colorForServiceName:cell.item.service];
+        cell.viewInternalContentView.backgroundColor = color.background;
+        cell.colorView.backgroundColor = color.buttonNormal;
+        
+        [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+        [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+        
+        
+        [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+        [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+        
+        
+        [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+        [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
+                                   forState:UIControlStateSelected];
+        
+        [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+        [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+        
+        
+        [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+        [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+        
+        cell.bottomHideView.backgroundColor = color.background;
+        //    cell.bottomView.backgroundColor = color.buttonActive;
+        /// End color
+        [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
+        return cell;
+        
+    }
+    else
+    {
+        EmptyViewCell *cell =(EmptyViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class]) forIndexPath:indexPath];
+        cell.delegate =self;
+        cell.buttonAdd.tag = indexPath.item;
+        return  cell;
+    }
 }
-
 - (void) collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
 {
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^
@@ -401,6 +403,7 @@
 
         [[ItemManager instance] addReadItem:item];
     });
+
 }
 
 - (CGFloat) collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section
@@ -431,10 +434,20 @@
             cellWidth = self.view.frame.size.width - 20;
         }
     }
-    
     BOOL isExapnded = [[dictExpanded objectForKey:item.itemId]boolValue];
+    CGSize itemCellSize;
+    if ([[[ItemManager instance] currentItemList] count]>0)
+    {
+        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
+    }
+    else
+    {
+        itemCellSize = CGSizeMake(cellWidth, 340);
+    }
+   
     
-    return [CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
+    
+    return itemCellSize;
 
 }
 
@@ -633,6 +646,18 @@
     }
 
 }
+
+#pragma mark - Emptycell Actions
+
+-(void)clickedAddSbusription:(EmptyViewCell *)cell
+{
+    DDLogInfo(@"SUBSCRIBE");
+    
+    UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
+    //    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+    [self presentViewController:navController animated:YES completion:nil];
+
+}
 #pragma mark - Notifications
 
 - (void) setNotifications
@@ -708,6 +733,8 @@
         {
             [self refresh];
             [self scrollToTop];
+            [self.collectionView reloadData];
+
         }
     }];
 
@@ -723,7 +750,10 @@
         [[CurrentSession instance] setReadItemIds:[[[ItemManager instance] readItems] getList]];
 
         [self syncReadItems];
+        [self.collectionView reloadData];
+
     }];
+
 }
 
 #pragma mark - Menu Button Actions
