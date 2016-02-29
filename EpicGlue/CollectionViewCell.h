@@ -68,6 +68,10 @@
 @property (strong, nonatomic) IBOutlet UIButton *buttonLike;
 @property (strong, nonatomic) IBOutlet UIButton *buttonComment;
 
+
+@property (strong, nonatomic) IBOutlet UIButton *buttonShare;
+@property (strong, nonatomic) IBOutlet UIView *shareView;
+
 @property(unsafe_unretained) id <CollectionViewCellDelegate> delegate;
 
 -(void)expand:(BOOL)shouldExpand;
