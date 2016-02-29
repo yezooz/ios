@@ -84,6 +84,10 @@
         self.buttonGlueIt.layer.masksToBounds = YES;
 
         self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height / 2;
+        self.buttonComment.clipsToBounds = YES;
+        
+        self.shareView.layer.cornerRadius = self.shareView.frame.size.height / 2;
+        self.shareView.clipsToBounds = YES;
     }
 }
 
@@ -320,10 +324,10 @@
 
 
 - (IBAction)buttonShareAction:(id)sender {
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)]) {
-        NSURL *url = [NSURL URLWithString:self.item.url];
-        [self.delegate clickedURLLink:url title:self.item.title];
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(actionForShareButton:)]) {
+        [self.delegate actionForShareButton:self];
     }
+
 }
 
 
@@ -336,19 +340,11 @@
 }
 
 - (IBAction)buttonLikeAction:(id)sender {
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(actionForShareButton:)]) {
-        [self.delegate actionForShareButton:self];
-    }
-
-
 }
 
-- (IBAction)buttonCommentAction:(id)sender {
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)]) {
-        NSURL *inUrl = [NSURL URLWithString:self.item.urlIn];
+- (IBAction)buttonCommentAction:(id)sender
+{
 
-        [self.delegate clickedURLLink:inUrl title:self.item.title];
-    }
 }
 
 - (void)expand:(BOOL)shouldExpand {

@@ -348,6 +348,9 @@
         cell.viewInternalContentView.backgroundColor = color.background;
         cell.colorView.backgroundColor = color.buttonNormal;
         
+        cell.shareView.backgroundColor = color.buttonNormal;
+        
+        
         [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
         [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
         
