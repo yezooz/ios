@@ -115,6 +115,9 @@
 		62DD2FB932EAF2566B0E8A76 /* RequestTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD24BFC344AE3E7DA1BE76 /* RequestTask.m */; };
 		62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2890D451889A18F92AA5 /* ServiceCategory.m */; };
 		85ED82381C688191002D2A9E /* NavigationBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 85ED82371C688191002D2A9E /* NavigationBar.m */; };
+		85F36ECB1C84A285009BAD95 /* gluedSP@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC81C84A285009BAD95 /* gluedSP@3x.png */; };
+		85F36ECC1C84A285009BAD95 /* gluedSP@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC91C84A285009BAD95 /* gluedSP@2x.png */; };
+		85F36ECD1C84A285009BAD95 /* gluedSP.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36ECA1C84A285009BAD95 /* gluedSP.png */; };
 		C0E0B8581B4CCD2F00279581 /* CollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */; };
 		C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = C0E0B8571B4CCD2F00279581 /* CollectionViewCell.xib */; };
 		E9FDD756521B3BE487D4E83F /* libPods-EpicGlueTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 32A6DC10A93167ADC6418CD4 /* libPods-EpicGlueTests.a */; };
@@ -347,6 +350,9 @@
 		6A7BD2AFBC64FEF981AA0B87 /* Pods-EpicGlue.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlue.release.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig"; sourceTree = "<group>"; };
 		85ED82361C688191002D2A9E /* NavigationBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NavigationBar.h; sourceTree = "<group>"; };
 		85ED82371C688191002D2A9E /* NavigationBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NavigationBar.m; sourceTree = "<group>"; };
+		85F36EC81C84A285009BAD95 /* gluedSP@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@3x.png"; sourceTree = "<group>"; };
+		85F36EC91C84A285009BAD95 /* gluedSP@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@2x.png"; sourceTree = "<group>"; };
+		85F36ECA1C84A285009BAD95 /* gluedSP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = gluedSP.png; sourceTree = "<group>"; };
 		896A94294D156657DB3C3A75 /* Pods-EpicGlueTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlueTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig"; sourceTree = "<group>"; };
 		C0E0B8551B4CCD2F00279581 /* CollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CollectionViewCell.h; sourceTree = "<group>"; };
 		C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CollectionViewCell.m; sourceTree = "<group>"; };
@@ -765,6 +771,9 @@
 				EA544EC11AB453A400B22EF6 /* Data */,
 				EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */,
 				EA320A641AA8CB7C008A3F02 /* Images.xcassets */,
+				85F36EC81C84A285009BAD95 /* gluedSP@3x.png */,
+				85F36EC91C84A285009BAD95 /* gluedSP@2x.png */,
+				85F36ECA1C84A285009BAD95 /* gluedSP.png */,
 				1CB828001BC51510006FE157 /* street.png */,
 				1CB828021BC51A7D006FE157 /* onboarding.png */,
 				1CB75A771B5799110064A651 /* Main.storyboard */,
@@ -1018,13 +1027,16 @@
 				4C1355A21BC69F4300E334FF /* Main.storyboard in Resources */,
 				1CB828031BC51A7D006FE157 /* onboarding.png in Resources */,
 				1CBA21801B678694004BB32B /* Done@2x.png in Resources */,
+				85F36ECC1C84A285009BAD95 /* gluedSP@2x.png in Resources */,
 				1CBA217F1B678694004BB32B /* Done.png in Resources */,
+				85F36ECD1C84A285009BAD95 /* gluedSP.png in Resources */,
 				1CF4E19C1C82C81E002262B2 /* EmptyViewCell.xib in Resources */,
 				EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */,
 				1CB655031B75EC35005DE3CB /* HeaderView.xib in Resources */,
 				EA320A651AA8CB7C008A3F02 /* Images.xcassets in Resources */,
 				1CB828011BC51510006FE157 /* street.png in Resources */,
 				C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */,
+				85F36ECB1C84A285009BAD95 /* gluedSP@3x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

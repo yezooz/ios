@@ -414,47 +414,90 @@
                                             </constraints>
                                         </view>
                                         <view key="tableFooterView" contentMode="scaleToFill" id="2Vc-QJ-NFk">
-                                            <rect key="frame" x="0.0" y="222" width="250" height="50"/>
+                                            <rect key="frame" x="0.0" y="222" width="250" height="100"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="FEEDBACK" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eW0-5p-Xir">
-                                                    <rect key="frame" x="19" y="16" width="70" height="18"/>
-                                                    <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
-                                                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
-                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kq0-Tl-v3W">
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kKz-jz-Vx5">
                                                     <rect key="frame" x="0.0" y="0.0" width="250" height="50"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="MANAGE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xts-lI-1iz">
+                                                            <rect key="frame" x="20" y="16" width="60" height="18"/>
+                                                            <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
+                                                            <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="x8h-W4-lPU">
+                                                            <rect key="frame" x="205" y="12" width="25" height="25"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="25" id="Hy6-zk-gZN"/>
+                                                                <constraint firstAttribute="width" constant="25" id="dyU-Cx-DlI"/>
+                                                            </constraints>
+                                                            <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                                            <state key="normal" image="Setting"/>
+                                                        </button>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.1647058824" green="0.19215686269999999" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="height" constant="50" id="NAF-lX-adG"/>
+                                                        <constraint firstItem="x8h-W4-lPU" firstAttribute="centerY" secondItem="kKz-jz-Vx5" secondAttribute="centerY" id="Yna-vk-SWj"/>
+                                                        <constraint firstAttribute="trailing" secondItem="x8h-W4-lPU" secondAttribute="trailing" constant="20" id="tFz-Dk-9W0"/>
+                                                        <constraint firstItem="xts-lI-1iz" firstAttribute="centerY" secondItem="kKz-jz-Vx5" secondAttribute="centerY" id="tqc-IM-DZ9"/>
+                                                        <constraint firstItem="xts-lI-1iz" firstAttribute="leading" secondItem="kKz-jz-Vx5" secondAttribute="leading" constant="20" id="wyL-6W-5ec"/>
                                                     </constraints>
-                                                    <state key="normal">
-                                                        <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                                    </state>
-                                                </button>
-                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nf3-k8-y8p">
-                                                    <rect key="frame" x="205" y="13" width="25" height="25"/>
+                                                </view>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="foE-Tt-S7h">
+                                                    <rect key="frame" x="0.0" y="51" width="250" height="49"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="FEEDBACK" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eW0-5p-Xir">
+                                                            <rect key="frame" x="20" y="15" width="70" height="18"/>
+                                                            <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
+                                                            <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nf3-k8-y8p">
+                                                            <rect key="frame" x="205" y="12" width="25" height="25"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="25" id="JSh-38-OC4"/>
+                                                                <constraint firstAttribute="width" secondItem="Nf3-k8-y8p" secondAttribute="height" multiplier="1:1" id="sCT-D1-CMc"/>
+                                                            </constraints>
+                                                            <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                                            <state key="normal" image="send"/>
+                                                            <connections>
+                                                                <action selector="buttonFeedback:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="3wj-Sx-bgO"/>
+                                                            </connections>
+                                                        </button>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.1647058824" green="0.19215686269999999" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="height" constant="25" id="JSh-38-OC4"/>
-                                                        <constraint firstAttribute="width" secondItem="Nf3-k8-y8p" secondAttribute="height" multiplier="1:1" id="sCT-D1-CMc"/>
+                                                        <constraint firstItem="eW0-5p-Xir" firstAttribute="leading" secondItem="foE-Tt-S7h" secondAttribute="leading" constant="20" id="77F-QD-jYg"/>
+                                                        <constraint firstItem="eW0-5p-Xir" firstAttribute="centerY" secondItem="foE-Tt-S7h" secondAttribute="centerY" id="QbE-4R-n29"/>
+                                                        <constraint firstItem="Nf3-k8-y8p" firstAttribute="centerY" secondItem="foE-Tt-S7h" secondAttribute="centerY" id="gAk-Dr-d4a"/>
+                                                        <constraint firstAttribute="trailing" secondItem="Nf3-k8-y8p" secondAttribute="trailing" constant="20" id="qDI-cT-Rav"/>
                                                     </constraints>
-                                                    <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                                    <state key="normal" image="send"/>
-                                                    <connections>
-                                                        <action selector="buttonFeedback:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="3wj-Sx-bgO"/>
-                                                    </connections>
-                                                </button>
+                                                </view>
                                             </subviews>
-                                            <color key="backgroundColor" red="0.16470588235294117" green="0.19215686274509802" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                             <constraints>
-                                                <constraint firstItem="kq0-Tl-v3W" firstAttribute="top" secondItem="2Vc-QJ-NFk" secondAttribute="top" id="0Fd-co-0QB"/>
-                                                <constraint firstItem="kq0-Tl-v3W" firstAttribute="leading" secondItem="2Vc-QJ-NFk" secondAttribute="leading" id="6oN-Pp-n2j"/>
-                                                <constraint firstItem="Nf3-k8-y8p" firstAttribute="centerY" secondItem="2Vc-QJ-NFk" secondAttribute="centerY" id="9hF-qq-dgD"/>
-                                                <constraint firstItem="eW0-5p-Xir" firstAttribute="leading" secondItem="2Vc-QJ-NFk" secondAttribute="leading" constant="19" id="Bij-JY-EA2"/>
-                                                <constraint firstAttribute="trailing" secondItem="kq0-Tl-v3W" secondAttribute="trailing" id="eRr-Uc-ux9"/>
-                                                <constraint firstItem="eW0-5p-Xir" firstAttribute="centerY" secondItem="2Vc-QJ-NFk" secondAttribute="centerY" id="oLT-lA-MFb"/>
-                                                <constraint firstAttribute="trailing" secondItem="Nf3-k8-y8p" secondAttribute="trailing" constant="20" id="wqw-QC-2GX"/>
+                                                <constraint firstItem="foE-Tt-S7h" firstAttribute="top" secondItem="2Vc-QJ-NFk" secondAttribute="top" id="1bb-Eo-HtX"/>
+                                                <constraint firstItem="kKz-jz-Vx5" firstAttribute="top" secondItem="foE-Tt-S7h" secondAttribute="bottom" id="CKB-p0-LRT"/>
+                                                <constraint firstAttribute="trailing" secondItem="foE-Tt-S7h" secondAttribute="trailing" id="CKb-a4-Nar"/>
+                                                <constraint firstAttribute="bottom" secondItem="kKz-jz-Vx5" secondAttribute="bottom" id="Jer-QI-YqP"/>
+                                                <constraint firstAttribute="trailing" secondItem="kKz-jz-Vx5" secondAttribute="trailing" id="PGd-Z3-0W7"/>
+                                                <constraint firstItem="kKz-jz-Vx5" firstAttribute="top" secondItem="2Vc-QJ-NFk" secondAttribute="top" id="PiD-Kw-0cj"/>
+                                                <constraint firstItem="kKz-jz-Vx5" firstAttribute="leading" secondItem="2Vc-QJ-NFk" secondAttribute="leading" id="XBa-2b-nVr"/>
+                                                <constraint firstItem="foE-Tt-S7h" firstAttribute="leading" secondItem="2Vc-QJ-NFk" secondAttribute="leading" id="ZKl-E3-9zc"/>
+                                                <constraint firstItem="foE-Tt-S7h" firstAttribute="top" secondItem="kKz-jz-Vx5" secondAttribute="bottom" constant="1" id="boB-hd-MNO"/>
+                                                <constraint firstItem="kKz-jz-Vx5" firstAttribute="height" secondItem="foE-Tt-S7h" secondAttribute="height" id="dyG-R9-T2k"/>
+                                                <constraint firstItem="kKz-jz-Vx5" firstAttribute="top" secondItem="foE-Tt-S7h" secondAttribute="bottom" id="lBN-Nr-foK"/>
+                                                <constraint firstAttribute="bottom" secondItem="foE-Tt-S7h" secondAttribute="bottom" id="mmT-ve-hWa"/>
                                             </constraints>
+                                            <variation key="default">
+                                                <mask key="constraints">
+                                                    <exclude reference="CKB-p0-LRT"/>
+                                                    <exclude reference="Jer-QI-YqP"/>
+                                                    <exclude reference="lBN-Nr-foK"/>
+                                                    <exclude reference="1bb-Eo-HtX"/>
+                                                </mask>
+                                            </variation>
                                         </view>
                                         <prototypes>
                                             <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="RightMenuWithDescriptionViewCell" focusStyle="custom" rowHeight="50" id="EWU-va-rZI" customClass="RightMenuViewCell">
@@ -2013,6 +2056,7 @@
     <resources>
         <image name="AuthorImage" width="139" height="139"/>
         <image name="Lock" width="30" height="30"/>
+        <image name="Setting" width="25" height="25"/>
         <image name="add" width="30" height="30"/>
         <image name="addWhite" width="15" height="15"/>
         <image name="cancel" width="15" height="15"/>
