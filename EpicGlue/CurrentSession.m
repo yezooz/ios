@@ -47,8 +47,8 @@
 
             // TEMP!
 //            if ([defaults objectForKey:EGUserToken] == nil) {
-                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
-//                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc" forKey:EGUserToken];
+//                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
+                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc" forKey:EGUserToken];
 //            }
 
 //            if ([defaults objectForKey:EGCurrentUser] == nil) {
