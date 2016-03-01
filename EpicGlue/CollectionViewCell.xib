@@ -121,8 +121,8 @@
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tN2-hp-toU">
                                                         <rect key="frame" x="22" y="20" width="40" height="40"/>
                                                         <subviews>
-                                                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9xY-Rh-BjK">
-                                                                <rect key="frame" x="0.0" y="0.0" width="40" height="25"/>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9xY-Rh-BjK">
+                                                                <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
                                                                 <state key="normal" title="LINK">
                                                                     <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                                 </state>
@@ -230,15 +230,15 @@
                                                                     <action selector="buttonCommentAction:" destination="gTV-IL-0wX" eventType="touchUpInside" id="ssj-NP-i54"/>
                                                                 </connections>
                                                             </button>
-                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" image="comment" translatesAutoresizingMaskIntoConstraints="NO" id="TOU-cH-qgm">
-                                                                <rect key="frame" x="8" y="8" width="25" height="25"/>
+                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="comment" translatesAutoresizingMaskIntoConstraints="NO" id="TOU-cH-qgm">
+                                                                <rect key="frame" x="21" y="13" width="15" height="15"/>
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" constant="15" id="5qk-Bt-YAj"/>
                                                                     <constraint firstAttribute="width" secondItem="TOU-cH-qgm" secondAttribute="height" multiplier="1:1" id="cli-Pe-pJd"/>
                                                                 </constraints>
                                                             </imageView>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="252" horizontalCompressionResistancePriority="749" verticalCompressionResistancePriority="749" misplaced="YES" text="123" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dL1-S5-oRM">
-                                                                <rect key="frame" x="41" y="3" width="32" height="37"/>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="252" horizontalCompressionResistancePriority="749" verticalCompressionResistancePriority="749" text="123" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dL1-S5-oRM">
+                                                                <rect key="frame" x="38" y="0.0" width="33" height="40"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                                                 <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                                 <nil key="highlightedColor"/>
@@ -281,8 +281,8 @@
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="T8o-Lu-XWu">
                                                         <rect key="frame" x="22" y="20" width="40" height="40"/>
                                                         <subviews>
-                                                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rgT-VZ-zEa">
-                                                                <rect key="frame" x="13" y="9" width="14" height="22"/>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rgT-VZ-zEa">
+                                                                <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
                                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                                                 <state key="normal" image="shareImage"/>
                                                                 <connections>
@@ -379,10 +379,16 @@
                                     <constraint firstAttribute="trailing" secondItem="d08-9N-lHt" secondAttribute="trailing" id="yhy-5L-hEh"/>
                                 </constraints>
                             </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NaQ-NK-AZF">
+                                <rect key="frame" x="250" y="54" width="50" height="31"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                <state key="normal" image="glued"/>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="GYM-AT-V8u" secondAttribute="trailing" id="2GZ-YL-cQB"/>
+                            <constraint firstItem="NaQ-NK-AZF" firstAttribute="centerX" secondItem="8LO-I3-ctk" secondAttribute="centerX" id="5qA-cO-qOY"/>
                             <constraint firstItem="bKx-wu-PBx" firstAttribute="trailing" secondItem="8LO-I3-ctk" secondAttribute="trailing" id="9br-xC-U2m"/>
                             <constraint firstItem="8LO-I3-ctk" firstAttribute="centerY" secondItem="g6g-kQ-Etd" secondAttribute="centerY" id="F9m-sl-bzF"/>
                             <constraint firstItem="2Fh-pZ-gxV" firstAttribute="trailing" secondItem="8YB-Co-DIM" secondAttribute="trailing" id="GB5-CO-VbA"/>
@@ -404,6 +410,7 @@
                             <constraint firstAttribute="bottom" secondItem="m5R-fO-kXA" secondAttribute="bottom" id="onm-Vw-6rd"/>
                             <constraint firstItem="2Fh-pZ-gxV" firstAttribute="top" secondItem="8YB-Co-DIM" secondAttribute="bottom" constant="5" id="rn6-34-0g7"/>
                             <constraint firstItem="2Fh-pZ-gxV" firstAttribute="trailing" secondItem="bKx-wu-PBx" secondAttribute="trailing" id="t5u-n7-ZXV"/>
+                            <constraint firstItem="NaQ-NK-AZF" firstAttribute="top" secondItem="8LO-I3-ctk" secondAttribute="bottom" constant="-1" id="wEa-1G-WnP"/>
                             <constraint firstItem="m5R-fO-kXA" firstAttribute="top" secondItem="2Fh-pZ-gxV" secondAttribute="bottom" constant="10" id="zyr-yF-RwW"/>
                         </constraints>
                     </view>
@@ -446,6 +453,7 @@
                 <outlet property="likeView" destination="IVq-Hc-4RT" id="Sie-Nb-uU8"/>
                 <outlet property="linkView" destination="tN2-hp-toU" id="W0d-cx-Dpb"/>
                 <outlet property="shareView" destination="T8o-Lu-XWu" id="D55-rA-MOL"/>
+                <outlet property="unGlueButtonImage" destination="NaQ-NK-AZF" id="jke-w8-74e"/>
                 <outlet property="viewImageContentView" destination="GYM-AT-V8u" id="b5M-Fn-Wqu"/>
                 <outlet property="viewInternalContentView" destination="jTR-3s-WJz" id="R0G-ZH-hX3"/>
             </connections>
@@ -455,6 +463,7 @@
     <resources>
         <image name="comment" width="20" height="17"/>
         <image name="downArrow" width="15" height="15"/>
+        <image name="glued" width="50" height="31"/>
         <image name="heart" width="20" height="20"/>
         <image name="play" width="48" height="48"/>
         <image name="retry" width="32" height="32"/>

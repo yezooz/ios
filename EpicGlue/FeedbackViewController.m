@@ -256,5 +256,4 @@ static NSString *const kTextViewKey = @"Write here.";
         [borderView layoutIfNeeded];
     }];
 }
-
 @end

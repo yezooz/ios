@@ -80,6 +80,7 @@
     {
         {
             imageViewGlude = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"glued"]];
+            imageViewGlude.tintColor =[UIColor colorWithRed:5.0/255.0 green:195.0/255.0 blue:84.0/255.0 alpha:1];
             imageViewGlude.translatesAutoresizingMaskIntoConstraints = NO;
             [self.navigationController.navigationBar addSubview:imageViewGlude];
 
@@ -355,6 +356,18 @@
         [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
         
         
+        if (isTeeth == YES)
+        {
+            [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
+            cell.unGlueButtonImage.hidden = YES;
+        }
+        else if (isGlue == YES)
+        {
+            cell.unGlueButtonImage.hidden = NO;
+            [cell.buttonGlueIt setTitle:@"UNGLUE" forState:UIControlStateNormal];
+            [cell.unGlueButtonImage setTintColor:color.buttonNormal];
+        }
+        
         [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
         [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
         
@@ -375,7 +388,6 @@
         /// End color
         [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
         return cell;
-        
     }
     else
     {
@@ -572,7 +584,6 @@
     NSLog(@"LOAD ");
 //    [self.collectionView reloadData];
     [self.collectionViewLayout invalidateLayout];
-
 }
 
 #pragma mark - UIScrollViewDelegate
@@ -593,6 +604,8 @@
     {
 //        DDLogInfo(@"UNPIN");
         
+        
+        
         [self.collectionView performBatchUpdates:^
          {
              NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
@@ -605,7 +618,6 @@
              
          }];
         [[ItemManager instance] unpinItem:cell.item];
-        
     }
     else
     {
@@ -816,9 +828,9 @@
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 }
 
+
 - (IBAction)markAllAsRead:(id)sender
 {
-
     UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Confirmation" message:@"Mark all as read" preferredStyle:UIAlertControllerStyleAlert];
 
     UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action)
@@ -923,8 +935,6 @@
 //    [self.collectionView reloadData];
 //    [self.collectionView reloadItemsAtIndexPaths:@[cell.indexPath]];
 }
-
-
 
 //-(void)linkArttributtedDescriptionColor:(Item *)item
 //{

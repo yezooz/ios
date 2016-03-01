@@ -45,6 +45,10 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonAvatarName;
 @property(strong, nonatomic) IBOutlet UIImageView *imageView;
 
+@property(strong, nonatomic) IBOutlet UIButton * unGlueButtonImage;
+
+
+
 @property(strong, nonatomic) IBOutlet UIView *viewImageContentView;
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelDescription;
 @property(strong, nonatomic) IBOutlet TTTAttributedLabel *labelTitle;
