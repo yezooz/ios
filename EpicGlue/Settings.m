@@ -24,7 +24,7 @@ DDLogFlagError;
 {
     NSDictionary *colors = @{
             Instagram : [UIColor colorWithRed:(CGFloat) (18.0 / 255.0) green:(CGFloat) (86.0 / 255.0) blue:(CGFloat) (136.0 / 255.0) alpha:1.0],
-            HackerNews : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (102.0 / 64.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0],
+            HackerNews : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (102.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0],
             Twitter : [UIColor colorWithRed:(CGFloat) (29.0 / 255.0) green:(CGFloat) (161.0 / 255.0) blue:(CGFloat) (242.0 / 255.0) alpha:1.0],
             ProductHunt : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (85.0 / 255.0) blue:(CGFloat) (47.0 / 255.0) alpha:1.0],
             Kickstarter : [UIColor colorWithRed:(CGFloat) (43.0 / 255.0) green:(CGFloat) (222.0 / 255.0) blue:(CGFloat) (115.0 / 255.0) alpha:1.0],
