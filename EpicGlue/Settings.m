@@ -23,12 +23,16 @@ DDLogFlagError;
 + (ItemColors *) colorForServiceName:(NSString *)name
 {
     NSDictionary *colors = @{
-            Instagram : [UIColor colorWithRed:(CGFloat) (97.0 / 255.0) green:(CGFloat) (48.0 / 255.0) blue:(CGFloat) (35.0 / 255.0) alpha:1.0],
-            HackerNews : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (110.0 / 64.0) blue:(CGFloat) (35.0 / 255.0) alpha:1.0],
-            Twitter : [UIColor colorWithRed:(CGFloat) (42.0 / 255.0) green:(CGFloat) (169.0 / 255.0) blue:(CGFloat) (224.0 / 255.0) alpha:1.0],
-            ProductHunt : [UIColor colorWithRed:(CGFloat) (214.0 / 255.0) green:(CGFloat) (87.0 / 255.0) blue:(CGFloat) (61.0 / 255.0) alpha:1.0],
-            Kickstarter : [UIColor colorWithRed:(CGFloat) (123.0 / 255.0) green:(CGFloat) (194.0 / 255.0) blue:(CGFloat) (66.0 / 255.0) alpha:1.0],
-            Reddit : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (69.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0]
+            Instagram : [UIColor colorWithRed:(CGFloat) (18.0 / 255.0) green:(CGFloat) (86.0 / 255.0) blue:(CGFloat) (136.0 / 255.0) alpha:1.0],
+            HackerNews : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (102.0 / 64.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0],
+            Twitter : [UIColor colorWithRed:(CGFloat) (29.0 / 255.0) green:(CGFloat) (161.0 / 255.0) blue:(CGFloat) (242.0 / 255.0) alpha:1.0],
+            ProductHunt : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (85.0 / 255.0) blue:(CGFloat) (47.0 / 255.0) alpha:1.0],
+            Kickstarter : [UIColor colorWithRed:(CGFloat) (43.0 / 255.0) green:(CGFloat) (222.0 / 255.0) blue:(CGFloat) (115.0 / 255.0) alpha:1.0],
+            Reddit : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (69.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0],
+            Facebook : [UIColor colorWithRed:(CGFloat) (59.0 / 255.0) green:(CGFloat) (89.0 / 255.0) blue:(CGFloat) (153.0 / 255.0) alpha:1.0],
+            YouTube : [UIColor colorWithRed:(CGFloat) (230.0 / 255.0) green:(CGFloat) (33.0 / 255.0) blue:(CGFloat) (23.0 / 255.0) alpha:1.0],
+            Tumblr : [UIColor colorWithRed:(CGFloat) (54.0 / 255.0) green:(CGFloat) (70.0 / 255.0) blue:(CGFloat) (93.0 / 255.0) alpha:1.0],
+            RSS : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (162.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0]
     };
 
     UIColor *baseColor = [UIColor whiteColor];
