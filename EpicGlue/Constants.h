@@ -17,6 +17,10 @@
 #define Kickstarter @"kickstarter"
 #define HackerNews @"hacker_news"
 #define Reddit @"reddit"
+#define Tumblr @"tumblr"
+#define Facebook @"fb"
+#define YouTube @"yt"
+#define RSS @"rss"
 
 typedef NS_ENUM(NSInteger, SelectedTab)
 {
