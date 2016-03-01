@@ -263,14 +263,14 @@
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YX4-gN-ZkE">
                                                         <rect key="frame" x="20" y="60" width="210" height="40"/>
-                                                        <color key="backgroundColor" red="0.019607843137254902" green="0.76470588235294112" blue="0.32941176470588235" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="40" id="axk-1M-Uy0"/>
                                                         </constraints>
                                                         <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
                                                         <state key="normal" title="UPGRADE">
-                                                            <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                            <color key="titleColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                                                            <color key="titleShadowColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
                                                         </state>
                                                         <connections>
                                                             <action selector="buttonUpgrade:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="h2E-bJ-6oo"/>
@@ -387,11 +387,10 @@
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SHOW EVERYTHING" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RB1-xP-ZpZ">
                                                             <rect key="frame" x="20" y="16" width="129" height="18"/>
                                                             <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
-                                                            <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
                                                     </subviews>
-                                                    <color key="backgroundColor" red="0.019607843137254902" green="0.76470588235294112" blue="0.32941176470588235" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                     <constraints>
                                                         <constraint firstAttribute="trailing" secondItem="sb4-ki-iND" secondAttribute="trailing" id="4Qu-Wr-sus"/>
                                                         <constraint firstAttribute="bottom" secondItem="sb4-ki-iND" secondAttribute="bottom" id="7aW-Ue-cZ5"/>
@@ -1115,7 +1114,7 @@
                                                 <rect key="frame" x="5" y="5" width="475" height="21"/>
                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="koZ-Yc-okc">
@@ -1224,6 +1223,7 @@
                         <outlet property="borderView" destination="hvK-DO-N24" id="UDp-t0-ohZ"/>
                         <outlet property="bottomConstraint" destination="de3-4Y-5Wz" id="67x-Dp-fLP"/>
                         <outlet property="buttonUpDown" destination="koZ-Yc-okc" id="yH0-fT-QiT"/>
+                        <outlet property="labelMessage" destination="WfA-sP-7rN" id="dLh-2e-6Q2"/>
                         <outlet property="submitButton" destination="S2g-tX-RG0" id="39L-Lx-qoo"/>
                         <outlet property="tableViewText" destination="3uO-PK-ufF" id="e5J-Y9-zU5"/>
                         <outlet property="textViewFeedback" destination="oMp-fv-Q2M" id="leo-RL-voT"/>

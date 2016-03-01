@@ -18,6 +18,9 @@ static NSString *const kTextViewKey = @"Write here.";
     IBOutlet UIBarButtonItem *submitButton;
     IBOutlet UIBarButtonItem *backButton;
     IBOutlet NSLayoutConstraint *bottomConstraint;
+    
+    IBOutlet UILabel *labelMessage;
+    
     IBOutlet UIView *borderView;
     IBOutlet UITextView *textViewFeedback;
     BOOL istabelViewHidden;
@@ -121,11 +124,13 @@ static NSString *const kTextViewKey = @"Write here.";
     return cell;
     
 }
+
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [self tableViewHidden:YES];
-
+    labelMessage.text = arrayTabledata[indexPath.row];
 }
+
 -(void)tableViewHidden:(BOOL)enable
 {
 
