@@ -416,6 +416,10 @@
 //    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:navController animated:YES completion:nil];
 }
+
+
+
+
 - (IBAction)showEveryThing:(id)sender
 {
     if (self.selected != nil)
@@ -490,6 +494,7 @@
 {
     FeedbackViewController *feedController = (FeedbackViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     [self presentViewController:feedController animated:YES completion:nil];
-
 }
+
+
 @end

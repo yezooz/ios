@@ -114,6 +114,7 @@
 		62DD2F85CFFD0A6FCFCF5CC3 /* UserManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD29F9BEA75287AF31B461 /* UserManager.m */; };
 		62DD2FB932EAF2566B0E8A76 /* RequestTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD24BFC344AE3E7DA1BE76 /* RequestTask.m */; };
 		62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2890D451889A18F92AA5 /* ServiceCategory.m */; };
+		85E84E9C1C85DBCA00857EF1 /* PlanViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85E84E9B1C85DBCA00857EF1 /* PlanViewController.m */; };
 		85ED82381C688191002D2A9E /* NavigationBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 85ED82371C688191002D2A9E /* NavigationBar.m */; };
 		85F36ECB1C84A285009BAD95 /* gluedSP@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC81C84A285009BAD95 /* gluedSP@3x.png */; };
 		85F36ECC1C84A285009BAD95 /* gluedSP@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC91C84A285009BAD95 /* gluedSP@2x.png */; };
@@ -348,6 +349,8 @@
 		62DD2F8C788136BA6CD2FA0A /* DateParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DateParser.h; sourceTree = "<group>"; };
 		62DD2FC8304A79893525F37C /* SubscriptionList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionList.m; sourceTree = "<group>"; };
 		6A7BD2AFBC64FEF981AA0B87 /* Pods-EpicGlue.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlue.release.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig"; sourceTree = "<group>"; };
+		85E84E9A1C85DBCA00857EF1 /* PlanViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlanViewController.h; sourceTree = "<group>"; };
+		85E84E9B1C85DBCA00857EF1 /* PlanViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlanViewController.m; sourceTree = "<group>"; };
 		85ED82361C688191002D2A9E /* NavigationBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NavigationBar.h; sourceTree = "<group>"; };
 		85ED82371C688191002D2A9E /* NavigationBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NavigationBar.m; sourceTree = "<group>"; };
 		85F36EC81C84A285009BAD95 /* gluedSP@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@3x.png"; sourceTree = "<group>"; };
@@ -895,6 +898,8 @@
 				1CB828051BC531D1006FE157 /* PayViewController.m */,
 				1CB151821BC54F1500CBB26C /* FeedbackViewController.h */,
 				1CB151831BC54F1500CBB26C /* FeedbackViewController.m */,
+				85E84E9A1C85DBCA00857EF1 /* PlanViewController.h */,
+				85E84E9B1C85DBCA00857EF1 /* PlanViewController.m */,
 				4CABB30E1BC6A62700BB6B7D /* SubscribeViewController.h */,
 				4CABB30F1BC6A62700BB6B7D /* SubscribeViewController.m */,
 			);
@@ -1175,6 +1180,7 @@
 				62DD2092A79ECA814D645748 /* ServiceProfile.m in Sources */,
 				62DD27583F1009B0CB03C1F6 /* User.m in Sources */,
 				62DD299633436992AD043E16 /* Token.m in Sources */,
+				85E84E9C1C85DBCA00857EF1 /* PlanViewController.m in Sources */,
 				62DD2E5443EC28C686B69E5E /* UserSocialProfile.m in Sources */,
 				62DD288B02B7DB13CB7332F1 /* UserStat.m in Sources */,
 				1CBA217E1B678694004BB32B /* MHFacebookImageViewer.m in Sources */,
