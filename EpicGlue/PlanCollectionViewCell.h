@@ -21,8 +21,6 @@
 
 @property (strong, nonatomic) IBOutlet UIView *viewBasePlan;
 @property (strong, nonatomic) IBOutlet UIButton *buttonChoose;
-
-
 @end
 
 

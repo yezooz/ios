@@ -451,7 +451,6 @@
         cell.labelPrice.text = [planDict valueForKey:@"price_per_month"];
         cell.tag = indexPath.row;
         
-     
         NSArray *stringArray = [planDict valueForKey:@"benefits"];
 //      
         NSTextAttachment *textAttachment = [[NSTextAttachment alloc] init];
@@ -479,6 +478,8 @@
 //        [myString appendAttributedString:attachmentString];
         
         cell.labelPlanDetail.attributedText = attributedString;
+        
+        cell.buttonChoose.tag = indexPath.row;
 //*
         return cell;
     }
@@ -515,6 +516,12 @@
 
 - (CGSize) collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath
 {
+    if (isPlanSelected == YES)
+    {
+        CGSize itemCellSize =CGSizeMake(self.view.frame.size.width, 350);
+         return itemCellSize;
+    }
+    
     Item *item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
 
     CGFloat cellWidth = self.view.frame.size.width - 20;
@@ -545,12 +552,7 @@
         itemCellSize = CGSizeMake(cellWidth, 340);
     }
     
-    
-    if (isPlanSelected == YES)
-    {
-        itemCellSize = CGSizeMake(cellWidth, 350);
-    }
-    return itemCellSize;
+     return itemCellSize;
 }
 
 - (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
@@ -958,7 +960,6 @@
     [alertController addAction:okAction];
     [alertController addAction:cancelAction];
     [self presentViewController:alertController animated:YES completion:nil];
-
 }
 
 - (IBAction)ButtonSearch:(UIBarButtonItem *)sender
@@ -1042,21 +1043,8 @@
         [cell.viewInternalContentView setNeedsLayout];
         [cell.viewInternalContentView layoutIfNeeded];
     }];
-    
 //    [self.collectionView reloadData];
 //    [self.collectionView reloadItemsAtIndexPaths:@[cell.indexPath]];
 }
-
-//-(void)linkArttributtedDescriptionColor:(Item *)item
-//{
-//    NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
-//    ItemColors *colors=[Settings colorForServiceName:item.service];
-//    linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] =colors.buttonNormal;
-//  
-//    linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-//    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
-//}
-
-
 
 @end
