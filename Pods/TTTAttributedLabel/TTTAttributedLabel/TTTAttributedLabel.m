@@ -1102,7 +1102,6 @@ static inline CGSize CTFramesetterSuggestFrameSizeForAttributedStringWithConstra
                 CGContextStrokePath(c);
             }
         }
-
         lineIndex++;
     }
 }

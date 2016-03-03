@@ -202,8 +202,11 @@
     NSArray *viewControllers = rootViewController.viewControllers;
 
     ItemCollectionViewController *itemVewController = [viewControllers firstObject];
+   
     RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+   
     CGRect screenRect = [[UIScreen mainScreen] bounds];
+    
     CGFloat screenwidth = screenRect.size.width;
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad)
     {

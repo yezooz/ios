@@ -35,7 +35,9 @@
 #import "NSDate+TimeAgo.h"
 #import "EmptyViewCell.h"
 
-@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate,EmptyCellDelegate>
+#import "PlanCollectionViewCell.h"
+
+@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate,EmptyCellDelegate,RightViewControllerDelegate>
 {
     AppDelegate *appdelegate;
     WYPopoverController *popOver;
@@ -48,9 +50,10 @@
     Item *_item;
     NSUInteger _index;
     BOOL isSelectedArrow;
-    BOOL isGlue,isTeeth;
+    BOOL isGlue,isTeeth, isPlanSelected;
     
     UIImageView *imageViewCrocodileTeeth,*imageViewGlude;
+    NSArray *planArray;
     
     NSMutableDictionary *dictExpanded;
 }
@@ -73,6 +76,9 @@
 {
     [super viewDidLoad];
     isSelectedArrow = NO;
+//    isPlanSelected = YES;
+    
+    [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(clickedOnUpgrade) name:@"UpgradeNotify" object:nil];
 
     dictExpanded = [[NSMutableDictionary alloc] init];
 
@@ -219,6 +225,10 @@
     
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([EmptyViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class])];
 
+    
+    [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([PlanCollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class])];
+    
+    
     [self setNotifications];
 
 //    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
@@ -237,7 +247,22 @@
                            animated:YES
                             options:WYPopoverAnimationOptionFadeWithScale];
 
-}
+    
+    //Just for the plan cell
+    
+    planArray = @[@{@"name":@"BASIC PLAN",
+                    @"price_per_month": @"$10",
+                    @"benefits":@[@"Tekst opisujacy korzysci",@"Tekst opisujacy korzysci",@"Tekst opisujacy korzysci"]
+                    },
+                  @{@"name":@"PRO PLAN",
+                    @"price_per_month": @"$20",
+                    @"benefits":@[@"Tekst opisujacy korzysci",@"Tekst opisujacy korzysci",@"Tekst opisujacy korzysci"]
+                      },
+                  @{@"name":@"STARTER PLAN",
+                    @"price_per_month": @"Free",
+                    @"benefits":@[@"Tekst opisujacy korzysci",@"Tekst opisujacy korzysci",@"Tekst opisujacy korzysci"]
+                      }];
+ }
 
 ////new code of show crocodileTeeth and show image
 - (void)viewDidLayoutSubviews
@@ -321,80 +346,141 @@
 - (NSInteger) collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section
 {
 //    DDLogDebug(@"currentItemList count = %ld", (long)[[[ItemManager instance] currentItemList] count]);
-    return MAX([[[ItemManager instance] currentItemList] count], 1);
-//    return [[[ItemManager instance] currentItemList] count];
+    
+    if (isPlanSelected == YES)
+    {
+         return MAX([planArray count], 1);
+    }
+    else
+    {
+        return MAX([[[ItemManager instance] currentItemList] count], 1);
+    }
+  //    return [[[ItemManager instance] currentItemList] count];
 }
 
 - (UIEdgeInsets) collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section
 {
-    return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
+    
+    if (isPlanSelected == NO)
+    {
+         return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
+    }
+    else
+    {
+        return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
+    }
+    
+   
 }
 
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *) collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
-    
-    if ([[[ItemManager instance] currentItemList] count]>0)
+    if (isPlanSelected == NO)
     {
-        CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
-        
-        cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
-        cell.delegate = self;
-        cell.tag = indexPath.item;
-        cell.buttonPlayVideo.tag = indexPath.item;
-        cell.buttonArrow.tag = indexPath.item;
-        cell.buttonAvatarName.tag = indexPath.item;
-        cell.indexPath = indexPath;
-        ItemColors *color=[Settings colorForServiceName:cell.item.service];
-        cell.viewInternalContentView.backgroundColor = color.background;
-        cell.colorView.backgroundColor = color.buttonNormal;
-        
-        cell.shareView.backgroundColor = color.buttonNormal;
-        
-        
-        [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-        
-        
-        if (isTeeth == YES)
+        if ([[[ItemManager instance] currentItemList] count]>0)
         {
-            [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
-            cell.unGlueButtonImage.hidden = YES;
+            CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
+            
+            cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
+            cell.delegate = self;
+            cell.tag = indexPath.item;
+            cell.buttonPlayVideo.tag = indexPath.item;
+            cell.buttonArrow.tag = indexPath.item;
+            cell.buttonAvatarName.tag = indexPath.item;
+            cell.indexPath = indexPath;
+            ItemColors *color=[Settings colorForServiceName:cell.item.service];
+            cell.viewInternalContentView.backgroundColor = color.background;
+            cell.colorView.backgroundColor = color.buttonNormal;
+            
+            cell.shareView.backgroundColor = color.buttonNormal;
+            
+            
+            [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+            [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+            
+            
+            if (isTeeth == YES)
+            {
+                [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
+                cell.unGlueButtonImage.hidden = YES;
+            }
+            else if (isGlue == YES)
+            {
+                cell.unGlueButtonImage.hidden = NO;
+                [cell.buttonGlueIt setTitle:@"UNGLUE" forState:UIControlStateNormal];
+                [cell.unGlueButtonImage setTintColor:color.buttonNormal];
+            }
+            
+            [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+            [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+            
+            
+            [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+            [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
+                                       forState:UIControlStateSelected];
+            
+            [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+            [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+            
+            
+            [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+            [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+            
+            cell.bottomHideView.backgroundColor = color.background;
+            //    cell.bottomView.backgroundColor = color.buttonActive;
+            /// End color
+            [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
+            return cell;
         }
-        else if (isGlue == YES)
+        else
         {
-            cell.unGlueButtonImage.hidden = NO;
-            [cell.buttonGlueIt setTitle:@"UNGLUE" forState:UIControlStateNormal];
-            [cell.unGlueButtonImage setTintColor:color.buttonNormal];
+            EmptyViewCell *cell =(EmptyViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class]) forIndexPath:indexPath];
+            cell.delegate =self;
+            cell.buttonAdd.tag = indexPath.item;
+            return  cell;
         }
-        
-        [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-        
-        
-        [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
-                                   forState:UIControlStateSelected];
-        
-        [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-        
-        
-        [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-        
-        cell.bottomHideView.backgroundColor = color.background;
-        //    cell.bottomView.backgroundColor = color.buttonActive;
-        /// End color
-        [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
-        return cell;
     }
     else
     {
-        EmptyViewCell *cell =(EmptyViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class]) forIndexPath:indexPath];
-        cell.delegate =self;
-        cell.buttonAdd.tag = indexPath.item;
-        return  cell;
+        PlanCollectionViewCell *cell = (PlanCollectionViewCell *)[collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class]) forIndexPath:indexPath];
+     
+        NSDictionary *planDict = [planArray objectAtIndex:indexPath.row];
+        cell.labelPlan.text =[planDict valueForKey:@"name"];
+        cell.labelTime.text = @"/month";
+        cell.labelPrice.text = [planDict valueForKey:@"price_per_month"];
+        cell.tag = indexPath.row;
+        
+     
+        NSArray *stringArray = [planDict valueForKey:@"benefits"];
+//      
+        NSTextAttachment *textAttachment = [[NSTextAttachment alloc] init];
+        textAttachment.image = [UIImage imageNamed:@"circle-green.png"];
+        
+        NSAttributedString *attrStringWithImage = [NSAttributedString attributedStringWithAttachment:textAttachment];
+       
+        NSMutableString *benefittsString;
+        NSMutableAttributedString *attributedString =[[NSMutableAttributedString alloc] initWithString:@" "];
+        
+        for (NSString *string in stringArray)
+        {
+             [attributedString appendAttributedString:attrStringWithImage];
+            benefittsString = [NSMutableString stringWithFormat:@"%@ \n ",string];
+             
+             NSMutableAttributedString *attributedStringTest =[[NSMutableAttributedString alloc] initWithString:benefittsString];
+            [attributedString appendAttributedString:attributedStringTest];
+        }
+
+        ///Start
+//               NSTextAttachment *attachment = [[NSTextAttachment alloc] init];
+//        attachment.image = [UIImage imageNamed:@"gluedSP.png"];
+//        NSAttributedString *attachmentString = [NSAttributedString attributedStringWithAttachment:attachment];
+//        NSMutableAttributedString *myString= [[NSMutableAttributedString alloc] initWithString:@"My label text \n My label text \n My label text \n My label text"];
+//        [myString appendAttributedString:attachmentString];
+        
+        cell.labelPlanDetail.attributedText = attributedString;
+//*
+        return cell;
     }
 }
 - (void) collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
@@ -411,7 +497,6 @@
         {
             return;
         }
-
         Item *item = [[ItemManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
 
         DDLogInfo(@"Read %@", item.itemId);
@@ -459,11 +544,13 @@
     {
         itemCellSize = CGSizeMake(cellWidth, 340);
     }
-   
     
     
+    if (isPlanSelected == YES)
+    {
+        itemCellSize = CGSizeMake(cellWidth, 350);
+    }
     return itemCellSize;
-
 }
 
 - (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
@@ -603,8 +690,6 @@
     if ([ItemManager instance].selectedTab == Glued)
     {
 //        DDLogInfo(@"UNPIN");
-        
-        
         
         [self.collectionView performBatchUpdates:^
          {
@@ -784,14 +869,42 @@
     {
         [self.slidingViewController resetTopViewAnimated:YES];
     }
+    
+
+    
+
 }
+
+#pragma mark DelegateMethod
+-(void)clickedOnUpgrade
+{
+    if (self.slidingViewController.currentTopViewPosition == ECSlidingViewControllerTopViewPositionCentered)
+    {
+        [self.slidingViewController anchorTopViewToLeftAnimated:YES];
+    }
+    else
+    {
+        [self.slidingViewController resetTopViewAnimated:YES];
+    }
+    isPlanSelected = YES;
+    [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    imageViewCrocodileTeeth.hidden = YES;
+ 
+    [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    imageViewGlude.hidden = YES;
+    
+    self.unreadButton.userInteractionEnabled=YES;
+    self.gluedButton.userInteractionEnabled=YES;
+    [self.collectionView reloadData];
+}
+
 
 #pragma mark - Actions
 - (IBAction)unReadButtonAction:(UIButton*)sender
 {
     imageViewGlude.hidden = YES;
     imageViewCrocodileTeeth.hidden = NO;
-
+    isPlanSelected = NO;
     isGlue = NO;
     isTeeth = YES;
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
@@ -800,7 +913,6 @@
      self.gluedButton.userInteractionEnabled=YES;
     
     [[CurrentSession instance] setSelectedTopBarOption:(NSUInteger)0];
-    
     [self hideSearchBar];
     [ItemManager instance].selectedTab = Unread;
     
@@ -811,7 +923,7 @@
 {
     imageViewGlude.hidden = NO;
     imageViewCrocodileTeeth.hidden = YES;
-
+    isPlanSelected = NO;
     isGlue = YES;
     isTeeth = NO;
     
@@ -925,7 +1037,6 @@
 
     }];
     
-
     [UIView animateWithDuration:0.3 animations:^{
         [cell expand:expand];
         [cell.viewInternalContentView setNeedsLayout];
@@ -945,5 +1056,7 @@
 //    linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 //    linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
 //}
+
+
 
 @end

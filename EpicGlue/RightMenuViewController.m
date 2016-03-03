@@ -33,6 +33,7 @@
 #import "ItemColors.h"
 
 
+
 @interface RightMenuViewController () <HeaderViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
@@ -375,7 +376,6 @@
             }
         }
     }
-
     [[ItemManager instance] setNewDataSourceWithSubscription:subscription];
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
@@ -399,13 +399,13 @@
 - (IBAction)buttonUpgrade:(UIButton *)sender
 {
     DDLogInfo(@"UPGRADE");
-
-    PayViewController *payController = (PayViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
-//    payController.modalPresentationStyle = UIModalPresentationOverFullScreen;
-//    payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-    [self presentViewController:payController animated:YES completion:nil];
-
-//    [self.slidingViewController resetTopViewAnimated:YES];
+//    PayViewController *payController = (PayViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
+////    payController.modalPresentationStyle = UIModalPresentationOverFullScreen;
+////    payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+//    [self presentViewController:payController animated:YES completion:nil];
+////    [self.slidingViewController resetTopViewAnimated:YES];
+  
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"UpgradeNotify" object:nil];
 }
 
 - (IBAction)SubscribeButton:(UIButton *)sender
@@ -416,9 +416,6 @@
 //    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:navController animated:YES completion:nil];
 }
-
-
-
 
 - (IBAction)showEveryThing:(id)sender
 {
@@ -495,6 +492,5 @@
     FeedbackViewController *feedController = (FeedbackViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     [self presentViewController:feedController animated:YES completion:nil];
 }
-
 
 @end

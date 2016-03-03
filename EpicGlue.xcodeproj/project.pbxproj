@@ -116,6 +116,8 @@
 		62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2890D451889A18F92AA5 /* ServiceCategory.m */; };
 		85E84E9C1C85DBCA00857EF1 /* PlanViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85E84E9B1C85DBCA00857EF1 /* PlanViewController.m */; };
 		85ED82381C688191002D2A9E /* NavigationBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 85ED82371C688191002D2A9E /* NavigationBar.m */; };
+		85F10E501C86F043003C6B88 /* PlanCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 85F10E4E1C86F043003C6B88 /* PlanCollectionViewCell.m */; };
+		85F10E511C86F043003C6B88 /* PlanCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 85F10E4F1C86F043003C6B88 /* PlanCollectionViewCell.xib */; };
 		85F36ECB1C84A285009BAD95 /* gluedSP@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC81C84A285009BAD95 /* gluedSP@3x.png */; };
 		85F36ECC1C84A285009BAD95 /* gluedSP@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC91C84A285009BAD95 /* gluedSP@2x.png */; };
 		85F36ECD1C84A285009BAD95 /* gluedSP.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36ECA1C84A285009BAD95 /* gluedSP.png */; };
@@ -353,6 +355,9 @@
 		85E84E9B1C85DBCA00857EF1 /* PlanViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlanViewController.m; sourceTree = "<group>"; };
 		85ED82361C688191002D2A9E /* NavigationBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NavigationBar.h; sourceTree = "<group>"; };
 		85ED82371C688191002D2A9E /* NavigationBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NavigationBar.m; sourceTree = "<group>"; };
+		85F10E4D1C86F043003C6B88 /* PlanCollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlanCollectionViewCell.h; sourceTree = "<group>"; };
+		85F10E4E1C86F043003C6B88 /* PlanCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlanCollectionViewCell.m; sourceTree = "<group>"; };
+		85F10E4F1C86F043003C6B88 /* PlanCollectionViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PlanCollectionViewCell.xib; sourceTree = "<group>"; };
 		85F36EC81C84A285009BAD95 /* gluedSP@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@3x.png"; sourceTree = "<group>"; };
 		85F36EC91C84A285009BAD95 /* gluedSP@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@2x.png"; sourceTree = "<group>"; };
 		85F36ECA1C84A285009BAD95 /* gluedSP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = gluedSP.png; sourceTree = "<group>"; };
@@ -912,6 +917,9 @@
 				C0E0B8551B4CCD2F00279581 /* CollectionViewCell.h */,
 				C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */,
 				C0E0B8571B4CCD2F00279581 /* CollectionViewCell.xib */,
+				85F10E4D1C86F043003C6B88 /* PlanCollectionViewCell.h */,
+				85F10E4E1C86F043003C6B88 /* PlanCollectionViewCell.m */,
+				85F10E4F1C86F043003C6B88 /* PlanCollectionViewCell.xib */,
 				1CC0889D1B58C4CC004EE41A /* RightMenuViewCell.h */,
 				1CC0889E1B58C4CC004EE41A /* RightMenuViewCell.m */,
 				1CB655021B75EC35005DE3CB /* HeaderView.xib */,
@@ -1030,6 +1038,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4C1355A21BC69F4300E334FF /* Main.storyboard in Resources */,
+				85F10E511C86F043003C6B88 /* PlanCollectionViewCell.xib in Resources */,
 				1CB828031BC51A7D006FE157 /* onboarding.png in Resources */,
 				1CBA21801B678694004BB32B /* Done@2x.png in Resources */,
 				85F36ECC1C84A285009BAD95 /* gluedSP@2x.png in Resources */,
@@ -1201,6 +1210,7 @@
 				4CABB3101BC6A62700BB6B7D /* SubscribeViewController.m in Sources */,
 				62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */,
 				62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */,
+				85F10E501C86F043003C6B88 /* PlanCollectionViewCell.m in Sources */,
 				62DD2ED7514B513691B64BDA /* Location.m in Sources */,
 				62DD210F203E869300FF9D85 /* APIClient.m in Sources */,
 				62DD206DC3C03D23160D52EE /* ItemClient.m in Sources */,
