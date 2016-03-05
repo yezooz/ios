@@ -476,7 +476,7 @@
         for (NSString *string in stringArray)
         {
              [attributedString appendAttributedString:attrStringWithImage];
-            benefittsString = [NSMutableString stringWithFormat:@"   %@ \n \n ",string];
+            benefittsString = [NSMutableString stringWithFormat:@"   %@ \n ",string];
              
              NSMutableAttributedString *attributedStringTest =[[NSMutableAttributedString alloc] initWithString:benefittsString];
             [attributedString appendAttributedString:attributedStringTest];
@@ -545,7 +545,14 @@
 {
     if (isPlanSelected == YES)
     {
-        CGSize itemCellSize =CGSizeMake(self.view.frame.size.width, 380);
+        NSMutableString *stringMutable;
+        NSDictionary *planDict = [planArray objectAtIndex:indexPath.row];
+        NSArray *stringArray = [planDict valueForKey:@"benefits"];
+        for (NSString *string in stringArray)
+        {
+            [stringMutable appendFormat:@"    %@ \n",string];
+        }
+        CGSize itemCellSize =CGSizeMake(self.view.frame.size.width, 210+35*[stringArray count]); //210 fix height and
          return itemCellSize;
     }
     
@@ -573,7 +580,7 @@
     if ([[[ItemManager instance] currentItemList] count]>0)
     {
         itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
-    }
+        }
     else
     {
         itemCellSize = CGSizeMake(cellWidth, 340);
@@ -898,11 +905,7 @@
     {
         [self.slidingViewController resetTopViewAnimated:YES];
     }
-    
-
-    
-
-}
+ }
 
 #pragma mark DelegateMethod
 -(void)clickedOnUpgrade
