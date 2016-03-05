@@ -51,6 +51,7 @@
     NSUInteger _index;
     BOOL isSelectedArrow;
     BOOL isGlue,isTeeth, isPlanSelected;
+     int scrolledInt;
     
     UIImageView *imageViewCrocodileTeeth,*imageViewGlude;
     NSArray *planArray;
@@ -404,12 +405,22 @@
             {
                 [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
                 cell.unGlueButtonImage.hidden = YES;
+                if (indexPath.row <scrolledInt)
+                {
+                    cell.blurImageView.image = nil;
+                }
+                else
+                {
+                    cell.blurImageView.image = [UIImage imageNamed:@"read-pattern"];
+                }
             }
             else if (isGlue == YES)
             {
                 cell.unGlueButtonImage.hidden = NO;
                 [cell.buttonGlueIt setTitle:@"UNGLUE" forState:UIControlStateNormal];
                 [cell.unGlueButtonImage setTintColor:color.buttonNormal];
+                
+                cell.blurImageView.image =nil;
             }
             
             [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
@@ -470,10 +481,11 @@
              NSMutableAttributedString *attributedStringTest =[[NSMutableAttributedString alloc] initWithString:benefittsString];
             [attributedString appendAttributedString:attributedStringTest];
         }
-        cell.labelPlanDetail.font = [UIFont fontWithName:@"Arial" size:16];
+        
+        
+        cell.labelPlanDetail.font =[UIFont fontWithName:@"AvenirNext-Regular" size:16];
         cell.labelPlanDetail.attributedText = attributedString;
         cell.buttonChoose.tag = indexPath.row;
-
         return cell;
     }
 }
@@ -504,6 +516,28 @@
 {
     return 17;
 }
+
+#pragma mark Set pre read
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView
+{
+    if (isTeeth == YES)
+    {
+        for (UICollectionViewCell *cell in [self.collectionView visibleCells])
+        {
+            NSIndexPath *indexPath = [self.collectionView indexPathForCell:cell];
+            NSLog(@"%@",indexPath);
+            
+            NSLog(@"Section Number %ld", (long)indexPath.section);
+            NSLog(@"Row Number %ld", (long)indexPath.row);
+            
+            if (scrolledInt <(int)indexPath.row)
+            {
+                scrolledInt = (int)indexPath.row;
+            }
+        }
+    }
+}
+
 
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout
 

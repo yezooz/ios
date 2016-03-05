@@ -47,6 +47,7 @@
 
 @property(strong, nonatomic) IBOutlet UIButton * unGlueButtonImage;
 
+@property (strong, nonatomic) IBOutlet UIImageView *blurImageView;
 
 
 @property(strong, nonatomic) IBOutlet UIView *viewImageContentView;
