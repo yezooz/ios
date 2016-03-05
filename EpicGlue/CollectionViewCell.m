@@ -171,7 +171,6 @@
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
         
-        [self.blurImageView setUserInteractionEnabled:YES];
 
         float imageHeight = [img.height floatValue];
         float imageWidth = [img.width floatValue];

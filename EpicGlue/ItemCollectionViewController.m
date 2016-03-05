@@ -575,17 +575,253 @@
             cellWidth = self.view.frame.size.width - 20;
         }
     }
-    BOOL isExapnded = [[dictExpanded objectForKey:item.itemId]boolValue];
+//    BOOL isExapnded = [[dictExpanded objectForKey:item.itemId]boolValue];
     CGSize itemCellSize;
     if ([[[ItemManager instance] currentItemList] count]>0)
     {
-        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
+//        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
+        {
+//            Item *item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
+            
+            
+            //    static CollectionViewCell *cell = nil;
+            //
+            //    if (cell == nil)
+            //    {
+            //        cell = [[[NSBundle mainBundle] loadNibNamed:NSStringFromClass([CollectionViewCell class]) owner:nil options:nil] firstObject];
+            //    }
+            //
+            //    CGRect rect = cell.frame;
+            //    rect.size.width = cellWidth;
+            //    cell.frame = rect;
+            //
+            //    cell.item = item;
+            //    [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
+            //
+            //    [cell.viewInternalContentView setNeedsLayout];
+            //    [cell setNeedsLayout];
+            //    [cell layoutIfNeeded];
+            //-----------------------------------//
+            
+            BOOL isExpand = [[dictExpanded objectForKey:item.itemId]boolValue];
+            
+            // Getting ImageVeiw Height
+            CGFloat imageContentRatio;
+            
+            if ([item.media numberOfVideos] > 0)
+            {
+                Image *img = [item.media largeImage];
+                float imageHeight = [img.height floatValue];
+                float imageWidth = [img.width floatValue];
+                imageContentRatio = imageHeight/imageWidth;
+                
+            }else if ([item.media numberOfImages] > 0){
+                
+                Image *img = [item.media largeImage];
+                if (img.height == nil || img.width == nil)
+                {
+                    imageContentRatio = 0;
+                }else
+                {
+                    float imageHeight = [img.height floatValue];
+                    float imageWidth = [img.width floatValue];
+                    imageContentRatio = imageHeight/imageWidth;
+                }
+            }else
+            {
+                
+                imageContentRatio = 0;
+            }
+            
+            {
+                /************************************/
+                CGFloat buttonGlueitTop = 15;       // Button Glueit Top Constraint
+                CGFloat buttonGlueitHeight = 40;    // Button Glueit Height Constraint
+                
+                /************************************/
+                CGFloat imageContentviewTop = 15;   // imageContentview Top Constraint
+                CGFloat imageHeight = imageContentRatio * cellWidth;
+                
+                /************************************/
+                CGFloat titlelabelTop = 0;          // Titlelabel Top Constraint
+                
+                // Title Height...
+                CGFloat titleHeight = 0;
+                
+                NSMutableAttributedString *titleAttrubutedString = nil;
+                
+                if (![item.title  isEqual:[NSNull null]])
+                {
+                    UIFont *font = [UIFont fontWithName:@"AvenirNext-Bold" size:24];
+                    
+                    NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
+                    paragraphStyle.alignment = NSTextAlignmentLeft;
+                    paragraphStyle.lineSpacing = 0;
+                    paragraphStyle.minimumLineHeight = font.lineHeight;
+                    paragraphStyle.maximumLineHeight = font.lineHeight;
+                    paragraphStyle.lineHeightMultiple = 1;
+                    paragraphStyle.firstLineHeadIndent = 0;
+                    paragraphStyle.lineBreakMode = NSLineBreakByWordWrapping;
+                    
+                    titleAttrubutedString = [[NSMutableAttributedString alloc]initWithString:item.title attributes:@{NSFontAttributeName:font,NSParagraphStyleAttributeName:paragraphStyle,NSKernAttributeName:@(0)}];
+                    
+                    {
+                        // For LabelTitle
+                        NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
+                        linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+                        linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+                        linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
+                        
+                        NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
+                        NSArray *results = [linkDetector matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
+                        
+                        for (NSTextCheckingResult *result in results) {
+                            
+                            if ([result resultType] == NSTextCheckingTypeLink) {
+                                [titleAttrubutedString setAttributes:linkattributedTitle range:result.range];
+                            }
+                        }
+                        
+                        NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:nil];
+                        NSArray *matches = [mentionExpression matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
+                        
+                        for (NSTextCheckingResult *result in matches)
+                        {
+                            NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
+                            NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
+                            
+                            NSDictionary *linkAttributes = @{keys : objects};
+                            
+                            [titleAttrubutedString setAttributes:linkAttributes range:result.range];
+                        }
+                    }
+                    
+                    
+                    CGSize requiretitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttrubutedString withConstraints:CGSizeMake(cellWidth-20, CGFLOAT_MAX) limitedToNumberOfLines:0];
+                    titleHeight = requiretitleHeight.height;
+                    
+                    if ([item.title length])
+                    {
+                        titlelabelTop = 5;
+                    }
+                }
+                
+                /************************************/
+                CGFloat timeLabelTop = 5;           // TimeLabel Bottom Constraint
+                
+                NSString *timeString = [NSString stringWithFormat:@"POSTED %@ BY %@",[item.createdAt dateTimeAgo],[item author]];
+                
+                CGFloat timeHeight = [timeString boundingRectWithSize:CGSizeMake(cellWidth-20, CGFLOAT_MAX) options:0 attributes:@{NSFontAttributeName:[UIFont fontWithName:@"AvenirNext-Regular" size:12]} context:NULL].size.height;
+                
+                /************************************/
+                CGFloat descriptionLabelTop = 0;        // descriptionLabelTop Top  Constraint
+                
+                // Description height...
+                CGFloat descriptionHeight = 0;
+                
+                NSMutableAttributedString *descAttributedString = nil;
+                
+                if (![item.description isEqual:[NSNull null]])
+                {
+                    UIFont *font = [UIFont fontWithName:@"AvenirNext-Regular" size:16];
+                    
+                    NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
+                    paragraphStyle.alignment = NSTextAlignmentLeft;
+                    paragraphStyle.lineSpacing = 0;
+                    paragraphStyle.minimumLineHeight = font.lineHeight;
+                    paragraphStyle.maximumLineHeight = font.lineHeight;
+                    paragraphStyle.lineHeightMultiple = 1;
+                    paragraphStyle.firstLineHeadIndent = 0;
+                    paragraphStyle.lineBreakMode = NSLineBreakByWordWrapping;
+                    
+                    descAttributedString = [[NSMutableAttributedString alloc]initWithString:item.description attributes:@{NSFontAttributeName:font,NSParagraphStyleAttributeName:paragraphStyle,NSKernAttributeName:@(0)}];
+                    
+                    CGSize requiredDescHeight = [TTTAttributedLabel sizeThatFitsAttributedString:descAttributedString withConstraints:CGSizeMake(cellWidth-20, CGFLOAT_MAX) limitedToNumberOfLines:0];
+                    descriptionHeight = requiredDescHeight.height;
+                    
+                    {
+                        // For Description link
+                        NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
+                        linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+                        linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+                        linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
+                        
+                        NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
+                        NSArray *results = [linkDetector matchesInString:item.description options:0 range:NSMakeRange(0, [item.description length])];
+                        
+                        for (NSTextCheckingResult *result in results) {
+                            
+                            if ([result resultType] == NSTextCheckingTypeLink) {
+                                [descAttributedString setAttributes:linkattributedDesc range:result.range];
+                            }
+                        }
+                    }
+                    
+                    if ([item.description length])
+                    {
+                        descriptionLabelTop = 5;
+                    }
+                }
+                
+                /************************************/
+                CGFloat expandViewTop = 10;      // expandViewButton Top  Constraint
+                
+                CGFloat expandView = 0;
+                if (isExpand)
+                {
+                    expandView = 80;
+                }
+                
+                CGFloat expandViewButtonHeight = 30;      // ExpandArrow Button Height Constraint
+                
+                CGFloat height = buttonGlueitTop+buttonGlueitHeight+imageContentviewTop+imageHeight+titlelabelTop+titleHeight+timeLabelTop+timeHeight+descriptionLabelTop+descriptionHeight+expandViewTop+expandView+expandViewButtonHeight;
+                
+                itemCellSize =  CGSizeMake(cellWidth, height);
+                
+                //        CGFloat differences = cell.viewInternalContentView.frame.size.height-height;
+                //
+                ////        if (differences > 1.0 || differences < -1.0)
+                //        {
+                //            CGFloat TitleLabelDifference = cell.labelTitle.frame.size.height - titleHeight;
+                ////            if (TitleLabelDifference > 1.0 || TitleLabelDifference < -1.0)
+                //            {
+                //                NSLog(@"Titlelabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelTitle.frame),titleHeight,TitleLabelDifference);
+                ////
+                ////                NSLog(@"Title Attribute:%@",cell.labelTitle.attributedText);
+                ////                NSLog(@"Title Manual Attribute:%@",titleAttrubutedString);
+                //            }
+                //
+                //            CGFloat timeLabelDifference = cell.labelTime.frame.size.height - timeHeight;
+                ////            if (timeLabelDifference > 1.0 || timeLabelDifference < -1.0)
+                //            {
+                //                NSLog(@"Timelabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelTime.frame),timeHeight,timeLabelDifference);
+                //
+                ////                NSLog(@"Timelabel Attribute:%@",cell.labelTime.text);
+                ////                NSLog(@"Timelabel Manual Attribute:%@",timeString);
+                //            }
+                //
+                //            CGFloat descriptionLabelDifference = cell.labelDescription.frame.size.height - descriptionHeight;
+                ////            if (descriptionLabelDifference > 1.0 || descriptionLabelDifference < -1.0)
+                //            {
+                //                NSLog(@"DescriptionLabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelDescription.frame),descriptionHeight,descriptionLabelDifference);
+                //
+                ////                NSLog(@"DescriptionLabel Attribute:%@",cell.labelDescription.attributedText);
+                ////                NSLog(@"DescriptionLabel Manual Attribute:%@",descAttributedString);
+                //            }
+                //
+                //            NSLog(@"Automatic: %@, Manual: %@, Difference: %.1f", NSStringFromCGSize(cell.viewInternalContentView.frame.size),NSStringFromCGSize(CGSizeMake(cellWidth, height)),differences);
+                //            NSLog(@"\n\n");
+                //        }
+            }
+            
+            //    return cell.viewInternalContentView.frame.size;
         }
+    }
+    
     else
     {
         itemCellSize = CGSizeMake(cellWidth, 340);
     }
-    
      return itemCellSize;
 }
 
