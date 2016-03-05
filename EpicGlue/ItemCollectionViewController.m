@@ -450,11 +450,12 @@
         cell.labelTime.text = @"/month";
         cell.labelPrice.text = [planDict valueForKey:@"price_per_month"];
         cell.tag = indexPath.row;
-        
+
         NSArray *stringArray = [planDict valueForKey:@"benefits"];
 //      
+     
         NSTextAttachment *textAttachment = [[NSTextAttachment alloc] init];
-        textAttachment.image = [UIImage imageNamed:@"circle-green.png"];
+        textAttachment.image = [UIImage imageNamed:@"CircleSmall.png"];
         
         NSAttributedString *attrStringWithImage = [NSAttributedString attributedStringWithAttachment:textAttachment];
        
@@ -464,23 +465,15 @@
         for (NSString *string in stringArray)
         {
              [attributedString appendAttributedString:attrStringWithImage];
-            benefittsString = [NSMutableString stringWithFormat:@"%@ \n ",string];
+            benefittsString = [NSMutableString stringWithFormat:@"   %@ \n \n ",string];
              
              NSMutableAttributedString *attributedStringTest =[[NSMutableAttributedString alloc] initWithString:benefittsString];
             [attributedString appendAttributedString:attributedStringTest];
         }
-
-        ///Start
-//               NSTextAttachment *attachment = [[NSTextAttachment alloc] init];
-//        attachment.image = [UIImage imageNamed:@"gluedSP.png"];
-//        NSAttributedString *attachmentString = [NSAttributedString attributedStringWithAttachment:attachment];
-//        NSMutableAttributedString *myString= [[NSMutableAttributedString alloc] initWithString:@"My label text \n My label text \n My label text \n My label text"];
-//        [myString appendAttributedString:attachmentString];
-        
+        cell.labelPlanDetail.font = [UIFont fontWithName:@"Arial" size:16];
         cell.labelPlanDetail.attributedText = attributedString;
-        
         cell.buttonChoose.tag = indexPath.row;
-//*
+
         return cell;
     }
 }
@@ -518,7 +511,7 @@
 {
     if (isPlanSelected == YES)
     {
-        CGSize itemCellSize =CGSizeMake(self.view.frame.size.width, 350);
+        CGSize itemCellSize =CGSizeMake(self.view.frame.size.width, 380);
          return itemCellSize;
     }
     
