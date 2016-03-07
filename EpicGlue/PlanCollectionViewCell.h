@@ -13,7 +13,7 @@
 
 
 @property (strong, nonatomic) IBOutlet UILabel *labelPlan;
-@property (strong, nonatomic) IBOutlet TTTAttributedLabel *labelPlanDetail;
+@property (strong, nonatomic) IBOutlet UILabel *labelPlanDetail;
 
 @property (strong, nonatomic) IBOutlet UILabel *labelPrice;
 @property (strong, nonatomic) IBOutlet UILabel *labelTime;
@@ -21,8 +21,6 @@
 
 @property (strong, nonatomic) IBOutlet UIView *viewBasePlan;
 @property (strong, nonatomic) IBOutlet UIButton *buttonChoose;
-
-
 @end
 
 
