@@ -99,7 +99,7 @@
 
     if (service.isLocked)
     {
-        [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
+        [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"lockCanvas"] forState:UIControlStateNormal];
         [cell.buttonLockUnlock setTintColor:[UIColor colorWithRed:(CGFloat) (25 / 255.0) green:(CGFloat) (151 / 255.0) blue:(CGFloat) (255.0 / 255.0) alpha:1.0]];
 
         cell.buttonLockUnlock.tag = section;
@@ -107,10 +107,9 @@
     }
     else
     {
-        [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"Unlock"] forState:UIControlStateNormal];
+        [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"unlockCanvas"] forState:UIControlStateNormal];
         [cell.buttonLockUnlock setTintColor:[UIColor orangeColor]];
         cell.labelService.text = service.name;
-
     }
     return cell;
 }
@@ -156,7 +155,7 @@
         else if (source.isLocked)
         {
             cell.labelSources.text = source.name;
-            [cell.buttonAdd setImage:[UIImage imageNamed:@"Lock"] forState:UIControlStateNormal];
+            [cell.buttonAdd setImage:[UIImage imageNamed:@"lockCanvas"] forState:UIControlStateNormal];
             [cell.buttonAdd setTintColor:[UIColor colorWithRed:(CGFloat) (25.0 / 255.0) green:(CGFloat) (151.0 / 255.0) blue:(CGFloat) (255.0 / 255.0) alpha:1.0]];
         }
         else

@@ -1041,8 +1041,8 @@
                                             </variation>
                                         </label>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jJp-eP-hwi">
-                                            <rect key="frame" x="552" y="7" width="30" height="30"/>
-                                            <state key="normal" image="Lock">
+                                            <rect key="frame" x="571" y="11" width="11" height="22"/>
+                                            <state key="normal" image="lockCanvas">
                                                 <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                             </state>
                                             <connections>
@@ -1189,7 +1189,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6jU-sw-CvC" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="6869" y="824"/>
+            <point key="canvasLocation" x="6888" y="754"/>
         </scene>
         <!--Pay View Controller-->
         <scene sceneID="dbG-nd-ld2">
@@ -2359,7 +2359,6 @@
     </scenes>
     <resources>
         <image name="AuthorImage" width="139" height="139"/>
-        <image name="Lock" width="30" height="30"/>
         <image name="Setting" width="25" height="25"/>
         <image name="add" width="30" height="30"/>
         <image name="addWhite" width="15" height="15"/>
@@ -2368,6 +2367,7 @@
         <image name="delete" width="30" height="30"/>
         <image name="downArrow" width="15" height="15"/>
         <image name="hamBerger" width="20" height="20"/>
+        <image name="lockCanvas" width="11" height="15"/>
         <image name="logo" width="204" height="44"/>
         <image name="logout" width="30" height="30"/>
         <image name="send" width="20" height="20"/>
