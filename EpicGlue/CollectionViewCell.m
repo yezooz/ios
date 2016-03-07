@@ -45,8 +45,6 @@
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
 
     self.viewInternalContentView.layer.cornerRadius = 10.0;
-    
-    self.blurImageView.image = [UIImage imageNamed:@"CircleSmall.png"];
     // For LabelDescription
 //    NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
 //    linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];

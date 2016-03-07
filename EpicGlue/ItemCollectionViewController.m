@@ -370,8 +370,6 @@
     {
         return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
     }
-    
-   
 }
 
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
@@ -405,13 +403,23 @@
             {
                 [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
                 cell.unGlueButtonImage.hidden = YES;
-                if (indexPath.row <scrolledInt)
+                  cell.blurImageView.image = nil;
+              
+                if (cell.item.isRead == true && cell.item.hasPin == false)
                 {
-                    cell.blurImageView.image = nil;
+                    cell.blurImageView.image = [UIImage imageNamed:@"read-pattern"];
+//                    if (indexPath.row <scrolledInt)
+//                    {
+//                        cell.blurImageView.image = nil;
+//                        NSLog(@" Cell did Scrolled" );
+//                    }
                 }
                 else
                 {
-                    cell.blurImageView.image = [UIImage imageNamed:@"read-pattern"];
+//                    if (indexPath.row <scrolledInt)
+//                    {
+//                        cell.blurImageView.image = nil;
+//                    }
                 }
             }
             else if (isGlue == YES)
