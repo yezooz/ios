@@ -1162,7 +1162,6 @@
     }];
     self.navigationItem.rightBarButtonItem = nil;
     self.navigationItem.leftBarButtonItem = nil;
-
 }
 
 - (void) hideSearchBar
