@@ -1518,6 +1518,52 @@
             </objects>
             <point key="canvasLocation" x="9754" y="55"/>
         </scene>
+        <!--Plan List Collection View Controller-->
+        <scene sceneID="Xhd-Ep-c4J">
+            <objects>
+                <collectionViewController id="b3A-he-qQE" customClass="PlanListCollectionViewController" sceneMemberID="viewController">
+                    <collectionView key="view" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" id="rZo-7a-2wN">
+                        <rect key="frame" x="0.0" y="0.0" width="600" height="600"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="ykv-lj-2j9">
+                            <size key="itemSize" width="155" height="164"/>
+                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                            <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                        </collectionViewFlowLayout>
+                        <cells>
+                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="evM-tF-6ni">
+                                <rect key="frame" x="0.0" y="64" width="155" height="164"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                    <rect key="frame" x="0.0" y="0.0" width="155" height="164"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                </view>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                            </collectionViewCell>
+                        </cells>
+                        <connections>
+                            <outlet property="dataSource" destination="b3A-he-qQE" id="fbQ-2e-zG7"/>
+                            <outlet property="delegate" destination="b3A-he-qQE" id="TZn-sP-BMQ"/>
+                        </connections>
+                    </collectionView>
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" id="eSs-Ys-hl7">
+                        <barButtonItem key="leftBarButtonItem" image="cancel" id="bhl-VV-N5U">
+                            <color key="tintColor" red="1" green="0.8980392157" blue="0.49803921569999998" alpha="1" colorSpace="calibratedRGB"/>
+                            <connections>
+                                <action selector="backButtonAction:" destination="b3A-he-qQE" id="njU-Zx-2IS"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
+                </collectionViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Lzh-gF-0UW" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="10685" y="976"/>
+        </scene>
         <!--Web View Controller-->
         <scene sceneID="d27-gD-f1w">
             <objects>
@@ -2355,6 +2401,25 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="gv4-jM-yHt" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="8252" y="-2234"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="EIg-FC-YhJ">
+            <objects>
+                <navigationController storyboardIdentifier="PlanListCollectionViewController" automaticallyAdjustsScrollViewInsets="NO" id="CP0-Av-6vc" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="CUM-Sh-DCY">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="barTintColor" red="0.019607843140000001" green="0.76470588240000004" blue="0.3294117647" alpha="1" colorSpace="calibratedRGB"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="b3A-he-qQE" kind="relationship" relationship="rootViewController" id="Ct1-7m-w9I"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="4Z6-Yg-HLH" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="9873" y="976"/>
         </scene>
     </scenes>
     <resources>

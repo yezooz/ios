@@ -31,7 +31,7 @@
 #import "CurrentSession.h"
 #import "AppDelegate.h"
 #import "ItemColors.h"
-
+#import "PlanListCollectionViewController.h"
 
 
 @interface RightMenuViewController () <HeaderViewDelegate>
@@ -404,8 +404,12 @@
 ////    payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
 //    [self presentViewController:payController animated:YES completion:nil];
 ////    [self.slidingViewController resetTopViewAnimated:YES];
-  
-    [[NSNotificationCenter defaultCenter] postNotificationName:@"UpgradeNotify" object:nil];
+    
+    PlanListCollectionViewController *planlist = (PlanListCollectionViewController *)[[self storyboard]instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
+    
+    [self presentViewController:planlist animated:YES completion:nil];
+    
+//    [[NSNotificationCenter defaultCenter] postNotificationName:@"UpgradeNotify" object:nil];
 }
 
 - (IBAction)SubscribeButton:(UIButton *)sender
