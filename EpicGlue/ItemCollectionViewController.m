@@ -81,7 +81,6 @@
     isFirstTimeShow = NO;
 //    isPlanSelected = YES;
     
-    [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(clickedOnUpgrade) name:@"UpgradeNotify" object:nil];
 
     dictExpanded = [[NSMutableDictionary alloc] init];
 
@@ -100,7 +99,10 @@
             NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:glueXposition];
             
               NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
-            [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTop]];
+
+            if (![[UIDevice currentDevice] userInterfaceIdiom ]== UIUserInterfaceIdiomPad) {
+                [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTop]];
+            }
         }
 
         {
@@ -134,7 +136,9 @@
                 NSLayoutConstraint *constraintHeight = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:10];
                 
                 [crocodileTeethContainerView addConstraint:constraintHeight];
-                [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTrailing,constraintTop]];
+                if (![[UIDevice currentDevice] userInterfaceIdiom ]== UIUserInterfaceIdiomPad) {
+                    [self.navigationController.navigationBar addConstraints:@[constraintLeading,constraintTrailing,constraintTop]];
+                }
             }
 
             //imageViewCrocodileTeeth
@@ -179,8 +183,8 @@
                 
                 [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
                 [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0] forState:UIControlStateNormal];
-                self.unreadButton.userInteractionEnabled=YES;
-                self.gluedButton.userInteractionEnabled=NO;
+                self.unreadButton.userInteractionEnabled = YES;
+                self.gluedButton.userInteractionEnabled = NO;
                 
                 [ItemManager instance].selectedTab = Glued;
                 
@@ -301,7 +305,6 @@
         }
         self.navigationItem.rightBarButtonItem = nil;
     }
-    
 
     [self.collectionView reloadData];
 }
@@ -609,7 +612,6 @@
                                 linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
                                 linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
                                 linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
-                                  
                                 NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
                                 NSArray *results = [linkDetector matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
                                 
@@ -895,27 +897,7 @@
         self.lastContentOffset = scrollView.contentOffset.y;
     }
 }
-//#pragma mark - Set pre read
-//- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView
-//{
-//    if (isTeeth == YES)
-//    {
-//        for (UICollectionViewCell *cell in [self.collectionView visibleCells])
-//        {
-//            NSIndexPath *indexPath = [self.collectionView indexPathForCell:cell];
-//            NSLog(@"%@",indexPath);
-//            
-//            NSLog(@"Section Number %ld", (long)indexPath.section);
-//            NSLog(@"Row Number %ld", (long)indexPath.row);
-//            
-//            if (scrolledInt <(int)indexPath.row)
-//            {
-//                scrolledInt = (int)indexPath.row;
-//            }
-//        }
-//        [self.collectionViewLayout invalidateLayout];
-//    }
-//}
+
 
 #pragma mark new code for glue it action
 - (void)  gluedCodeButtonAction:(CollectionViewCell *)cell

@@ -122,8 +122,9 @@
                                                         <rect key="frame" x="23" y="20" width="40" height="40"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9xY-Rh-BjK">
-                                                                <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
-                                                                <state key="normal" title="LINK">
+                                                                <rect key="frame" x="10" y="9" width="20" height="22"/>
+                                                                <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                                                <state key="normal" image="link_icon">
                                                                     <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                                 </state>
                                                                 <connections>
@@ -474,6 +475,7 @@
         <image name="downArrow" width="15" height="15"/>
         <image name="glued" width="50" height="31"/>
         <image name="heart" width="20" height="20"/>
+        <image name="link_icon" width="15" height="15"/>
         <image name="play" width="48" height="48"/>
         <image name="retry" width="32" height="32"/>
         <image name="shareCanvas" width="12" height="17"/>
