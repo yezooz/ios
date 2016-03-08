@@ -73,7 +73,7 @@
             endingColumnNumber = "9223372036854775807"
             startingLineNumber = "149"
             endingLineNumber = "149"
-            landmarkName = "-buttonupdownArrow:"
+            landmarkName = "-tableViewHidden:"
             landmarkType = "5">
             <Locations>
                <Location
@@ -84,7 +84,7 @@
                   moduleName = "EpicGlue"
                   usesParentBreakpointCondition = "Yes"
                   urlString = "file:///Volumes/Untitled%202/Marek-Mikoliszyn/EpicGlueBitbucket/EpicGlue/FeedbackViewController.m"
-                  timestampString = "479031130.104811"
+                  timestampString = "479129750.262144"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "149"
@@ -99,7 +99,7 @@
                   moduleName = "EpicGlue"
                   usesParentBreakpointCondition = "Yes"
                   urlString = "file:///Volumes/Untitled%202/Marek-Mikoliszyn/EpicGlueBitbucket/EpicGlue/FeedbackViewController.m"
-                  timestampString = "479031130.104942"
+                  timestampString = "479129750.262309"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "0"
@@ -114,7 +114,7 @@
                   moduleName = "EpicGlue"
                   usesParentBreakpointCondition = "Yes"
                   urlString = "file:///Volumes/Untitled%202/Marek-Mikoliszyn/EpicGlueBitbucket/EpicGlue/FeedbackViewController.m"
-                  timestampString = "479031130.10504"
+                  timestampString = "479129750.262432"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
                   startingLineNumber = "0"
@@ -136,7 +136,7 @@
             endingColumnNumber = "9223372036854775807"
             startingLineNumber = "131"
             endingLineNumber = "131"
-            landmarkName = "-tableViewHidden:"
+            landmarkName = "-tableView:didSelectRowAtIndexPath:"
             landmarkType = "5">
          </BreakpointContent>
       </BreakpointProxy>
@@ -173,11 +173,11 @@
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "EpicGlue/CollectionViewCell.m"
-            timestampString = "479023504.349144"
+            timestampString = "479119889.500647"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "536"
-            endingLineNumber = "536"
+            startingLineNumber = "533"
+            endingLineNumber = "533"
             landmarkName = "+descriptionHeight:item:cellWidth:"
             landmarkType = "5">
          </BreakpointContent>
@@ -189,11 +189,11 @@
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "EpicGlue/CollectionViewCell.m"
-            timestampString = "479023504.349144"
+            timestampString = "479119889.500647"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "603"
-            endingLineNumber = "603"
+            startingLineNumber = "600"
+            endingLineNumber = "600"
             landmarkName = "+cellSizeWithItem:forCellWidth:isExpanded:"
             landmarkType = "5">
          </BreakpointContent>
@@ -211,6 +211,38 @@
             startingLineNumber = "155"
             endingLineNumber = "155"
             landmarkName = "-setNotifications"
+            landmarkType = "5">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "EpicGlue/ItemCollectionViewController.m"
+            timestampString = "479129726.863391"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "395"
+            endingLineNumber = "395"
+            landmarkName = "-collectionView:cellForItemAtIndexPath:"
+            landmarkType = "5">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "EpicGlue/ItemCollectionViewController.m"
+            timestampString = "479129975.639623"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "474"
+            endingLineNumber = "474"
+            landmarkName = "-scrollViewDidEndDecelerating:"
             landmarkType = "5">
          </BreakpointContent>
       </BreakpointProxy>

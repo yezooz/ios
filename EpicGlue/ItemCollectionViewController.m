@@ -50,8 +50,9 @@
     Item *_item;
     NSUInteger _index;
     BOOL isSelectedArrow;
-    BOOL isGlue,isTeeth, isPlanSelected;
+    BOOL isGlue,isTeeth,isFirstTimeShow;
      int scrolledInt;
+    
     
     UIImageView *imageViewCrocodileTeeth,*imageViewGlude;
     NSArray *planArray;
@@ -77,6 +78,7 @@
 {
     [super viewDidLoad];
     isSelectedArrow = NO;
+    isFirstTimeShow = NO;
 //    isPlanSelected = YES;
     
     [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(clickedOnUpgrade) name:@"UpgradeNotify" object:nil];
@@ -348,37 +350,20 @@
 {
 //    DDLogDebug(@"currentItemList count = %ld", (long)[[[ItemManager instance] currentItemList] count]);
     
-    if (isPlanSelected == YES)
-    {
-         return MAX([planArray count], 1);
-    }
-    else
-    {
+  
         return MAX([[[ItemManager instance] currentItemList] count], 1);
-    }
   //    return [[[ItemManager instance] currentItemList] count];
 }
 
 - (UIEdgeInsets) collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section
 {
     
-    if (isPlanSelected == NO)
-    {
-         return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
-    }
-    else
-    {
-        return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
-    }
-    
-   
+    return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
 }
 
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *) collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
-    if (isPlanSelected == NO)
-    {
         if ([[[ItemManager instance] currentItemList] count]>0)
         {
             CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
@@ -403,15 +388,13 @@
             {
                 [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
                 cell.unGlueButtonImage.hidden = YES;
-                // Check here with your conditions...
-                if (cell.item.isRead == YES || cell.item.hasPin == NO) {
-                    if (indexPath.row <scrolledInt)
+                
+                  cell.blurImageView.image = nil;
+                if (isFirstTimeShow == YES)
+                {
+                    if (cell.item.isRead == true && cell.item.hasPin == false)
                     {
-                        cell.blurImageView.image = nil;
-                    }
-                    else
-                    {
-                        cell.blurImageView.image = [UIImage imageNamed:@"read-pattern"];
+                        cell.blurImageView.image = [UIImage imageNamed:@"blurImage.png"];
                     }
                 }
                
@@ -453,45 +436,8 @@
             cell.buttonAdd.tag = indexPath.item;
             return  cell;
         }
-    }
-    else
-    {
-        PlanCollectionViewCell *cell = (PlanCollectionViewCell *)[collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class]) forIndexPath:indexPath];
-     
-        NSDictionary *planDict = [planArray objectAtIndex:indexPath.row];
-        cell.labelPlan.text =[planDict valueForKey:@"name"];
-        cell.labelTime.text = @"/month";
-        cell.labelPrice.text = [planDict valueForKey:@"price_per_month"];
-        cell.tag = indexPath.row;
-
-        NSArray *stringArray = [planDict valueForKey:@"benefits"];
-//      
-     
-        NSTextAttachment *textAttachment = [[NSTextAttachment alloc] init];
-        textAttachment.image = [UIImage imageNamed:@"CircleSmall.png"];
-        
-        NSAttributedString *attrStringWithImage = [NSAttributedString attributedStringWithAttachment:textAttachment];
-       
-        NSMutableString *benefittsString;
-        NSMutableAttributedString *attributedString =[[NSMutableAttributedString alloc] initWithString:@" "];
-        
-        for (NSString *string in stringArray)
-        {
-             [attributedString appendAttributedString:attrStringWithImage];
-            benefittsString = [NSMutableString stringWithFormat:@"   %@ \n ",string];
-             
-             NSMutableAttributedString *attributedStringTest =[[NSMutableAttributedString alloc] initWithString:benefittsString];
-            [attributedString appendAttributedString:attributedStringTest];
-        }
-        
-        
-        cell.labelPlanDetail.font =[UIFont fontWithName:@"AvenirNext-Regular" size:16];
-        cell.labelPlanDetail.attributedText = attributedString;
-        cell.buttonChoose.tag = indexPath.row;
-        return cell;
-    }
+    
 }
-
 - (void) collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
 {
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^
@@ -520,23 +466,35 @@
     return 17;
 }
 
+#pragma mark Set pre read
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView
+{
+    if (isTeeth == YES)
+    {
+//        for (UICollectionViewCell *cell in [self.collectionView visibleCells])
+//        {
+//            NSIndexPath *indexPath = [self.collectionView indexPathForCell:cell];
+//            NSLog(@"%@",indexPath);
+//            NSLog(@"Section Number %ld", (long)indexPath.section);
+//            NSLog(@"Row Number %ld", (long)indexPath.row);
+//            
+//            if (scrolledInt <(int)indexPath.row)
+//            {
+//                scrolledInt = (int)indexPath.row;
+//            }
+//        }
+//        [self.collectionViewLayout invalidateLayout];
+        if ([[[ItemManager instance] currentItemList] count]>0)
+        {
+            isFirstTimeShow = YES;
+        }
+    }
+}
+
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout
 
 - (CGSize) collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath
 {
-    if (isPlanSelected == YES)
-    {
-        NSMutableString *stringMutable;
-        NSDictionary *planDict = [planArray objectAtIndex:indexPath.row];
-        NSArray *stringArray = [planDict valueForKey:@"benefits"];
-        for (NSString *string in stringArray)
-        {
-            [stringMutable appendFormat:@"    %@ \n",string];
-        }
-        CGSize itemCellSize =CGSizeMake(self.view.frame.size.width, 210+35*[stringArray count]); //210 fix height and
-         return itemCellSize;
-    }
-
 //    Item *item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
 
     CGFloat cellWidth = self.view.frame.size.width - 20;
@@ -561,7 +519,6 @@
     if ([[[ItemManager instance] currentItemList] count]>0)
     {
 //        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
-        
             {
                 
                 {
@@ -799,6 +756,7 @@
                 }
                 
             }
+        
     }
     
     else
@@ -937,27 +895,27 @@
         self.lastContentOffset = scrollView.contentOffset.y;
     }
 }
-#pragma mark - Set pre read
-- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView
-{
-    if (isTeeth == YES)
-    {
-        for (UICollectionViewCell *cell in [self.collectionView visibleCells])
-        {
-            NSIndexPath *indexPath = [self.collectionView indexPathForCell:cell];
-            NSLog(@"%@",indexPath);
-            
-            NSLog(@"Section Number %ld", (long)indexPath.section);
-            NSLog(@"Row Number %ld", (long)indexPath.row);
-            
-            if (scrolledInt <(int)indexPath.row)
-            {
-                scrolledInt = (int)indexPath.row;
-            }
-        }
-        [self.collectionViewLayout invalidateLayout];
-    }
-}
+//#pragma mark - Set pre read
+//- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView
+//{
+//    if (isTeeth == YES)
+//    {
+//        for (UICollectionViewCell *cell in [self.collectionView visibleCells])
+//        {
+//            NSIndexPath *indexPath = [self.collectionView indexPathForCell:cell];
+//            NSLog(@"%@",indexPath);
+//            
+//            NSLog(@"Section Number %ld", (long)indexPath.section);
+//            NSLog(@"Row Number %ld", (long)indexPath.row);
+//            
+//            if (scrolledInt <(int)indexPath.row)
+//            {
+//                scrolledInt = (int)indexPath.row;
+//            }
+//        }
+//        [self.collectionViewLayout invalidateLayout];
+//    }
+//}
 
 #pragma mark new code for glue it action
 - (void)  gluedCodeButtonAction:(CollectionViewCell *)cell
@@ -1146,36 +1104,11 @@
     }
  }
 
-#pragma mark DelegateMethod
--(void)clickedOnUpgrade
-{
-    if (self.slidingViewController.currentTopViewPosition == ECSlidingViewControllerTopViewPositionCentered)
-    {
-        [self.slidingViewController anchorTopViewToLeftAnimated:YES];
-    }
-    else
-    {
-        [self.slidingViewController resetTopViewAnimated:YES];
-    }
-    isPlanSelected = YES;
-    [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    imageViewCrocodileTeeth.hidden = YES;
- 
-    [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    imageViewGlude.hidden = YES;
-    
-    self.unreadButton.userInteractionEnabled=YES;
-    self.gluedButton.userInteractionEnabled=YES;
-    [self.collectionView reloadData];
-}
-
-
 #pragma mark - Actions
 - (IBAction)unReadButtonAction:(UIButton*)sender
 {
     imageViewGlude.hidden = YES;
     imageViewCrocodileTeeth.hidden = NO;
-    isPlanSelected = NO;
     isGlue = NO;
     isTeeth = YES;
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
@@ -1195,7 +1128,6 @@
 {
     imageViewGlude.hidden = NO;
     imageViewCrocodileTeeth.hidden = YES;
-    isPlanSelected = NO;
     isGlue = YES;
     isTeeth = NO;
     

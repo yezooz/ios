@@ -121,6 +121,7 @@
 		85F36ECB1C84A285009BAD95 /* gluedSP@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC81C84A285009BAD95 /* gluedSP@3x.png */; };
 		85F36ECC1C84A285009BAD95 /* gluedSP@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC91C84A285009BAD95 /* gluedSP@2x.png */; };
 		85F36ECD1C84A285009BAD95 /* gluedSP.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36ECA1C84A285009BAD95 /* gluedSP.png */; };
+		85F6C9AC1C8DBFD700990A21 /* PlanListCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85F6C9AB1C8DBFD600990A21 /* PlanListCollectionViewController.m */; };
 		C0E0B8581B4CCD2F00279581 /* CollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */; };
 		C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = C0E0B8571B4CCD2F00279581 /* CollectionViewCell.xib */; };
 		E9FDD756521B3BE487D4E83F /* libPods-EpicGlueTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 32A6DC10A93167ADC6418CD4 /* libPods-EpicGlueTests.a */; };
@@ -361,6 +362,8 @@
 		85F36EC81C84A285009BAD95 /* gluedSP@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@3x.png"; sourceTree = "<group>"; };
 		85F36EC91C84A285009BAD95 /* gluedSP@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@2x.png"; sourceTree = "<group>"; };
 		85F36ECA1C84A285009BAD95 /* gluedSP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = gluedSP.png; sourceTree = "<group>"; };
+		85F6C9AA1C8DBFD600990A21 /* PlanListCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlanListCollectionViewController.h; sourceTree = "<group>"; };
+		85F6C9AB1C8DBFD600990A21 /* PlanListCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlanListCollectionViewController.m; sourceTree = "<group>"; };
 		896A94294D156657DB3C3A75 /* Pods-EpicGlueTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlueTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.release.xcconfig"; sourceTree = "<group>"; };
 		C0E0B8551B4CCD2F00279581 /* CollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CollectionViewCell.h; sourceTree = "<group>"; };
 		C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CollectionViewCell.m; sourceTree = "<group>"; };
@@ -889,6 +892,8 @@
 				1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */,
 				EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */,
 				EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */,
+				85F6C9AA1C8DBFD600990A21 /* PlanListCollectionViewController.h */,
+				85F6C9AB1C8DBFD600990A21 /* PlanListCollectionViewController.m */,
 				1CB75A711B578D4E0064A651 /* WebViewController.h */,
 				1CB75A721B578D4E0064A651 /* WebViewController.m */,
 				1CB75AC11B57B2810064A651 /* RightMenuViewController.h */,
@@ -1184,6 +1189,7 @@
 				1CAF2AF81B6F9FB5009A3622 /* ArrowPopViewController.m in Sources */,
 				1CB75AC31B57B2810064A651 /* RightMenuViewController.m in Sources */,
 				1C5776B91BCF7DD7006A6D39 /* NJKWebViewProgressView.m in Sources */,
+				85F6C9AC1C8DBFD700990A21 /* PlanListCollectionViewController.m in Sources */,
 				62DD27FDE1942867A3029AA8 /* Plan.m in Sources */,
 				62DD26B19E251291C181D41A /* Service.m in Sources */,
 				62DD2092A79ECA814D645748 /* ServiceProfile.m in Sources */,
