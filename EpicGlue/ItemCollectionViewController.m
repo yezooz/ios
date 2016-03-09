@@ -113,7 +113,7 @@
 
             UIImage *image = [[UIImage imageNamed:@"tooth-img"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
             //
-            [[UIColor redColor] set];
+//            [[UIColor redColor] set];
             //
             imageViewCrocodileTeeth = [[UIImageView alloc]initWithImage:image];
             imageViewCrocodileTeeth.translatesAutoresizingMaskIntoConstraints = NO;
@@ -352,15 +352,11 @@
 - (NSInteger) collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section
 {
 //    DDLogDebug(@"currentItemList count = %ld", (long)[[[ItemManager instance] currentItemList] count]);
-    
-  
         return MAX([[[ItemManager instance] currentItemList] count], 1);
-  //    return [[[ItemManager instance] currentItemList] count];
 }
 
 - (UIEdgeInsets) collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section
 {
-    
     return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
 }
 
@@ -392,15 +388,15 @@
                 [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
                 cell.unGlueButtonImage.hidden = YES;
                 
-                  cell.blurImageView.image = nil;
+                cell.blurImageView.image = nil;
                 if (isFirstTimeShow == YES)
                 {
                     if (cell.item.isRead == true && cell.item.hasPin == false)
                     {
                         cell.blurImageView.image = [UIImage imageNamed:@"blurImage.png"];
+                        cell.blurImageView.clipsToBounds = YES;
                     }
                 }
-               
             }
             else if (isGlue == YES)
             {
@@ -413,7 +409,6 @@
             
             [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
             [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-            
             
             [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
             [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
@@ -439,8 +434,8 @@
             cell.buttonAdd.tag = indexPath.item;
             return  cell;
         }
-    
 }
+
 - (void) collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
 {
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^
@@ -523,7 +518,6 @@
     {
 //        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
             {
-                
                 {
                     Item *item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
                     
@@ -636,7 +630,6 @@
                                 }
                             }
                             
-                            
                             CGSize requiretitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttrubutedString withConstraints:CGSizeMake(cellWidth-20, CGFLOAT_MAX) limitedToNumberOfLines:0];
                             titleHeight = requiretitleHeight.height;
                             
@@ -652,7 +645,6 @@
                         NSString *timeString = [NSString stringWithFormat:@"POSTED %@ BY %@",[item.createdAt dateTimeAgo],[item author]];
                         
                         CGFloat timeHeight = [timeString boundingRectWithSize:CGSizeMake(cellWidth-20, CGFLOAT_MAX) options:0 attributes:@{NSFontAttributeName:[UIFont fontWithName:@"AvenirNext-Regular" size:12]} context:NULL].size.height;
-                        
                         /************************************/
                         CGFloat descriptionLabelTop = 0;        // descriptionLabelTop Top  Constraint
                         
@@ -754,7 +746,6 @@
                         //        }
                     }
                     
-                    //    return cell.viewInternalContentView.frame.size;
                 }
                 
             }
@@ -896,8 +887,8 @@
     {
         self.lastContentOffset = scrollView.contentOffset.y;
     }
+//    [self.collectionViewLayout invalidateLayout];
 }
-
 
 #pragma mark new code for glue it action
 - (void)  gluedCodeButtonAction:(CollectionViewCell *)cell
@@ -941,6 +932,7 @@
 }
 
 #pragma mark - ShareButton Action
+
 -(void)actionForShareButton:(CollectionViewCell *)cell
 {
     
@@ -1103,6 +1095,7 @@
     [ItemManager instance].selectedTab = Unread;
     
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    [self scrollToTop];
     [self.collectionView reloadData];
 
 }
@@ -1124,6 +1117,7 @@
     [ItemManager instance].selectedTab = Glued;
     
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    [self scrollToTop];
     [self.collectionView reloadData];
 }
 

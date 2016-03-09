@@ -44,8 +44,9 @@
 
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
 
-    self.imageView.contentMode = UIViewContentModeScaleToFill;
+//    self.imageView.contentMode = UIViewContentModeScaleToFill;
     self.viewInternalContentView.layer.cornerRadius = 10.0;
+    self.blurImageView.clipsToBounds = YES;
     
     // For LabelDescription
 //    NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
