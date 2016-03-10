@@ -56,7 +56,7 @@ PODS:
     - SDWebImage/Core (= 3.7.5)
   - SDWebImage/Core (3.7.5)
   - TTTAttributedLabel (1.13.4)
-  - UIImage-Color (1.1.0)
+  - UIImage-Color (1.1.1)
   - WYPopoverController (0.3.9)
 
 DEPENDENCIES:
@@ -72,7 +72,7 @@ DEPENDENCIES:
   - RMStore (~> 0.7)
   - SDWebImage (~> 3.7.2)
   - TTTAttributedLabel
-  - UIImage-Color
+  - UIImage-Color (~> 1.1.1)
   - WYPopoverController (from `https://github.com/sammcewan/WYPopoverController.git`)
 
 EXTERNAL SOURCES:
@@ -97,7 +97,9 @@ SPEC CHECKSUMS:
   RMStore: 64ba13a9c040e3b7572765d169f77175cd3243e5
   SDWebImage: 69c6303e3348fba97e03f65d65d4fbc26740f461
   TTTAttributedLabel: 0a2ac7b2dd726d32a070dafb01446026b11e624f
-  UIImage-Color: 7a189ed43583126c0f568bff5fe977943dd9ed16
+  UIImage-Color: 29d79c2acdd1836eae9815836a14fddfcd2db38f
   WYPopoverController: a9db25ac2841a686acdc0f3a99bdb21545db32f4
 
-COCOAPODS: 0.39.0
+PODFILE CHECKSUM: 7f6005c79e28d1670f53e0496205da9a63ca342c
+
+COCOAPODS: 1.0.0.beta.5

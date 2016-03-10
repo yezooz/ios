@@ -34,6 +34,7 @@
 			*stop = YES;
 			return YES;
 		}
+
 		return NO;
 	}] anyObject]];
 }

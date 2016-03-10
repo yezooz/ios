@@ -13,7 +13,7 @@ target 'EpicGlue' do
   pod 'Amplitude-iOS'
   pod 'WYPopoverController', :git => 'https://github.com/sammcewan/WYPopoverController.git'
   pod 'RMStore', '~> 0.7'
-  pod 'UIImage-Color'
+  pod 'UIImage-Color', '~> 1.1.1'
 end
 
 target 'EpicGlueTests' do
