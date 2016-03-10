@@ -358,19 +358,19 @@
         [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
         [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
 
-        if (isTeeth == YES) {
+        if (isTeeth) {
             [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
             cell.unGlueButtonImage.hidden = YES;
 
             cell.blurImageView.image = nil;
-            if (isFirstTimeShow == YES) {
+            if (isFirstTimeShow) {
                 if (cell.item.isRead == true && cell.item.hasPin == false) {
                     cell.blurImageView.image = [UIImage imageNamed:@"blurImage.png"];
                     cell.blurImageView.clipsToBounds = YES;
                 }
             }
         }
-        else if (isGlue == YES) {
+        else if (isGlue) {
             cell.unGlueButtonImage.hidden = NO;
             [cell.buttonGlueIt setTitle:@"UNGLUE" forState:UIControlStateNormal];
             [cell.unGlueButtonImage setTintColor:color.buttonNormal];
@@ -395,7 +395,7 @@
         cell.bottomHideView.backgroundColor = color.background;
         //    cell.bottomView.backgroundColor = color.buttonActive;
         /// End color
-        [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
+        [cell expand:[dictExpanded[cell.item.itemId] boolValue]];
         return cell;
     }
     else {
@@ -433,7 +433,7 @@
 #pragma mark Set pre read
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
-    if (isTeeth == YES) {
+    if (isTeeth) {
 //        for (UICollectionViewCell *cell in [self.collectionView visibleCells])
 //        {
 //            NSIndexPath *indexPath = [self.collectionView indexPathForCell:cell];
@@ -472,7 +472,7 @@
         }
     }
 
-    BOOL isExpand = [[dictExpanded objectForKey:item.itemId] boolValue];
+    BOOL isExpand = [dictExpanded[item.itemId] boolValue];
     CGSize itemCellSize;
     if ([[[ItemManager instance] currentItemList] count] > 0) {
 //        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];

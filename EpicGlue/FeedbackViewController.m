@@ -33,7 +33,7 @@ static NSString *const kTextViewKey = @"Write here.";
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.navigationController.navigationBar.titleTextAttributes = [NSDictionary dictionaryWithObject:[UIColor whiteColor] forKey:NSForegroundColorAttributeName];
+    self.navigationController.navigationBar.titleTextAttributes = @{NSForegroundColorAttributeName : [UIColor whiteColor]};
 
     istabelViewHidden = YES;
     tableViewText.hidden = YES;
@@ -105,7 +105,7 @@ static NSString *const kTextViewKey = @"Write here.";
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath; {
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Cell" forIndexPath:indexPath];
-    cell.textLabel.text = arrayTabledata[indexPath.row];
+    cell.textLabel.text = arrayTabledata[(NSUInteger) indexPath.row];
     cell.textLabel.textColor = [UIColor whiteColor];
 
     if (indexPath.row % 2 == 0) {
@@ -145,12 +145,7 @@ static NSString *const kTextViewKey = @"Write here.";
 - (IBAction)buttonupdownArrow:(UIButton *)sender {
 
     [textViewFeedback resignFirstResponder];
-    if (istabelViewHidden == YES) {
-        [self tableViewHidden:NO];
-    }
-    else {
-        [self tableViewHidden:YES];
-    }
+    [self tableViewHidden:!istabelViewHidden];
 
 }
 
@@ -179,33 +174,18 @@ static NSString *const kTextViewKey = @"Write here.";
 #pragma mark -  TextView Delegate method
 
 - (void)textViewDidBeginEditing:(UITextView *)textView {
-    if ([textViewFeedback.text isEqualToString:@""]) {
-        submitButton.enabled = NO;
-    }
-    else {
-        submitButton.enabled = YES;
-    }
+    submitButton.enabled = ![textViewFeedback.text isEqualToString:@""];
 
 }
 
 - (void)textViewDidEndEditing:(UITextView *)textView {
-    if ([textViewFeedback.text isEqualToString:@""]) {
-        submitButton.enabled = NO;
-
-    } else {
-        submitButton.enabled = YES;
-    }
+    submitButton.enabled = ![textViewFeedback.text isEqualToString:@""];
     [textView resignFirstResponder];
 
 }
 
 - (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text {
-    if (range.location > 0) {
-        submitButton.enabled = YES;
-    }
-    else {
-        submitButton.enabled = NO;
-    }
+    submitButton.enabled = range.location > 0;
     return YES;
 }
 
@@ -213,7 +193,7 @@ static NSString *const kTextViewKey = @"Write here.";
 - (void)keyboardWillShow:(NSNotification *)note {
     [self tableViewHidden:YES];
     NSDictionary *userInfo = [note userInfo];
-    CGSize kbSize = [[userInfo objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue].size;
+    CGSize kbSize = [userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size;
 
     [UIView animateWithDuration:0.3 animations:^{
         bottomConstraint.constant = kbSize.height + 20;
