@@ -493,7 +493,7 @@
 
 - (CGSize) collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath
 {
-//    Item *item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
+    Item *item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
 
     CGFloat cellWidth = self.view.frame.size.width - 20;
     
@@ -512,34 +512,16 @@
             cellWidth = self.view.frame.size.width - 20;
         }
     }
-//    BOOL isExapnded = [[dictExpanded objectForKey:item.itemId]boolValue];
+    
+        BOOL isExpand = [[dictExpanded objectForKey:item.itemId]boolValue];
     CGSize itemCellSize;
     if ([[[ItemManager instance] currentItemList] count]>0)
     {
 //        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
             {
                 {
-                    Item *item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
                     
                     CGFloat cellWidth = self.view.frame.size.width - 20;
-                    
-                    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
-                    {
-                        cellWidth = self.view.frame.size.width - 40;
-                    }
-                    else
-                    {
-                        if (self.view.bounds.size.width > self.view.bounds.size.height)
-                        {
-                            cellWidth = self.view.frame.size.width - 40;
-                        }
-                        else
-                        {
-                            cellWidth = self.view.frame.size.width - 20;
-                        }
-                    }
-                    
-                    BOOL isExpand = [[dictExpanded objectForKey:item.itemId]boolValue];
                     
                     // Getting ImageVeiw Height
                     CGFloat imageContentRatio;
@@ -597,41 +579,48 @@
                             paragraphStyle.lineHeightMultiple = 1;
                             paragraphStyle.firstLineHeadIndent = 0;
                             paragraphStyle.lineBreakMode = NSLineBreakByWordWrapping;
+                            // adding by me
+                            paragraphStyle.paragraphSpacingBefore = 0;
+                            paragraphStyle.headIndent = 0;
+                            paragraphStyle.tailIndent = 0;
+                            paragraphStyle.baseWritingDirection = -1;
+                            paragraphStyle.hyphenationFactor = 0;
+                            paragraphStyle.defaultTabInterval = 0;
                             
                             titleAttrubutedString = [[NSMutableAttributedString alloc]initWithString:item.title attributes:@{NSFontAttributeName:font,NSParagraphStyleAttributeName:paragraphStyle,NSKernAttributeName:@(0)}];
                             
-                            {
-                                // For LabelTitle
-                                NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
-                                linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-                                linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-                                linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
-                                NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
-                                NSArray *results = [linkDetector matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
-                                
-                                for (NSTextCheckingResult *result in results) {
-                                    
-                                    if ([result resultType] == NSTextCheckingTypeLink) {
-                                        [titleAttrubutedString setAttributes:linkattributedTitle range:result.range];
-                                    }
-                                }
-                                
-                                NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:nil];
-                                NSArray *matches = [mentionExpression matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
-                                
-                                for (NSTextCheckingResult *result in matches)
-                                {
-                                    NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
-                                    NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
-                                    
-                                    NSDictionary *linkAttributes = @{keys : objects};
-                                    
-                                    [titleAttrubutedString setAttributes:linkAttributes range:result.range];
-                                }
-                            }
                             
                             CGSize requiretitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttrubutedString withConstraints:CGSizeMake(cellWidth-20, CGFLOAT_MAX) limitedToNumberOfLines:0];
                             titleHeight = requiretitleHeight.height;
+                            
+                                // For LabelTitle
+                            NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
+                            linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+                            linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+                            
+                            linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
+                            NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
+                            NSArray *results = [linkDetector matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
+                            
+                            for (NSTextCheckingResult *result in results) {
+                                
+                                if ([result resultType] == NSTextCheckingTypeLink) {
+                                    [titleAttrubutedString setAttributes:linkattributedTitle range:result.range];
+                                }
+                            }
+                            
+                            NSRegularExpression *mentionExpression = [NSRegularExpression regularExpressionWithPattern:@"@(\\w+)|#(\\w+)" options:NO error:nil];
+                            NSArray *matches = [mentionExpression matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
+                            
+                            for (NSTextCheckingResult *result in matches)
+                            {
+                                NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
+                                NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
+                                NSDictionary *linkAttributes = @{keys : objects};
+                                [titleAttrubutedString setAttributes:linkAttributes range:result.range];
+                            }
+                            
+                         
                             
                             if ([item.title length])
                             {
@@ -665,6 +654,13 @@
                             paragraphStyle.lineHeightMultiple = 1;
                             paragraphStyle.firstLineHeadIndent = 0;
                             paragraphStyle.lineBreakMode = NSLineBreakByWordWrapping;
+                            // adding by me
+                            paragraphStyle.paragraphSpacingBefore = 0;
+                            paragraphStyle.headIndent = 0;
+                            paragraphStyle.tailIndent = 0;
+                            paragraphStyle.baseWritingDirection = -1;
+                            paragraphStyle.hyphenationFactor = 0;
+                            paragraphStyle.defaultTabInterval = 0;
                             
                             descAttributedString = [[NSMutableAttributedString alloc]initWithString:item.description attributes:@{NSFontAttributeName:font,NSParagraphStyleAttributeName:paragraphStyle,NSKernAttributeName:@(0)}];
                             

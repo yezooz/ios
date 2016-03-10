@@ -249,8 +249,8 @@
     constraintTitleTop.constant = ([self.labelTitle.text length]) ? 5 : 0;
     constraintDescriptionTop.constant = ([self.labelDescription.text length]) ? 5 : 0;
 
-
-    self.labelDescription.linkAttributes = [[self class] linkArttributtedDescription:self.item];
+    self.labelTitle.linkAttributes = [[self class] linkAttributedTitle:item];
+    self.labelDescription.linkAttributes = [[self class] linkArttributtedDescription:item];
 }
 
 #pragma mark - Actions Buttons
