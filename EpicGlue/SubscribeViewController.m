@@ -85,7 +85,7 @@
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     Service *service = [subscriptionListData serviceAtIndex:section];
 
-    ServiceViewCell *cell = (ServiceViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([ServiceViewCell class])];
+    ServiceViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([ServiceViewCell class])];
 
     if (service.isLocked) {
         [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"lockCanvas"] forState:UIControlStateNormal];
@@ -124,7 +124,7 @@
     id object = array[(NSUInteger) indexPath.row];
 
     if ([object isKindOfClass:[Source class]]) {
-        SourcesViewCell *cell = (SourcesViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
+        SourcesViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SourcesViewCell class])];
         cell.delegate = self;
         cell.buttonAdd.tag = indexPath.section;
         cell.tag = indexPath.row;
@@ -149,7 +149,7 @@
     else if ([object isKindOfClass:[Subscription class]]) {
         Subscription *subscription = object;
 
-        SubscribeViewCell *cell = (SubscribeViewCell *) [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SubscribeViewCell class])];
+        SubscribeViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([SubscribeViewCell class])];
 
         cell.labelSubscription.text = subscription.value;
         cell.switchSubscription.tag = indexPath.row;

@@ -109,10 +109,10 @@ static NSString *const kTextViewKey = @"Write here.";
     cell.textLabel.textColor = [UIColor whiteColor];
 
     if (indexPath.row % 2 == 0) {
-        cell.backgroundColor = [UIColor colorWithRed:49.0 / 255.0 green:57.0 / 255.0 blue:60.0 / 255.0 alpha:1];
+        cell.backgroundColor = [UIColor colorWithRed:(CGFloat) (49.0 / 255.0) green:(CGFloat) (57.0 / 255.0) blue:(CGFloat) (60.0 / 255.0) alpha:1];
     }
     else {
-        cell.backgroundColor = [UIColor colorWithRed:42.0 / 255.0 green:49.0 / 255.0 blue:51 / 255.0 alpha:1];
+        cell.backgroundColor = [UIColor colorWithRed:(CGFloat) (42.0 / 255.0) green:(CGFloat) (49.0 / 255.0) blue:(CGFloat) (51 / 255.0) alpha:1];
     }
 
     return cell;
@@ -121,7 +121,7 @@ static NSString *const kTextViewKey = @"Write here.";
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [self tableViewHidden:YES];
-    labelMessage.text = arrayTabledata[indexPath.row];
+    labelMessage.text = arrayTabledata[(NSUInteger) indexPath.row];
 }
 
 - (void)tableViewHidden:(BOOL)enable {

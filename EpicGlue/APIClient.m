@@ -37,7 +37,7 @@
 
             _instance.inFlight = 0;
 
-            [_instance addObserver:self forKeyPath:@"inFlight" options:NSKeyValueObservingOptionNew context:nil];
+            [_instance addObserver:(NSObject *) self forKeyPath:@"inFlight" options:NSKeyValueObservingOptionNew context:nil];
         }
     }
 
@@ -184,7 +184,7 @@
             failure(err);
         }
         else if (failure != nil) {
-            failure(error);
+            failure((APIError *) error);
         }
 
         if (notification != nil) {
@@ -239,7 +239,7 @@ withPayload:(Payload *)payload
                 APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
                 failure(err);
             } else if (failure != nil) {
-                failure(error);
+                failure((APIError *) error);
             }
 
             if (notification != nil) {

@@ -38,7 +38,7 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    RightMenuViewCell *cell = (RightMenuViewCell *) [tableView dequeueReusableCellWithIdentifier:@"Cell" forIndexPath:indexPath];
+    RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Cell" forIndexPath:indexPath];
     cell.labelArrowData.text = self.arrayData[(NSUInteger) indexPath.row];
     cell.imageview.image = [UIImage imageNamed:arrayImage[(NSUInteger) indexPath.row]];
     [cell setSelectionStyle:UITableViewCellSelectionStyleNone];

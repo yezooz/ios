@@ -117,7 +117,7 @@
 }
 
 - (IBAction)buttonDontHaveAnAccount:(UIButton *)sender {
-    RegisterViewController *registerController = (RegisterViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([RegisterViewController class])];
+    RegisterViewController *registerController = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([RegisterViewController class])];
     [self.navigationController pushViewController:registerController animated:YES];
 }
 
@@ -158,7 +158,7 @@
 
 
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    UINavigationController *rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
     NSArray *viewControllers = rootViewController.viewControllers;
 
     ItemCollectionViewController *itemVewController = [viewControllers firstObject];

@@ -33,9 +33,9 @@
     [[UINavigationBar appearance] setTintColor:[UIColor colorWithRed:0.137 green:0.347 blue:0.559 alpha:1.000]];
 
     storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    _rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    _rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
 
-    _rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+    _rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
 
     // Initialize managers
     [ItemManager instance];
@@ -224,7 +224,7 @@
 
 - (void)navigateToHomeScreen {
     UIStoryboard *strbrd = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = (UINavigationController *) [strbrd instantiateInitialViewController];
+    UINavigationController *rootViewController = [strbrd instantiateInitialViewController];
     self.window.rootViewController = rootViewController;
 }
 

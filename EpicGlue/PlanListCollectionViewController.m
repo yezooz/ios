@@ -50,9 +50,9 @@
 }
 
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
-    PlanCollectionViewCell *cell = (PlanCollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class]) forIndexPath:indexPath];
+    PlanCollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class]) forIndexPath:indexPath];
 
-    NSDictionary *planDict = planArray[indexPath.row];
+    NSDictionary *planDict = planArray[(NSUInteger) indexPath.row];
     cell.labelPlan.text = [planDict valueForKey:@"name"];
     cell.labelTime.text = @"/month";
     cell.labelPrice.text = [planDict valueForKey:@"price_per_month"];
@@ -86,7 +86,7 @@
 
 - (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath {
     NSMutableString *stringMutable;
-    NSDictionary *planDict = planArray[indexPath.row];
+    NSDictionary *planDict = planArray[(NSUInteger) indexPath.row];
     NSArray *stringArray = [planDict valueForKey:@"benefits"];
     for (NSString *string in stringArray) {
         [stringMutable appendFormat:@"    %@ \n", string];

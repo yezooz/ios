@@ -175,12 +175,12 @@
 
     // Check iPad and iPhone
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = (UINavigationController *) [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
+    UINavigationController *rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
     NSArray *viewControllers = rootViewController.viewControllers;
 
     ItemCollectionViewController *itemVewController = [viewControllers firstObject];
 
-    RightMenuViewController *rightViewController = (RightMenuViewController *) [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
+    RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
 
     CGRect screenRect = [[UIScreen mainScreen] bounds];
 

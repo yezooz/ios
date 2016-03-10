@@ -190,7 +190,7 @@
 
     Service *service = self.visibleServices[(NSUInteger) (section)];
 
-    HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
+    HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
@@ -267,7 +267,7 @@
         cellId = @"RightMenuWithDescriptionViewCell";
     }
 
-    RightMenuViewCell *cell = (RightMenuViewCell *) [tableView dequeueReusableCellWithIdentifier:cellId];
+    RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
 
     ItemColors *color = [Settings colorForServiceName:service.shortName];
     cell.colorView.backgroundColor = color.buttonActive;
@@ -342,7 +342,7 @@
 //    [self presentViewController:payController animated:YES completion:nil];
 ////    [self.slidingViewController resetTopViewAnimated:YES];
 
-    PlanListCollectionViewController *planlist = (PlanListCollectionViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
+    PlanListCollectionViewController *planlist = [[self storyboard] instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
 
     [self presentViewController:planlist animated:YES completion:nil];
 
@@ -352,7 +352,7 @@
 - (IBAction)SubscribeButton:(UIButton *)sender {
     DDLogInfo(@"SUBSCRIBE");
 
-    UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
+    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
 //    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:navController animated:YES completion:nil];
 }
@@ -421,7 +421,7 @@
 }
 
 - (IBAction)buttonFeedback:(UIButton *)sender {
-    FeedbackViewController *feedController = (FeedbackViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
+    FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     [self presentViewController:feedController animated:YES completion:nil];
 }
 

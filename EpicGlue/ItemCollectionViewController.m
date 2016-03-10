@@ -83,7 +83,7 @@
     {
         {
             imageViewGlude = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"glued"]];
-            imageViewGlude.tintColor = [UIColor colorWithRed:5.0 / 255.0 green:195.0 / 255.0 blue:84.0 / 255.0 alpha:1];
+            imageViewGlude.tintColor = [UIColor colorWithRed:(CGFloat) (5.0 / 255.0) green:(CGFloat) (195.0 / 255.0) blue:(CGFloat) (84.0 / 255.0) alpha:1];
             imageViewGlude.translatesAutoresizingMaskIntoConstraints = NO;
             [self.navigationController.navigationBar addSubview:imageViewGlude];
 
@@ -158,7 +158,7 @@
                 isGlue = NO;
                 isTeeth = YES;
                 [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-                [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0 / 256.0 green:229.0 / 256.0 blue:127.0 / 256.0 alpha:1.0] forState:UIControlStateNormal];
+                [self.unreadButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
                 self.unreadButton.userInteractionEnabled = NO;
                 self.gluedButton.userInteractionEnabled = YES;
 
@@ -174,7 +174,7 @@
                 isTeeth = NO;
 
                 [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-                [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0 / 256.0 green:229.0 / 256.0 blue:127.0 / 256.0 alpha:1.0] forState:UIControlStateNormal];
+                [self.gluedButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
                 self.unreadButton.userInteractionEnabled = YES;
                 self.gluedButton.userInteractionEnabled = NO;
 
@@ -355,7 +355,7 @@
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
     if ([[[ItemManager instance] currentItemList] count] > 0) {
-        CollectionViewCell *cell = (CollectionViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
+        CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
 
         cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
         cell.delegate = self;
@@ -414,7 +414,7 @@
         return cell;
     }
     else {
-        EmptyViewCell *cell = (EmptyViewCell *) [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class]) forIndexPath:indexPath];
+        EmptyViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class]) forIndexPath:indexPath];
         cell.delegate = self;
         cell.buttonAdd.tag = indexPath.item;
         return cell;
@@ -552,7 +552,7 @@
                         paragraphStyle.paragraphSpacingBefore = 0;
                         paragraphStyle.headIndent = 0;
                         paragraphStyle.tailIndent = 0;
-                        paragraphStyle.baseWritingDirection = -1;
+                        paragraphStyle.baseWritingDirection = NSWritingDirectionNatural;
                         paragraphStyle.hyphenationFactor = 0;
                         paragraphStyle.defaultTabInterval = 0;
 
@@ -755,7 +755,7 @@
 
     NSURL *urlVideo = [NSURL URLWithString:vid.URL];
 
-    UINavigationController *navcontroller = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
+    UINavigationController *navcontroller = [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
     NSArray *viewController = navcontroller.viewControllers;
 
     WebViewController *webController = [viewController firstObject];
@@ -765,7 +765,7 @@
 }
 
 - (void)clickedURLLink:(NSURL *)url title:(NSString *)title {
-    UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
+    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
     NSArray *viewController = navController.viewControllers;
 
     WebViewController *webController = [viewController firstObject];
@@ -792,7 +792,7 @@
 - (void)clickedArrowDown:(CollectionViewCell *)cell {
     _item = cell.item;
 
-    ArrowPopViewController *arrowPopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+    ArrowPopViewController *arrowPopView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowPopView.delegate = self;
 
     arrowPopView.preferredContentSize = CGSizeMake(250, 115);
@@ -892,7 +892,7 @@
 - (void)clickedAddSbusription:(EmptyViewCell *)cell {
     DDLogInfo(@"SUBSCRIBE");
 
-    UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
+    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
     //    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:navController animated:YES completion:nil];
 
@@ -1006,7 +1006,7 @@
     isGlue = NO;
     isTeeth = YES;
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    [self.unreadButton setTitleColor:[UIColor colorWithRed:255.0 / 256.0 green:229.0 / 256.0 blue:127.0 / 256.0 alpha:1.0] forState:UIControlStateNormal];
+    [self.unreadButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled = NO;
     self.gluedButton.userInteractionEnabled = YES;
 
@@ -1027,7 +1027,7 @@
     isTeeth = NO;
 
     [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    [self.gluedButton setTitleColor:[UIColor colorWithRed:255.0 / 256.0 green:229.0 / 256.0 blue:127.0 / 256.0 alpha:1.0] forState:UIControlStateNormal];
+    [self.gluedButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled = YES;
     self.gluedButton.userInteractionEnabled = NO;
 

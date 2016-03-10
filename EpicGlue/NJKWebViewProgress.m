@@ -41,7 +41,7 @@ const float NJKFinalProgressValue = 0.9f;
     float remainPercent = (float) _loadingCount / (float) _maxLoadCount;
     float increment = (maxProgress - progress) * remainPercent;
     progress += increment;
-    progress = fmin(progress, maxProgress);
+    progress = (float) fmin(progress, maxProgress);
     [self setProgress:progress];
 }
 
@@ -104,7 +104,7 @@ const float NJKFinalProgressValue = 0.9f;
     }
 
     _loadingCount++;
-    _maxLoadCount = fmax(_maxLoadCount, _loadingCount);
+    _maxLoadCount = (NSUInteger) fmax(_maxLoadCount, _loadingCount);
 
     [self startProgress];
 }
