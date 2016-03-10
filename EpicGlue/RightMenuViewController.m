@@ -242,10 +242,10 @@
     if ([service.counter.value longValue] >= 1000)
     {
         headerView.labelCount.textAlignment = NSTextAlignmentLeft;
-        headerView.labelCount.text = @"( 999+ )";
+        headerView.labelCount.text = @"(999+)";
     } else
     {
-        headerView.labelCount.text = [NSString stringWithFormat:@"( %ld )", [service.counter.value longValue]];
+        headerView.labelCount.text = [NSString stringWithFormat:@"(%ld)", [service.counter.value longValue]];
     }
 
     return headerView;
@@ -327,10 +327,10 @@
     cell.labelName.text = source.name;
     if ([subscription.counter.value longValue] > 1000)
     {
-        cell.labelCount.text = @"( 999+ )";
+        cell.labelCount.text = @"(999+)";
     } else
     {
-        cell.labelCount.text = [NSString stringWithFormat:@"( %ld )", [subscription.counter.value longValue]];
+        cell.labelCount.text = [NSString stringWithFormat:@"(%ld)", [subscription.counter.value longValue]];
     }
 
     if ([subscription.value length] > 0)
