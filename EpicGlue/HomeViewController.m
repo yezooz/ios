@@ -2,12 +2,11 @@
 //  HomeViewController.m
 //  EpicGlue
 //
-//  Created by Infoenum02 on 05/10/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
 #import "HomeViewController.h"
-#import "LoginviaEmailViewController.h"
+#import "LoginViaEmailViewController.h"
 
 @interface HomeViewController ()
 
@@ -37,7 +36,7 @@
 */
 
 - (IBAction)buttonLoginViaEmail:(UIButton *)sender {
-    LoginviaEmailViewController *loginController = [[self storyboard] instantiateViewControllerWithIdentifier:@"LoginviaEmailViewController"];
+    LoginViaEmailViewController *loginController = [[self storyboard] instantiateViewControllerWithIdentifier:@"LoginViaEmailViewController"];
     [self.navigationController pushViewController:loginController animated:NO];
 }
 

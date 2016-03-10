@@ -23,18 +23,33 @@
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([PlanCollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class])];
 
 
-    planArray = @[@{@"name" : @"BASIC PLAN",
-            @"price_per_month" : @"$10",
-            @"benefits" : @[@"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci"]
-    },
-            @{@"name" : @"PRO PLAN",
-                    @"price_per_month" : @"$20",
-                    @"benefits" : @[@"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci"]
-            },
-            @{@"name" : @"STARTER PLAN",
-                    @"price_per_month" : @"Free",
-                    @"benefits" : @[@"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci"]
-            }];
+    planArray = @[
+        @{
+            @"name" : NSLocalizedString(@"BASIC PLAN", nil),
+            @"price_per_month" : NSLocalizedString(@"$10", @"Basic Plan Price"),
+            @"benefits" : @[
+                NSLocalizedString(@"basic benefit 1", nil),
+                NSLocalizedString(@"basic benefit 2", nil),
+                NSLocalizedString(@"basic benefit 3", nil)
+        ]
+        }, @{
+            @"name" : NSLocalizedString(@"PRO PLAN", nil),
+            @"price_per_month" : NSLocalizedString(@"$20", @"Pro Plan Price"),
+            @"benefits" : @[
+                NSLocalizedString(@"pro benefit 1", nil),
+                NSLocalizedString(@"pro benefit 2", nil),
+                NSLocalizedString(@"pro benefit 3", nil)
+            ]
+        }, @{
+            @"name" : NSLocalizedString(@"STARTER PLAN", nil),
+            @"price_per_month" : NSLocalizedString(@"Free", @"Starter Plan Price"),
+            @"benefits" : @[
+                NSLocalizedString(@"free benefit 1", nil),
+                NSLocalizedString(@"free benefit 2", nil),
+                NSLocalizedString(@"free benefit 3", nil)
+            ]
+        }
+    ];
 }
 
 
@@ -66,14 +81,14 @@
 
     NSAttributedString *attrStringWithImage = [NSAttributedString attributedStringWithAttachment:textAttachment];
 
-    NSMutableString *benefittsString;
+    NSMutableString *benefitsString;
     NSMutableAttributedString *attributedString = [[NSMutableAttributedString alloc] initWithString:@" "];
 
     for (NSString *string in stringArray) {
         [attributedString appendAttributedString:attrStringWithImage];
-        benefittsString = [NSMutableString stringWithFormat:@"   %@ \n ", string];
+        benefitsString = [NSMutableString stringWithFormat:@"   %@ \n ", string];
 
-        NSMutableAttributedString *attributedStringTest = [[NSMutableAttributedString alloc] initWithString:benefittsString];
+        NSMutableAttributedString *attributedStringTest = [[NSMutableAttributedString alloc] initWithString:benefitsString];
         [attributedString appendAttributedString:attributedStringTest];
     }
     cell.labelPlanDetail.font = [UIFont fontWithName:@"AvenirNext-Regular" size:16];

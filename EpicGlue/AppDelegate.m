@@ -223,8 +223,8 @@
 }
 
 - (void)navigateToHomeScreen {
-    UIStoryboard *strbrd = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
-    UINavigationController *rootViewController = [strbrd instantiateInitialViewController];
+    UIStoryboard *uiStoryboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
+    UINavigationController *rootViewController = [uiStoryboard instantiateInitialViewController];
     self.window.rootViewController = rootViewController;
 }
 

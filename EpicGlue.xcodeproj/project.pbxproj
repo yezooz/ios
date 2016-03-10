@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		037C0A0B9DE43A1A83AE6471 /* libPods-EpicGlue.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 042FD058230B4D81F052002B /* libPods-EpicGlue.a */; };
 		1C12CBD21BC2BD89005EECB0 /* HomeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */; };
-		1C12CBD51BC2C075005EECB0 /* LoginviaEmailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD41BC2C075005EECB0 /* LoginviaEmailViewController.m */; };
+		1C12CBD51BC2C075005EECB0 /* LoginViaEmailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD41BC2C075005EECB0 /* LoginViaEmailViewController.m */; };
 		1C12CBD81BC2C8E1005EECB0 /* RegisterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */; };
 		1C1674211B6A52E900C56305 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C1674201B6A52E900C56305 /* UIKit.framework */; };
 		1C1674231B6A52F000C56305 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C1674221B6A52F000C56305 /* Foundation.framework */; };
@@ -150,8 +150,8 @@
 		16FBD5F083206F1730D80011 /* Pods-EpicGlueTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlueTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig"; sourceTree = "<group>"; };
 		1C12CBD01BC2BD89005EECB0 /* HomeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HomeViewController.h; sourceTree = "<group>"; };
 		1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HomeViewController.m; sourceTree = "<group>"; };
-		1C12CBD31BC2C075005EECB0 /* LoginviaEmailViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginviaEmailViewController.h; sourceTree = "<group>"; };
-		1C12CBD41BC2C075005EECB0 /* LoginviaEmailViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginviaEmailViewController.m; sourceTree = "<group>"; };
+		1C12CBD31BC2C075005EECB0 /* LoginViaEmailViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginViaEmailViewController.h; sourceTree = "<group>"; };
+		1C12CBD41BC2C075005EECB0 /* LoginViaEmailViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginViaEmailViewController.m; sourceTree = "<group>"; };
 		1C12CBD61BC2C8E1005EECB0 /* RegisterViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterViewController.h; sourceTree = "<group>"; };
 		1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterViewController.m; sourceTree = "<group>"; };
 		1C1674201B6A52E900C56305 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
@@ -889,8 +889,8 @@
 				85ED82371C688191002D2A9E /* NavigationBar.m */,
 				1C12CBD01BC2BD89005EECB0 /* HomeViewController.h */,
 				1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */,
-				1C12CBD31BC2C075005EECB0 /* LoginviaEmailViewController.h */,
-				1C12CBD41BC2C075005EECB0 /* LoginviaEmailViewController.m */,
+				1C12CBD31BC2C075005EECB0 /* LoginViaEmailViewController.h */,
+				1C12CBD41BC2C075005EECB0 /* LoginViaEmailViewController.m */,
 				1C12CBD61BC2C8E1005EECB0 /* RegisterViewController.h */,
 				1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */,
 				EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */,
@@ -1236,7 +1236,7 @@
 				4CABB3161BC6AD3100BB6B7D /* SubscribeViewCell.m in Sources */,
 				1C12CBD21BC2BD89005EECB0 /* HomeViewController.m in Sources */,
 				3CE730D91BCFE7D60008E2EE /* ServiceViewCell.m in Sources */,
-				1C12CBD51BC2C075005EECB0 /* LoginviaEmailViewController.m in Sources */,
+				1C12CBD51BC2C075005EECB0 /* LoginViaEmailViewController.m in Sources */,
 				62DD2016F323BF84F55508EA /* ItemHashList.m in Sources */,
 				62DD22CD8CFC60E1BBA9C355 /* ItemList.m in Sources */,
 				62DD2A86013E85E8AACCC3A3 /* ItemManager.m in Sources */,

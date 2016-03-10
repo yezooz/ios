@@ -2,7 +2,6 @@
 //  ArrowPopViewController.m
 //  EpicGlue
 //
-//  Created by Infoenum02 on 03/08/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
@@ -40,7 +39,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Cell" forIndexPath:indexPath];
     cell.labelArrowData.text = self.arrayData[(NSUInteger) indexPath.row];
-    cell.imageview.image = [UIImage imageNamed:arrayImage[(NSUInteger) indexPath.row]];
+    cell.uiImageView.image = [UIImage imageNamed:arrayImage[(NSUInteger) indexPath.row]];
     [cell setSelectionStyle:UITableViewCellSelectionStyleNone];
 
     return cell;

@@ -2,7 +2,6 @@
 //  WebViewController.m
 //  EpicGlue
 //
-//  Created by Infoenum02 on 16/07/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
@@ -61,7 +60,7 @@
 
     }
 
-    //NJKWebview ProgressBar
+    //NJKWebView ProgressBar
     _progressProxy = [[NJKWebViewProgress alloc] init];
     _webView.delegate = _progressProxy;
     _progressProxy.progressDelegate = self;
@@ -91,13 +90,13 @@
 }
 
 - (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error {
-    NSLog(@"Failed Webview loading Time ");
+    NSLog(@"Failed WebView loading Time ");
 
 }
 
 #pragma mark - PopViewDelegate
 
-- (void)popviewController {
+- (void)popViewController {
     [popover dismissPopoverAnimated:YES];
     [popOverView dismissViewControllerAnimated:YES completion:Nil];
     hud = [[MBProgressHUD alloc] initWithView:self.navigationController.view];
@@ -114,7 +113,7 @@
 
 }
 
-#pragma mark - Orientaions Method
+#pragma mark - Orientations Method
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
@@ -127,10 +126,10 @@
 #pragma mark - Done Actions
 
 - (IBAction)buttonDone:(UIBarButtonItem *)sender {
-    ArrowPopViewController *arrowpopView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
-    arrowpopView.delegate = self;
+    ArrowPopViewController *arrowPopView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
+    arrowPopView.delegate = self;
 
-    arrowpopView.preferredContentSize = CGSizeMake(250, 117);
+    arrowPopView.preferredContentSize = CGSizeMake(250, 117);
     WYPopoverTheme *theme = [WYPopoverTheme theme];
     [theme setArrowHeight:10];
     [theme setArrowBase:20];
@@ -138,7 +137,7 @@
     [theme setFillBottomColor:[UIColor whiteColor]];
     [theme setOverlayColor:[UIColor colorWithWhite:0 alpha:0.5]];
 
-    popover = [[WYPopoverController alloc] initWithContentViewController:arrowpopView];
+    popover = [[WYPopoverController alloc] initWithContentViewController:arrowPopView];
     popover.delegate = self;
     popover.theme = theme;
     popover.popoverLayoutMargins = UIEdgeInsetsMake(5, 5, 5, 5);

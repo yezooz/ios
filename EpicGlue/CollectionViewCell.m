@@ -2,7 +2,6 @@
 //  CollectionViewCell.m
 //  EpicGlue
 //
-//  Created by Infoenum02 on 07/07/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
@@ -55,14 +54,14 @@
     self.labelDescription.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelDescription.delegate = self;
     if (self.item != nil) {
-        self.labelDescription.linkAttributes = [[self class] linkArttributtedDescription:self.item];
+        self.labelDescription.linkAttributes = [[self class] linkAttributedDescription:self.item];
     }
 
     // For LabelTitle
-//    NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
-//    linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-//    linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-//    linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
+//    NSMutableDictionary *linkAttributedTitle = [NSMutableDictionary dictionary];
+//    linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+//    linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+//    linkAttributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
 
     self.labelTitle.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelTitle.delegate = self;
@@ -248,7 +247,7 @@
     constraintDescriptionTop.constant = ([self.labelDescription.text length]) ? 5 : 0;
 
     self.labelTitle.linkAttributes = [[self class] linkAttributedTitle:item];
-    self.labelDescription.linkAttributes = [[self class] linkArttributtedDescription:item];
+    self.labelDescription.linkAttributes = [[self class] linkAttributedDescription:item];
 }
 
 #pragma mark - Actions Buttons
@@ -287,7 +286,7 @@
     }
 }
 
-- (IBAction)videoPlaybutton:(UIButton *)sender {
+- (IBAction)videoPlayButton:(UIButton *)sender {
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedVideoPlay:item:)]) {
         [self.delegate clickedVideoPlay:self item:self.item];
     }
@@ -297,15 +296,14 @@
 
 - (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result {
     NSRange range = [result rangeAtIndex:0];
-    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedHashtagAndMention:)]) {
-        [self.delegate clickedHashtagAndMention:[self.item.title substringWithRange:range]];
+    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedHashTagAndMention:)]) {
+        [self.delegate clickedHashTagAndMention:[self.item.title substringWithRange:range]];
     }
 }
 
 - (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url {
     // by me
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)]) {
-        //        NSURL *url = [NSURL URLWithString:self.item.url];
         [self.delegate clickedURLLink:url title:self.item.title];
     }
 }
@@ -410,7 +408,7 @@
     return [UIFont fontWithName:@"AvenirNext-Regular" size:12];
 }
 
-+ (NSMutableParagraphStyle *)pragraphStyleFormat:(UIFont *)font {
++ (NSMutableParagraphStyle *)paragraphStyleFormat:(UIFont *)font {
     static NSMutableParagraphStyle *paragraphStyle = nil;
     if (!paragraphStyle) {
         paragraphStyle = [[NSMutableParagraphStyle alloc] init];
@@ -460,28 +458,28 @@
 }
 
 + (NSMutableDictionary *)linkAttributedTitle:(Item *)item {
-    NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
-    linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
-    linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+    NSMutableDictionary *linkAttributedTitle = [NSMutableDictionary dictionary];
+    linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
+    linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 
     ItemColors *colors = [Settings colorForServiceName:item.service];
-    linkattributedTitle[NSUnderlineColorAttributeName] = colors.buttonNormal;
-    linkattributedTitle[NSUnderlineStyleAttributeName] = @3;
+    linkAttributedTitle[NSUnderlineColorAttributeName] = colors.buttonNormal;
+    linkAttributedTitle[NSUnderlineStyleAttributeName] = @3;
 
-    return linkattributedTitle;
+    return linkAttributedTitle;
 }
 
 // Title String
-+ (CGFloat)titleHeight:(NSMutableAttributedString *)titleAttrubutedString item:(Item *)item cellWidth:(CGFloat)width {
++ (CGFloat)titleHeight:(NSMutableAttributedString *)titleAttributedString item:(Item *)item cellWidth:(CGFloat)width {
     // For LabelTitle
-    NSMutableAttributedString *attibutedString = titleAttrubutedString;
+    NSMutableAttributedString *attributedString = titleAttributedString;
     NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
     NSArray *results = [linkDetector matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
 
     for (NSTextCheckingResult *result in results) {
 
         if ([result resultType] == NSTextCheckingTypeLink) {
-            [attibutedString setAttributes:[self linkAttributedTitle:item] range:result.range];
+            [attributedString setAttributes:[self linkAttributedTitle:item] range:result.range];
         }
     }
 
@@ -493,15 +491,15 @@
         NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
 
         NSDictionary *linkAttributes = @{keys : objects};
-        [attibutedString setAttributes:linkAttributes range:result.range];
+        [attributedString setAttributes:linkAttributes range:result.range];
     }
 
-    CGSize requiretitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttrubutedString withConstraints:CGSizeMake(width - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
+    CGSize requireTitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttributedString withConstraints:CGSizeMake(width - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
 
-    return requiretitleHeight.height;
+    return requireTitleHeight.height;
 }
 
-+ (NSMutableDictionary *)linkArttributtedDescription:(Item *)item {
++ (NSMutableDictionary *)linkAttributedDescription:(Item *)item {
     NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
     linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
     linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
@@ -522,7 +520,7 @@
         for (NSTextCheckingResult *result in results) {
 
             if ([result resultType] == NSTextCheckingTypeLink) {
-                [descriptionAttributedString setAttributes:[self linkArttributtedDescription:item] range:result.range];
+                [descriptionAttributedString setAttributes:[self linkAttributedDescription:item] range:result.range];
             }
         }
     }
@@ -531,34 +529,34 @@
 }
 
 + (CGSize)cellSizeWithItem:(Item *)item forCellWidth:(CGFloat)cellWidth isExpanded:(BOOL)isExpanded {
-    // Getting ImageVeiw Height
+    // Getting ImageView Height
     CGFloat imageContentRatio = [self imageContentRatio:item];
 
     /************************************/
-    CGFloat buttonGlueitTop = 15;       // Button Glueit Top Constraint
-    CGFloat buttonGlueitHeight = 40;    // Button Glueit Height Constraint
+    CGFloat buttonGlueItTop = 15;       // Button Glue It Top Constraint
+    CGFloat buttonGlueItHeight = 40;    // Button Glue It Height Constraint
 
     /************************************/
-    CGFloat imageContentviewTop = 15;   // imageContentview Top Constraint
+    CGFloat imageContentViewTop = 15;   // imageContentView Top Constraint
     CGFloat imageHeight = imageContentRatio * cellWidth;
 
     /************************************/
-    CGFloat titlelabelTop = 0;          // Titlelabel Top Constraint
+    CGFloat titleLabelTop = 0;          // TitleLabel Top Constraint
 
     // Title Height...
     CGFloat titleHeight = 0;
 
-    NSMutableAttributedString *titleAttrubutedString = nil;
+    NSMutableAttributedString *titleAttributedString = nil;
 
     if (![item.title isEqual:[NSNull null]]) {
         UIFont *font = [self AvenirNextBold_24];
-        NSMutableParagraphStyle *paragraphStyle = [self pragraphStyleFormat:font];
+        NSMutableParagraphStyle *paragraphStyle = [self paragraphStyleFormat:font];
 
-        titleAttrubutedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
-        titleHeight = [self titleHeight:titleAttrubutedString item:item cellWidth:cellWidth];
+        titleAttributedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+        titleHeight = [self titleHeight:titleAttributedString item:item cellWidth:cellWidth];
 
         if ([item.title length]) {
-            titlelabelTop = 5;
+            titleLabelTop = 5;
         }
     }
     /************************************/
@@ -578,7 +576,7 @@
 
     if (![item.description isEqual:[NSNull null]]) {
         UIFont *font = [self AvenirNext_Regular_16];
-        NSMutableParagraphStyle *paragraphStyle = [self pragraphStyleFormat:font];
+        NSMutableParagraphStyle *paragraphStyle = [self paragraphStyleFormat:font];
 
         descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.description attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
         descriptionHeight = [self descriptionHeight:descAttributedString item:item cellWidth:cellWidth];
@@ -598,7 +596,7 @@
 
     CGFloat expandViewButtonHeight = 30;      // ExpandArrow Button Height Constraint
 
-    CGFloat height = buttonGlueitTop + buttonGlueitHeight + imageContentviewTop + imageHeight + titlelabelTop + titleHeight + timeLabelTop + timeHeight + descriptionLabelTop + descriptionHeight + expandViewTop + expandView + expandViewButtonHeight;
+    CGFloat height = buttonGlueItTop + buttonGlueItHeight + imageContentViewTop + imageHeight + titleLabelTop + titleHeight + timeLabelTop + timeHeight + descriptionLabelTop + descriptionHeight + expandViewTop + expandView + expandViewButtonHeight;
 
     return CGSizeMake(cellWidth, height);
 }

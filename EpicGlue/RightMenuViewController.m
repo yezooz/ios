@@ -2,7 +2,6 @@
 //  RightMenuViewController.m
 //  EpicGlue
 //
-//  Created by Infoenum02 on 16/07/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
@@ -43,7 +42,7 @@
 @end
 
 @implementation RightMenuViewController {
-    AppDelegate *appdelegate;
+    AppDelegate *appDelegate;
     NSMutableArray *colorArray;
 @private
     NSIndexPath *_selected;
@@ -66,11 +65,11 @@
     self.segmentAllAndUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
 
-    NSString *usreName = @"Johnny!";
-    NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:usreName]];
+    NSString *username = @"Johnny!";
+    NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:username]];
     [userNameString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 6)];
 
-    NSString *currentPlan = @"Primium";
+    NSString *currentPlan = @"Premium";
     NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[@"Your Plan is " stringByAppendingString:currentPlan]];
     [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 12)];
 
@@ -81,7 +80,7 @@
     self.buttonLogout.hidden = YES;
 
 
-    // TabelView
+    // TableView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
@@ -104,19 +103,19 @@
 
 - (void)UpdateMenu {
     CGRect screenRect = [[UIScreen mainScreen] bounds];
-    CGFloat screenwidth = screenRect.size.width;
-    int widthValue = (int) screenwidth;
+    CGFloat screenWidth = screenRect.size.width;
+    int widthValue = (int) screenWidth;
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown) {
             // portrait
-            self.view.frame = CGRectMake((CGFloat) (screenwidth * .65), 0, (CGFloat) (screenwidth * .35), self.view.frame.size.height);
+            self.view.frame = CGRectMake((CGFloat) (screenWidth * .65), 0, (CGFloat) (screenWidth * .35), self.view.frame.size.height);
 
         }
         else {
             // landscape
-            self.view.frame = CGRectMake((CGFloat) (screenwidth * .74), 0, (CGFloat) (screenwidth * .26), self.view.frame.size.height);
+            self.view.frame = CGRectMake((CGFloat) (screenWidth * .74), 0, (CGFloat) (screenWidth * .26), self.view.frame.size.height);
         }
     }
     else {
@@ -271,7 +270,7 @@
 
     ItemColors *color = [Settings colorForServiceName:service.shortName];
     cell.colorView.backgroundColor = color.buttonActive;
-    cell.colorViewOnDiscription.backgroundColor = color.buttonActive;
+    cell.colorViewOnDescription.backgroundColor = color.buttonActive;
     cell.labelName.text = source.name;
     if ([subscription.counter.value longValue] > 1000) {
         cell.labelCount.text = @"(999+)";
@@ -342,9 +341,9 @@
 //    [self presentViewController:payController animated:YES completion:nil];
 ////    [self.slidingViewController resetTopViewAnimated:YES];
 
-    PlanListCollectionViewController *planlist = [[self storyboard] instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
+    PlanListCollectionViewController *planList = [[self storyboard] instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
 
-    [self presentViewController:planlist animated:YES completion:nil];
+    [self presentViewController:planList animated:YES completion:nil];
 
 //    [[NSNotificationCenter defaultCenter] postNotificationName:@"UpgradeNotify" object:nil];
 }

@@ -2,7 +2,6 @@
 //  FeedbackViewController.m
 //  EpicGlue
 //
-//  Created by Infoenum02 on 07/10/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
@@ -22,8 +21,8 @@ static NSString *const kTextViewKey = @"Write here.";
 
     IBOutlet UIView *borderView;
     IBOutlet UITextView *textViewFeedback;
-    BOOL istabelViewHidden;
-    NSArray *arrayTabledata;
+    BOOL isTableViewHidden;
+    NSArray *arrayTableData;
 //    IBOutlet UIButton *buttonSubmit;
 }
 @end
@@ -35,13 +34,13 @@ static NSString *const kTextViewKey = @"Write here.";
 
     self.navigationController.navigationBar.titleTextAttributes = @{NSForegroundColorAttributeName : [UIColor whiteColor]};
 
-    istabelViewHidden = YES;
+    isTableViewHidden = YES;
     tableViewText.hidden = YES;
     tableViewText.separatorStyle = UITableViewCellSeparatorStyleNone;
     tableViewText.layer.cornerRadius = 5;
     tableViewText.layer.masksToBounds = YES;
     self.navigationItem.titleView.tintColor = [UIColor whiteColor];
-    arrayTabledata = @[NSLocalizedString(@"Suggest changes", nil), NSLocalizedString(@"Business Proposal", nil), NSLocalizedString(@"Just say 'hi'", nil)];
+    arrayTableData = @[NSLocalizedString(@"Suggest changes", nil), NSLocalizedString(@"Business Proposal", nil), NSLocalizedString(@"Just say 'hi'", nil)];
 
     // Do any additional setup after loading the view.
 
@@ -100,12 +99,12 @@ static NSString *const kTextViewKey = @"Write here.";
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return arrayTabledata.count;
+    return arrayTableData.count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath; {
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Cell" forIndexPath:indexPath];
-    cell.textLabel.text = arrayTabledata[(NSUInteger) indexPath.row];
+    cell.textLabel.text = arrayTableData[(NSUInteger) indexPath.row];
     cell.textLabel.textColor = [UIColor whiteColor];
 
     if (indexPath.row % 2 == 0) {
@@ -121,14 +120,14 @@ static NSString *const kTextViewKey = @"Write here.";
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [self tableViewHidden:YES];
-    labelMessage.text = arrayTabledata[(NSUInteger) indexPath.row];
+    labelMessage.text = arrayTableData[(NSUInteger) indexPath.row];
 }
 
 - (void)tableViewHidden:(BOOL)enable {
 
     [UIView animateWithDuration:0.5 animations:^{
         tableViewText.hidden = enable;
-        istabelViewHidden = enable;
+        isTableViewHidden = enable;
 
         if (enable) {
             [buttonUpDown setImage:[UIImage imageNamed:@"downArrow"] forState:UIControlStateNormal];
@@ -142,29 +141,17 @@ static NSString *const kTextViewKey = @"Write here.";
 
 #pragma mark - Button Actions
 
-- (IBAction)buttonupdownArrow:(UIButton *)sender {
+- (IBAction)buttonUpDownArrow:(UIButton *)sender {
 
     [textViewFeedback resignFirstResponder];
-    [self tableViewHidden:!istabelViewHidden];
+    [self tableViewHidden:!isTableViewHidden];
 
 }
-
-//- (IBAction)buttonSubmit:(UIButton *)sender
-//{
-//    [textViewFeedback resignFirstResponder];
-//    [self dismissViewControllerAnimated:YES completion:nil];
-//}
 
 - (IBAction)buttonSubmitFeedBack:(id)sender {
     [textViewFeedback resignFirstResponder];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
-
-//- (IBAction)buttondismiss:(UIButton *)sender
-//{
-//    [textViewFeedback resignFirstResponder];
-//    [self dismissViewControllerAnimated:YES completion:nil];
-//}
 
 - (IBAction)buttonDismiss:(id)sender {
     [textViewFeedback resignFirstResponder];

@@ -2,7 +2,6 @@
 //  CollectionViewCell.h
 //  EpicGlue
 //
-//  Created by Infoenum02 on 07/07/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
@@ -20,7 +19,7 @@
 
 - (void)clickedArrowDown:(CollectionViewCell *)cell;
 
-- (void)clickedHashtagAndMention:(NSString *)tagString;
+- (void)clickedHashTagAndMention:(NSString *)tagString;
 
 - (void)clickAuthor:(NSString *)name;
 

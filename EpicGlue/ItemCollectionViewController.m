@@ -35,7 +35,7 @@
 #import "PlanCollectionViewCell.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate, EmptyCellDelegate, RightViewControllerDelegate> {
-    AppDelegate *appdelegate;
+    AppDelegate *appDelegate;
     WYPopoverController *popOver;
     UIPopoverController *popUpIPad;
     UISearchBar *searchBarNav;
@@ -50,7 +50,7 @@
     int scrolledInt;
 
 
-    UIImageView *imageViewCrocodileTeeth, *imageViewGlude;
+    UIImageView *imageViewCrocodileTeeth, *imageViewGlued;
     NSArray *planArray;
 
     NSMutableDictionary *dictExpanded;
@@ -82,17 +82,17 @@
     //navigation bar item
     {
         {
-            imageViewGlude = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"glued"]];
-            imageViewGlude.tintColor = [UIColor colorWithRed:(CGFloat) (5.0 / 255.0) green:(CGFloat) (195.0 / 255.0) blue:(CGFloat) (84.0 / 255.0) alpha:1];
-            imageViewGlude.translatesAutoresizingMaskIntoConstraints = NO;
-            [self.navigationController.navigationBar addSubview:imageViewGlude];
+            imageViewGlued = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"glued"]];
+            imageViewGlued.tintColor = [UIColor colorWithRed:(CGFloat) (5.0 / 255.0) green:(CGFloat) (195.0 / 255.0) blue:(CGFloat) (84.0 / 255.0) alpha:1];
+            imageViewGlued.translatesAutoresizingMaskIntoConstraints = NO;
+            [self.navigationController.navigationBar addSubview:imageViewGlued];
 
             int glueXposition = 34;
             if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {glueXposition = 42;}
 
-            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:glueXposition];
+            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlued attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:glueXposition];
 
-            NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlude attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
+            NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlued attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
 
             if (![[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
                 [self.navigationController.navigationBar addConstraints:@[constraintLeading, constraintTop]];
@@ -152,7 +152,7 @@
         //Initial selection
         {
             if ([[CurrentSession instance] selectedTopBarOption] == 0) {
-                imageViewGlude.hidden = YES;
+                imageViewGlued.hidden = YES;
                 imageViewCrocodileTeeth.hidden = NO;
 
                 isGlue = NO;
@@ -167,7 +167,7 @@
                 [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
             }
             else {
-                imageViewGlude.hidden = NO;
+                imageViewGlued.hidden = NO;
                 imageViewCrocodileTeeth.hidden = YES;
 
                 isGlue = YES;
@@ -185,7 +185,7 @@
         }
     }
 
-    appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
+    appDelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
 
     // SearchBar..
     {
@@ -283,7 +283,7 @@
     [super viewDidLayoutSubviews];
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
-        appdelegate.slidingController.anchorLeftRevealAmount = appdelegate.slidingController.view.frame.size.width - (appdelegate.slidingController.view.frame.size.width / 4);
+        appDelegate.slidingController.anchorLeftRevealAmount = appDelegate.slidingController.view.frame.size.width - (appDelegate.slidingController.view.frame.size.width / 4);
     }
 }
 ///end
@@ -490,13 +490,12 @@
     BOOL isExpand = [dictExpanded[item.itemId] boolValue];
     CGSize itemCellSize;
     if ([[[ItemManager instance] currentItemList] count] > 0) {
-//        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExapnded];
+//        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExpand];
         {
             {
-
                 CGFloat cellWidth = self.view.frame.size.width - 20;
 
-                // Getting ImageVeiw Height
+                // Getting ImageView Height
                 CGFloat imageContentRatio;
 
                 if ([item.media numberOfVideos] > 0) {
@@ -522,20 +521,20 @@
 
                 {
                     /************************************/
-                    CGFloat buttonGlueitTop = 15;       // Button Glueit Top Constraint
-                    CGFloat buttonGlueitHeight = 40;    // Button Glueit Height Constraint
+                    CGFloat buttonGlueItTop = 15;       // Button Glue It Top Constraint
+                    CGFloat buttonGlueItHeight = 40;    // Button Glue It Height Constraint
 
                     /************************************/
-                    CGFloat imageContentviewTop = 15;   // imageContentview Top Constraint
+                    CGFloat imageContentViewTop = 15;   // imageContentView Top Constraint
                     CGFloat imageHeight = imageContentRatio * cellWidth;
 
                     /************************************/
-                    CGFloat titlelabelTop = 0;          // Titlelabel Top Constraint
+                    CGFloat titleLabelTop = 0;          // TitleLabel Top Constraint
 
                     // Title Height...
                     CGFloat titleHeight = 0;
 
-                    NSMutableAttributedString *titleAttrubutedString = nil;
+                    NSMutableAttributedString *titleAttributedString = nil;
 
                     if (![item.title isEqual:[NSNull null]]) {
                         UIFont *font = [UIFont fontWithName:@"AvenirNext-Bold" size:24];
@@ -556,25 +555,25 @@
                         paragraphStyle.hyphenationFactor = 0;
                         paragraphStyle.defaultTabInterval = 0;
 
-                        titleAttrubutedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+                        titleAttributedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
 
 
-                        CGSize requiretitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttrubutedString withConstraints:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
-                        titleHeight = requiretitleHeight.height;
+                        CGSize requireTitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttributedString withConstraints:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
+                        titleHeight = requireTitleHeight.height;
 
                         // For LabelTitle
-                        NSMutableDictionary *linkattributedTitle = [NSMutableDictionary dictionary];
-                        linkattributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-                        linkattributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+                        NSMutableDictionary *linkAttributedTitle = [NSMutableDictionary dictionary];
+                        linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+                        linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 
-                        linkattributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
+                        linkAttributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
                         NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
                         NSArray *results = [linkDetector matchesInString:item.title options:0 range:NSMakeRange(0, [item.title length])];
 
                         for (NSTextCheckingResult *result in results) {
 
                             if ([result resultType] == NSTextCheckingTypeLink) {
-                                [titleAttrubutedString setAttributes:linkattributedTitle range:result.range];
+                                [titleAttributedString setAttributes:linkAttributedTitle range:result.range];
                             }
                         }
 
@@ -585,12 +584,12 @@
                             NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
                             NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
                             NSDictionary *linkAttributes = @{keys : objects};
-                            [titleAttrubutedString setAttributes:linkAttributes range:result.range];
+                            [titleAttributedString setAttributes:linkAttributes range:result.range];
                         }
 
 
                         if ([item.title length]) {
-                            titlelabelTop = 5;
+                            titleLabelTop = 5;
                         }
                     }
 
@@ -623,7 +622,7 @@
                         paragraphStyle.paragraphSpacingBefore = 0;
                         paragraphStyle.headIndent = 0;
                         paragraphStyle.tailIndent = 0;
-                        paragraphStyle.baseWritingDirection = -1;
+                        paragraphStyle.baseWritingDirection = NSWritingDirectionNatural;
                         paragraphStyle.hyphenationFactor = 0;
                         paragraphStyle.defaultTabInterval = 0;
 
@@ -634,10 +633,10 @@
 
                         {
                             // For Description link
-                            NSMutableDictionary *linkattributedDesc = [NSMutableDictionary dictionary];
-                            linkattributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-                            linkattributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-                            linkattributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
+                            NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
+                            linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+                            linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
+                            linkAttributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
 
                             NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
                             NSArray *results = [linkDetector matchesInString:item.description options:0 range:NSMakeRange(0, [item.description length])];
@@ -645,7 +644,7 @@
                             for (NSTextCheckingResult *result in results) {
 
                                 if ([result resultType] == NSTextCheckingTypeLink) {
-                                    [descAttributedString setAttributes:linkattributedDesc range:result.range];
+                                    [descAttributedString setAttributes:linkAttributedDesc range:result.range];
                                 }
                             }
                         }
@@ -665,7 +664,7 @@
 
                     CGFloat expandViewButtonHeight = 30;      // ExpandArrow Button Height Constraint
 
-                    CGFloat height = buttonGlueitTop + buttonGlueitHeight + imageContentviewTop + imageHeight + titlelabelTop + titleHeight + timeLabelTop + timeHeight + descriptionLabelTop + descriptionHeight + expandViewTop + expandView + expandViewButtonHeight;
+                    CGFloat height = buttonGlueItTop + buttonGlueItHeight + imageContentViewTop + imageHeight + titleLabelTop + titleHeight + timeLabelTop + timeHeight + descriptionLabelTop + descriptionHeight + expandViewTop + expandView + expandViewButtonHeight;
 
                     itemCellSize = CGSizeMake(cellWidth, height);
 
@@ -679,7 +678,7 @@
                     //                NSLog(@"Titlelabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelTitle.frame),titleHeight,TitleLabelDifference);
                     ////
                     ////                NSLog(@"Title Attribute:%@",cell.labelTitle.attributedText);
-                    ////                NSLog(@"Title Manual Attribute:%@",titleAttrubutedString);
+                    ////                NSLog(@"Title Manual Attribute:%@",titleAttributedString);
                     //            }
                     //
                     //            CGFloat timeLabelDifference = cell.labelTime.frame.size.height - timeHeight;
@@ -755,13 +754,13 @@
 
     NSURL *urlVideo = [NSURL URLWithString:vid.URL];
 
-    UINavigationController *navcontroller = [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
-    NSArray *viewController = navcontroller.viewControllers;
+    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
+    NSArray *viewController = navController.viewControllers;
 
     WebViewController *webController = [viewController firstObject];
     webController.webUrl = urlVideo;
 
-    [self.navigationController presentViewController:navcontroller animated:YES completion:nil];
+    [self.navigationController presentViewController:navController animated:YES completion:nil];
 }
 
 - (void)clickedURLLink:(NSURL *)url title:(NSString *)title {
@@ -774,7 +773,7 @@
     [self.navigationController presentViewController:navController animated:YES completion:nil];
 }
 
-- (void)clickedHashtagAndMention:(NSString *)tagString {
+- (void)clickedHashTagAndMention:(NSString *)tagString {
 //    [self setShowSearchBar];
 //    searchBarNav.text = tagString;
 }
@@ -887,9 +886,9 @@
 
 }
 
-#pragma mark - Emptycell Actions
+#pragma mark - EmptyCell Actions
 
-- (void)clickedAddSbusription:(EmptyViewCell *)cell {
+- (void)clickedAddSubscription:(EmptyViewCell *)cell {
     DDLogInfo(@"SUBSCRIBE");
 
     UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
@@ -1001,7 +1000,7 @@
 #pragma mark - Actions
 
 - (IBAction)unReadButtonAction:(UIButton *)sender {
-    imageViewGlude.hidden = YES;
+    imageViewGlued.hidden = YES;
     imageViewCrocodileTeeth.hidden = NO;
     isGlue = NO;
     isTeeth = YES;
@@ -1021,7 +1020,7 @@
 }
 
 - (IBAction)gluedButtonAction:(UIButton *)sender {
-    imageViewGlude.hidden = NO;
+    imageViewGlued.hidden = NO;
     imageViewCrocodileTeeth.hidden = YES;
     isGlue = YES;
     isTeeth = NO;

@@ -2,7 +2,6 @@
 //  EmptyViewCell.h
 //  EpicGlue
 //
-//  Created by Infoenum02 on 28/02/16.
 //  Copyright © 2016 Only Epic Apps. All rights reserved.
 //
 
@@ -12,7 +11,7 @@
 
 @protocol EmptyCellDelegate <NSObject>
 
-- (void)clickedAddSbusription:(EmptyViewCell *)cell;
+- (void)clickedAddSubscription:(EmptyViewCell *)cell;
 
 @end
 

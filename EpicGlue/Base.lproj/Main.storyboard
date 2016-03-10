@@ -603,7 +603,7 @@
                                                 </tableViewCellContentView>
                                                 <color key="backgroundColor" red="0.14901960784313725" green="0.14901960784313725" blue="0.14901960784313725" alpha="1" colorSpace="calibratedRGB"/>
                                                 <connections>
-                                                    <outlet property="colorViewOnDiscription" destination="ifB-tU-RMx" id="y7U-bl-8G2"/>
+                                                    <outlet property="colorViewOnDescription" destination="ifB-tU-RMx" id="y7U-bl-8G2"/>
                                                     <outlet property="labelCount" destination="Ho5-sT-eSQ" id="GBT-t1-u8y"/>
                                                     <outlet property="labelDescription" destination="DTh-1d-CyT" id="xnd-6e-LZj"/>
                                                     <outlet property="labelName" destination="6Yd-jE-BgJ" id="Obg-Gp-gxl"/>
@@ -1410,7 +1410,7 @@
                                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                                                 <state key="normal" image="downArrow"/>
                                                 <connections>
-                                                    <action selector="buttonupdownArrow:" destination="vuI-Ip-EPL" eventType="touchUpInside" id="QRW-Cy-dxh"/>
+                                                    <action selector="buttonUpDownArrow:" destination="vuI-Ip-EPL" eventType="touchUpInside" id="QRW-Cy-dxh"/>
                                                 </connections>
                                             </button>
                                         </subviews>
@@ -1809,7 +1809,7 @@
                     </view>
                     <navigationItem key="navigationItem" id="Jsn-MJ-FQ9"/>
                     <connections>
-                        <segue destination="coD-of-N0i" kind="push" identifier="LoginviaEmailViewController" id="08M-AA-WJ8"/>
+                        <segue destination="coD-of-N0i" kind="push" identifier="LoginViaEmailViewController" id="08M-AA-WJ8"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="eW2-vd-ANO" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -1819,7 +1819,7 @@
         <!--Loginvia Email View Controller-->
         <scene sceneID="siF-Yt-dhd">
             <objects>
-                <viewController storyboardIdentifier="LoginviaEmailViewController" id="coD-of-N0i" customClass="LoginviaEmailViewController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="LoginViaEmailViewController" id="coD-of-N0i" customClass="LoginViaEmailViewController" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="ekK-HG-XOP"/>
                         <viewControllerLayoutGuide type="bottom" id="CaS-4x-4wn"/>
@@ -1956,7 +1956,7 @@
                                                             <fontDescription key="fontDescription" type="system" pointSize="30"/>
                                                         </variation>
                                                         <connections>
-                                                            <action selector="buttonDontHaveAnAccount:" destination="coD-of-N0i" eventType="touchUpInside" id="7uZ-LH-DF3"/>
+                                                            <action selector="buttonDoNotHaveAnAccount:" destination="coD-of-N0i" eventType="touchUpInside" id="7uZ-LH-DF3"/>
                                                         </connections>
                                                     </button>
                                                 </subviews>
@@ -2023,9 +2023,9 @@
                     <navigationItem key="navigationItem" id="en4-3N-igJ"/>
                     <connections>
                         <outlet property="labelError" destination="Nwb-jx-34f" id="eoE-W7-7x5"/>
-                        <outlet property="textfieldEmail" destination="Afs-ud-fCV" id="huk-3o-4WA"/>
-                        <outlet property="textfieldPassword" destination="oTX-To-YdJ" id="B85-Gv-Ng0"/>
-                        <outlet property="viewContraint" destination="blV-45-TNx" id="baU-nO-62Y"/>
+                        <outlet property="textFieldEmail" destination="Afs-ud-fCV" id="huk-3o-4WA"/>
+                        <outlet property="textFieldPassword" destination="oTX-To-YdJ" id="B85-Gv-Ng0"/>
+                        <outlet property="viewConstraint" destination="blV-45-TNx" id="baU-nO-62Y"/>
                         <segue destination="nUq-kF-waX" kind="show" identifier="RegisterViewController" id="fBG-bs-J2m"/>
                     </connections>
                 </viewController>
@@ -2209,9 +2209,9 @@
                     <connections>
                         <outlet property="buttonAlreadyAccount" destination="eeF-W6-J6u" id="hX7-WE-5nE"/>
                         <outlet property="buttonRegister" destination="lAW-Py-1aQ" id="upe-cp-m1U"/>
-                        <outlet property="textfieldConfirmPass" destination="kft-0c-oFM" id="xDL-xa-iLa"/>
-                        <outlet property="textfieldEmail" destination="Sk3-HW-ZsL" id="jCn-Z0-u0t"/>
-                        <outlet property="textfieldPassword" destination="3bA-YI-qwm" id="26F-Yd-NZv"/>
+                        <outlet property="textFieldConfirmPass" destination="kft-0c-oFM" id="xDL-xa-iLa"/>
+                        <outlet property="textFieldEmail" destination="Sk3-HW-ZsL" id="jCn-Z0-u0t"/>
+                        <outlet property="textFieldPassword" destination="3bA-YI-qwm" id="26F-Yd-NZv"/>
                         <outlet property="viewConstraint" destination="AyS-Kc-c3Y" id="fhL-Qs-5xb"/>
                     </connections>
                 </viewController>
@@ -2312,7 +2312,7 @@
                                     </variation>
                                 </tableViewCellContentView>
                                 <connections>
-                                    <outlet property="imageview" destination="z2f-AF-Mjm" id="W3z-G5-buW"/>
+                                    <outlet property="uiImageView" destination="z2f-AF-Mjm" id="W3z-G5-buW"/>
                                     <outlet property="labelArrowData" destination="WSH-M2-2gX" id="rRF-lh-0n2"/>
                                 </connections>
                             </tableViewCell>

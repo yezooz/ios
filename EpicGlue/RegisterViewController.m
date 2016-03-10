@@ -2,7 +2,6 @@
 //  RegisterViewController.m
 //  EpicGlue
 //
-//  Created by Infoenum02 on 05/10/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
@@ -18,10 +17,10 @@
 #import "AppDelegate.h"
 
 @interface RegisterViewController () <UITextFieldDelegate> {
-    IBOutlet UITextField *textfieldEmail;
-    IBOutlet UITextField *textfieldPassword;
-    IBOutlet UITextField *textfieldConfirmPass;
-    IBOutlet NSLayoutConstraint *scrolVIewConstraint;
+    IBOutlet UITextField *textFieldEmail;
+    IBOutlet UITextField *textFieldPassword;
+    IBOutlet UITextField *textFieldConfirmPass;
+    IBOutlet NSLayoutConstraint *scrollVIewConstraint;
     IBOutlet NSLayoutConstraint *viewConstraint;
 }
 
@@ -36,13 +35,13 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    textfieldConfirmPass.delegate = self;
-    textfieldEmail.delegate = self;
-    textfieldPassword.delegate = self;
+    textFieldConfirmPass.delegate = self;
+    textFieldEmail.delegate = self;
+    textFieldPassword.delegate = self;
 
     _buttonAlreadyAccount.enabled = YES;
     _buttonRegister.enabled = YES;
-    [textfieldEmail becomeFirstResponder];
+    [textFieldEmail becomeFirstResponder];
 
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self
                                                                           action:@selector(dismissKeyboard)];
@@ -62,12 +61,12 @@
 
     [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^{
         viewConstraint.constant = height - 49;
-        [textfieldEmail setNeedsLayout];
-        [textfieldEmail layoutIfNeeded];
-        [textfieldPassword setNeedsLayout];
-        [textfieldPassword layoutIfNeeded];
-        [textfieldConfirmPass setNeedsLayout];
-        [textfieldConfirmPass layoutIfNeeded];
+        [textFieldEmail setNeedsLayout];
+        [textFieldEmail layoutIfNeeded];
+        [textFieldPassword setNeedsLayout];
+        [textFieldPassword layoutIfNeeded];
+        [textFieldConfirmPass setNeedsLayout];
+        [textFieldConfirmPass layoutIfNeeded];
     }                completion:^(BOOL finished) {
     }];
 }
@@ -78,20 +77,20 @@
 
     [UIView animateWithDuration:animationDuration delay:0 options:(UIViewAnimationOptions) animationOption animations:^{
         viewConstraint.constant = 0;
-        [textfieldEmail setNeedsLayout];
-        [textfieldEmail layoutIfNeeded];
-        [textfieldPassword setNeedsLayout];
-        [textfieldPassword layoutIfNeeded];
-        [textfieldConfirmPass setNeedsLayout];
-        [textfieldConfirmPass layoutIfNeeded];
+        [textFieldEmail setNeedsLayout];
+        [textFieldEmail layoutIfNeeded];
+        [textFieldPassword setNeedsLayout];
+        [textFieldPassword layoutIfNeeded];
+        [textFieldConfirmPass setNeedsLayout];
+        [textFieldConfirmPass layoutIfNeeded];
     }                completion:^(BOOL finished) {
     }];
 }
 
 - (void)dismissKeyboard {
-    [textfieldEmail resignFirstResponder];
-    [textfieldPassword resignFirstResponder];
-    [textfieldConfirmPass resignFirstResponder];
+    [textFieldEmail resignFirstResponder];
+    [textFieldPassword resignFirstResponder];
+    [textFieldConfirmPass resignFirstResponder];
 }
 
 #pragma mark - Button Actions
@@ -99,33 +98,33 @@
 - (IBAction)buttonRegister:(UIButton *)sender {
     NSString *emailRegex = @"[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}";
     NSPredicate *emailPredicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", emailRegex];
-    NSString *messagealert;
-    if ([textfieldEmail.text isEqualToString:@""]) {
-        messagealert = @"Email field is required ! ";
+    NSString *messageAlert;
+    if ([textFieldEmail.text isEqualToString:@""]) {
+        messageAlert = @"Email field is required ! ";
     }
-    else if (![emailPredicate evaluateWithObject:textfieldEmail.text]) {
-        messagealert = @"Email not valid !";
+    else if (![emailPredicate evaluateWithObject:textFieldEmail.text]) {
+        messageAlert = @"Email not valid !";
     }
-    else if ([textfieldPassword.text isEqualToString:@""]) {
-        messagealert = @"Password field is required !";
+    else if ([textFieldPassword.text isEqualToString:@""]) {
+        messageAlert = @"Password field is required !";
     }
-    else if ([textfieldPassword.text length] < 8) {
-        messagealert = @"Password must be 8 characters";
+    else if ([textFieldPassword.text length] < 8) {
+        messageAlert = @"Password must be 8 characters";
 
     }
-    else if (![textfieldPassword.text isEqualToString:textfieldConfirmPass.text]) {
-        messagealert = @"Password not matched !";
+    else if (![textFieldPassword.text isEqualToString:textFieldConfirmPass.text]) {
+        messageAlert = @"Password not matched !";
     }
     else {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailRequest object:[RegisterByEmailRequest fromJSON:@{
-                @"email" : textfieldEmail.text,
-                @"password" : textfieldPassword.text
+                @"email" : textFieldEmail.text,
+                @"password" : textFieldPassword.text
         }]];
     }
 
-    if (messagealert) {
+    if (messageAlert) {
         UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error"
-                                                            message:messagealert
+                                                            message:messageAlert
                                                            delegate:nil
                                                   cancelButtonTitle:@"OK"
                                                   otherButtonTitles:nil,
@@ -140,9 +139,9 @@
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    [textfieldEmail resignFirstResponder];
-    [textfieldPassword resignFirstResponder];
-    [textfieldConfirmPass resignFirstResponder];
+    [textFieldEmail resignFirstResponder];
+    [textFieldPassword resignFirstResponder];
+    [textFieldConfirmPass resignFirstResponder];
 
     return YES;
 }
@@ -171,7 +170,7 @@
 }
 
 - (void)transition {
-    AppDelegate *appdelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
+    AppDelegate *appDelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
 
     // Check iPad and iPhone
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
@@ -184,7 +183,6 @@
 
     CGRect screenRect = [[UIScreen mainScreen] bounds];
 
-    CGFloat screenwidth = screenRect.size.width;
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
         // For iPad Only...
 
@@ -213,8 +211,8 @@
     }
     else {
         // For iphone Only..
-        appdelegate.slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
-        appdelegate.slidingController.underRightViewController = appdelegate.rightViewController;
+        appDelegate.slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
+        appDelegate.slidingController.underRightViewController = appDelegate.rightViewController;
 
         rootViewController.view.layer.shadowOpacity = 1.0f;
         rootViewController.view.layer.shadowRadius = 10.0f;
@@ -222,15 +220,15 @@
 
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
-            appdelegate.slidingController.anchorLeftRevealAmount = appdelegate.slidingController.view.frame.size.width - (appdelegate.slidingController.view.frame.size.width / 4);
+            appDelegate.slidingController.anchorLeftRevealAmount = appDelegate.slidingController.view.frame.size.width - (appDelegate.slidingController.view.frame.size.width / 4);
         }
         else {
-            appdelegate.slidingController.anchorLeftRevealAmount = appdelegate.slidingController.view.frame.size.width - (appdelegate.slidingController.view.frame.size.width / 4);
+            appDelegate.slidingController.anchorLeftRevealAmount = appDelegate.slidingController.view.frame.size.width - (appDelegate.slidingController.view.frame.size.width / 4);
         }
 
-        [rootViewController.view addGestureRecognizer:appdelegate.slidingController.panGesture];
-        appdelegate.slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-        [self presentViewController:appdelegate.slidingController animated:YES completion:nil];
+        [rootViewController.view addGestureRecognizer:appDelegate.slidingController.panGesture];
+        appDelegate.slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+        [self presentViewController:appDelegate.slidingController animated:YES completion:nil];
 
     }
 }

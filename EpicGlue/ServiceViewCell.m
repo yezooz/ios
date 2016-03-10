@@ -2,7 +2,6 @@
 //  ServiceViewCell.m
 //  EpicGlue
 //
-//  Created by Infoenum03 on 15/10/15.
 //  Copyright © 2015 Only Epic Apps. All rights reserved.
 //
 

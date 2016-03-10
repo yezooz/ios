@@ -55,7 +55,7 @@
 
 //    DDLogDebug(@"item@index %ld", (long)index);
 
-    Item *item = [Item fromJSON:self.list[index]];
+    Item *item = [Item fromJSON:self.list[(NSUInteger) index]];
     item.isRead = [[[ItemManager instance] currentReadItemList] hasHash:item.itemId];
 
     return item;

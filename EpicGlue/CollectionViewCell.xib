@@ -72,7 +72,7 @@
                                             <rect key="frame" x="155" y="71" width="30" height="30"/>
                                         </variation>
                                         <connections>
-                                            <action selector="videoPlaybutton:" destination="gTV-IL-0wX" eventType="touchUpInside" id="Szm-wB-SQp"/>
+                                            <action selector="videoPlayButton:" destination="gTV-IL-0wX" eventType="touchUpInside" id="Szm-wB-SQp"/>
                                         </connections>
                                     </button>
                                     <imageView clipsSubviews="YES" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="7On-bU-spi">

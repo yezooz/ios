@@ -83,7 +83,7 @@
             <connections>
                 <outlet property="buttonAdd" destination="wGI-nM-3Ft" id="gMB-Nd-iwx"/>
                 <outlet property="labelName" destination="154-k8-x17" id="ayx-yi-ry1"/>
-                <outlet property="labelSuscription" destination="C8l-Z3-NWa" id="aR2-fY-4lx"/>
+                <outlet property="labelSubscription" destination="C8l-Z3-NWa" id="aR2-fY-4lx"/>
             </connections>
             <point key="canvasLocation" x="398.5" y="605"/>
         </collectionViewCell>

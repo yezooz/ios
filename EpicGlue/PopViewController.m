@@ -2,7 +2,6 @@
 //  PopViewController.m
 //  EpicGlue
 //
-//  Created by Infoenum02 on 31/07/15.
 //  Copyright (c) 2015 Only Epic Apps. All rights reserved.
 //
 
@@ -43,8 +42,8 @@
     [self.tablePop selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
 
     [UIPasteboard generalPasteboard].string = self.tableData[(NSUInteger) indexPath.row];
-    if (self.delegate != Nil && [self.delegate respondsToSelector:@selector(popviewController)]) {
-        [self.delegate popviewController];
+    if (self.delegate != Nil && [self.delegate respondsToSelector:@selector(popViewController)]) {
+        [self.delegate popViewController];
     }
 }
 
