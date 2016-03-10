@@ -398,15 +398,15 @@
 
 #pragma mark - Class Method Starts
 
-+ (UIFont *)AlvirNextBold_24 {
++ (UIFont *)AvenirNextBold_24 {
     return [UIFont fontWithName:@"AvenirNext-Bold" size:24];
 }
 
-+ (UIFont *)AlvirNext_Regular_16 {
++ (UIFont *)AvenirNext_Regular_16 {
     return [UIFont fontWithName:@"AvenirNext-Regular" size:16];
 }
 
-+ (UIFont *)AlvirNext_Regular_12 {
++ (UIFont *)AvenirNext_Regular_12 {
     return [UIFont fontWithName:@"AvenirNext-Regular" size:12];
 }
 
@@ -551,7 +551,7 @@
     NSMutableAttributedString *titleAttrubutedString = nil;
 
     if (![item.title isEqual:[NSNull null]]) {
-        UIFont *font = [self AlvirNextBold_24];
+        UIFont *font = [self AvenirNextBold_24];
         NSMutableParagraphStyle *paragraphStyle = [self pragraphStyleFormat:font];
 
         titleAttrubutedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
@@ -566,7 +566,7 @@
 
     NSString *timeString = [self timeString:item];
 
-    CGFloat timeHeight = [timeString boundingRectWithSize:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) options:0 attributes:@{NSFontAttributeName : [self AlvirNext_Regular_12]} context:NULL].size.height;
+    CGFloat timeHeight = [timeString boundingRectWithSize:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) options:0 attributes:@{NSFontAttributeName : [self AvenirNext_Regular_12]} context:NULL].size.height;
 
     /************************************/
     CGFloat descriptionLabelTop = 0;        // descriptionLabelTop Top  Constraint
@@ -577,7 +577,7 @@
     NSMutableAttributedString *descAttributedString = nil;
 
     if (![item.description isEqual:[NSNull null]]) {
-        UIFont *font = [self AlvirNext_Regular_16];
+        UIFont *font = [self AvenirNext_Regular_16];
         NSMutableParagraphStyle *paragraphStyle = [self pragraphStyleFormat:font];
 
         descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.description attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
