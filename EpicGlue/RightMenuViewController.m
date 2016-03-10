@@ -37,7 +37,7 @@
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
-@property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllandUnread;
+@property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllAndUnread;
 @property(strong, nonatomic) IBOutlet UIButton *buttonLogout;
 
 @end
@@ -63,7 +63,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
+    self.segmentAllAndUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
 
     NSString *usreName = @"Johnny!";
@@ -105,19 +105,18 @@
 - (void)UpdateMenu {
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
-    int widthValue = screenwidth;
+    int widthValue = (int) screenwidth;
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown) {
             // portrait
-
-            self.view.frame = CGRectMake(screenwidth * .65, 0, screenwidth * .35, self.view.frame.size.height);
+            self.view.frame = CGRectMake((CGFloat) (screenwidth * .65), 0, (CGFloat) (screenwidth * .35), self.view.frame.size.height);
 
         }
         else {
-            //             landscape
-            self.view.frame = CGRectMake(screenwidth * .74, 0, screenwidth * .26, self.view.frame.size.height);
+            // landscape
+            self.view.frame = CGRectMake((CGFloat) (screenwidth * .74), 0, (CGFloat) (screenwidth * .26), self.view.frame.size.height);
         }
     }
     else {
@@ -158,20 +157,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-//                                                      DDLogInfo(@"%@", CountersUpdatedNotification);
-
                                                       dispatch_async(dispatch_get_main_queue(), ^{
-                                                          // TODO: Fix "Unable to simultaneously satisfy constraints" first
-//                                                          NSArray<NSIndexPath *> *visibleRows = [self.tableView indexPathsForVisibleRows];
-//                                                          NSMutableIndexSet *visibleSections = [NSMutableIndexSet indexSet];
-//                                                          for (NSNumber *row in [NSSet setWithArray:[visibleRows valueForKey:@"section"]]) {
-//                                                              DDLogInfo(@"%ld", [row longValue]);
-//                                                              [visibleSections addIndex:(NSUInteger) [row integerValue]];
-//                                                          }
-
-//                                                          [self.tableView reloadRowsAtIndexPaths:visibleRows withRowAnimation:UITableViewRowAnimationNone];
-//                                                          [self.tableView reloadSections:visibleSections withRowAnimation:UITableViewRowAnimationNone];
-
                                                           NSIndexPath *ipath = [self.tableView indexPathForSelectedRow];
                                                           [self.tableView reloadData];
                                                           [self.tableView selectRowAtIndexPath:ipath animated:NO scrollPosition:UITableViewScrollPositionNone];
@@ -427,10 +413,10 @@
     [self presentViewController:alertController animated:YES completion:nil];
 }
 
-- (IBAction)segmentAllandUnread:(UISegmentedControl *)sender {
-    [[CurrentSession instance] setSelectedSideBarOption:(NSUInteger) self.segmentAllandUnread.selectedSegmentIndex];
+- (IBAction)segmentAllAndUnread:(UISegmentedControl *)sender {
+    [[CurrentSession instance] setSelectedSideBarOption:(NSUInteger) self.segmentAllAndUnread.selectedSegmentIndex];
 
-    self.selectedAll = self.segmentAllandUnread.selectedSegmentIndex == 0;
+    self.selectedAll = self.segmentAllAndUnread.selectedSegmentIndex == 0;
     [self.tableView reloadData];
 }
 

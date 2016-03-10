@@ -699,7 +699,7 @@
                                                 </segments>
                                                 <color key="tintColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                                 <connections>
-                                                    <action selector="segmentAllandUnread:" destination="DTH-qu-Pp3" eventType="valueChanged" id="cSd-cD-bKj"/>
+                                                    <action selector="segmentAllAndUnread:" destination="DTH-qu-Pp3" eventType="valueChanged" id="cSd-cD-bKj"/>
                                                 </connections>
                                             </segmentedControl>
                                         </subviews>
@@ -753,7 +753,7 @@
                         <outlet property="buttonUpgrade" destination="YX4-gN-ZkE" id="aJg-vv-keK"/>
                         <outlet property="labelCurrentPlan" destination="iGU-K4-ztb" id="Dev-CG-cNU"/>
                         <outlet property="labelUsername" destination="cUd-sj-uNf" id="fHJ-a1-2v8"/>
-                        <outlet property="segmentAllandUnread" destination="C4a-Vp-8pv" id="ktI-ms-3G6"/>
+                        <outlet property="segmentAllAndUnread" destination="C4a-Vp-8pv" id="ktI-ms-3G6"/>
                         <outlet property="tableView" destination="tac-KO-mb7" id="Dgr-R8-EMi"/>
                     </connections>
                 </viewController>
