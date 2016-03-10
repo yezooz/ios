@@ -165,10 +165,8 @@ const float NJKFinalProgressValue = 0.9f;
     if ([super respondsToSelector:aSelector])
         return YES;
 
-    if ([self.webViewProxyDelegate respondsToSelector:aSelector])
-        return YES;
+    return [self.webViewProxyDelegate respondsToSelector:aSelector] ? YES : NO;
 
-    return NO;
 }
 
 - (NSMethodSignature *)methodSignatureForSelector:(SEL)selector {

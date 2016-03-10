@@ -18,8 +18,8 @@
 
     self.buttonAdd.layer.cornerRadius = self.buttonAdd.frame.size.width / 2;
     self.buttonAdd.layer.masksToBounds = YES;
-    labelName.text = [NSString stringWithFormat:@"HI,PETER \n IT WOULD BE NICE TO"];
-    labelSuscription.text = [NSString stringWithFormat:@"ADD YOUR FIRST \n SUBSCRIPTION"];
+    labelName.text = [NSString stringWithFormat:NSLocalizedString(@"HI,\n", @"HI,\n")];
+    labelSuscription.text = [NSString stringWithFormat:NSLocalizedString(@"ADD YOUR FIRST\nSUBSCRIPTION", @"ADD YOUR FIRST\nSUBSCRIPTION")];
 }
 
 - (IBAction)buttonAddSubscription:(UIButton *)sender {

@@ -362,12 +362,7 @@
 - (IBAction)buttonBottomAction:(id)sender {
     BOOL isExpand;
 
-    if (constraintHeightBottomView.constant == 0) {
-        isExpand = YES;
-    }
-    else {
-        isExpand = NO;
-    }
+    isExpand = constraintHeightBottomView.constant == 0;
 
     if ([self.delegate respondsToSelector:@selector(collectionViewCell:didExpand:)]) {
         [self.delegate collectionViewCell:self didExpand:isExpand];

@@ -249,18 +249,33 @@
 
     //Just for the plan cell
 
-    planArray = @[@{@"name" : @"BASIC PLAN",
-            @"price_per_month" : @"$10",
-            @"benefits" : @[@"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci"]
-    },
-            @{@"name" : @"PRO PLAN",
-                    @"price_per_month" : @"$20",
-                    @"benefits" : @[@"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci"]
-            },
-            @{@"name" : @"STARTER PLAN",
-                    @"price_per_month" : @"Free",
-                    @"benefits" : @[@"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci", @"Tekst opisujacy korzysci"]
-            }];
+    planArray = @[
+        @{
+            @"name" : NSLocalizedString(@"BASIC PLAN", nil),
+            @"price_per_month" : NSLocalizedString(@"$10", @"Basic Plan Price"),
+            @"benefits" : @[
+                NSLocalizedString(@"basic benefit 1", nil),
+                NSLocalizedString(@"basic benefit 2", nil),
+                NSLocalizedString(@"basic benefit 3", nil)
+            ]
+        }, @{
+            @"name" : NSLocalizedString(@"PRO PLAN", nil),
+            @"price_per_month" : NSLocalizedString(@"$20", @"Pro Plan Price"),
+            @"benefits" : @[
+                NSLocalizedString(@"pro benefit 1", nil),
+                NSLocalizedString(@"pro benefit 2", nil),
+                NSLocalizedString(@"pro benefit 3", nil)
+            ]
+        }, @{
+            @"name" : NSLocalizedString(@"STARTER PLAN", nil),
+            @"price_per_month" : NSLocalizedString(@"Free", @"Starter Plan Price"),
+            @"benefits" : @[
+                NSLocalizedString(@"free benefit 1", nil),
+                NSLocalizedString(@"free benefit 2", nil),
+                NSLocalizedString(@"free benefit 3", nil)
+            ]
+        }
+    ];
 }
 
 ////new code of show crocodileTeeth and show image
@@ -359,7 +374,7 @@
         [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
 
         if (isTeeth) {
-            [cell.buttonGlueIt setTitle:@"GLUE IT" forState:UIControlStateNormal];
+            [cell.buttonGlueIt setTitle:NSLocalizedString(@"GLUE IT", nil) forState:UIControlStateNormal];
             cell.unGlueButtonImage.hidden = YES;
 
             cell.blurImageView.image = nil;
@@ -372,7 +387,7 @@
         }
         else if (isGlue) {
             cell.unGlueButtonImage.hidden = NO;
-            [cell.buttonGlueIt setTitle:@"UNGLUE" forState:UIControlStateNormal];
+            [cell.buttonGlueIt setTitle:NSLocalizedString(@"UNGLUE", nil) forState:UIControlStateNormal];
             [cell.unGlueButtonImage setTintColor:color.buttonNormal];
 
             cell.blurImageView.image = nil;
@@ -1028,13 +1043,13 @@
 
 
 - (IBAction)markAllAsRead:(id)sender {
-    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Confirmation" message:@"Mark all as read" preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertController *alertController = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Confirmation", nil) message:NSLocalizedString(@"Mark all as read", nil) preferredStyle:UIAlertControllerStyleAlert];
 
-    UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    UIAlertAction *okAction = [UIAlertAction actionWithTitle:NSLocalizedString(@"OK", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [[ItemManager instance] readAll];
     }];
 
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:NSLocalizedString(@"Cancel", nil) style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
         NSLog(@"Cancel");
     }];
 
@@ -1098,7 +1113,7 @@
 }
 
 - (void)collectionViewCell:(CollectionViewCell *)cell didExpand:(BOOL)expand {
-    [dictExpanded setObject:@(expand) forKey:cell.item.itemId];
+    dictExpanded[cell.item.itemId] = @(expand);
 
     [self.collectionView performBatchUpdates:^{
         [self.collectionView.collectionViewLayout invalidateLayout];

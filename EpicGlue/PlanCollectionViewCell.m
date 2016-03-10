@@ -20,7 +20,7 @@
 }
 
 - (IBAction)buttonChooseAction:(id)sender {
-    NSLog(@"ChooseButtonAction  %ld", self.buttonChoose.tag);
+    NSLog(@"ChooseButtonAction  %i", self.buttonChoose.tag);
 }
 
 @end

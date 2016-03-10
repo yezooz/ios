@@ -99,6 +99,7 @@
 		62DD2C9DAF4DE7787CEC450A /* SubscriptionList.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2FC8304A79893525F37C /* SubscriptionList.m */; };
 		62DD2CD932429A7D14F52907 /* PinItemTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22CF01F10DA98DAB72B9 /* PinItemTask.m */; };
 		62DD2CE6A3C205F83469947A /* Task.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD26E909FCD22D0A64EE4F /* Task.m */; };
+		62DD2D3ACBEA7EE70C3090A6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 62DD2C307B14E701E1AB90EB /* Localizable.strings */; };
 		62DD2D4D8C36AE015E819599 /* HUDNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD259295B27048CC1CAF6A /* HUDNotification.m */; };
 		62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A2ADDEC786B8BFA609 /* HUDErrorNotification.m */; };
 		62DD2DBED92342A509605459 /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2D3406B6150932494FD4 /* Counter.m */; };
@@ -328,6 +329,7 @@
 		62DD2BA9F5035ECB110B6B14 /* ItemList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemList.h; sourceTree = "<group>"; };
 		62DD2BCBBD9A2C65C24A14B4 /* HUDErrorNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HUDErrorNotification.h; sourceTree = "<group>"; };
 		62DD2C14E85D624DE47CB1AE /* Media.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Media.h; sourceTree = "<group>"; };
+		62DD2C307B14E701E1AB90EB /* Localizable.strings */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
 		62DD2C3F449B3B4E49E9DFB3 /* Source.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Source.h; sourceTree = "<group>"; };
 		62DD2C4D689EA54825664058 /* DataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DataSource.h; sourceTree = "<group>"; };
 		62DD2C97D4C0F6EA43B67BA5 /* RequestTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RequestTask.h; sourceTree = "<group>"; };
@@ -797,6 +799,7 @@
 				62DD2BDC4BBBA8C5685B64F8 /* UserManager */,
 				EA544EDD1AB45ED600B22EF6 /* ViewControllers */,
 				62DD2CFE03CECA012F50EBFF /* SubscriptionManager */,
+				62DD2C307B14E701E1AB90EB /* Localizable.strings */,
 			);
 			path = EpicGlue;
 			sourceTree = "<group>";
@@ -1056,6 +1059,7 @@
 				1CB828011BC51510006FE157 /* street.png in Resources */,
 				C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */,
 				85F36ECB1C84A285009BAD95 /* gluedSP@3x.png in Resources */,
+				62DD2D3ACBEA7EE70C3090A6 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1076,7 +1080,7 @@
 			);
 			inputPaths = (
 			);
-			name = "📦 Check Pods Manifest.lock";
+			name = "\uD83D\uDCE6 Check Pods Manifest.lock";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1091,7 +1095,7 @@
 			);
 			inputPaths = (
 			);
-			name = "📦 Check Pods Manifest.lock";
+			name = "\uD83D\uDCE6 Check Pods Manifest.lock";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1106,7 +1110,7 @@
 			);
 			inputPaths = (
 			);
-			name = "📦 Embed Pods Frameworks";
+			name = "\uD83D\uDCE6 Embed Pods Frameworks";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1121,7 +1125,7 @@
 			);
 			inputPaths = (
 			);
-			name = "📦 Copy Pods Resources";
+			name = "\uD83D\uDCE6 Copy Pods Resources";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1136,7 +1140,7 @@
 			);
 			inputPaths = (
 			);
-			name = "📦 Copy Pods Resources";
+			name = "\uD83D\uDCE6 Copy Pods Resources";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1151,7 +1155,7 @@
 			);
 			inputPaths = (
 			);
-			name = "📦 Embed Pods Frameworks";
+			name = "\uD83D\uDCE6 Embed Pods Frameworks";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;

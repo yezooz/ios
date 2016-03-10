@@ -22,11 +22,11 @@
     [super viewDidLoad];
 
     if ([ItemManager instance].selectedTab == Glued) {
-        self.arrayData = @[@"Unpin", @"Open in Safari", @"Share"];
+        self.arrayData = @[NSLocalizedString(@"Unglue", nil), NSLocalizedString(@"Open in Safari", nil), NSLocalizedString(@"Share", nil)];
     } else {
-        self.arrayData = @[@"Pin", @"Open in Safari", @"Share"];
+        self.arrayData = @[NSLocalizedString(@"Glue", nil), NSLocalizedString(@"Open in Safari", nil), NSLocalizedString(@"Share", nil)];
     }
-    arrayImage = @[@"Pin", @"Safari", @"share"];
+    arrayImage = @[@"Glue", @"Safari", @"share"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
 }
 

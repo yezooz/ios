@@ -41,7 +41,7 @@ static NSString *const kTextViewKey = @"Write here.";
     tableViewText.layer.cornerRadius = 5;
     tableViewText.layer.masksToBounds = YES;
     self.navigationItem.titleView.tintColor = [UIColor whiteColor];
-    arrayTabledata = @[@"Suggest changes", @"Business Proposal", @"Just say 'hi'"];
+    arrayTabledata = @[NSLocalizedString(@"Suggest changes", nil), NSLocalizedString(@"Business Proposal", nil), NSLocalizedString(@"Just say 'hi'", nil)];
 
     // Do any additional setup after loading the view.
 
