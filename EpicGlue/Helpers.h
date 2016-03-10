@@ -9,6 +9,6 @@
 
 @interface Helpers : NSObject
 
-+ (MediaSize) mediaSizeByString:(NSString *)name;
++ (MediaSize)mediaSizeByString:(NSString *)name;
 
 @end

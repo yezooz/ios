@@ -19,7 +19,7 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonExpand;
 @property(strong, nonatomic) IBOutlet UIView *innerHeaderView;
 @property(strong, nonatomic) IBOutlet UIImageView *ImageViewIcon;
-@property (strong, nonatomic) IBOutlet UIView *colorView;
+@property(strong, nonatomic) IBOutlet UIView *colorView;
 
 @property(strong, nonatomic) IBOutlet UILabel *labelCount;
 @property(unsafe_unretained) id <HeaderViewDelegate> delegate;

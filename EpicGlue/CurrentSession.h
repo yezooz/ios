@@ -19,6 +19,6 @@
 @property(nonatomic) NSUInteger selectedSideBarOption;
 @property(nonatomic) NSArray *readItemIds;
 
-+ (CurrentSession *) instance;
++ (CurrentSession *)instance;
 
 @end

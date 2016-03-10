@@ -9,6 +9,6 @@
 
 @property(nonatomic, copy) NSDictionary *dict;
 
-+ (Payload *) withDictionary:(NSDictionary *)dict;
++ (Payload *)withDictionary:(NSDictionary *)dict;
 
 @end

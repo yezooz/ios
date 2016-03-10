@@ -15,6 +15,6 @@
 @property(readonly) NSNumber *width;
 @property(readonly) NSNumber *height;
 
-+ (Video *) fromJSON:(NSDictionary *)j;
++ (Video *)fromJSON:(NSDictionary *)j;
 
 @end

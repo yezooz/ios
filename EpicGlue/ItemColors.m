@@ -7,8 +7,7 @@
 #import "ItemColors.h"
 
 
-@implementation ItemColors
-{
+@implementation ItemColors {
 
 }
 @end

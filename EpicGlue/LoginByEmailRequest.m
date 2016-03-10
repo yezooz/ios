@@ -6,8 +6,7 @@
 #import "LoginByEmailRequest.h"
 
 
-@implementation LoginByEmailRequest
-{
+@implementation LoginByEmailRequest {
 
 @private
     NSString *_email;
@@ -16,13 +15,11 @@
 @synthesize email = _email;
 @synthesize password = _password;
 
-+ (id) fromJSON:(NSDictionary *)json
-{
++ (id)fromJSON:(NSDictionary *)json {
     return [[LoginByEmailRequest alloc] initWithJSON:json];
 }
 
-- (id) initWithJSON:(NSDictionary *)json
-{
+- (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _email = json[@"email"];
     _password = json[@"password"];
@@ -30,8 +27,7 @@
     return self;
 }
 
-- (BOOL) isValid
-{
+- (BOOL)isValid {
     return [self.email length] > 0 && [self.password length] > 0;
 }
 

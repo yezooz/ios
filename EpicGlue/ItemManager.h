@@ -26,32 +26,32 @@
 
 @property(nonatomic) SelectedTab selectedTab;
 
-+ (ItemManager *) instance;
++ (ItemManager *)instance;
 
-- (void) setNotifications;
+- (void)setNotifications;
 
-- (void) load;
+- (void)load;
 
-- (void) loadWithNotification:(id <Notification>)notification;
+- (void)loadWithNotification:(id <Notification>)notification;
 
-- (void) loadEarlier;
+- (void)loadEarlier;
 
-- (void) loadLater;
+- (void)loadLater;
 
-- (void) readAll;
+- (void)readAll;
 
-- (void) pinItem:(Item *)item;
+- (void)pinItem:(Item *)item;
 
-- (void) unpinItem:(Item *)item;
+- (void)unpinItem:(Item *)item;
 
-- (void) addReadItem:(Item *)item;
+- (void)addReadItem:(Item *)item;
 
-- (void) syncReadItems;
+- (void)syncReadItems;
 
-- (void) setNewDataSource;
+- (void)setNewDataSource;
 
-- (void) setNewDataSourceWithSubscription:(Subscription *)subscription;
+- (void)setNewDataSourceWithSubscription:(Subscription *)subscription;
 
-- (void) setNewDataSourceWithService:(Service *)service;
+- (void)setNewDataSourceWithService:(Service *)service;
 
 @end

@@ -24,6 +24,6 @@
 
 @property(atomic) Counter *counter;
 
-+ (Service *) fromJSON:(NSDictionary *)json;
++ (Service *)fromJSON:(NSDictionary *)json;
 
 @end

@@ -12,11 +12,11 @@
 
 @interface ItemClient : APIClient
 
-+ (ItemClient *) instance;
++ (ItemClient *)instance;
 
-- (void) getItems:(NSString *)query
-        onSuccess:(void (^)(ItemList *items))success
-        onFailure:(void (^)(APIError *error))failure
-           notify:(id <Notification>)notification;
+- (void)getItems:(NSString *)query
+       onSuccess:(void (^)(ItemList *items))success
+       onFailure:(void (^)(APIError *error))failure
+          notify:(id <Notification>)notification;
 
 @end

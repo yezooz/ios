@@ -22,14 +22,12 @@
 #define YouTube @"yt"
 #define RSS @"rss"
 
-typedef NS_ENUM(NSInteger, SelectedTab)
-{
+typedef NS_ENUM(NSInteger, SelectedTab) {
     Unread,
     Glued
 };
 
-typedef NS_ENUM(NSInteger, MediaSize)
-{
+typedef NS_ENUM(NSInteger, MediaSize) {
     Small,
     Medium,
     Large,
@@ -43,8 +41,7 @@ typedef NS_ENUM(NSInteger, MediaSize)
 
  Maybe even something cooler than that!
 */
-typedef NS_ENUM(NSInteger, NotificationName)
-{
+typedef NS_ENUM(NSInteger, NotificationName) {
     ReloadItemsRequest,
     ReloadItemsSuccess,
     ReloadItemsFailure

@@ -15,15 +15,13 @@
 
 @implementation HomeViewController
 
-- (void) viewDidLoad
-{
+- (void)viewDidLoad {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
     self.navigationController.navigationBarHidden = YES;
 }
 
-- (void) didReceiveMemoryWarning
-{
+- (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
 }
@@ -38,8 +36,7 @@
 }
 */
 
-- (IBAction)buttonLoginViaEmail:(UIButton *)sender
-{
+- (IBAction)buttonLoginViaEmail:(UIButton *)sender {
     LoginviaEmailViewController *loginController = [[self storyboard] instantiateViewControllerWithIdentifier:@"LoginviaEmailViewController"];
     [self.navigationController pushViewController:loginController animated:NO];
 }

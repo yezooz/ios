@@ -6,8 +6,7 @@
 #import "LoadOlderItemsTask.h"
 
 
-@implementation LoadOlderItemsTask
-{
+@implementation LoadOlderItemsTask {
 
 }
 @end

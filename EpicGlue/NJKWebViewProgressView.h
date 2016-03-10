@@ -16,6 +16,6 @@
 @property(nonatomic) NSTimeInterval fadeAnimationDuration; // default 0.27
 @property(nonatomic) NSTimeInterval fadeOutDelay; // default 0.1
 
-- (void) setProgress:(float)progress animated:(BOOL)animated;
+- (void)setProgress:(float)progress animated:(BOOL)animated;
 
 @end

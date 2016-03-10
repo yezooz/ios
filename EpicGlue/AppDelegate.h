@@ -10,20 +10,22 @@
 #import <CoreData/CoreData.h>
 #import <ECSlidingViewController/ECSlidingViewController.h>
 #import "RightMenuViewController.h"
+
 @interface AppDelegate : UIResponder <UIApplicationDelegate, UISplitViewControllerDelegate>
 
 @property(strong, nonatomic) UIWindow *window;
-@property(strong,nonatomic) UINavigationController *rootViewController;
+@property(strong, nonatomic) UINavigationController *rootViewController;
 
-@property (strong,nonatomic)  RightMenuViewController *rightViewController ;
+@property(strong, nonatomic) RightMenuViewController *rightViewController;
 @property(readonly, strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 @property(readonly, strong, nonatomic) NSManagedObjectModel *managedObjectModel;
 @property(readonly, strong, nonatomic) NSPersistentStoreCoordinator *persistentStoreCoordinator;
 
-@property (strong,nonatomic) ECSlidingViewController *slidingController;
-- (void) saveContext;
+@property(strong, nonatomic) ECSlidingViewController *slidingController;
 
-- (NSURL *) applicationDocumentsDirectory;
+- (void)saveContext;
+
+- (NSURL *)applicationDocumentsDirectory;
 
 
 @end

@@ -6,16 +6,13 @@
 #import "DateParser.h"
 
 
-@implementation DateParser
-{
+@implementation DateParser {
 
 }
 
 // Converting "2013-04-18T08:49:58.157+0000" to NSDate
-+ (NSDate *) dateFromString:(NSString *)dateString
-{
-    if ([dateString isKindOfClass:[NSNull class]])
-    {
++ (NSDate *)dateFromString:(NSString *)dateString {
+    if ([dateString isKindOfClass:[NSNull class]]) {
         return nil;
     }
 
@@ -26,8 +23,7 @@
     [formatter setLocale:posix];
     NSDate *date = [formatter dateFromString:dateString];
 
-    if (date == nil)
-    {
+    if (date == nil) {
         [formatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ssZ"];
         // Always use this locale when parsing fixed format date strings
         NSLocale *posix = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];

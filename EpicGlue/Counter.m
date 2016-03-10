@@ -6,23 +6,19 @@
 #import "Counter.h"
 
 
-@implementation Counter
-{
+@implementation Counter {
 
 }
-- (instancetype) initWithValue:(NSNumber *)value
-{
+- (instancetype)initWithValue:(NSNumber *)value {
     self = [super init];
-    if (self)
-    {
+    if (self) {
         self.value = value;
     }
 
     return self;
 }
 
-+ (instancetype) counterWithValue:(NSNumber *)value
-{
++ (instancetype)counterWithValue:(NSNumber *)value {
     return [[self alloc] initWithValue:value];
 }
 

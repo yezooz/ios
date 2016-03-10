@@ -14,21 +14,17 @@
 #import "SubscribeResponse.h"
 
 
-@implementation SubscriptionClient
-{
+@implementation SubscriptionClient {
 
 @private
 
 }
 
-+ (SubscriptionClient *) instance
-{
++ (SubscriptionClient *)instance {
     static SubscriptionClient *_instance = nil;
 
-    @synchronized (self)
-    {
-        if (_instance == nil)
-        {
+    @synchronized (self) {
+        if (_instance == nil) {
             _instance = [[self alloc] init];
         }
     }
@@ -36,67 +32,51 @@
     return _instance;
 }
 
-- (void) getLists
-{
-    [self   GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json)
-    {
+- (void)getLists {
+    [self   GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseSubscriptions:json];
-    } onFailure:^(APIError *error)
-    {
+    } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
     }];
 }
 
-- (void) getCounters
-{
-    [self   GET:[self getURLWithSuffix:@"subscriptions/count"] onSuccess:^(JSONResponse *json)
-    {
+- (void)getCounters {
+    [self   GET:[self getURLWithSuffix:@"subscriptions/count"] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseCounters:json.dict];
-    } onFailure:^(APIError *error)
-    {
+    } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
     }];
 }
 
-- (void) subscribeTo:(NSNumber *)source
-{
+- (void)subscribeTo:(NSNumber *)source {
     [self subscribeTo:source withValue:nil andProfile:nil];
 }
 
-- (void) subscribeTo:(NSNumber *)source withValue:(NSString *)value
-{
+- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value {
     [self subscribeTo:source withValue:value andProfile:nil];
 }
 
-- (void) subscribeTo:(NSNumber *)source withValue:(NSString *)value andProfile:(NSNumber *)profile
-{
+- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value andProfile:(NSNumber *)profile {
     NSMutableDictionary *payloadDict = [@{@"source_id" : source} mutableCopy];
-    if (value != nil)
-    {
+    if (value != nil) {
         payloadDict[@"value"] = value;
     }
-    if (profile != nil)
-    {
+    if (profile != nil) {
         payloadDict[@"profile_id"] = profile;
     }
 
-    [self   PUT:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:payloadDict] onSuccess:^(JSONResponse *json)
-    {
+    [self   PUT:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:payloadDict] onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeSuccess object:[SubscribeResponse fromJSON:json]];
-    } onFailure:^(APIError *error)
-    {
+    } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
         [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeFailure object:error];
     }];
 }
 
-- (void) unsubscribe:(NSUInteger)userSubId
-{
-    [self DELETE:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}] onSuccess:^(JSONResponse *json)
-    {
+- (void)unsubscribe:(NSUInteger)userSubId {
+    [self DELETE:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}] onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeSuccess object:[UnsubscribeResponse fromJSON:json]];
-    }  onFailure:^(APIError *error)
-    {
+    }  onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
         [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeFailure object:error];
     }];

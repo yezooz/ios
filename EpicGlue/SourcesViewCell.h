@@ -12,7 +12,7 @@
 
 @protocol SourcesViewCellDelegate <NSObject>
 
-- (void) clickedAddButton:(SourcesViewCell *)cell button:(UIButton *)addButton;
+- (void)clickedAddButton:(SourcesViewCell *)cell button:(UIButton *)addButton;
 
 @end
 

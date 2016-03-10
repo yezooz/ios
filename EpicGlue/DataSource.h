@@ -29,28 +29,28 @@
 @property(nonatomic) BOOL onlyPinned;
 @property(nonatomic) BOOL onlyNotPinned;
 
-- (void) addItem:(Item *)item;
+- (void)addItem:(Item *)item;
 
-- (void) addItemHash:(NSString *)hash;
+- (void)addItemHash:(NSString *)hash;
 
-- (void) addItemToBlacklist:(Item *)item;
+- (void)addItemToBlacklist:(Item *)item;
 
-- (void) addItemHashToBlacklist:(NSString *)hash;
+- (void)addItemHashToBlacklist:(NSString *)hash;
 
-- (void) removeItemHashFromBlacklist:(NSString *)hash;
+- (void)removeItemHashFromBlacklist:(NSString *)hash;
 
-- (void) addService:(Service *)service;
+- (void)addService:(Service *)service;
 
-- (void) addSubscription:(Subscription *)subscription;
+- (void)addSubscription:(Subscription *)subscription;
 
-- (void) addSearchQuery:(NSString *)query;
+- (void)addSearchQuery:(NSString *)query;
 
-- (void) addTag:(NSString *)tag;
+- (void)addTag:(NSString *)tag;
 
-- (void) addAuthor:(NSString *)author;
+- (void)addAuthor:(NSString *)author;
 
-- (void) addMediaType:(NSString *)mediaType;
+- (void)addMediaType:(NSString *)mediaType;
 
-- (NSString *) buildFilter;
+- (NSString *)buildFilter;
 
 @end

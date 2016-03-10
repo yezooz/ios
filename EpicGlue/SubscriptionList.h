@@ -14,10 +14,10 @@
 
 //@property (atomic) NSNumber *count;
 
-- (Service *) serviceAtIndex:(NSInteger)index;
+- (Service *)serviceAtIndex:(NSInteger)index;
 
-- (void) addService:(Service *)service;
+- (void)addService:(Service *)service;
 
-- (NSInteger) count;
+- (NSInteger)count;
 
 @end

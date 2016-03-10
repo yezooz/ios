@@ -8,8 +8,7 @@
 #import "Video.h"
 
 
-@implementation Media
-{
+@implementation Media {
 
 @private
     NSArray *_images;
@@ -17,20 +16,17 @@
 }
 @synthesize images = _images;
 
-- (id) initWithJSON:(NSDictionary *)json
-{
+- (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
     NSMutableArray *images = [NSMutableArray array];
-    for (NSDictionary *image in json[@"images"])
-    {
+    for (NSDictionary *image in json[@"images"]) {
         [images addObject:[Image fromJSON:image]];
     }
     _images = images;
 
     NSMutableArray *videos = [NSMutableArray array];
-    for (NSDictionary *video in json[@"videos"])
-    {
+    for (NSDictionary *video in json[@"videos"]) {
         [videos addObject:[Video fromJSON:video]];
     }
     _videos = videos;
@@ -38,27 +34,21 @@
     return self;
 }
 
-+ (Media *) fromJSON:(NSDictionary *)j
-{
++ (Media *)fromJSON:(NSDictionary *)j {
     return [[Media alloc] initWithJSON:j];
 }
 
-- (int) numberOfImages
-{
+- (int)numberOfImages {
     return [self.images count];
 }
 
-- (int) numberOfVideos
-{
+- (int)numberOfVideos {
     return [self.videos count];
 }
 
-- (Image *) largeImage
-{
-    for (Image *img in self.images)
-    {
-        if (img.sizeName == Large)
-        {
+- (Image *)largeImage {
+    for (Image *img in self.images) {
+        if (img.sizeName == Large) {
             return img;
         }
     }
@@ -66,12 +56,9 @@
     return [self mediumImage];
 }
 
-- (Image *) mediumImage
-{
-    for (Image *img in self.images)
-    {
-        if (img.sizeName == Medium)
-        {
+- (Image *)mediumImage {
+    for (Image *img in self.images) {
+        if (img.sizeName == Medium) {
             return img;
         }
     }
@@ -79,12 +66,9 @@
     return [self smallImage];
 }
 
-- (Image *) smallImage
-{
-    for (Image *img in self.images)
-    {
-        if (img.sizeName == Small)
-        {
+- (Image *)smallImage {
+    for (Image *img in self.images) {
+        if (img.sizeName == Small) {
             return img;
         }
     }
@@ -92,12 +76,9 @@
     return nil;
 }
 
-- (Video *) largeVideo
-{
-    for (Video *vid in self.videos)
-    {
-        if (vid.sizeName == Large)
-        {
+- (Video *)largeVideo {
+    for (Video *vid in self.videos) {
+        if (vid.sizeName == Large) {
             return vid;
         }
     }
@@ -105,12 +86,9 @@
     return [self mediumVideo];
 }
 
-- (Video *) mediumVideo
-{
-    for (Video *vid in self.videos)
-    {
-        if (vid.sizeName == Medium)
-        {
+- (Video *)mediumVideo {
+    for (Video *vid in self.videos) {
+        if (vid.sizeName == Medium) {
             return vid;
         }
     }
@@ -118,12 +96,9 @@
     return [self smallVideo];
 }
 
-- (Video *) smallVideo
-{
-    for (Video *vid in self.videos)
-    {
-        if (vid.sizeName == Small)
-        {
+- (Video *)smallVideo {
+    for (Video *vid in self.videos) {
+        if (vid.sizeName == Small) {
             return vid;
         }
     }

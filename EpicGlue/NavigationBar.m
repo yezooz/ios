@@ -10,29 +10,25 @@
 
 @implementation NavigationBar
 
-- (CGSize)sizeThatFits:(CGSize)size
-{
+- (CGSize)sizeThatFits:(CGSize)size {
     CGSize sizeThatFits = [super sizeThatFits:size];
-    
+
     sizeThatFits.height = 60;
-    
+
     return sizeThatFits;
 }
 
--(void)layoutSubviews
-{
+- (void)layoutSubviews {
     [super layoutSubviews];
-    
+
     Class UINavigationButtonClass = NSClassFromString(@"UINavigationButton");
 
-    for (UIView *view in self.subviews)
-    {
+    for (UIView *view in self.subviews) {
         if ([view isMemberOfClass:[UIView class]] ||
-            [view isMemberOfClass:UINavigationButtonClass])
-        {
+                [view isMemberOfClass:UINavigationButtonClass]) {
             CGRect frame = view.frame;
-            
-            frame.origin.y = (self.frame.size.height-view.frame.size.height)/2;
+
+            frame.origin.y = (self.frame.size.height - view.frame.size.height) / 2;
             view.frame = frame;
         }
     }

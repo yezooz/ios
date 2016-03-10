@@ -6,8 +6,7 @@
 #import "ShredItemTask.h"
 
 
-@implementation ShredItemTask
-{
+@implementation ShredItemTask {
 
 }
 @end

@@ -9,24 +9,24 @@
 
 @interface UserManager : NSObject
 
-+ (UserManager *) instance;
++ (UserManager *)instance;
 
-- (bool) isLoggedIn;
+- (bool)isLoggedIn;
 
-- (void) logout;
+- (void)logout;
 
-- (User *) user;
+- (User *)user;
 
-- (NSString *) token;
+- (NSString *)token;
 
-- (void) setNotifications;
+- (void)setNotifications;
 
-- (BOOL) hasCompletedOnboarding;
+- (BOOL)hasCompletedOnboarding;
 
-- (void) onboardingComplete;
+- (void)onboardingComplete;
 
-- (void) setSelectedSourceId:(NSUInteger)sourceId
-                     service:(NSString *)service
-           andSubscriptionId:(NSUInteger)subscriptionId;
+- (void)setSelectedSourceId:(NSUInteger)sourceId
+                    service:(NSString *)service
+          andSubscriptionId:(NSUInteger)subscriptionId;
 
 @end

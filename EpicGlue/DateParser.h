@@ -9,6 +9,6 @@
 
 @interface DateParser : NSObject
 
-+ (NSDate *) dateFromString:(NSString *)string;
++ (NSDate *)dateFromString:(NSString *)string;
 
 @end

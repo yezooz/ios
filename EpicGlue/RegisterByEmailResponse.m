@@ -7,28 +7,24 @@
 #import "JSONResponse.h"
 
 
-@implementation RegisterByEmailResponse
-{
+@implementation RegisterByEmailResponse {
 
 @private
     NSString *_token;
 }
 @synthesize token = _token;
 
-+ (id) fromJSON:(JSONResponse *)json
-{
++ (id)fromJSON:(JSONResponse *)json {
     return [[RegisterByEmailResponse alloc] initWithJSON:json];
 }
 
-- (id) initWithJSON:(JSONResponse *)json
-{
+- (id)initWithJSON:(JSONResponse *)json {
     self = [super init];
     _token = json.dict[@"token"];
     return self;
 }
 
-- (BOOL) isValid
-{
+- (BOOL)isValid {
     return [self.token length] == 32;
 }
 

@@ -7,8 +7,7 @@
 #import "ServiceProfile.h"
 
 
-@implementation Token
-{
+@implementation Token {
 
 @private
     ServiceProfile *_profile;
@@ -29,8 +28,7 @@
 @synthesize createdAt = _createdAt;
 @synthesize updatedAt = _updatedAt;
 
-- (id) initWithJSON:(NSDictionary *)json
-{
+- (id)initWithJSON:(NSDictionary *)json {
     return nil;
 }
 

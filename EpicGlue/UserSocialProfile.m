@@ -8,8 +8,7 @@
 #import "User.h"
 
 
-@implementation UserSocialProfile
-{
+@implementation UserSocialProfile {
 
 @private
     User *_user;

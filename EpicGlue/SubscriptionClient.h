@@ -15,18 +15,18 @@
 
 @interface SubscriptionClient : APIClient
 
-+ (SubscriptionClient *) instance;
++ (SubscriptionClient *)instance;
 
-- (void) getLists;
+- (void)getLists;
 
-- (void) getCounters;
+- (void)getCounters;
 
-- (void) subscribeTo:(NSNumber *)source;
+- (void)subscribeTo:(NSNumber *)source;
 
-- (void) subscribeTo:(NSNumber *)source withValue:(NSString *)value;
+- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value;
 
-- (void) subscribeTo:(NSNumber *)source withValue:(NSString *)value andProfile:(NSNumber *)profile;
+- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value andProfile:(NSNumber *)profile;
 
-- (void) unsubscribe:(NSUInteger)userSubId;
+- (void)unsubscribe:(NSUInteger)userSubId;
 
 @end

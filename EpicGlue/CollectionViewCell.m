@@ -11,13 +11,11 @@
 #import "NSDate+TimeAgo.h"
 #import "MHFacebookImageViewer.h"
 #import "UIImageView+MHFacebookImageViewer.h"
-#import "UIImageView+UIActivityIndicatorForSDWebImage.h"
 #import "UIImageView+XLProgressIndicator.h"
 #import "Settings.h"
 #import "Media.h"
 #import "Image.h"
 #import "ItemColors.h"
-#import "ItemManager.h"
 
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate>
@@ -47,7 +45,7 @@
 //    self.imageView.contentMode = UIViewContentModeScaleToFill;
     self.viewInternalContentView.layer.cornerRadius = 10.0;
     self.blurImageView.clipsToBounds = YES;
-    
+
     // For LabelDescription
 //    NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
 //    linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
@@ -87,7 +85,7 @@
 
         self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height / 2;
         self.buttonComment.clipsToBounds = YES;
-        
+
         self.shareView.layer.cornerRadius = self.shareView.frame.size.height / 2;
         self.shareView.clipsToBounds = YES;
     }
@@ -171,7 +169,7 @@
 
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
-        
+
 
         float imageHeight = [img.height floatValue];
         float imageWidth = [img.width floatValue];
@@ -346,8 +344,7 @@
 - (IBAction)buttonLikeAction:(id)sender {
 }
 
-- (IBAction)buttonCommentAction:(id)sender
-{
+- (IBAction)buttonCommentAction:(id)sender {
 
 }
 

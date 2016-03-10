@@ -6,8 +6,7 @@
 #import "PinItemTask.h"
 
 
-@implementation PinItemTask
-{
+@implementation PinItemTask {
 
 }
 @end

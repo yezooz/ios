@@ -10,8 +10,8 @@
 
 @property(atomic) NSNumber *value;
 
-- (instancetype) initWithValue:(NSNumber *)value;
+- (instancetype)initWithValue:(NSNumber *)value;
 
-+ (instancetype) counterWithValue:(NSNumber *)value;
++ (instancetype)counterWithValue:(NSNumber *)value;
 
 @end

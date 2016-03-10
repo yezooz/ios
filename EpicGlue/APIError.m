@@ -6,8 +6,7 @@
 #import "APIError.h"
 
 
-@implementation APIError
-{
+@implementation APIError {
 
 }
 @end

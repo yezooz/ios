@@ -13,7 +13,6 @@
 #import "UIViewController+ECSlidingViewController.h"
 #import "SubscriptionList.h"
 #import "HeaderView.h"
-#import "UIImageView+AFNetworking.h"
 #import "Settings.h"
 #import "SubscriptionManager.h"
 #import "Service.h"
@@ -26,7 +25,6 @@
 #import "UserManager.h"
 #import "User.h"
 #import "Plan.h"
-#import "PayViewController.h"
 #import "FeedbackViewController.h"
 #import "CurrentSession.h"
 #import "AppDelegate.h"
@@ -40,19 +38,18 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllandUnread;
-@property (strong, nonatomic) IBOutlet UIButton *buttonLogout;
+@property(strong, nonatomic) IBOutlet UIButton *buttonLogout;
 
 @end
 
-@implementation RightMenuViewController
-{
+@implementation RightMenuViewController {
     AppDelegate *appdelegate;
     NSMutableArray *colorArray;
 @private
     NSIndexPath *_selected;
     BOOL _selectedAll;
     NSArray *_visibleServices;
-   
+
 }
 
 #pragma mark - ViewLifeCycle
@@ -63,98 +60,87 @@
 
 @synthesize visibleServices = _visibleServices;
 
-- (void) viewDidLoad
-{
+- (void)viewDidLoad {
     [super viewDidLoad];
-    
+
     self.segmentAllandUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
-    
-    NSString *usreName=@"Johnny!";
+
+    NSString *usreName = @"Johnny!";
     NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:usreName]];
     [userNameString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 6)];
-    
-    NSString *currentPlan=@"Primium";
+
+    NSString *currentPlan = @"Primium";
     NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[@"Your Plan is " stringByAppendingString:currentPlan]];
     [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 12)];
-    
+
     self.labelUsername.attributedText = userNameString;
     self.labelCurrentPlan.attributedText = currentPlanString;
-    
+
     //Hide logout Button
-    self.buttonLogout.hidden=YES;
-    
-    
+    self.buttonLogout.hidden = YES;
+
+
     // TabelView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
-    
+
     // Upgrade Button
     //    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
     //    [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
     //    [self.buttonUpgrade.layer setShadowOpacity:0.5];
-    
+
     [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-    
+
     [self setNotifications];
-    
+
 }
 
--(void)viewDidLayoutSubviews
-{
+- (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
 
     [self UpdateMenu];
 }
 
-- (void) UpdateMenu
-{
+- (void)UpdateMenu {
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenwidth = screenRect.size.width;
-    int widthValue=screenwidth;
-   
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)
-    {
+    int widthValue = screenwidth;
+
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-        if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown)
-        {
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown) {
             // portrait
 
-            self.view.frame=CGRectMake(screenwidth *.65, 0, screenwidth *.35  ,self.view.frame.size.height);
-            
+            self.view.frame = CGRectMake(screenwidth * .65, 0, screenwidth * .35, self.view.frame.size.height);
+
         }
-        else
-        {
+        else {
             //             landscape
-           self.view.frame=CGRectMake(screenwidth *.74, 0, screenwidth *.26  ,self.view.frame.size.height);
+            self.view.frame = CGRectMake(screenwidth * .74, 0, screenwidth * .26, self.view.frame.size.height);
         }
     }
-    else
-    {
+    else {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown)
-        {
-            self.view.frame=CGRectMake(widthValue/4, 0, widthValue-(widthValue/4)  ,self.view.frame.size.height);
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
+            self.view.frame = CGRectMake(widthValue / 4, 0, widthValue - (widthValue / 4), self.view.frame.size.height);
         }
-        else
-        {
-            self.view.frame=CGRectMake(widthValue/4, 0, widthValue-(widthValue/4) ,self.view.frame.size.height);
+        else {
+            self.view.frame = CGRectMake(widthValue / 4, 0, widthValue - (widthValue / 4), self.view.frame.size.height);
         }
 
     }
-    self.buttonUpgrade.layer.cornerRadius=self.buttonUpgrade.frame.size.height/2;
+    self.buttonUpgrade.layer.cornerRadius = self.buttonUpgrade.frame.size.height / 2;
 
 }
 
 #pragma mark - Source
 
-- (void) setNotifications
-{
+- (void)setNotifications {
     [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification)
-                                                  {
+                                                  usingBlock:^(NSNotification *notification) {
                                                       self.labelUsername.text = [NSString stringWithFormat:@"%@ Plan", [[[[UserManager instance] user] plan] name]];
                                                       self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] description];
                                                   }];
@@ -162,8 +148,7 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification)
-                                                  {
+                                                  usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", notification.name);
 
                                                       [self.tableView reloadData];
@@ -172,12 +157,10 @@
     [[NSNotificationCenter defaultCenter] addObserverForName:CountersUpdatedNotification
                                                       object:nil
                                                        queue:nil
-                                                  usingBlock:^(NSNotification *notification)
-                                                  {
+                                                  usingBlock:^(NSNotification *notification) {
 //                                                      DDLogInfo(@"%@", CountersUpdatedNotification);
 
-                                                      dispatch_async(dispatch_get_main_queue(), ^
-                                                      {
+                                                      dispatch_async(dispatch_get_main_queue(), ^{
                                                           // TODO: Fix "Unable to simultaneously satisfy constraints" first
 //                                                          NSArray<NSIndexPath *> *visibleRows = [self.tableView indexPathsForVisibleRows];
 //                                                          NSMutableIndexSet *visibleSections = [NSMutableIndexSet indexSet];
@@ -198,19 +181,14 @@
 
 #pragma mark - Section
 
-- (NSInteger) numberOfSectionsInTableView:(UITableView *)tableView
-{
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     NSMutableArray *arr = [NSMutableArray array];
-    for (int i = 0; i < [[[SubscriptionManager instance] usersList] count]; ++i)
-    {
+    for (int i = 0; i < [[[SubscriptionManager instance] usersList] count]; ++i) {
         Service *s = [[[SubscriptionManager instance] usersList] serviceAtIndex:i];
-        if (self.selectedAll)
-        {
+        if (self.selectedAll) {
             [arr addObject:s];
-        } else
-        {
-            if ([s.counter.value intValue] > 0)
-            {
+        } else {
+            if ([s.counter.value intValue] > 0) {
                 [arr addObject:s];
             }
         }
@@ -218,93 +196,78 @@
     self.visibleServices = arr;
 
     return [arr count];
-    
+
 }
 
 // HeaderView
-- (UIView *) tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
-{
-    
-    Service *service = self.visibleServices[(NSUInteger) (section )];
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+
+    Service *service = self.visibleServices[(NSUInteger) (section)];
 
     HeaderView *headerView = (HeaderView *) [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
-    ItemColors *color=[Settings colorForServiceName:service.shortName];
-    
-    
-    headerView.colorView.backgroundColor=[color buttonActive];
-    
-   [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+    ItemColors *color = [Settings colorForServiceName:service.shortName];
+
+
+    headerView.colorView.backgroundColor = [color buttonActive];
+
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
     [headerView setTag:section];
 
-    if ([service.counter.value longValue] >= 1000)
-    {
+    if ([service.counter.value longValue] >= 1000) {
         headerView.labelCount.textAlignment = NSTextAlignmentLeft;
         headerView.labelCount.text = @"(999+)";
-    } else
-    {
+    } else {
         headerView.labelCount.text = [NSString stringWithFormat:@"(%ld)", [service.counter.value longValue]];
     }
 
     return headerView;
 }
 
-- (CGFloat) tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
-{
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
     return 50;
 }
 
 #pragma mark - Cells
 
-- (NSInteger) tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
-{
-    
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
 
-    Service *s = self.visibleServices[(NSUInteger) (section  )];
+
+    Service *s = self.visibleServices[(NSUInteger) (section)];
     int count = 0;
-    for (Source *source in s.sources)
-    {
-        for (Subscription *subscription in source.subscriptions)
-        {
-            if (self.selectedAll)
-            {
+    for (Source *source in s.sources) {
+        for (Subscription *subscription in source.subscriptions) {
+            if (self.selectedAll) {
                 count++;
-            } else
-            {
-                if ([subscription.counter.value intValue] > 0)
-                {
+            } else {
+                if ([subscription.counter.value intValue] > 0) {
                     count++;
                 }
             }
         }
     }
     return count;
-    
+
 
 }
 
-- (UITableViewCell *) tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
-{
-    
-    
-    Service *service = self.visibleServices[(NSUInteger) (indexPath.section )];
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+
+
+    Service *service = self.visibleServices[(NSUInteger) (indexPath.section)];
     Source *source = nil;
     Subscription *subscription = nil;
 
     int total = 0;
-    for (Source *src in service.sources)
-    {
-        for (Subscription *sub in src.subscriptions)
-        {
-            if (!self.selectedAll && [sub.counter.value intValue] == 0)
-            {
+    for (Source *src in service.sources) {
+        for (Subscription *sub in src.subscriptions) {
+            if (!self.selectedAll && [sub.counter.value intValue] == 0) {
                 continue;
             }
 
-            if (total++ == indexPath.row)
-            {
+            if (total++ == indexPath.row) {
                 source = src;
                 subscription = sub;
 
@@ -314,35 +277,29 @@
     }
 
     NSString *cellId = @"RightMenuViewCell";
-    if ([subscription.value length] > 0)
-    {
+    if ([subscription.value length] > 0) {
         cellId = @"RightMenuWithDescriptionViewCell";
     }
 
     RightMenuViewCell *cell = (RightMenuViewCell *) [tableView dequeueReusableCellWithIdentifier:cellId];
-    
-    ItemColors *color=[Settings colorForServiceName:service.shortName];
-    cell.colorView.backgroundColor=color.buttonActive;
-    cell.colorViewOnDiscription.backgroundColor=color.buttonActive;
+
+    ItemColors *color = [Settings colorForServiceName:service.shortName];
+    cell.colorView.backgroundColor = color.buttonActive;
+    cell.colorViewOnDiscription.backgroundColor = color.buttonActive;
     cell.labelName.text = source.name;
-    if ([subscription.counter.value longValue] > 1000)
-    {
+    if ([subscription.counter.value longValue] > 1000) {
         cell.labelCount.text = @"(999+)";
-    } else
-    {
+    } else {
         cell.labelCount.text = [NSString stringWithFormat:@"(%ld)", [subscription.counter.value longValue]];
     }
 
-    if ([subscription.value length] > 0)
-    {
+    if ([subscription.value length] > 0) {
         cell.labelDescription.text = subscription.value;
-    } else
-    {
+    } else {
         cell.labelDescription.text = @"";
     }
 
-    if ([[CurrentSession instance] selectedSubscriptionId] == [subscription.subscriptionId unsignedIntegerValue])
-    {
+    if ([[CurrentSession instance] selectedSubscriptionId] == [subscription.subscriptionId unsignedIntegerValue]) {
         self.selected = indexPath;
         [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
     }
@@ -351,24 +308,19 @@
     return cell;
 }
 
-- (void) tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
-{
-    Service *service = self.visibleServices[(NSUInteger) (indexPath.section )];
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    Service *service = self.visibleServices[(NSUInteger) (indexPath.section)];
     Source *source = nil;
     Subscription *subscription = nil;
 
     int total = 0;
-    for (Source *src in service.sources)
-    {
-        for (Subscription *sub in src.subscriptions)
-        {
-            if (!self.selectedAll && [sub.counter.value intValue] == 0)
-            {
+    for (Source *src in service.sources) {
+        for (Subscription *sub in src.subscriptions) {
+            if (!self.selectedAll && [sub.counter.value intValue] == 0) {
                 continue;
             }
 
-            if (total++ == indexPath.row)
-            {
+            if (total++ == indexPath.row) {
                 source = src;
                 subscription = sub;
 
@@ -396,24 +348,22 @@
 
 #pragma mark - Actions
 
-- (IBAction)buttonUpgrade:(UIButton *)sender
-{
+- (IBAction)buttonUpgrade:(UIButton *)sender {
     DDLogInfo(@"UPGRADE");
 //    PayViewController *payController = (PayViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
 ////    payController.modalPresentationStyle = UIModalPresentationOverFullScreen;
 ////    payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
 //    [self presentViewController:payController animated:YES completion:nil];
 ////    [self.slidingViewController resetTopViewAnimated:YES];
-    
-    PlanListCollectionViewController *planlist = (PlanListCollectionViewController *)[[self storyboard]instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
-    
+
+    PlanListCollectionViewController *planlist = (PlanListCollectionViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
+
     [self presentViewController:planlist animated:YES completion:nil];
-    
+
 //    [[NSNotificationCenter defaultCenter] postNotificationName:@"UpgradeNotify" object:nil];
 }
 
-- (IBAction)SubscribeButton:(UIButton *)sender
-{
+- (IBAction)SubscribeButton:(UIButton *)sender {
     DDLogInfo(@"SUBSCRIBE");
 
     UINavigationController *navController = (UINavigationController *) [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
@@ -421,60 +371,54 @@
     [self presentViewController:navController animated:YES completion:nil];
 }
 
-- (IBAction)showEveryThing:(id)sender
-{
-    if (self.selected != nil)
-    {
+- (IBAction)showEveryThing:(id)sender {
+    if (self.selected != nil) {
         [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
     }
-    
+
     [[ItemManager instance] setNewDataSource];
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
-    
+
     [self.slidingViewController resetTopViewAnimated:YES];
-    
+
     [[UserManager instance] setSelectedSourceId:0
                                         service:nil
                               andSubscriptionId:0];
-    
+
     [Analytics event:EVSelectAll];
 
 }
-- (void) sectionSelected:(UIGestureRecognizer *)sender
-{
-    if (self.selected != nil)
-    {
+
+- (void)sectionSelected:(UIGestureRecognizer *)sender {
+    if (self.selected != nil) {
         [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
     }
-    
-    Service *service = self.visibleServices[(NSUInteger) (sender.view.tag )];
-    
+
+    Service *service = self.visibleServices[(NSUInteger) (sender.view.tag)];
+
     [[ItemManager instance] setNewDataSourceWithService:service];
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
-    
+
     [self.slidingViewController resetTopViewAnimated:YES];
-    
+
     [[UserManager instance] setSelectedSourceId:0
                                         service:service.shortName
                               andSubscriptionId:0];
-    
+
     [Analytics event:EVSelectService withProperties:@{
-                                                      @"service" : service.name,
-                                                      }];
+            @"service" : service.name,
+    }];
 }
 
-- (IBAction)buttonLogout:(UIButton *)sender
-{
+- (IBAction)buttonLogout:(UIButton *)sender {
     UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Confirmation" message:@"Are you Sure ?" preferredStyle:UIAlertControllerStyleAlert];
 
-    UIAlertAction *logoutAction = [UIAlertAction actionWithTitle:@"Logout" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action)
-    {
+    UIAlertAction *logoutAction = [UIAlertAction actionWithTitle:@"Logout" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [[UserManager instance] logout];
         [[NSNotificationCenter defaultCenter] postNotificationName:ENLogout object:nil];
     }];
 
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action)
-    {
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
         NSLog(@"Cancel");
     }];
 
@@ -483,16 +427,14 @@
     [self presentViewController:alertController animated:YES completion:nil];
 }
 
-- (IBAction)segmentAllandUnread:(UISegmentedControl *)sender
-{
+- (IBAction)segmentAllandUnread:(UISegmentedControl *)sender {
     [[CurrentSession instance] setSelectedSideBarOption:(NSUInteger) self.segmentAllandUnread.selectedSegmentIndex];
 
     self.selectedAll = self.segmentAllandUnread.selectedSegmentIndex == 0;
     [self.tableView reloadData];
 }
 
-- (IBAction)buttonFeedback:(UIButton *)sender
-{
+- (IBAction)buttonFeedback:(UIButton *)sender {
     FeedbackViewController *feedController = (FeedbackViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     [self presentViewController:feedController animated:YES completion:nil];
 }

@@ -7,8 +7,7 @@
 #import "Helpers.h"
 
 
-@implementation Video
-{
+@implementation Video {
 
 @private
     MediaSize _sizeName;
@@ -21,8 +20,7 @@
 @synthesize height = _height;
 @synthesize sizeName = _sizeName;
 
-- (id) initWithJSON:(NSDictionary *)json
-{
+- (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
     _sizeName = [Helpers mediaSizeByString:json[@"size_name"]];
@@ -33,8 +31,7 @@
     return self;
 }
 
-+ (Video *) fromJSON:(NSDictionary *)j
-{
++ (Video *)fromJSON:(NSDictionary *)j {
     return [[Video alloc] initWithJSON:j];
 }
 

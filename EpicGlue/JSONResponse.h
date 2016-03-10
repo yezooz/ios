@@ -11,10 +11,10 @@
 @property(nonatomic, readonly) NSArray *array;
 @property(nonatomic, readonly) NSDictionary *dict;
 
-+ (JSONResponse *) fromJSON:(id)json;
++ (JSONResponse *)fromJSON:(id)json;
 
-- (JSONResponse *) initWithArray:(NSArray *)array;
+- (JSONResponse *)initWithArray:(NSArray *)array;
 
-- (JSONResponse *) initWithDict:(NSDictionary *)dict;
+- (JSONResponse *)initWithDict:(NSDictionary *)dict;
 
 @end

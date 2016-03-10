@@ -7,10 +7,10 @@
 
 @protocol Request <NSObject>
 
-+ (id) fromJSON:(NSDictionary *)json;
++ (id)fromJSON:(NSDictionary *)json;
 
-- (id) initWithJSON:(NSDictionary *)json;
+- (id)initWithJSON:(NSDictionary *)json;
 
-- (BOOL) isValid;
+- (BOOL)isValid;
 
 @end

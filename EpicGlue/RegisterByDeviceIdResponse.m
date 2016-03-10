@@ -6,8 +6,7 @@
 #import "RegisterByDeviceIdResponse.h"
 
 
-@implementation RegisterByDeviceIdResponse
-{
+@implementation RegisterByDeviceIdResponse {
 
 }
 @end

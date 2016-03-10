@@ -6,25 +6,20 @@
 #import "Helpers.h"
 
 
-@implementation Helpers
-{
+@implementation Helpers {
 
 }
 
-+ (MediaSize) mediaSizeByString:(NSString *)name
-{
-    if ([name isEqualToString:@"large"])
-    {
++ (MediaSize)mediaSizeByString:(NSString *)name {
+    if ([name isEqualToString:@"large"]) {
         return Large;
     }
 
-    if ([name isEqualToString:@"medium"])
-    {
+    if ([name isEqualToString:@"medium"]) {
         return Medium;
     }
 
-    if ([name isEqualToString:@"small"])
-    {
+    if ([name isEqualToString:@"small"]) {
         return Small;
     }
 

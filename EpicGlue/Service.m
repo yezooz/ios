@@ -11,8 +11,7 @@
 #import "Counter.h"
 
 
-@implementation Service
-{
+@implementation Service {
 
 @private
     NSNumber *_serviceId;
@@ -38,8 +37,7 @@
 
 @synthesize unlockURL = _unlockURL;
 
-- (id) initWithJSON:(NSDictionary *)json
-{
+- (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _category = [ServiceCategory fromJSON:json[@"category"]];
     _serviceId = (NSNumber *) json[@"id"];
@@ -53,8 +51,7 @@
     _counter = [[Counter alloc] initWithValue:@0];
 
     NSMutableArray *sources = [NSMutableArray array];
-    for (NSDictionary *serviceJSON in json[@"sources"])
-    {
+    for (NSDictionary *serviceJSON in json[@"sources"]) {
         Source *source = [Source fromJSON:serviceJSON];
         [source.counter addObserver:self forKeyPath:@"value" options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld context:nil];
 
@@ -65,38 +62,31 @@
     return self;
 }
 
-+ (Service *) fromJSON:(NSDictionary *)json
-{
++ (Service *)fromJSON:(NSDictionary *)json {
     return [[Service alloc] initWithJSON:json];
 }
 
-- (void) observeValueForKeyPath:(NSString *)keyPath
-                       ofObject:(id)object
-                         change:(NSDictionary *)change
-                        context:(void *)context
-{
-    if ([keyPath isEqualToString:@"value"])
-    {
+- (void)observeValueForKeyPath:(NSString *)keyPath
+                      ofObject:(id)object
+                        change:(NSDictionary *)change
+                       context:(void *)context {
+    if ([keyPath isEqualToString:@"value"]) {
         NSNumber *old = @0;
-        if (change[NSKeyValueChangeOldKey] != [NSNull null])
-        {
+        if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
             old = (NSNumber *) change[NSKeyValueChangeOldKey];
         }
         NSNumber *new = (NSNumber *) change[NSKeyValueChangeNewKey];
 
-        if ([old longValue] == [new longValue])
-        {
+        if ([old longValue] == [new longValue]) {
             return;
         }
 
 //        DDLogInfo(@"service|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
 
-        if ([self.counter.value longValue] == 0)
-        {
+        if ([self.counter.value longValue] == 0) {
 //            DDLogInfo(@"%@.value = %ld", self.shortName, [new longValue]);
             self.counter.value = @([new longValue]);
-        } else
-        {
+        } else {
 //            DDLogInfo(@"%@.value = %ld + (%ld - %ld)", self.shortName, [self.counter.value longValue], [new longValue], [old longValue]);
             self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
         }

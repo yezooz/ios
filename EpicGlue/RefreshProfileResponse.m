@@ -9,8 +9,7 @@
 #import "JSONResponse.h"
 
 
-@implementation RefreshProfileResponse
-{
+@implementation RefreshProfileResponse {
 
 @private
     User *_user;
@@ -20,30 +19,25 @@
 
 @synthesize userJSON = _userJSON;
 
-+ (id) fromJSON:(JSONResponse *)json
-{
++ (id)fromJSON:(JSONResponse *)json {
     return [[RefreshProfileResponse alloc] initWithJSON:json];
 }
 
-- (id) initWithJSON:(JSONResponse *)json
-{
+- (id)initWithJSON:(JSONResponse *)json {
     self = [super init];
 
-    @try
-    {
+    @try {
         _user = [User fromJSON:json.dict];
         _userJSON = json.dict;
     }
-    @catch (NSException *ex)
-    {
+    @catch (NSException *ex) {
 
     }
 
     return self;
 }
 
-- (BOOL) isValid
-{
+- (BOOL)isValid {
     return _user != nil;
 }
 

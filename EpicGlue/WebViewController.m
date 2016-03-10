@@ -16,8 +16,7 @@
 #import "NJKWebViewProgressView.h"
 
 
-@interface WebViewController () <WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate>
-{
+@interface WebViewController () <WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate> {
     NSString *urlStr;
     IBOutlet UIView *viewTitle;
     IBOutlet UILabel *labelTitle;
@@ -37,8 +36,7 @@
 
 @implementation WebViewController
 
-- (void) viewDidLoad
-{
+- (void)viewDidLoad {
     [super viewDidLoad];
 
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
@@ -87,22 +85,19 @@
 
 #pragma mark - NJKWebViewProgressDelegate
 
-- (void) webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress
-{
+- (void)webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress {
     [_progressView setProgress:progress animated:YES];
     labelTitle.text = [_webView stringByEvaluatingJavaScriptFromString:@"document.title"];
 }
 
-- (void) webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error
-{
+- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error {
     NSLog(@"Failed Webview loading Time ");
 
 }
 
 #pragma mark - PopViewDelegate
 
-- (void) popviewController
-{
+- (void)popviewController {
     [popover dismissPopoverAnimated:YES];
     [popOverView dismissViewControllerAnimated:YES completion:Nil];
     hud = [[MBProgressHUD alloc] initWithView:self.navigationController.view];
@@ -121,20 +116,17 @@
 
 #pragma mark - Orientaions Method
 
-- (void) willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
-{
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
 }
 
-- (void) didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
-{
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
 }
 
 #pragma mark - Done Actions
 
-- (IBAction)buttonDone:(UIBarButtonItem *)sender
-{
+- (IBAction)buttonDone:(UIBarButtonItem *)sender {
     ArrowPopViewController *arrowpopView = (ArrowPopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowpopView.delegate = self;
 
@@ -156,15 +148,13 @@
 
 }
 
-- (IBAction)buttonCancel:(UIBarButtonItem *)sender
-{
+- (IBAction)buttonCancel:(UIBarButtonItem *)sender {
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark - Label Action
 
-- (void) labelAction
-{
+- (void)labelAction {
     popOverView = (PopViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([PopViewController class])];
 
     popOverView.delegate = self;
@@ -192,33 +182,27 @@
 
 #pragma mark -  ArrowPopViewController Delegate method
 
-- (void) clickedSelectedIndex:(NSInteger)index
-{
-    switch (index)
-    {
+- (void)clickedSelectedIndex:(NSInteger)index {
+    switch (index) {
         case 0:
 //            DDLogInfo(@"PIN");
             break;
 
-        case 1:
-        {
+        case 1: {
             [[UIApplication sharedApplication] openURL:[NSURL URLWithString:urlStr]];
         }
             break;
-        case 2:
-        {
+        case 2: {
             NSArray *activityItems = @[urlStr];
             NSArray *excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage, UIActivityTypePostToFacebook, UIActivityTypePostToFlickr];
 
             UIActivityViewController *activityController = [[UIActivityViewController alloc] initWithActivityItems:activityItems applicationActivities:nil];
             activityController.excludedActivityTypes = excludeActivities;
 
-            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
-            {
+            if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone) {
                 [self presentViewController:activityController animated:YES completion:nil];
             }
-            else
-            {
+            else {
                 UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
                 [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 

@@ -29,10 +29,10 @@ typedef void (^NJKWebViewProgressBlock)(float progress);
 @property(nonatomic, copy) NJKWebViewProgressBlock progressBlock;
 @property(nonatomic, readonly) float progress; // 0.0..1.0
 
-- (void) reset;
+- (void)reset;
 @end
 
 @protocol NJKWebViewProgressDelegate <NSObject>
-- (void) webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress;
+- (void)webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress;
 @end
 

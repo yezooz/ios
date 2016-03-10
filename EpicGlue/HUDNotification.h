@@ -15,6 +15,6 @@
 @property(nonatomic) UIView *view;
 @property(nonatomic) MBProgressHUD *hud;
 
-- (HUDNotification *) initWithView:(UIView *)view;
+- (HUDNotification *)initWithView:(UIView *)view;
 
 @end

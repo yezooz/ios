@@ -9,13 +9,13 @@
 
 @protocol Notification <NSObject>
 
-- (void) display;
+- (void)display;
 
-- (void) hide;
+- (void)hide;
 
 @optional
-- (void) displayMessage:(NSString *)msg;
+- (void)displayMessage:(NSString *)msg;
 
-- (void) displayError:(APIError *)error;
+- (void)displayError:(APIError *)error;
 
 @end

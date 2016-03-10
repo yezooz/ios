@@ -20,10 +20,12 @@
 @property(nonatomic) NSArray *visibleServices;
 @property(nonatomic, copy) NSIndexPath *selected;
 
-@property (unsafe_unretained) id <RightViewControllerDelegate> delegate;
-- (void) setNotifications;
+@property(unsafe_unretained) id <RightViewControllerDelegate> delegate;
 
-- (void) sectionSelected:(UIGestureRecognizer *)gestureRecognizer;
-+(RightMenuViewController *)RightViewControllerMethod;
+- (void)setNotifications;
+
+- (void)sectionSelected:(UIGestureRecognizer *)gestureRecognizer;
+
++ (RightMenuViewController *)RightViewControllerMethod;
 
 @end

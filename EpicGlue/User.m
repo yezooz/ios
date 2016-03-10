@@ -7,8 +7,7 @@
 #import "Plan.h"
 
 
-@implementation User
-{
+@implementation User {
 
 @private
     int _userId;
@@ -27,8 +26,7 @@
 @synthesize twitterId = _twitterId;
 @synthesize instagramId = _instagramId;
 
-- (id) initWithJSON:(NSDictionary *)json
-{
+- (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
     _userId = [json[@"id"] intValue];
@@ -42,8 +40,7 @@
     return self;
 }
 
-+ (User *) fromJSON:(NSDictionary *)json
-{
++ (User *)fromJSON:(NSDictionary *)json {
     return [[User alloc] initWithJSON:json];
 }
 

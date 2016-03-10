@@ -6,8 +6,7 @@
 #import "CurrentSession.h"
 #import "Settings.h"
 
-@implementation CurrentSession
-{
+@implementation CurrentSession {
 
 @private
     NSDictionary *_currentUser;
@@ -33,21 +32,18 @@
 
 @synthesize currentUserJSON = _currentUserJSON;
 
-+ (CurrentSession *) instance
-{
++ (CurrentSession *)instance {
     static CurrentSession *_instance = nil;
 
-    @synchronized (self)
-    {
-        if (_instance == nil)
-        {
+    @synchronized (self) {
+        if (_instance == nil) {
             _instance = [[self alloc] init];
 
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
             // TEMP!
 //            if ([defaults objectForKey:EGUserToken] == nil) {
-                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
+            [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
 //                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc" forKey:EGUserToken];
 //            }
 
@@ -69,50 +65,39 @@
             _instance.currentUser = [defaults objectForKey:EGCurrentUser];
             _instance.userToken = [defaults stringForKey:EGUserToken];
 
-            if ([defaults integerForKey:EGSelectedSource] == (NSInteger) @0)
-            {
+            if ([defaults integerForKey:EGSelectedSource] == (NSInteger) @0) {
                 _instance.selectedSourceId = 0;
-            } else
-            {
+            } else {
                 _instance.selectedSourceId = (NSUInteger) [defaults integerForKey:EGSelectedSource];
             }
 
-            if ([defaults stringForKey:EGSelectedService] != nil)
-            {
+            if ([defaults stringForKey:EGSelectedService] != nil) {
                 _instance.selectedServiceShortName = [defaults stringForKey:EGSelectedService];
             }
 
-            if ([defaults integerForKey:EGSelectedSubscription] == (NSInteger) @0)
-            {
+            if ([defaults integerForKey:EGSelectedSubscription] == (NSInteger) @0) {
                 _instance.selectedSubscriptionId = 0;
-            } else
-            {
+            } else {
                 _instance.selectedSubscriptionId = (NSUInteger) [defaults integerForKey:EGSelectedSubscription];
             }
 
-            if ([defaults integerForKey:EGSelectedTopBarOption] == (NSInteger) @0)
-            {
+            if ([defaults integerForKey:EGSelectedTopBarOption] == (NSInteger) @0) {
                 _instance.selectedTopBarOption = 0;
-            } else
-            {
+            } else {
                 _instance.selectedTopBarOption = (NSUInteger) [defaults integerForKey:EGSelectedTopBarOption];
             }
 
-            if ([defaults integerForKey:EGSelectedSideBarOption] == (NSInteger) @0)
-            {
+            if ([defaults integerForKey:EGSelectedSideBarOption] == (NSInteger) @0) {
                 _instance.selectedSideBarOption = 0;
-            } else
-            {
+            } else {
                 _instance.selectedSideBarOption = (NSUInteger) [defaults integerForKey:EGSelectedSideBarOption];
             }
 
             _instance.onboardingComplete = [defaults boolForKey:EGOnboardingComplete];
 
-            if ([defaults arrayForKey:EGReadItemIds] == nil)
-            {
+            if ([defaults arrayForKey:EGReadItemIds] == nil) {
                 _instance.readItemIds = [NSArray array];
-            } else
-            {
+            } else {
                 _instance.readItemIds = [defaults arrayForKey:EGReadItemIds];
             }
         }
@@ -121,13 +106,11 @@
     return _instance;
 }
 
-- (NSDictionary *) currentUser
-{
+- (NSDictionary *)currentUser {
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     self.currentUserJSON = [defaults stringForKey:EGCurrentUser];
 
-    if (self.currentUserJSON == nil)
-    {
+    if (self.currentUserJSON == nil) {
         return nil;
     }
 
@@ -140,17 +123,14 @@
     return jsonResponse;
 }
 
-- (void) setCurrentUser:(NSDictionary *)currentUser
-{
+- (void)setCurrentUser:(NSDictionary *)currentUser {
     NSError *error = nil;
     NSData *json;
 
-    if ([NSJSONSerialization isValidJSONObject:currentUser])
-    {
+    if ([NSJSONSerialization isValidJSONObject:currentUser]) {
         json = [NSJSONSerialization dataWithJSONObject:currentUser options:NSJSONWritingPrettyPrinted error:&error];
 
-        if (json != nil && error == nil)
-        {
+        if (json != nil && error == nil) {
             self.currentUserJSON = [[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding];
 
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
@@ -159,64 +139,56 @@
     }
 }
 
-- (void) setUserToken:(NSString *)userToken
-{
+- (void)setUserToken:(NSString *)userToken {
     _userToken = userToken;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setObject:userToken forKey:EGUserToken];
 }
 
-- (void) setSelectedSourceId:(NSUInteger)selectedSourceId
-{
+- (void)setSelectedSourceId:(NSUInteger)selectedSourceId {
     _selectedSourceId = selectedSourceId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:(NSInteger) selectedSourceId forKey:EGSelectedSource];
 }
 
-- (void) setSelectedServiceShortName:(NSString *)selectedServiceShortName
-{
+- (void)setSelectedServiceShortName:(NSString *)selectedServiceShortName {
     _selectedServiceShortName = selectedServiceShortName;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setObject:selectedServiceShortName forKey:EGSelectedService];
 }
 
-- (void) setSelectedSubscriptionId:(NSUInteger)selectedSubscriptionId
-{
+- (void)setSelectedSubscriptionId:(NSUInteger)selectedSubscriptionId {
     _selectedSubscriptionId = selectedSubscriptionId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:(NSInteger) selectedSubscriptionId forKey:EGSelectedSubscription];
 }
 
-- (void) setSelectedTopBarOption:(NSUInteger)selectedTopBarOption
-{
+- (void)setSelectedTopBarOption:(NSUInteger)selectedTopBarOption {
     _selectedTopBarOption = selectedTopBarOption;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:selectedTopBarOption forKey:EGSelectedTopBarOption];
 }
 
-- (void) setSelectedSideBarOption:(NSUInteger)selectedSideBarOption
-{
+- (void)setSelectedSideBarOption:(NSUInteger)selectedSideBarOption {
     _selectedSideBarOption = selectedSideBarOption;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:selectedSideBarOption forKey:EGSelectedSideBarOption];
 }
 
-- (void) setReadItemIds:(NSArray *)readItemIds
-{
+- (void)setReadItemIds:(NSArray *)readItemIds {
     _readItemIds = readItemIds;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setObject:readItemIds forKey:EGReadItemIds];
 }
 
-- (void) setOnboardingComplete:(BOOL)onboardingComplete
-{
+- (void)setOnboardingComplete:(BOOL)onboardingComplete {
     _onboardingComplete = onboardingComplete;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];

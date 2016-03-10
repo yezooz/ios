@@ -12,7 +12,7 @@
 
 @protocol PopViewControllerDelegate <NSObject>
 
-- (void) popviewController;
+- (void)popviewController;
 
 @end
 

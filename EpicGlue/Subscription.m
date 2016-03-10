@@ -8,8 +8,7 @@
 #import "Counter.h"
 
 
-@implementation Subscription
-{
+@implementation Subscription {
 
 @private
     NSNumber *_subscriptionId;
@@ -29,8 +28,7 @@
 
 @synthesize counter = _counter;
 
-- (id) initWithJSON:(NSDictionary *)json
-{
+- (id)initWithJSON:(NSDictionary *)json {
     self = [super self];
     _subscriptionId = json[@"id"];
     _icon = json[@"icon"];
@@ -47,8 +45,7 @@
     return self;
 }
 
-+ (Subscription *) fromJSON:(NSDictionary *)json
-{
++ (Subscription *)fromJSON:(NSDictionary *)json {
     return [[Subscription alloc] initWithJSON:json];
 }
 

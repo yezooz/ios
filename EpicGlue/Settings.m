@@ -15,13 +15,11 @@ int ddLogLevel =
 DDLogFlagError;
 #endif
 
-@implementation Settings
-{
+@implementation Settings {
 
 }
 
-+ (ItemColors *) colorForServiceName:(NSString *)name
-{
++ (ItemColors *)colorForServiceName:(NSString *)name {
     NSDictionary *colors = @{
             Instagram : [UIColor colorWithRed:(CGFloat) (18.0 / 255.0) green:(CGFloat) (86.0 / 255.0) blue:(CGFloat) (136.0 / 255.0) alpha:1.0],
             HackerNews : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (102.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0],
@@ -36,11 +34,10 @@ DDLogFlagError;
     };
 
     UIColor *baseColor = [UIColor whiteColor];
-    if (colors[name] != nil)
-    {
+    if (colors[name] != nil) {
         baseColor = colors[name];
     }
-    
+
     ItemColors *itemColors = [[ItemColors alloc] init];
     itemColors.background = [baseColor colorWithAlphaComponent:0.1];
     itemColors.detailsBackground = [baseColor colorWithAlphaComponent:0.75];

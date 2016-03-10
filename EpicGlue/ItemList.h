@@ -14,26 +14,26 @@
 
 @property(nonatomic) NSMutableArray *list;
 
-- (void) addItem:(NSDictionary *)item;
+- (void)addItem:(NSDictionary *)item;
 
-- (void) setItems:(NSArray *)items;
+- (void)setItems:(NSArray *)items;
 
-- (NSUInteger) findIndex:(Item *)item;
+- (NSUInteger)findIndex:(Item *)item;
 
-- (void) removeItemAtIndex:(NSUInteger)index;
+- (void)removeItemAtIndex:(NSUInteger)index;
 
-- (NSArray *) getList;
+- (NSArray *)getList;
 
-- (NSInteger) count;
+- (NSInteger)count;
 
-- (Item *) getItemAtIndex:(NSInteger)index;
+- (Item *)getItemAtIndex:(NSInteger)index;
 
-- (Item *) firstItem;
+- (Item *)firstItem;
 
-- (Item *) lastItem;
+- (Item *)lastItem;
 
-- (void) prependItems:(ItemList *)items;
+- (void)prependItems:(ItemList *)items;
 
-- (void) appendItems:(ItemList *)items;
+- (void)appendItems:(ItemList *)items;
 
 @end

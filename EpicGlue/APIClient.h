@@ -21,54 +21,54 @@
 @property(atomic) AMPDeviceInfo *deviceInfo;
 @property(atomic) int inFlight;
 
-+ (APIClient *) instance;
++ (APIClient *)instance;
 
-- (NSURL *) getURLWithSuffix:(NSString *)suffix;
+- (NSURL *)getURLWithSuffix:(NSString *)suffix;
 
-- (NSString *) buildGETQueryFromURL:(NSURL *)url;
+- (NSString *)buildGETQueryFromURL:(NSURL *)url;
 
-- (AFHTTPRequestOperationManager *) newManager;
+- (AFHTTPRequestOperationManager *)newManager;
 
-- (void) GET:(NSURL *)url
-   onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure;
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure;
 
-- (void) GET:(NSURL *)url
-   onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure
-      notify:(id <Notification>)notification;
+- (void)GET:(NSURL *)url
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure
+     notify:(id <Notification>)notification;
 
-- (void) POST:(NSURL *)url
-  withPayload:(Payload *)payload
-    onSuccess:(void (^)(JSONResponse *json))success
-    onFailure:(void (^)(APIError *error))failure;
-
-- (void) POST:(NSURL *)url
-  withPayload:(Payload *)payload
-    onSuccess:(void (^)(JSONResponse *json))success
-    onFailure:(void (^)(APIError *error))failure
-       notify:(id <Notification>)notification;
-
-- (void) PUT:(NSURL *)url
+- (void)POST:(NSURL *)url
  withPayload:(Payload *)payload
    onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure;
 
-- (void) PUT:(NSURL *)url
+- (void)POST:(NSURL *)url
  withPayload:(Payload *)payload
    onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
       notify:(id <Notification>)notification;
 
-- (void) DELETE:(NSURL *)url
-    withPayload:(Payload *)payload
-      onSuccess:(void (^)(JSONResponse *json))success
-      onFailure:(void (^)(APIError *error))failure;
+- (void)PUT:(NSURL *)url
+withPayload:(Payload *)payload
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure;
 
-- (void) DELETE:(NSURL *)url
-    withPayload:(Payload *)payload
-      onSuccess:(void (^)(JSONResponse *json))success
-      onFailure:(void (^)(APIError *error))failure
-         notify:(id <Notification>)notification;
+- (void)PUT:(NSURL *)url
+withPayload:(Payload *)payload
+  onSuccess:(void (^)(JSONResponse *json))success
+  onFailure:(void (^)(APIError *error))failure
+     notify:(id <Notification>)notification;
+
+- (void)DELETE:(NSURL *)url
+   withPayload:(Payload *)payload
+     onSuccess:(void (^)(JSONResponse *json))success
+     onFailure:(void (^)(APIError *error))failure;
+
+- (void)DELETE:(NSURL *)url
+   withPayload:(Payload *)payload
+     onSuccess:(void (^)(JSONResponse *json))success
+     onFailure:(void (^)(APIError *error))failure
+        notify:(id <Notification>)notification;
 
 @end

@@ -10,15 +10,13 @@
 
 @implementation RightMenuViewCell
 
-- (void) awakeFromNib
-{
+- (void)awakeFromNib {
     [super awakeFromNib];
-    self.colorView.layer.cornerRadius=self.colorView.frame.size.height/2;
-    self.colorViewOnDiscription.layer.cornerRadius=self.colorViewOnDiscription.frame.size.height/2;
+    self.colorView.layer.cornerRadius = self.colorView.frame.size.height / 2;
+    self.colorViewOnDiscription.layer.cornerRadius = self.colorViewOnDiscription.frame.size.height / 2;
 }
 
-- (void) setSelected:(BOOL)selected animated:(BOOL)animated
-{
+- (void)setSelected:(BOOL)selected animated:(BOOL)animated {
     [super setSelected:selected animated:animated];
 }
 

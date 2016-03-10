@@ -9,13 +9,15 @@
 #import <UIKit/UIKit.h>
 
 @class EmptyViewCell;
+
 @protocol EmptyCellDelegate <NSObject>
 
--(void)clickedAddSbusription:(EmptyViewCell *)cell;
+- (void)clickedAddSbusription:(EmptyViewCell *)cell;
 
 @end
+
 @interface EmptyViewCell : UICollectionViewCell
 
-@property(strong,nonatomic) IBOutlet UIButton *buttonAdd;
-@property (unsafe_unretained) id<EmptyCellDelegate>delegate;
+@property(strong, nonatomic) IBOutlet UIButton *buttonAdd;
+@property(unsafe_unretained) id <EmptyCellDelegate> delegate;
 @end

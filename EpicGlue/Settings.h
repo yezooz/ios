@@ -14,6 +14,6 @@ extern int ddLogLevel;
 
 @interface Settings : NSObject
 
-+ (ItemColors *) colorForServiceName:(NSString *)name;
++ (ItemColors *)colorForServiceName:(NSString *)name;
 
 @end

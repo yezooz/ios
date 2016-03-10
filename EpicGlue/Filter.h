@@ -5,8 +5,7 @@
 
 #import <Foundation/Foundation.h>
 
-typedef enum
-{
+typedef enum {
     FilterValueTypeString = 0,
     FilterValueTypeInteger = 1,
     FilterValueTypeBool = 2
@@ -18,10 +17,10 @@ typedef enum
 @property(nonatomic) NSString *key;
 @property(nonatomic) NSMutableArray *values;
 
-- (id) getValue;
+- (id)getValue;
 
-- (void) setValues:(id)values;
+- (void)setValues:(id)values;
 
-- (void) setValue:(id)value;
+- (void)setValue:(id)value;
 
 @end
