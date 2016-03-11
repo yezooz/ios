@@ -26,10 +26,15 @@
 #import "Plan.h"
 #import "FeedbackViewController.h"
 #import "CurrentSession.h"
-#import "AppDelegate.h"
 #import "ItemColors.h"
 #import "PlanListCollectionViewController.h"
 
+typedef NS_ENUM(NSInteger, SubscriptionListMode) {
+    UnreadSubscriptionsMode,
+    GluedSubscriptionsMode,
+    ManageSubscriptionsMode,
+    AddSubscriptionsMode
+};
 
 @interface RightMenuViewController () <HeaderViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
@@ -39,25 +44,18 @@
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllAndUnread;
 @property(strong, nonatomic) IBOutlet UIButton *buttonLogout;
 
+@property(nonatomic) SubscriptionListMode mode;
+
+- (void)updateMenu;
+
+- (NSString *)cellIdentifier;
 @end
 
 @implementation RightMenuViewController {
-    AppDelegate *appDelegate;
-    NSMutableArray *colorArray;
-@private
-    NSIndexPath *_selected;
-    BOOL _selectedAll;
-    NSArray *_visibleServices;
 
 }
 
 #pragma mark - ViewLifeCycle
-
-@synthesize selected = _selected;
-
-@synthesize selectedAll = _selectedAll;
-
-@synthesize visibleServices = _visibleServices;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -65,11 +63,11 @@
     self.segmentAllAndUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
 
-    NSString *username = @"Johnny!";
+    NSString *username = [[[UserManager instance] user] username];
     NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:username]];
     [userNameString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 6)];
 
-    NSString *currentPlan = @"Premium";
+    NSString *currentPlan = [[[[UserManager instance] user] plan] name];
     NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[@"Your Plan is " stringByAppendingString:currentPlan]];
     [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 12)];
 
@@ -78,7 +76,6 @@
 
     //Hide logout Button
     self.buttonLogout.hidden = YES;
-
 
     // TableView
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
@@ -98,38 +95,7 @@
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
 
-    [self UpdateMenu];
-}
-
-- (void)UpdateMenu {
-    CGRect screenRect = [[UIScreen mainScreen] bounds];
-    CGFloat screenWidth = screenRect.size.width;
-    int widthValue = (int) screenWidth;
-
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
-        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-        if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown) {
-            // portrait
-            self.view.frame = CGRectMake((CGFloat) (screenWidth * .65), 0, (CGFloat) (screenWidth * .35), self.view.frame.size.height);
-
-        }
-        else {
-            // landscape
-            self.view.frame = CGRectMake((CGFloat) (screenWidth * .74), 0, (CGFloat) (screenWidth * .26), self.view.frame.size.height);
-        }
-    }
-    else {
-        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
-        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
-            self.view.frame = CGRectMake(widthValue / 4, 0, widthValue - (widthValue / 4), self.view.frame.size.height);
-        }
-        else {
-            self.view.frame = CGRectMake(widthValue / 4, 0, widthValue - (widthValue / 4), self.view.frame.size.height);
-        }
-
-    }
-    self.buttonUpgrade.layer.cornerRadius = self.buttonUpgrade.frame.size.height / 2;
-
+    [self updateMenu];
 }
 
 #pragma mark - Source
@@ -140,7 +106,7 @@
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       self.labelUsername.text = [NSString stringWithFormat:@"%@ Plan", [[[[UserManager instance] user] plan] name]];
-                                                      self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] description];
+                                                      self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] planDescription];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
@@ -181,7 +147,6 @@
     self.visibleServices = arr;
 
     return [arr count];
-
 }
 
 // HeaderView
@@ -193,9 +158,8 @@
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
+
     ItemColors *color = [Settings colorForServiceName:service.shortName];
-
-
     headerView.colorView.backgroundColor = [color buttonActive];
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
@@ -218,8 +182,6 @@
 #pragma mark - Cells
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-
-
     Service *s = self.visibleServices[(NSUInteger) (section)];
     int count = 0;
     for (Source *source in s.sources) {
@@ -234,13 +196,9 @@
         }
     }
     return count;
-
-
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-
-
     Service *service = self.visibleServices[(NSUInteger) (indexPath.section)];
     Source *source = nil;
     Subscription *subscription = nil;
@@ -261,16 +219,10 @@
         }
     }
 
-    NSString *cellId = @"RightMenuViewCell";
-    if ([subscription.value length] > 0) {
-        cellId = @"RightMenuWithDescriptionViewCell";
-    }
+    RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:[self cellIdentifier]];
 
-    RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
-
-    ItemColors *color = [Settings colorForServiceName:service.shortName];
-    cell.colorView.backgroundColor = color.buttonActive;
-    cell.colorViewOnDescription.backgroundColor = color.buttonActive;
+    cell.colorView.backgroundColor = [Settings colorForServiceName:service.shortName].buttonActive;
+    cell.colorViewOnDescription.backgroundColor = [Settings colorForServiceName:service.shortName].buttonActive;
     cell.labelName.text = source.name;
     if ([subscription.counter.value longValue] > 1000) {
         cell.labelCount.text = @"(999+)";
@@ -331,6 +283,48 @@
     }];
 }
 
+#pragma mark - Helpers
+
+- (NSString *)cellIdentifier {
+    SubscriptionListMode mode = UnreadSubscriptionsMode;
+
+    switch (mode) {
+        case UnreadSubscriptionsMode:
+        case GluedSubscriptionsMode:
+            return @"RightMenuViewCell";
+        case ManageSubscriptionsMode:
+        case AddSubscriptionsMode:
+            return @"RightMenuWithIconViewCell";
+    }
+}
+
+- (void)updateMenu {
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenWidth = screenRect.size.width;
+    int widthValue = (int) screenWidth;
+
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown) {
+            self.view.frame = CGRectMake((CGFloat) (screenWidth * .65), 0, (CGFloat) (screenWidth * .35), self.view.frame.size.height);
+        }
+        else {
+            self.view.frame = CGRectMake((CGFloat) (screenWidth * .74), 0, (CGFloat) (screenWidth * .26), self.view.frame.size.height);
+        }
+    }
+    else {
+        UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
+        if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
+            self.view.frame = CGRectMake(widthValue / 4, 0, widthValue - (widthValue / 4), self.view.frame.size.height);
+        }
+        else {
+            self.view.frame = CGRectMake(widthValue / 4, 0, widthValue - (widthValue / 4), self.view.frame.size.height);
+        }
+
+    }
+    self.buttonUpgrade.layer.cornerRadius = self.buttonUpgrade.frame.size.height / 2;
+}
+
 #pragma mark - Actions
 
 - (IBAction)buttonUpgrade:(UIButton *)sender {
@@ -356,7 +350,7 @@
     [self presentViewController:navController animated:YES completion:nil];
 }
 
-- (IBAction)showEveryThing:(id)sender {
+- (IBAction)showEverything:(id)sender {
     if (self.selected != nil) {
         [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
     }
@@ -371,7 +365,6 @@
                               andSubscriptionId:0];
 
     [Analytics event:EVSelectAll];
-
 }
 
 - (void)sectionSelected:(UIGestureRecognizer *)sender {
@@ -422,6 +415,10 @@
 - (IBAction)buttonFeedback:(UIButton *)sender {
     FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     [self presentViewController:feedController animated:YES completion:nil];
+}
+
+- (IBAction)selectedCellItem:(UIButton *)sender {
+    
 }
 
 @end
