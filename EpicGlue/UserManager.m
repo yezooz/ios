@@ -26,18 +26,17 @@
 
 + (UserManager *)instance {
     static UserManager *_instance = nil;
+    static dispatch_once_t once;
 
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
+    dispatch_once(&once, ^{
+        _instance = [[self alloc] init];
 
-            [_instance setNotifications];
+        [_instance setNotifications];
 
-            if ([_instance isLoggedIn]) {
-                [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
-            }
+        if ([_instance isLoggedIn]) {
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
         }
-    }
+    });
 
     return _instance;
 }

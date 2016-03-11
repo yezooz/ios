@@ -35,17 +35,16 @@
 
 + (SubscriptionManager *)instance {
     static SubscriptionManager *_instance = nil;
+    static dispatch_once_t once;
 
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
-            _instance.everythingList = [[SubscriptionList alloc] init];
-            _instance.usersList = [[SubscriptionList alloc] init];
-            _instance.counter = [[Counter alloc] initWithValue:@0];
+    dispatch_once(&once, ^{
+        _instance = [[self alloc] init];
+        _instance.everythingList = [[SubscriptionList alloc] init];
+        _instance.usersList = [[SubscriptionList alloc] init];
+        _instance.counter = [[Counter alloc] initWithValue:@0];
 
-            [_instance setNotifications];
-        }
-    }
+        [_instance setNotifications];
+    });
 
     return _instance;
 }

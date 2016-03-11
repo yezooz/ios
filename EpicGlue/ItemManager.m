@@ -37,39 +37,38 @@
 
 + (ItemManager *)instance {
     static ItemManager *_instance = nil;
+    static dispatch_once_t once;
 
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
+    dispatch_once(&once, ^{
+        _instance = [[self alloc] init];
 
-            _instance.readItems = [[ItemHashList alloc] init];
-            _instance.currentReadItemList = [[ItemHashList alloc] init];
-            _instance.currentItemList = [[ItemList alloc] init];
+        _instance.readItems = [[ItemHashList alloc] init];
+        _instance.currentReadItemList = [[ItemHashList alloc] init];
+        _instance.currentItemList = [[ItemList alloc] init];
 
-            CurrentSession *session = [CurrentSession instance];
-            if (session.selectedTopBarOption == 0) {
-                _instance.selectedTab = Unread;
-            }
-            else {
-                _instance.selectedTab = Glued;
-            }
-
-            if (session.selectedSubscriptionId != 0) {
-                Subscription *s = [[Subscription alloc] initWithJSON:@{@"id" : @(session.selectedSubscriptionId)}];
-                [_instance setNewDataSourceWithSubscription:s];
-            }
-            else if (session.selectedServiceShortName != nil) {
-                Service *s = [[Service alloc] initWithJSON:@{@"short_name" : session.selectedServiceShortName}];
-                [_instance setNewDataSourceWithService:s];
-            }
-            else {
-                _instance.dataSource = [[DataSource alloc] init];
-                [_instance.dataSource setOnlyNotRead:YES];
-            }
-
-            [_instance setNotifications];
+        CurrentSession *session = [CurrentSession instance];
+        if (session.selectedTopBarOption == 0) {
+            _instance.selectedTab = Unread;
         }
-    }
+        else {
+            _instance.selectedTab = Glued;
+        }
+
+        if (session.selectedSubscriptionId != 0) {
+            Subscription *s = [[Subscription alloc] initWithJSON:@{@"id" : @(session.selectedSubscriptionId)}];
+            [_instance setNewDataSourceWithSubscription:s];
+        }
+        else if (session.selectedServiceShortName != nil) {
+            Service *s = [[Service alloc] initWithJSON:@{@"short_name" : session.selectedServiceShortName}];
+            [_instance setNewDataSourceWithService:s];
+        }
+        else {
+            _instance.dataSource = [[DataSource alloc] init];
+            [_instance.dataSource setOnlyNotRead:YES];
+        }
+
+        [_instance setNotifications];
+    });
 
     return _instance;
 }

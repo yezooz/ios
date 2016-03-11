@@ -30,16 +30,16 @@
 
 + (APIClient *)instance {
     static APIClient *_instance = nil;
+    static dispatch_once_t once;
 
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
+    dispatch_once(&once, ^{
+        _instance = [[self alloc] init];
 
-            _instance.inFlight = 0;
+        _instance.inFlight = 0;
 
-            [_instance addObserver:(NSObject *) self forKeyPath:@"inFlight" options:NSKeyValueObservingOptionNew context:nil];
-        }
-    }
+        [_instance addObserver:(NSObject *) self forKeyPath:@"inFlight" options:NSKeyValueObservingOptionNew context:nil];
+
+    });
 
     return _instance;
 }

@@ -16,44 +16,54 @@
 
 }
 
-+ (UserClient *)instance {
++ (instancetype)instance {
     static UserClient *_instance = nil;
+    static dispatch_once_t once;
 
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
-        }
-    }
+    dispatch_once(&once, ^{
+        _instance = [[self alloc] init];
+    });
 
     return _instance;
 }
 
 - (void)me {
-    [self   GET:[self getURLWithSuffix:@"me"] onSuccess:^(JSONResponse *json) {
+    [self GET:[self getURLWithSuffix:@"me"]
+    onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileSuccess object:[RefreshProfileResponse fromJSON:json]];
-    } onFailure:^(APIError *error) {
+    }
+    onFailure:^(APIError *error) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:error];
-    }    notify:nil];
+    }
+       notify:nil];
 }
 
 - (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password {
     Payload *payload = [Payload withDictionary:@{@"email" : email, @"password" : password}];
 
-    [self  POST:[self getURLWithSuffix:@"login"] withPayload:payload onSuccess:^(JSONResponse *json) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:[LoginByEmailResponse fromJSON:json]];
-    } onFailure:^(APIError *error) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailFailure object:error];
-    }    notify:nil];
+    [self POST:[self getURLWithSuffix:@"login"]
+   withPayload:payload
+     onSuccess:^(JSONResponse *json) {
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:[LoginByEmailResponse fromJSON:json]];
+     }
+     onFailure:^(APIError *error) {
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailFailure object:error];
+     }
+        notify:nil];
 }
 
 - (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password {
     Payload *payload = [Payload withDictionary:@{@"email" : email, @"password" : password}];
 
-    [self  POST:[self getURLWithSuffix:@"register/email"] withPayload:payload onSuccess:^(JSONResponse *json) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:[RegisterByEmailResponse fromJSON:json]];
-    } onFailure:^(APIError *error) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailFailure object:error];
-    }    notify:nil];
+    [self POST:[self getURLWithSuffix:@"register/email"]
+   withPayload:payload
+     onSuccess:^(JSONResponse *json) {
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:[RegisterByEmailResponse fromJSON:json]];
+     }
+     onFailure:^(APIError *error) {
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailFailure object:error];
+     }
+        notify:nil];
 }
 
 - (void)registerViaDeviceId:(NSString *)deviceId {

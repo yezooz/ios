@@ -34,8 +34,9 @@
 
 + (CurrentSession *)instance {
     static CurrentSession *_instance = nil;
+    static dispatch_once_t once;
 
-    @synchronized (self) {
+    dispatch_once(&once, ^{
         if (_instance == nil) {
             _instance = [[self alloc] init];
 
@@ -101,7 +102,7 @@
                 _instance.readItemIds = [defaults arrayForKey:EGReadItemIds];
             }
         }
-    }
+    });
 
     return _instance;
 }

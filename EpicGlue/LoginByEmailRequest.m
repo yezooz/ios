@@ -12,8 +12,6 @@
     NSString *_email;
     NSString *_password;
 }
-@synthesize email = _email;
-@synthesize password = _password;
 
 + (id)fromJSON:(NSDictionary *)json {
     return [[LoginByEmailRequest alloc] initWithJSON:json];

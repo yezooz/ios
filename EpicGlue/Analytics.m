@@ -15,12 +15,11 @@
 
 + (Analytics *)instance {
     static Analytics *_instance = nil;
+    static dispatch_once_t once;
 
-    @synchronized (self) {
-        if (_instance == nil) {
-            _instance = [[self alloc] init];
-        }
-    }
+    dispatch_once(&once, ^{
+        _instance = [[self alloc] init];
+    });
 
     return _instance;
 }
