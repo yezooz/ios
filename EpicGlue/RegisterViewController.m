@@ -27,7 +27,6 @@
 @property(strong, nonatomic) IBOutlet UIButton *buttonAlreadyAccount;
 @property(strong, nonatomic) IBOutlet UIButton *buttonRegister;
 
-
 @end
 
 @implementation RegisterViewController
@@ -131,7 +130,6 @@
                                                                     nil];
         [alertView show];
     }
-
 }
 
 - (IBAction)buttonAlreadyAccount:(UIButton *)sender {
@@ -229,7 +227,6 @@
         [rootViewController.view addGestureRecognizer:appDelegate.slidingController.panGesture];
         appDelegate.slidingController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
         [self presentViewController:appDelegate.slidingController animated:YES completion:nil];
-
     }
 }
 

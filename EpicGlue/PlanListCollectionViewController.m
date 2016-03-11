@@ -22,7 +22,6 @@
     [super viewDidLoad];
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([PlanCollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class])];
 
-
     planArray = @[
         @{
             @"name" : NSLocalizedString(@"BASIC PLAN", nil),
@@ -59,7 +58,6 @@
     return 1;
 }
 
-
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
     return [planArray count];
 }
@@ -74,7 +72,6 @@
     cell.tag = indexPath.row;
 
     NSArray *stringArray = [planDict valueForKey:@"benefits"];
-    //
 
     NSTextAttachment *textAttachment = [[NSTextAttachment alloc] init];
     textAttachment.image = [UIImage imageNamed:@"CircleSmall.png"];
@@ -91,6 +88,7 @@
         NSMutableAttributedString *attributedStringTest = [[NSMutableAttributedString alloc] initWithString:benefitsString];
         [attributedString appendAttributedString:attributedStringTest];
     }
+
     cell.labelPlanDetail.font = [UIFont fontWithName:@"AvenirNext-Regular" size:16];
     cell.labelPlanDetail.attributedText = attributedString;
     cell.buttonChoose.tag = indexPath.row;

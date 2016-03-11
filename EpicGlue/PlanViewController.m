@@ -15,7 +15,6 @@
     IBOutlet UIView *planView;
     IBOutlet UILabel *labelMessage;
 
-
     IBOutlet UIView *viewBasePlan;
     IBOutlet UIView *viewProPlan;
     IBOutlet UIView *viewStarterPlan;
@@ -47,7 +46,6 @@
 
 - (IBAction)buttonDismiss:(UIButton *)sender {
     [self dismissViewControllerAnimated:YES completion:nil];
-
 }
 
 - (IBAction)buttonPlanA:(UIButton *)sender {
@@ -66,7 +64,6 @@
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
-
 - (void)hideView {
     labelMessage.text = @"Thank You";
     labelMessage.textAlignment = NSTextAlignmentCenter;
@@ -75,6 +72,6 @@
     [UIView transitionWithView:planView duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
         planView.hidden = YES;
     }               completion:nil];
-
 }
+
 @end
