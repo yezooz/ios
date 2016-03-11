@@ -11,13 +11,7 @@
 
 @implementation RefreshProfileResponse {
 
-@private
-    User *_user;
-    NSDictionary *_userJSON;
 }
-@synthesize user = _user;
-
-@synthesize userJSON = _userJSON;
 
 + (id)fromJSON:(JSONResponse *)json {
     return [[RefreshProfileResponse alloc] initWithJSON:json];

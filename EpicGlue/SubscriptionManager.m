@@ -22,16 +22,7 @@
 
 @implementation SubscriptionManager {
 
-@private
-    SubscriptionList *_everythingList;
-    SubscriptionList *_usersList;
-    Counter *_counter;
 }
-
-@synthesize everythingList = _everythingList;
-@synthesize usersList = _usersList;
-
-@synthesize counter = _counter;
 
 + (instancetype)instance {
     static SubscriptionManager *_instance = nil;

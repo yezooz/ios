@@ -8,12 +8,7 @@
 
 @implementation RegisterByEmailRequest {
 
-@private
-    NSString *_password;
-    NSString *_email;
 }
-@synthesize password = _password;
-@synthesize email = _email;
 
 + (id)fromJSON:(NSDictionary *)json {
     return [[RegisterByEmailRequest alloc] initWithJSON:json];

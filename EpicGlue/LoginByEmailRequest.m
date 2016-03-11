@@ -8,9 +8,6 @@
 
 @implementation LoginByEmailRequest {
 
-@private
-    NSString *_email;
-    NSString *_password;
 }
 
 + (id)fromJSON:(NSDictionary *)json {

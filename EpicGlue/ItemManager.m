@@ -27,12 +27,6 @@
 
 @implementation ItemManager {
 
-@private
-    ItemList *_currentItemList;
-    ItemHashList *_readItems;
-    DataSource *_dataSource;
-    SelectedTab _selectedTab;
-    ItemHashList *_currentReadItemList;
 }
 
 + (instancetype)instance {
@@ -41,7 +35,6 @@
 
     dispatch_once(&once, ^{
         _instance = [[self alloc] init];
-
         _instance.readItems = [[ItemHashList alloc] init];
         _instance.currentReadItemList = [[ItemHashList alloc] init];
         _instance.currentItemList = [[ItemList alloc] init];

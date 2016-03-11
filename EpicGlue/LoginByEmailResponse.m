@@ -10,11 +10,7 @@
 
 @implementation LoginByEmailResponse {
 
-@private
-    NSString *_token;
 }
-
-@synthesize token = _token;
 
 + (id)fromJSON:(JSONResponse *)json {
     return [[LoginByEmailResponse alloc] initWithJSON:json];

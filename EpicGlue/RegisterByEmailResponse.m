@@ -9,10 +9,7 @@
 
 @implementation RegisterByEmailResponse {
 
-@private
-    NSString *_token;
 }
-@synthesize token = _token;
 
 + (id)fromJSON:(JSONResponse *)json {
     return [[RegisterByEmailResponse alloc] initWithJSON:json];
