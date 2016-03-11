@@ -3,7 +3,7 @@
 //  EpicGlue
 //
 //  Created by Marek on 21/03/2015.
-//  Copyright (c) 2015 Only Epic Apps. All rights reserved.
+//  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
 @implementation ImageWithTitleCell

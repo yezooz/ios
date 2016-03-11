@@ -2,7 +2,7 @@
 //  ServiceViewCell.h
 //  EpicGlue
 //
-//  Copyright © 2015 Only Epic Apps. All rights reserved.
+//  Copyright © 2015-16 OnlyEpicApps. All rights reserved.
 //
 
 #import <UIKit/UIKit.h>

@@ -2,7 +2,7 @@
 // Currently supports Amplitude and Papertrail (via log)
 //
 // Created by Marek Mikuliszyn on 21/08/15.
-// Copyright (c) 2015 Only Epic Apps. All rights reserved.
+// Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
 #import <Foundation/Foundation.h>

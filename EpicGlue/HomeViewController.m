@@ -2,7 +2,7 @@
 //  HomeViewController.m
 //  EpicGlue
 //
-//  Copyright (c) 2015 Only Epic Apps. All rights reserved.
+//  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
 #import "HomeViewController.h"
