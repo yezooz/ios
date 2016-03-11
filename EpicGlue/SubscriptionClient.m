@@ -16,8 +16,6 @@
 
 @implementation SubscriptionClient {
 
-@private
-
 }
 
 + (instancetype)instance {

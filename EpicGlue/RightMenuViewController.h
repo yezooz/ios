@@ -25,6 +25,4 @@
 
 - (void)sectionSelected:(UIGestureRecognizer *)gestureRecognizer;
 
-+ (RightMenuViewController *)RightViewControllerMethod;
-
 @end

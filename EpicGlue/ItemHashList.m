@@ -48,5 +48,4 @@
     return (int) [self.array count];
 }
 
-
 @end
