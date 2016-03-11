@@ -20,8 +20,6 @@
 
 @implementation UserManager {
 
-@private
-
 }
 
 + (instancetype)instance {
@@ -33,9 +31,11 @@
 
         [_instance setNotifications];
 
-        if ([_instance isLoggedIn]) {
-            [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
-        }
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+            if ([_instance isLoggedIn]) {
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
+            }
+        });
     });
 
     return _instance;
