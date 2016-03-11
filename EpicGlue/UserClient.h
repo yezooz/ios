@@ -9,7 +9,7 @@
 
 @interface UserClient : APIClient
 
-+ (UserClient *)instance;
++ (instancetype)instance;
 
 - (void)me;
 

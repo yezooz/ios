@@ -15,7 +15,7 @@
 
 @interface SubscriptionClient : APIClient
 
-+ (SubscriptionClient *)instance;
++ (instancetype)instance;
 
 - (void)getLists;
 

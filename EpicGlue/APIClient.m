@@ -28,7 +28,7 @@
 
 @synthesize inFlight = _inFlight;
 
-+ (APIClient *)instance {
++ (instancetype)instance {
     static APIClient *_instance = nil;
     static dispatch_once_t once;
 

@@ -33,7 +33,7 @@
 
 @synthesize counter = _counter;
 
-+ (SubscriptionManager *)instance {
++ (instancetype)instance {
     static SubscriptionManager *_instance = nil;
     static dispatch_once_t once;
 

@@ -20,7 +20,7 @@
 
 }
 
-+ (SubscriptionClient *)instance {
++ (instancetype)instance {
     static SubscriptionClient *_instance = nil;
     static dispatch_once_t once;
 

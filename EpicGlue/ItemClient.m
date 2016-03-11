@@ -16,7 +16,7 @@
 
 }
 
-+ (ItemClient *)instance {
++ (instancetype)instance {
     static ItemClient *_instance = nil;
     static dispatch_once_t once;
 

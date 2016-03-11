@@ -12,7 +12,7 @@
 
 @interface ItemClient : APIClient
 
-+ (ItemClient *)instance;
++ (instancetype)instance;
 
 - (void)getItems:(NSString *)query
        onSuccess:(void (^)(ItemList *items))success

@@ -35,7 +35,7 @@
     ItemHashList *_currentReadItemList;
 }
 
-+ (ItemManager *)instance {
++ (instancetype)instance {
     static ItemManager *_instance = nil;
     static dispatch_once_t once;
 

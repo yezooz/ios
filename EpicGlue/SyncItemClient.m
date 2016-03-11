@@ -14,7 +14,7 @@
 
 }
 
-+ (SyncItemClient *)instance {
++ (instancetype)instance {
     static SyncItemClient *_instance = nil;
     static dispatch_once_t once;
 

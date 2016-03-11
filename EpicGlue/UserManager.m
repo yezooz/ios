@@ -24,7 +24,7 @@
 
 }
 
-+ (UserManager *)instance {
++ (instancetype)instance {
     static UserManager *_instance = nil;
     static dispatch_once_t once;
 

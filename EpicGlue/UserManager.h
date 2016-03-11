@@ -9,7 +9,7 @@
 
 @interface UserManager : NSObject
 
-+ (UserManager *)instance;
++ (instancetype)instance;
 
 - (bool)isLoggedIn;
 

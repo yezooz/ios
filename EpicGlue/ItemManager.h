@@ -26,7 +26,7 @@
 
 @property(nonatomic) SelectedTab selectedTab;
 
-+ (ItemManager *)instance;
++ (instancetype)instance;
 
 - (void)setNotifications;
 

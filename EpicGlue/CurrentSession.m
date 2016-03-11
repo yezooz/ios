@@ -32,7 +32,7 @@
 
 @synthesize currentUserJSON = _currentUserJSON;
 
-+ (CurrentSession *)instance {
++ (instancetype)instance {
     static CurrentSession *_instance = nil;
     static dispatch_once_t once;
 

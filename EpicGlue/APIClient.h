@@ -21,7 +21,7 @@
 @property(atomic) AMPDeviceInfo *deviceInfo;
 @property(atomic) int inFlight;
 
-+ (APIClient *)instance;
++ (instancetype)instance;
 
 - (NSURL *)getURLWithSuffix:(NSString *)suffix;
 

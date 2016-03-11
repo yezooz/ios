@@ -9,7 +9,7 @@
 
 
 @interface Analytics : NSObject
-+ (Analytics *)instance;
++ (instancetype)instance;
 
 // Submit user events
 + (void)event:(NSString *)event;

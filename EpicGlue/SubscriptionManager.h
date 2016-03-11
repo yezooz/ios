@@ -17,7 +17,7 @@
 
 @property(atomic) Counter *counter;
 
-+ (SubscriptionManager *)instance;
++ (instancetype)instance;
 
 - (void)setNotifications;
 

@@ -13,7 +13,7 @@
 
 }
 
-+ (Analytics *)instance {
++ (instancetype)instance {
     static Analytics *_instance = nil;
     static dispatch_once_t once;
 

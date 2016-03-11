@@ -15,7 +15,7 @@
 
 @interface SyncItemClient : APIClient <SyncableItemList>
 
-+ (SyncItemClient *)instance;
++ (instancetype)instance;
 
 - (NSURL *)getURLWithDS:(DataSource *)ds;
 
