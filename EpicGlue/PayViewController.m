@@ -8,7 +8,6 @@
 #import "PayViewController.h"
 
 @interface PayViewController () {
-
     IBOutlet UIButton *buttonClose;
 
     IBOutlet UIView *borderView;
@@ -53,7 +52,6 @@
 
 - (IBAction)buttonDismiss:(UIButton *)sender {
     [self dismissViewControllerAnimated:YES completion:nil];
-
 }
 
 - (IBAction)buttonPlanA:(UIButton *)sender {
@@ -66,13 +64,11 @@
 
 - (IBAction)buttonPlanC:(UIButton *)sender {
     [self hideView];
-
 }
 
 - (IBAction)buttonClose:(UIButton *)sender {
     [self dismissViewControllerAnimated:YES completion:nil];
 }
-
 
 - (void)hideView {
     labelMessage.text = @"Thank You";
@@ -82,6 +78,5 @@
     [UIView transitionWithView:planView duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
         planView.hidden = YES;
     }               completion:nil];
-
 }
 @end
