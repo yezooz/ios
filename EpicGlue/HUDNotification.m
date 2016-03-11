@@ -10,12 +10,9 @@
 
 @implementation HUDNotification {
 
-@private
-    UIView *_view;
 }
-@synthesize view = _view;
 
-- (HUDNotification *)initWithView:(UIView *)view {
+- (instancetype)initWithView:(UIView *)view {
     self = [super init];
     self.view = view;
     return self;

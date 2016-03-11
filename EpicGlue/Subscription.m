@@ -10,25 +10,9 @@
 
 @implementation Subscription {
 
-@private
-    NSNumber *_subscriptionId;
-    NSString *_value;
-    NSDate *_lastRefreshAt;
-    NSString *_status;
-    BOOL _hasSubscribed;
-    NSString *_icon;
-    Counter *_counter;
 }
-@synthesize subscriptionId = _subscriptionId;
-@synthesize value = _value;
-@synthesize lastRefreshAt = _lastRefreshAt;
-@synthesize status = _status;
-@synthesize hasSubscribed = _hasSubscribed;
-@synthesize icon = _icon;
 
-@synthesize counter = _counter;
-
-- (id)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super self];
     _subscriptionId = json[@"id"];
     _icon = json[@"icon"];
@@ -44,10 +28,5 @@
 
     return self;
 }
-
-+ (Subscription *)fromJSON:(NSDictionary *)json {
-    return [[Subscription alloc] initWithJSON:json];
-}
-
 
 @end

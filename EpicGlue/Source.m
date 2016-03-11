@@ -10,37 +10,14 @@
 
 
 @implementation Source {
-@private
-    NSNumber *_sourceId;
-    NSString *_name;
-    NSString *_description;
-    NSString *_icon;
-    BOOL _valueAllowed;
-    NSString *_value;
-    NSString *_valueHint;
-    NSArray *_subscriptions;
-    NSNumber *_count;
-    Counter *_counter;
-    BOOL _isLocked;
+
 }
 
-@synthesize sourceId = _sourceId;
-
-@synthesize subscriptions = _subscriptions;
-@synthesize name = _name;
-@synthesize description = _description;
-@synthesize icon = _icon;
-@synthesize valueAllowed = _valueAllowed;
-@synthesize value = _value;
-@synthesize valueHint = _valueHint;
-@synthesize counter = _counter;
-@synthesize isLocked = _isLocked;
-
-- (id)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _sourceId = json[@"id"];
     _name = json[@"name"];
-    _description = json[@"description"];
+    _sourceDescription = json[@"description"];
     _icon = json[@"icon"];
     _value = json[@"value"];
     _valueAllowed = [json[@"value_allowed"] boolValue];
@@ -62,10 +39,6 @@
     _subscriptions = subs;
 
     return self;
-}
-
-+ (Source *)fromJSON:(NSDictionary *)json {
-    return [[Source alloc] initWithJSON:json];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath

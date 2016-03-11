@@ -11,13 +11,9 @@
 
 @property(readonly) NSString *name;
 @property(readonly) NSString *shortName;
-@property(readonly) NSString *description;
+@property(readonly) NSString *planDescription;
 @property(readonly) NSNumber *ttl;
 @property(readonly) NSString *ttlDescription;
 @property(readonly) NSNumber *price;
-
-+ (Plan *)fromJSON:(NSDictionary *)json;
-
-- (id)initWithJSON:(NSDictionary *)json;
 
 @end

@@ -14,27 +14,9 @@
 
 @implementation DataSource {
 
-@private
-    NSMutableArray *_itemIDs;
-    NSMutableArray *_blacklistItemIDs;
-    NSMutableArray *_services;
-    NSMutableArray *_subscriptions;
-    NSMutableArray *_tags;
-    NSMutableArray *_authors;
-    NSMutableArray *_mediaTypes;
-    NSMutableArray *_searchQueries;
-    NSDate *_before;
-    NSDate *_after;
-    BOOL _onlyRead;
-    BOOL _onlyNotRead;
-    BOOL _onlyPinned;
-    BOOL _onlyNotPinned;
-
 }
 
-@synthesize itemIDs = _itemIDs;
-
-- (id)init {
+- (instancetype)init {
     self = [super init];
     if (self) {
         _itemIDs = [NSMutableArray array];

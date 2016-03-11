@@ -9,18 +9,9 @@
 
 @implementation Image {
 
-@private
-    MediaSize _sizeName;
-    NSString *_URL;
-    NSNumber *_width;
-    NSNumber *_height;
 }
-@synthesize URL = _URL;
-@synthesize width = _width;
-@synthesize height = _height;
-@synthesize sizeName = _sizeName;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
     _sizeName = [Helpers mediaSizeByString:json[@"size_name"]];
@@ -29,10 +20,6 @@
     _height = json[@"height"];
 
     return self;
-}
-
-+ (Image *)fromJSON:(NSDictionary *)j {
-    return [[Image alloc] initWithJSON:j];
 }
 
 @end

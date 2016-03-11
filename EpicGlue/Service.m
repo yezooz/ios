@@ -13,37 +13,15 @@
 
 @implementation Service {
 
-@private
-    NSNumber *_serviceId;
-    ServiceCategory *_category;
-    NSArray *_sources;
-    NSString *_shortName;
-    NSString *_name;
-    NSString *_description;
-    NSString *_icon;
-    Counter *_counter;
-    NSString *_unlockURL;
 }
 
-@synthesize serviceId = _serviceId;
-@synthesize shortName = _shortName;
-@synthesize description = _description;
-@synthesize category = _category;
-@synthesize sources = _sources;
-@synthesize name = _name;
-@synthesize icon = _icon;
-
-@synthesize counter = _counter;
-
-@synthesize unlockURL = _unlockURL;
-
-- (id)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _category = [ServiceCategory fromJSON:json[@"category"]];
     _serviceId = (NSNumber *) json[@"id"];
     _shortName = json[@"short_name"];
     _name = json[@"name"];
-    _description = json[@"description"];
+    _serviceDescription = json[@"description"];
     _icon = json[@"icon"];
     _isLocked = [json[@"is_locked"] boolValue];
     _unlockURL = json[@"unlock_url"];
@@ -60,10 +38,6 @@
     _sources = sources;
 
     return self;
-}
-
-+ (Service *)fromJSON:(NSDictionary *)json {
-    return [[Service alloc] initWithJSON:json];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath

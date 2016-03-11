@@ -17,13 +17,11 @@
 @property(readonly) NSArray *sources;
 @property(readonly) NSString *shortName;
 @property(readonly) NSString *name;
-@property(readonly) NSString *description;
+@property(readonly) NSString *serviceDescription;
 @property(readonly) NSString *icon;
 @property(readonly) BOOL isLocked;
 @property(readonly) NSString *unlockURL;
 
 @property(atomic) Counter *counter;
-
-+ (Service *)fromJSON:(NSDictionary *)json;
 
 @end

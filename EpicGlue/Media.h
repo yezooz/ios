@@ -12,10 +12,8 @@
 
 @interface Media : Model
 
-@property(readonly) NSArray *images;
-@property(readonly) NSArray *videos;
-
-+ (Media *)fromJSON:(NSDictionary *)j;
+@property(nonatomic) NSArray *images;
+@property(nonatomic) NSArray *videos;
 
 - (int)numberOfImages;
 

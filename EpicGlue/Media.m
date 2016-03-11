@@ -10,13 +10,9 @@
 
 @implementation Media {
 
-@private
-    NSArray *_images;
-    NSArray *_videos;
 }
-@synthesize images = _images;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
     NSMutableArray *images = [NSMutableArray array];
@@ -32,10 +28,6 @@
     _videos = videos;
 
     return self;
-}
-
-+ (Media *)fromJSON:(NSDictionary *)j {
-    return [[Media alloc] initWithJSON:j];
 }
 
 - (int)numberOfImages {
@@ -105,6 +97,5 @@
 
     return nil;
 }
-
 
 @end

@@ -9,24 +9,9 @@
 
 @implementation User {
 
-@private
-    int _userId;
-    NSString *_username;
-    Plan *_plan;
-    NSString *_email;
-    NSString *_facebookId;
-    NSString *_twitterId;
-    NSString *_instagramId;
 }
-@synthesize userId = _userId;
-@synthesize username = _username;
-@synthesize plan = _plan;
-@synthesize email = _email;
-@synthesize facebookId = _facebookId;
-@synthesize twitterId = _twitterId;
-@synthesize instagramId = _instagramId;
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
     _userId = [json[@"id"] intValue];
@@ -38,10 +23,6 @@
     _plan = [Plan fromJSON:json[@"plan"]];
 
     return self;
-}
-
-+ (User *)fromJSON:(NSDictionary *)json {
-    return [[User alloc] initWithJSON:json];
 }
 
 @end

@@ -8,29 +8,7 @@
 
 @implementation CurrentSession {
 
-@private
-    NSDictionary *_currentUser;
-    NSString *_userToken;
-    BOOL _onboardingComplete;
-    NSUInteger _selectedTopBarOption;
-    NSUInteger _selectedSideBarOption;
-    NSArray *_readItemIds;
-    NSUInteger _selectedSourceId;
-    NSString *_selectedServiceShortName;
-    NSUInteger _selectedSubscriptionId;
-    NSString *_currentUserJSON;
 }
-
-@synthesize userToken = _userToken;
-@synthesize onboardingComplete = _onboardingComplete;
-@synthesize selectedTopBarOption = _selectedTopBarOption;
-@synthesize selectedSideBarOption = _selectedSideBarOption;
-@synthesize readItemIds = _readItemIds;
-@synthesize selectedSourceId = _selectedSourceId;
-@synthesize selectedServiceShortName = _selectedServiceShortName;
-@synthesize selectedSubscriptionId = _selectedSubscriptionId;
-
-@synthesize currentUserJSON = _currentUserJSON;
 
 + (instancetype)instance {
     static CurrentSession *_instance = nil;

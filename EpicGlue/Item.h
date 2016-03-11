@@ -19,7 +19,7 @@
 @property(readonly) NSString *mediaType;
 @property(readonly) NSString *service;
 @property(readonly) NSString *title;
-@property(readonly, copy) NSString *description;
+@property(readonly) NSString *itemDescription;
 @property(readonly) NSString *url;
 @property(readonly) NSString *urlIn;
 @property(readonly) NSString *urlExt;
@@ -35,8 +35,6 @@
 @property(readonly) NSDate *contentCreatedAt;
 @property(readonly) NSDate *createdAt;
 @property(readonly) NSDate *updatedAt;
-
-+ (Item *)fromJSON:(NSDictionary *)json;
 
 - (NSString *)getSourceDescription;
 

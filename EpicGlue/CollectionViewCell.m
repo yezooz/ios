@@ -102,8 +102,8 @@
         [self.labelTitle setText:@""];
     }
 
-    if (![item.description isEqual:[NSNull null]]) {
-        [self.labelDescription setText:item.description];
+    if (![item.itemDescription isEqual:[NSNull null]]) {
+        [self.labelDescription setText:item.itemDescription];
     } else {
         [self.labelDescription setText:@""];
     }
@@ -515,7 +515,7 @@
     {
         // For Description link
         NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
-        NSArray *results = [linkDetector matchesInString:item.description options:0 range:NSMakeRange(0, [item.description length])];
+        NSArray *results = [linkDetector matchesInString:item.itemDescription options:0 range:NSMakeRange(0, [item.itemDescription length])];
 
         for (NSTextCheckingResult *result in results) {
 
@@ -574,14 +574,14 @@
 
     NSMutableAttributedString *descAttributedString = nil;
 
-    if (![item.description isEqual:[NSNull null]]) {
+    if (![item.itemDescription isEqual:[NSNull null]]) {
         UIFont *font = [self AvenirNext_Regular_16];
         NSMutableParagraphStyle *paragraphStyle = [self paragraphStyleFormat:font];
 
-        descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.description attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+        descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.itemDescription attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
         descriptionHeight = [self descriptionHeight:descAttributedString item:item cellWidth:cellWidth];
 
-        if ([item.description length]) {
+        if ([item.itemDescription length]) {
             descriptionLabelTop = 5;
         }
     }

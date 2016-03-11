@@ -8,13 +8,6 @@
 
 @implementation Location {
 
-@private
-    float _lat;
-    float _lon;
-    NSString *_name;
 }
-@synthesize lat = _lat;
-@synthesize lon = _lon;
-@synthesize name = _name;
 
 @end

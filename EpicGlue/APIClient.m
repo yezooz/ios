@@ -18,15 +18,7 @@
 
 @implementation APIClient {
 
-@private
-    AFHTTPRequestOperationManager *_manager;
-    AMPDeviceInfo *_deviceInfo;
-    int _inFlight;
 }
-@synthesize manager = _manager;
-@synthesize deviceInfo = _deviceInfo;
-
-@synthesize inFlight = _inFlight;
 
 + (instancetype)instance {
     static APIClient *_instance = nil;
@@ -34,11 +26,9 @@
 
     dispatch_once(&once, ^{
         _instance = [[self alloc] init];
-
         _instance.inFlight = 0;
 
         [_instance addObserver:(NSObject *) self forKeyPath:@"inFlight" options:NSKeyValueObservingOptionNew context:nil];
-
     });
 
     return _instance;

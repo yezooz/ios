@@ -316,6 +316,10 @@
     [[SubscriptionManager instance] fetchCounters];
 }
 
+- (void)clickedSelectedIndex:(NSInteger)index {
+
+}
+
 - (void)dealloc {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
@@ -607,7 +611,7 @@
 
                     NSMutableAttributedString *descAttributedString = nil;
 
-                    if (![item.description isEqual:[NSNull null]]) {
+                    if (![item.itemDescription isEqual:[NSNull null]]) {
                         UIFont *font = [UIFont fontWithName:@"AvenirNext-Regular" size:16];
 
                         NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
@@ -626,7 +630,7 @@
                         paragraphStyle.hyphenationFactor = 0;
                         paragraphStyle.defaultTabInterval = 0;
 
-                        descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.description attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+                        descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.itemDescription attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
 
                         CGSize requiredDescHeight = [TTTAttributedLabel sizeThatFitsAttributedString:descAttributedString withConstraints:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
                         descriptionHeight = requiredDescHeight.height;
@@ -639,7 +643,7 @@
                             linkAttributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
 
                             NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
-                            NSArray *results = [linkDetector matchesInString:item.description options:0 range:NSMakeRange(0, [item.description length])];
+                            NSArray *results = [linkDetector matchesInString:item.itemDescription options:0 range:NSMakeRange(0, [item.itemDescription length])];
 
                             for (NSTextCheckingResult *result in results) {
 
@@ -649,7 +653,7 @@
                             }
                         }
 
-                        if ([item.description length]) {
+                        if ([item.itemDescription length]) {
                             descriptionLabelTop = 5;
                         }
                     }

@@ -19,8 +19,4 @@
 @property(readonly) NSString *instagramId;
 @property(readonly) Plan *plan;
 
-+ (User *)fromJSON:(NSDictionary *)json;
-
-- (id)initWithJSON:(NSDictionary *)json;
-
 @end

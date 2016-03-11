@@ -22,6 +22,4 @@
 
 @property(atomic) Counter *counter;
 
-+ (Subscription *)fromJSON:(NSDictionary *)json;
-
 @end
