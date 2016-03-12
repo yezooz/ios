@@ -182,5 +182,6 @@ FOUNDATION_EXPORT NSString *const EGOnboardingComplete;
 FOUNDATION_EXPORT NSString *const EGSelectedTopBarOption;
 FOUNDATION_EXPORT NSString *const EGSelectedSideBarOption;
 FOUNDATION_EXPORT NSString *const EGReadItemIds;
+FOUNDATION_EXPORT NSString *const EGSubscriptionListMode;
 
 @end

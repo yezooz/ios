@@ -18,6 +18,13 @@ static const DDLogLevel ddLogLevel =
 DDLogLevelError;
 #endif
 
+typedef NS_ENUM(NSInteger, SubscriptionListMode) {
+    SubscriptionListModeUnread,
+    SubscriptionListModeGlued,
+    SubscriptionListModeManage,
+    SubscriptionListModeAdd
+};
+
 @interface Settings : NSObject
 
 + (ItemColors *)colorForServiceName:(NSString *)name;

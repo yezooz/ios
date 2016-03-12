@@ -4,7 +4,6 @@
 //
 
 #import "CurrentSession.h"
-#import "Settings.h"
 
 @implementation CurrentSession
 
@@ -18,25 +17,9 @@
 
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
-            // TEMP!
-//            if ([defaults objectForKey:EGUserToken] == nil) {
+//            if (![defaults objectForKey:EGUserToken]) {
             [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
 //                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc" forKey:EGUserToken];
-//            }
-
-//            if ([defaults objectForKey:EGCurrentUser] == nil) {
-//                [defaults setObject:@{
-//                        @"id": @1,
-//                        @"username": @"test",
-//                        @"email": @"test@test.com",
-//                        @"plan": @{
-//                                @"name": @"Free",
-//                                @"short_name": @"free",
-//                                @"ttl": @0,
-//                                @"ttl_description": @"24 hours",
-//                                @"price": @0
-//                        }
-//                } forKey:EGCurrentUser];
 //            }
 
             _instance.currentUser = [defaults objectForKey:EGCurrentUser];
@@ -72,10 +55,16 @@
 
             _instance.onboardingComplete = [defaults boolForKey:EGOnboardingComplete];
 
-            if ([defaults arrayForKey:EGReadItemIds] == nil) {
+            if (![defaults arrayForKey:EGReadItemIds]) {
                 _instance.readItemIds = [NSArray array];
             } else {
                 _instance.readItemIds = [defaults arrayForKey:EGReadItemIds];
+            }
+
+            if (![defaults objectForKey:EGSubscriptionListMode]) {
+                _instance.subscriptionListMode = SubscriptionListModeUnread;
+            } else {
+                _instance.subscriptionListMode = (SubscriptionListMode) [defaults integerForKey:EGSubscriptionListMode];
             }
         }
     });
@@ -87,7 +76,7 @@
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     self.currentUserJSON = [defaults stringForKey:EGCurrentUser];
 
-    if (self.currentUserJSON == nil) {
+    if (!self.currentUserJSON) {
         return nil;
     }
 
@@ -170,6 +159,13 @@
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setBool:onboardingComplete forKey:EGOnboardingComplete];
+}
+
+- (void)setSubscriptionListMode:(SubscriptionListMode)subscriptionListMode {
+    _subscriptionListMode = subscriptionListMode;
+
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    [defaults setInteger:subscriptionListMode forKey:EGSubscriptionListMode];
 }
 
 @end

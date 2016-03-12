@@ -37,6 +37,7 @@ NSString *const EGOnboardingComplete = @"EGOnboardingComplete";
 NSString *const EGSelectedTopBarOption = @"EGSelectedTopBarOption";
 NSString *const EGSelectedSideBarOption = @"EGSelectedSideBarOption";
 NSString *const EGReadItemIds = @"EGReadItemIds";
+NSString *const EGSubscriptionListMode = @"EGSubscriptionListMode";
 
 // Epic Event
 NSString *const EVAppOpen = @"App Open";

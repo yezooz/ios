@@ -5,6 +5,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Settings.h"
 
 @interface CurrentSession : NSObject
 
@@ -18,6 +19,7 @@
 @property(nonatomic) NSInteger selectedTopBarOption;
 @property(nonatomic) NSInteger selectedSideBarOption;
 @property(nonatomic) NSArray *readItemIds;
+@property(nonatomic) SubscriptionListMode subscriptionListMode;
 
 + (instancetype)instance;
 

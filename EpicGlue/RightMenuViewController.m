@@ -28,13 +28,6 @@
 #import "ItemColors.h"
 #import "PlanListCollectionViewController.h"
 
-typedef NS_ENUM(NSInteger, SubscriptionListMode) {
-    UnreadSubscriptionsMode,
-    GluedSubscriptionsMode,
-    ManageSubscriptionsMode,
-    AddSubscriptionsMode
-};
-
 @interface RightMenuViewController () <HeaderViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
@@ -42,38 +35,25 @@ typedef NS_ENUM(NSInteger, SubscriptionListMode) {
 @property(strong, nonatomic) IBOutlet UITableView *tableView;
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllAndUnread;
 @property(strong, nonatomic) IBOutlet UIButton *buttonLogout;
-
-@property(nonatomic) SubscriptionListMode mode;
+@property(nonatomic) SubscriptionListMode listMode;
 
 - (void)updateMenu;
+
+- (void)loadDefaultSettings;
 
 - (NSString *)cellIdentifier;
 @end
 
-@implementation RightMenuViewController {
-
-}
+@implementation RightMenuViewController
 
 #pragma mark - ViewLifeCycle
 
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.segmentAllAndUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
-    self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
+    [self loadDefaultSettings];
 
-    NSString *username = [[[UserManager instance] user] username];
-    NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:username]];
-    [userNameString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 6)];
-
-    NSString *currentPlan = [[[[UserManager instance] user] plan] name];
-    NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[@"Your Plan is " stringByAppendingString:currentPlan]];
-    [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 12)];
-
-    self.labelUsername.attributedText = userNameString;
-    self.labelCurrentPlan.attributedText = currentPlanString;
-
-    //Hide logout Button
+    // Hide logout Button
     self.buttonLogout.hidden = YES;
 
     // TableView
@@ -88,13 +68,33 @@ typedef NS_ENUM(NSInteger, SubscriptionListMode) {
     [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
 
     [self setNotifications];
-
 }
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
 
     [self updateMenu];
+}
+
+- (void)loadDefaultSettings {
+    // All/Unread
+    self.segmentAllAndUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
+    self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
+
+    // Username
+    NSString *username = [[[UserManager instance] user] username];
+    NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:username]];
+    [userNameString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 6)];
+    self.labelUsername.attributedText = userNameString;
+
+    // Current Plan
+    NSString *currentPlan = [[[[UserManager instance] user] plan] name];
+    NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[@"Your Plan is " stringByAppendingString:currentPlan]];
+    [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 12)];
+    self.labelCurrentPlan.attributedText = currentPlanString;
+
+    // List display mode
+    self.listMode = [[CurrentSession instance] subscriptionListMode];
 }
 
 #pragma mark - Source
@@ -285,14 +285,14 @@ typedef NS_ENUM(NSInteger, SubscriptionListMode) {
 #pragma mark - Helpers
 
 - (NSString *)cellIdentifier {
-    SubscriptionListMode mode = UnreadSubscriptionsMode;
+    SubscriptionListMode mode = SubscriptionListModeUnread;
 
     switch (mode) {
-        case UnreadSubscriptionsMode:
-        case GluedSubscriptionsMode:
+        case SubscriptionListModeUnread:
+        case SubscriptionListModeGlued:
             return @"NameCell";
-        case ManageSubscriptionsMode:
-        case AddSubscriptionsMode:
+        case SubscriptionListModeManage:
+        case SubscriptionListModeAdd:
             return @"NameWithIconCell";
         default:
             return @"NameCell";
