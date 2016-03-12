@@ -6,9 +6,7 @@
 //  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <CocoaLumberjack/DDLogMacros.h>
 #import <QuartzCore/QuartzCore.h>
-
 #import "ItemCollectionViewController.h"
 #import "ItemList.h"
 #import "ItemManager.h"

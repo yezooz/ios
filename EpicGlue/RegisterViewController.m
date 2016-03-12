@@ -176,7 +176,6 @@
     NSArray *viewControllers = rootViewController.viewControllers;
 
     ItemCollectionViewController *itemVewController = [viewControllers firstObject];
-
     RightMenuViewController *rightViewController = [storyboard instantiateViewControllerWithIdentifier:@"RightMenuViewController"];
 
     CGRect screenRect = [[UIScreen mainScreen] bounds];

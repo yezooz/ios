@@ -5,19 +5,9 @@
 
 #import <UIKit/UIKit.h>
 #import "Settings.h"
-#import "DDLogMacros.h"
 #import "ItemColors.h"
 
-int ddLogLevel =
-#ifdef DEBUG
-        DDLogFlagVerbose;
-#else
-DDLogFlagError;
-#endif
-
-@implementation Settings {
-
-}
+@implementation Settings
 
 + (ItemColors *)colorForServiceName:(NSString *)name {
     NSDictionary *colors = @{

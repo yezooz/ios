@@ -5,7 +5,6 @@
 //  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <CocoaLumberjack/DDLogMacros.h>
 #import "RightMenuViewController.h"
 #import "RightMenuViewCell.h"
 #import "ECSlidingViewController.h"

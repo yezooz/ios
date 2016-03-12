@@ -6,9 +6,10 @@
 //  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <CocoaLumberjack/CocoaLumberjack.h>
+
 #import <ECSlidingViewController/ECSlidingViewController.h>
 #import "AppDelegate.h"
+#import <CocoaLumberjack/CocoaLumberjack.h>
 #import "Settings.h"
 #import "Amplitude.h"
 #import "Analytics.h"

@@ -6,11 +6,17 @@
 
 #import <Foundation/Foundation.h>
 #import "Constants.h"
+#import <CocoaLumberjack/CocoaLumberjack.h>
 
 @class UIColor;
 @class ItemColors;
 
-extern int ddLogLevel;
+static const DDLogLevel ddLogLevel =
+#ifdef DEBUG
+        DDLogLevelAll;
+#else
+DDLogLevelError;
+#endif
 
 @interface Settings : NSObject
 

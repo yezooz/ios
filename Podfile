@@ -9,7 +9,7 @@ target 'EpicGlue' do
   pod 'DateTools'
   pod 'NSDate+TimeAgo'
   pod 'TTTAttributedLabel'
-  pod 'CocoaLumberjack'
+  pod 'CocoaLumberjack', '~> 2.2.0'
   pod 'Amplitude-iOS'
   pod 'WYPopoverController', :git => 'https://github.com/sammcewan/WYPopoverController.git'
   pod 'RMStore', '~> 0.7'
