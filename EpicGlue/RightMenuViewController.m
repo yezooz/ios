@@ -10,7 +10,6 @@
 #import "ECSlidingViewController.h"
 #import "UIViewController+ECSlidingViewController.h"
 #import "SubscriptionList.h"
-#import "HeaderView.h"
 #import "Settings.h"
 #import "SubscriptionManager.h"
 #import "Service.h"
@@ -27,8 +26,11 @@
 #import "CurrentSession.h"
 #import "ItemColors.h"
 #import "PlanListCollectionViewController.h"
+#import "SelectedService.h"
+#import "HeaderServiceTableViewCell.h"
+#import "HeaderCommonTableViewCell.h"
 
-@interface RightMenuViewController () <HeaderViewDelegate>
+@interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
@@ -41,12 +43,14 @@
 
 - (void)loadDefaultSettings;
 
+- (void)setCounterByService:(Service *)service forHeaderView:(HeaderServiceTableViewCell *)headerView;
+
 - (NSString *)cellIdentifier;
 @end
 
 @implementation RightMenuViewController
 
-#pragma mark - ViewLifeCycle
+#pragma mark - View
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -97,7 +101,7 @@
     self.listMode = [[CurrentSession instance] subscriptionListMode];
 }
 
-#pragma mark - Source
+#pragma mark - Notifications
 
 - (void)setNotifications {
     [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
@@ -129,7 +133,7 @@
                                                   }];
 }
 
-#pragma mark - Section
+#pragma mark - Sections
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     NSMutableArray *arr = [NSMutableArray array];
@@ -148,12 +152,10 @@
     return [arr count];
 }
 
-// HeaderView
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    Service *service = self.visibleServices[(NSUInteger) section];
 
-    Service *service = self.visibleServices[(NSUInteger) (section)];
-
-    HeaderView *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderView"];
+    HeaderServiceTableViewCell *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderServiceTableViewCell"];
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
@@ -164,12 +166,7 @@
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
     [headerView setTag:section];
 
-    if ([service.counter.value longValue] >= 1000) {
-        headerView.labelCount.textAlignment = NSTextAlignmentLeft;
-        headerView.labelCount.text = @"(999+)";
-    } else {
-        headerView.labelCount.text = [NSString stringWithFormat:@"(%ld)", [service.counter.value longValue]];
-    }
+    [self setCounterByService:service forHeaderView:headerView];
 
     return headerView;
 }
@@ -178,7 +175,7 @@
     return 50;
 }
 
-#pragma mark - Cells
+#pragma mark - Rows
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     Service *s = self.visibleServices[(NSUInteger) (section)];
@@ -198,47 +195,35 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    Service *service = self.visibleServices[(NSUInteger) (indexPath.section)];
-    Source *source = nil;
-    Subscription *subscription = nil;
-
-    int total = 0;
-    for (Source *src in service.sources) {
-        for (Subscription *sub in src.subscriptions) {
-            if (!self.selectedAll && [sub.counter.value intValue] == 0) {
-                continue;
-            }
-
-            if (total++ == indexPath.row) {
-                source = src;
-                subscription = sub;
-
-                break;
-            }
-        }
-    }
+    SelectedService *selectedService = [self selectedServiceByIndexPath:indexPath];
 
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:[self cellIdentifier]];
 
-    cell.colorView.backgroundColor = [Settings colorForServiceName:service.shortName].buttonActive;
-    cell.colorViewOnDescription.backgroundColor = [Settings colorForServiceName:service.shortName].buttonActive;
-    cell.labelName.text = source.name;
-    if ([subscription.counter.value longValue] > 1000) {
-        cell.labelCount.text = @"(999+)";
-    } else {
-        cell.labelCount.text = [NSString stringWithFormat:@"(%ld)", [subscription.counter.value longValue]];
-    }
+    // Name
+    cell.labelName.text = selectedService.source.name;
 
-    if ([subscription.value length] > 0) {
-        cell.labelDescription.text = subscription.value;
+    // Description
+    if ([selectedService.subscription.value length] > 0) {
+        cell.labelDescription.text = selectedService.subscription.value;
     } else {
         cell.labelDescription.text = @"";
     }
 
-    if ([[CurrentSession instance] selectedSubscriptionId] == subscription.subscriptionId) {
+    // Counter
+    if ([selectedService.subscription.counter.value longValue] > 1000) {
+        cell.labelCount.text = @"(999+)";
+    } else {
+        cell.labelCount.text = [NSString stringWithFormat:@"(%ld)", [selectedService.subscription.counter.value longValue]];
+    }
+
+    // Select row
+    if ([[CurrentSession instance] selectedSubscriptionId] == selectedService.subscription.subscriptionId) {
         self.selected = indexPath;
         [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
     }
+
+    cell.colorView.backgroundColor = [Settings colorForServiceName:selectedService.service.shortName].buttonActive;
+    cell.colorViewOnDescription.backgroundColor = [Settings colorForServiceName:selectedService.service.shortName].buttonActive;
 
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     return cell;
@@ -282,7 +267,46 @@
     }];
 }
 
-#pragma mark - Helpers
+#pragma mark - Row Helpers
+
+- (void)setCounterByService:(Service *)service forHeaderView:(HeaderServiceTableViewCell *)headerView {
+    if ([service.counter.value longValue] >= 1000) {
+        headerView.labelCount.textAlignment = NSTextAlignmentLeft;
+        headerView.labelCount.text = @"(999+)";
+    } else {
+        headerView.labelCount.text = [NSString stringWithFormat:@"(%ld)", [service.counter.value longValue]];
+    }
+}
+
+- (NSArray *)currentListOfServicesToDisplay {
+    return self.visibleServices;
+}
+
+- (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath {
+    Service *service = [self currentListOfServicesToDisplay][(NSUInteger) indexPath.section];
+    Source *source = nil;
+    Subscription *subscription = nil;
+
+    NSInteger row = indexPath.row;
+
+    int currentRow = 0;
+    for (Source *src in service.sources) {
+        for (Subscription *sub in src.subscriptions) {
+            if (!self.selectedAll && [sub.counter.value intValue] == 0) {
+                continue;
+            }
+
+            if (currentRow++ == row) {
+                source = src;
+                subscription = sub;
+
+                break;
+            }
+        }
+    }
+
+    return [SelectedService selectedServiceWithService:service source:source subscription:subscription];
+}
 
 - (NSString *)cellIdentifier {
     SubscriptionListMode mode = SubscriptionListModeUnread;
@@ -298,6 +322,8 @@
             return @"NameCell";
     }
 }
+
+#pragma mark - Helpers
 
 - (void)updateMenu {
     CGRect screenRect = [[UIScreen mainScreen] bounds];

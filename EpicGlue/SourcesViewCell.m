@@ -11,10 +11,8 @@
 @implementation SourcesViewCell
 
 - (void)awakeFromNib {
-
     _labelSources.text = @"";
     [_buttonAdd setImage:[UIImage new] forState:UIControlStateNormal];
-    // Initialization code
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

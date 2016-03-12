@@ -13,8 +13,6 @@
 }
 
 - (void)awakeFromNib {
-    // Initialization code
-
     self.buttonAdd.layer.cornerRadius = self.buttonAdd.frame.size.width / 2;
     self.buttonAdd.layer.masksToBounds = YES;
     labelName.text = [NSString stringWithFormat:NSLocalizedString(@"HI,\n", @"HI,\n")];
