@@ -3,7 +3,6 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <CocoaLumberjack/DDLogMacros.h>
 #import "SubscriptionClient.h"
 #import "APIError.h"
 #import "Settings.h"

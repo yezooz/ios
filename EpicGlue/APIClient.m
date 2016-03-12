@@ -3,7 +3,6 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <CocoaLumberjack/DDLogMacros.h>
 #import <AFNetworking/AFHTTPRequestOperationManager.h>
 #import "APIClient.h"
 #import "APIError.h"

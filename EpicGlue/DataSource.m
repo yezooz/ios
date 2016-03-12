@@ -4,7 +4,6 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <CocoaLumberjack/DDLogMacros.h>
 #import "DataSource.h"
 #import "Item.h"
 #import "Service.h"

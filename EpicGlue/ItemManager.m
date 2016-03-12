@@ -5,7 +5,6 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <CocoaLumberjack/DDLogMacros.h>
 #import "ItemManager.h"
 #import "ItemList.h"
 #import "Item.h"
