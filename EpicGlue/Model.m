@@ -6,9 +6,7 @@
 #import "Model.h"
 
 
-@implementation Model {
-
-}
+@implementation Model
 
 + (instancetype)fromJSON:(NSDictionary *)json {
     return [[self alloc] initWithJSON:json];

@@ -197,7 +197,7 @@
         for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
             for (Source *source in service.sources) {
                 for (Subscription *subscription in source.subscriptions) {
-                    if ([[subscription.subscriptionId stringValue] isEqualToString:key]) {
+                    if (subscription.subscriptionId == [key integerValue]) {
                         if (![subscription.counter.value isEqualToNumber:value]) {
                             subscription.counter.value = value;
 

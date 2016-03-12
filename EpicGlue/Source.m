@@ -9,13 +9,11 @@
 #import "Counter.h"
 
 
-@implementation Source {
-
-}
+@implementation Source
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _sourceId = json[@"id"];
+    _sourceId = (NSInteger) json[@"id"];
     _name = json[@"name"];
     _sourceDescription = json[@"description"];
     _icon = json[@"icon"];

@@ -12,7 +12,7 @@
 
 @interface Service : Model
 
-@property(readonly) NSNumber *serviceId;
+@property(readonly) NSInteger serviceId;
 @property(readonly) ServiceCategory *category;
 @property(readonly) NSArray *sources;
 @property(readonly) NSString *shortName;

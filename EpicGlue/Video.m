@@ -7,19 +7,24 @@
 #import "Helpers.h"
 
 
-@implementation Video {
-
-}
+@implementation Video
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
     _sizeName = [Helpers mediaSizeByString:json[@"size_name"]];
     _URL = json[@"url"];
-    _width = json[@"width"];
-    _height = json[@"height"];
+    _width = (NSInteger) json[@"width"];
+    _height = (NSInteger) json[@"height"];
 
     return self;
+}
+
+- (CGFloat)ratio {
+    if (_width == 0 || _height == 0) {
+        return 0;
+    }
+    return (CGFloat) _height / (CGFloat) _width;
 }
 
 @end

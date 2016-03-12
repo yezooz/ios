@@ -125,7 +125,7 @@
     [defaults setObject:userToken forKey:EGUserToken];
 }
 
-- (void)setSelectedSourceId:(NSUInteger)selectedSourceId {
+- (void)setSelectedSourceId:(NSInteger)selectedSourceId {
     _selectedSourceId = selectedSourceId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
@@ -139,21 +139,21 @@
     [defaults setObject:selectedServiceShortName forKey:EGSelectedService];
 }
 
-- (void)setSelectedSubscriptionId:(NSUInteger)selectedSubscriptionId {
+- (void)setSelectedSubscriptionId:(NSInteger)selectedSubscriptionId {
     _selectedSubscriptionId = selectedSubscriptionId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:(NSInteger) selectedSubscriptionId forKey:EGSelectedSubscription];
 }
 
-- (void)setSelectedTopBarOption:(NSUInteger)selectedTopBarOption {
+- (void)setSelectedTopBarOption:(NSInteger)selectedTopBarOption {
     _selectedTopBarOption = selectedTopBarOption;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:selectedTopBarOption forKey:EGSelectedTopBarOption];
 }
 
-- (void)setSelectedSideBarOption:(NSUInteger)selectedSideBarOption {
+- (void)setSelectedSideBarOption:(NSInteger)selectedSideBarOption {
     _selectedSideBarOption = selectedSideBarOption;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];

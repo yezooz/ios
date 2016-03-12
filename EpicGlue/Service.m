@@ -3,22 +3,18 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-//#import <objc/runtime.h>
-//#import <Kiwi/KWValue.h>
 #import <CocoaLumberjack/DDLogMacros.h>
 #import "Service.h"
 #import "Source.h"
 #import "Counter.h"
 
 
-@implementation Service {
-
-}
+@implementation Service
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _category = [ServiceCategory fromJSON:json[@"category"]];
-    _serviceId = (NSNumber *) json[@"id"];
+    _serviceId = (NSInteger) (NSNumber *) json[@"id"];
     _shortName = json[@"short_name"];
     _name = json[@"name"];
     _serviceDescription = json[@"description"];

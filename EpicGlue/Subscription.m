@@ -8,13 +8,11 @@
 #import "Counter.h"
 
 
-@implementation Subscription {
-
-}
+@implementation Subscription
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super self];
-    _subscriptionId = json[@"id"];
+    _subscriptionId = (NSInteger) json[@"id"];
     _icon = json[@"icon"];
     _value = json[@"value"];
 //    _lastRefreshAt = [DateParser dateFromString:[json objectForKey:@"last_refresh_at"]];

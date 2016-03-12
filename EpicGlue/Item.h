@@ -8,6 +8,7 @@
 
 @class UIColor;
 @class Media;
+@class Location;
 
 @interface Item : Model
 
@@ -26,11 +27,9 @@
 @property(readonly) NSArray *tags;
 @property(nonatomic) BOOL isRead;
 @property(nonatomic) BOOL hasPin;
-@property(readonly) float lat;
-@property(readonly) float lon;
-@property(readonly) NSString *locationName;
-@property(readonly) NSNumber *points;
-@property(readonly) NSNumber *comments;
+@property(readonly) Location *location;
+@property(readonly) NSInteger points;
+@property(readonly) NSInteger comments;
 @property(readonly) NSArray *subs;
 @property(readonly) NSDate *contentCreatedAt;
 @property(readonly) NSDate *createdAt;

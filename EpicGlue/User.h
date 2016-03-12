@@ -11,7 +11,7 @@
 
 @interface User : Model
 
-@property(readonly) int userId;
+@property(readonly) NSInteger userId;
 @property(readonly) NSString *username;
 @property(readonly) NSString *email;
 @property(readonly) NSString *facebookId;

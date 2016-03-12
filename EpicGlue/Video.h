@@ -4,6 +4,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <CoreGraphics/CoreGraphics.h>
 #import "Model.h"
 #import "Constants.h"
 
@@ -12,7 +13,9 @@
 
 @property(readonly) MediaSize sizeName;
 @property(readonly) NSString *URL;
-@property(readonly) NSNumber *width;
-@property(readonly) NSNumber *height;
+@property(readonly) NSInteger width;
+@property(readonly) NSInteger height;
+
+- (CGFloat)ratio;
 
 @end

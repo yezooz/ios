@@ -4,13 +4,14 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <CoreGraphics/CoreGraphics.h>
 #import "Model.h"
 
 
 @interface Location : Model
 
-@property(readonly) float lat;
-@property(readonly) float lon;
+@property(readonly) CGFloat lat;
+@property(readonly) CGFloat lon;
 @property(readonly) NSString *name;
 
 @end

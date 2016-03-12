@@ -58,7 +58,7 @@
     return [[CurrentSession instance] setOnboardingComplete:YES];
 }
 
-- (void)setSelectedSourceId:(NSUInteger)sourceId service:(NSString *)service andSubscriptionId:(NSUInteger)subscriptionId {
+- (void)setSelectedSourceId:(NSInteger)sourceId service:(NSString *)service andSubscriptionId:(NSInteger)subscriptionId {
     CurrentSession *session = [CurrentSession instance];
     [session setSelectedSourceId:sourceId];
     [session setSelectedServiceShortName:service];

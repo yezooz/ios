@@ -7,10 +7,9 @@
 #import "Item.h"
 #import "DateParser.h"
 #import "Media.h"
+#import "Location.h"
 
-@implementation Item {
-
-}
+@implementation Item
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
@@ -24,13 +23,13 @@
     _url = json[@"url"];
     _urlIn = json[@"url_in"];
     _urlExt = json[@"url_ext"];
-    _points = json[@"point"];
-    _comments = json[@"comments"];
+    _points = (NSInteger) json[@"point"];
+    _comments = (NSInteger) json[@"comments"];
+    _location = [Location fromJSON:json];
     _tags = json[@"tags"];
     _subs = json[@"subs"];
     _isRead = [json[@"is_read"] boolValue];
     _hasPin = [json[@"is_pinned"] boolValue];
-    _locationName = json[@"location_name"];
     _createdAt = [DateParser dateFromString:json[@"created_at"]];
     _updatedAt = [DateParser dateFromString:json[@"updated_at"]];
 
@@ -40,13 +39,6 @@
 
     if (json[@"author_media"] != nil) {
         _authorMedia = [Media fromJSON:json[@"author_media"]];
-    }
-
-    if (json[@"lat"] != nil) {
-        _lat = [json[@"lat"] floatValue];
-    }
-    if (json[@"lon"] != nil) {
-        _lat = [json[@"lon"] floatValue];
     }
 
     return self;

@@ -25,8 +25,8 @@
 
 - (void)onboardingComplete;
 
-- (void)setSelectedSourceId:(NSUInteger)sourceId
+- (void)setSelectedSourceId:(NSInteger)sourceId
                     service:(NSString *)service
-          andSubscriptionId:(NSUInteger)subscriptionId;
+          andSubscriptionId:(NSInteger)subscriptionId;
 
 @end

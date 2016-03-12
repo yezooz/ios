@@ -9,7 +9,7 @@
 
 @interface ServiceCategory : Model
 
-@property(readonly) NSNumber *categoryId;
+@property(readonly) NSInteger categoryId;
 @property(readonly) NSString *name;
 @property(readonly) NSString *icon;
 

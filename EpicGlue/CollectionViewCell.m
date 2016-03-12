@@ -93,8 +93,8 @@
 - (void)setItem:(Item *)item {
 //    DDLogInfo(@"setItem:%@", item.itemId);
     _item = item;
-    [self.labelComment setText:[NSString stringWithFormat:@"(%d)", [item.comments intValue]]];
-    [self.labelLike setText:[NSString stringWithFormat:@"(%d)", [item.points intValue]]];
+    [self.labelComment setText:[NSString stringWithFormat:@"(%ld)", (long) item.comments]];
+    [self.labelLike setText:[NSString stringWithFormat:@"(%ld)", (long) item.points]];
 
     if (![item.title isEqual:[NSNull null]]) {
         [self.labelTitle setText:item.title];
@@ -169,16 +169,12 @@
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
 
-
-        float imageHeight = [img.height floatValue];
-        float imageWidth = [img.width floatValue];
-
         constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
                                                              attribute:NSLayoutAttributeHeight
                                                              relatedBy:NSLayoutRelationEqual
                                                                 toItem:self.viewImageContentView
                                                              attribute:NSLayoutAttributeWidth
-                                                            multiplier:imageHeight / imageWidth
+                                                            multiplier:((CGFloat) img.height / (CGFloat) img.width)
                                                               constant:0];
 
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
@@ -188,7 +184,7 @@
     } else if ([item.media numberOfImages] > 0) {
         Image *img = [item.media largeImage];
 
-        if (img.height == nil || img.width == nil) {
+        if (img.height == 0 || img.width == 0) {
             self.imageView.image = nil;
             [self.viewImageContentView removeConstraint:constraintAspectRatio];
             [self.viewImageContentView addConstraint:constraintImageContainerZeroHeight];
@@ -218,14 +214,12 @@
 
             [self.viewImageContentView removeConstraint:constraintAspectRatio];
 
-            float imageHeight = [img.height floatValue];
-            float imageWidth = [img.width floatValue];
             constraintAspectRatio = [NSLayoutConstraint constraintWithItem:self.viewImageContentView
                                                                  attribute:NSLayoutAttributeHeight
                                                                  relatedBy:NSLayoutRelationEqual
                                                                     toItem:self.viewImageContentView
                                                                  attribute:NSLayoutAttributeWidth
-                                                                multiplier:imageHeight / imageWidth
+                                                                multiplier:[img ratio]
                                                                   constant:0];
 
             [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
@@ -424,34 +418,16 @@
 }
 
 + (CGFloat)imageContentRatio:(Item *)item {
-    CGFloat imageContentRatio;
+    CGFloat imageContentRatio = 0;
 
-    if ([item.media numberOfVideos] > 0) {
-        Image *img = [item.media largeImage];
-        float imageHeight = [img.height floatValue];
-        float imageWidth = [img.width floatValue];
-        imageContentRatio = imageHeight / imageWidth;
-
-    } else if ([item.media numberOfImages] > 0) {
-
-        Image *img = [item.media largeImage];
-        if (img.height == nil || img.width == nil) {
-            imageContentRatio = 0;
-        } else {
-            float imageHeight = [img.height floatValue];
-            float imageWidth = [img.width floatValue];
-            imageContentRatio = imageHeight / imageWidth;
-        }
-    } else {
-
-        imageContentRatio = 0;
+    if ([item.media numberOfVideos] > 0 || [item.media numberOfImages] > 0) {
+        imageContentRatio = [[item.media largeImage] ratio];
     }
 
     return imageContentRatio;
 }
 
-
-//Time String
+// Time String
 
 + (NSString *)timeString:(Item *)item {
     return [NSString stringWithFormat:@"POSTED %@ BY %@", [item.createdAt dateTimeAgo], [item author]];

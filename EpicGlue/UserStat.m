@@ -6,8 +6,6 @@
 #import "UserStat.h"
 
 
-@implementation UserStat {
-
-}
+@implementation UserStat
 
 @end

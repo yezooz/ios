@@ -6,8 +6,6 @@
 #import "Token.h"
 
 
-@implementation Token {
-
-}
+@implementation Token
 
 @end

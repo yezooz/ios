@@ -58,7 +58,7 @@
             }
         }
 
-        dictServiceSubscriptionList[service.serviceId] = sourcesSubscription;
+        dictServiceSubscriptionList[@(service.serviceId)] = sourcesSubscription;
     }
 
     [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
@@ -111,7 +111,7 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     Service *service = [subscriptionListData serviceAtIndex:section];
 
-    NSArray *array = dictServiceSubscriptionList[service.serviceId];
+    NSArray *array = dictServiceSubscriptionList[@(service.serviceId)];
 
     return array.count;
 }
@@ -119,7 +119,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     Service *service = [subscriptionListData serviceAtIndex:indexPath.section];
 
-    NSArray *array = dictServiceSubscriptionList[service.serviceId];
+    NSArray *array = dictServiceSubscriptionList[@(service.serviceId)];
 
     id object = array[(NSUInteger) indexPath.row];
 
@@ -165,7 +165,7 @@
 - (void)clickedAddButton:(SourcesViewCell *)cell button:(UIButton *)addButton {
     Source *sourceForRow;
     Service *serviceForRow = [subscriptionListData serviceAtIndex:addButton.tag];
-    NSArray *array = dictServiceSubscriptionList[serviceForRow.serviceId];
+    NSArray *array = dictServiceSubscriptionList[@(serviceForRow.serviceId)];
 
     id object = array[(NSUInteger) cell.tag];
 
@@ -209,13 +209,13 @@
     if (buttonIndex != [alertView cancelButtonIndex]) {
         if (doSubscribe) {
             if (currentSource.valueAllowed && [[[alertView textFieldAtIndex:0] text] length] > 0) {
-                [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : currentSource.sourceId, @"value" : [[alertView textFieldAtIndex:0] text]}]];
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId), @"value" : [[alertView textFieldAtIndex:0] text]}]];
             } else if (!currentSource.valueAllowed) {
-                [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : currentSource.sourceId}]];
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId)}]];
             }
         }
         if (doUnsubscribe && currentSub != nil) {
-            [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id" : currentSub.subscriptionId}]];
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id" : @(currentSub.subscriptionId)}]];
         }
     }
 }

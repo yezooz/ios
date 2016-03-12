@@ -6,9 +6,7 @@
 #import "Plan.h"
 
 
-@implementation Plan {
-
-}
+@implementation Plan
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
@@ -16,7 +14,7 @@
     _name = json[@"name"];
     _shortName = json[@"short_name"];
     _planDescription = json[@"description"];
-    _ttl = json[@"ttl"];
+    _ttl = (NSInteger) json[@"ttl"];
     _ttlDescription = json[@"ttl_description"];
     _price = json[@"price"];
 

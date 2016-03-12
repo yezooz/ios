@@ -10,7 +10,7 @@
 
 @interface Source : Model
 
-@property(readonly) NSNumber *sourceId;
+@property(readonly) NSInteger sourceId;
 @property(readonly) NSArray *subscriptions;
 @property(readonly) NSString *name;
 @property(readonly) NSString *sourceDescription;

@@ -497,29 +497,19 @@
 //        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExpand];
         {
             {
-                CGFloat cellWidth = self.view.frame.size.width - 20;
+//                CGFloat cellWidth = self.view.frame.size.width - 20;
 
                 // Getting ImageView Height
                 CGFloat imageContentRatio;
 
                 if ([item.media numberOfVideos] > 0) {
                     Image *img = [item.media largeImage];
-                    float imageHeight = [img.height floatValue];
-                    float imageWidth = [img.width floatValue];
-                    imageContentRatio = imageHeight / imageWidth;
+                    imageContentRatio = img.ratio;
 
                 } else if ([item.media numberOfImages] > 0) {
-
                     Image *img = [item.media largeImage];
-                    if (img.height == nil || img.width == nil) {
-                        imageContentRatio = 0;
-                    } else {
-                        float imageHeight = [img.height floatValue];
-                        float imageWidth = [img.width floatValue];
-                        imageContentRatio = imageHeight / imageWidth;
-                    }
+                    imageContentRatio = img.ratio;
                 } else {
-
                     imageContentRatio = 0;
                 }
 

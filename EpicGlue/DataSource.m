@@ -67,7 +67,7 @@
 }
 
 - (void)addSubscription:(Subscription *)subscription {
-    [self.subscriptions addObject:[NSString stringWithFormat:@"%ld", (long) [subscription.subscriptionId integerValue]]];
+    [self.subscriptions addObject:[NSString stringWithFormat:@"%d", subscription.subscriptionId]];
 }
 
 - (void)addSearchQuery:(NSString *)query {

@@ -8,9 +8,7 @@
 #import "Video.h"
 
 
-@implementation Media {
-
-}
+@implementation Media
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
@@ -30,11 +28,11 @@
     return self;
 }
 
-- (int)numberOfImages {
+- (NSInteger)numberOfImages {
     return [self.images count];
 }
 
-- (int)numberOfVideos {
+- (NSInteger)numberOfVideos {
     return [self.videos count];
 }
 

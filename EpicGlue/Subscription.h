@@ -13,7 +13,7 @@
 
 @interface Subscription : Model
 
-@property(readonly) NSNumber *subscriptionId;
+@property(readonly) NSInteger subscriptionId;
 @property(readonly) NSString *icon;
 @property(readonly) NSString *value;
 @property(readonly) NSDate *lastRefreshAt;

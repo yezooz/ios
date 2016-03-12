@@ -6,13 +6,11 @@
 #import "ServiceProfile.h"
 
 
-@implementation ServiceProfile {
-
-}
+@implementation ServiceProfile
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _profileId = json[@"id"];
+    _profileId = (NSInteger) json[@"id"];
     _identifier = json[@"identifier"];
     _friendlyName = json[@"friendly_name"];
 

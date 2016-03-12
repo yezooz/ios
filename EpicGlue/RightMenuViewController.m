@@ -236,7 +236,7 @@ typedef NS_ENUM(NSInteger, SubscriptionListMode) {
         cell.labelDescription.text = @"";
     }
 
-    if ([[CurrentSession instance] selectedSubscriptionId] == [subscription.subscriptionId unsignedIntegerValue]) {
+    if ([[CurrentSession instance] selectedSubscriptionId] == subscription.subscriptionId) {
         self.selected = indexPath;
         [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
     }
@@ -272,14 +272,14 @@ typedef NS_ENUM(NSInteger, SubscriptionListMode) {
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
-    [[UserManager instance] setSelectedSourceId:(NSUInteger) [source.sourceId integerValue]
+    [[UserManager instance] setSelectedSourceId:source.sourceId
                                         service:service.shortName
-                              andSubscriptionId:(NSUInteger) [subscription.subscriptionId integerValue]];
+                              andSubscriptionId:subscription.subscriptionId];
 
     [Analytics event:EVSelectSubscription withProperties:@{
             @"service" : service.name,
             @"source" : source.name,
-            @"subscription" : subscription.subscriptionId
+            @"subscription" : @(subscription.subscriptionId)
     }];
 }
 
@@ -291,10 +291,12 @@ typedef NS_ENUM(NSInteger, SubscriptionListMode) {
     switch (mode) {
         case UnreadSubscriptionsMode:
         case GluedSubscriptionsMode:
-            return @"RightMenuViewCell";
+            return @"NameCell";
         case ManageSubscriptionsMode:
         case AddSubscriptionsMode:
-            return @"RightMenuWithIconViewCell";
+            return @"NameWithIconCell";
+        default:
+            return @"NameCell";
     }
 }
 

@@ -6,8 +6,6 @@
 #import "UserSocialProfile.h"
 
 
-@implementation UserSocialProfile {
-
-}
+@implementation UserSocialProfile
 
 @end

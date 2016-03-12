@@ -7,14 +7,12 @@
 #import "Plan.h"
 
 
-@implementation User {
-
-}
+@implementation User
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
 
-    _userId = [json[@"id"] intValue];
+    _userId = (NSInteger) json[@"id"];
     _username = json[@"username"];
     _email = json[@"email"];
     _facebookId = json[@"facebook_id"];

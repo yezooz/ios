@@ -11,12 +11,12 @@
 @property(nonatomic) NSDictionary *currentUser;
 @property(nonatomic) NSString *currentUserJSON;
 @property(nonatomic) NSString *userToken;
-@property(nonatomic) NSUInteger selectedSourceId;
+@property(nonatomic) NSInteger selectedSourceId;
 @property(nonatomic) NSString *selectedServiceShortName;
-@property(nonatomic) NSUInteger selectedSubscriptionId;
+@property(nonatomic) NSInteger selectedSubscriptionId;
 @property(nonatomic) BOOL onboardingComplete;
-@property(nonatomic) NSUInteger selectedTopBarOption;
-@property(nonatomic) NSUInteger selectedSideBarOption;
+@property(nonatomic) NSInteger selectedTopBarOption;
+@property(nonatomic) NSInteger selectedSideBarOption;
 @property(nonatomic) NSArray *readItemIds;
 
 + (instancetype)instance;

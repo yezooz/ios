@@ -15,9 +15,9 @@
 @property(nonatomic) NSArray *images;
 @property(nonatomic) NSArray *videos;
 
-- (int)numberOfImages;
+- (NSInteger)numberOfImages;
 
-- (int)numberOfVideos;
+- (NSInteger)numberOfVideos;
 
 - (Image *)largeImage;
 

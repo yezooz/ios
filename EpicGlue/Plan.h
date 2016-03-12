@@ -12,7 +12,7 @@
 @property(readonly) NSString *name;
 @property(readonly) NSString *shortName;
 @property(readonly) NSString *planDescription;
-@property(readonly) NSNumber *ttl;
+@property(readonly) NSInteger ttl;
 @property(readonly) NSString *ttlDescription;
 @property(readonly) NSNumber *price;
 

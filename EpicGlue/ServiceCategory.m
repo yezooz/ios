@@ -7,13 +7,11 @@
 #import "ServiceCategory.h"
 
 
-@implementation ServiceCategory {
-
-}
+@implementation ServiceCategory
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _categoryId = json[@"id"];
+    _categoryId = (NSInteger) json[@"id"];
     _name = json[@"name"];
     _icon = json[@"icon"];
 
