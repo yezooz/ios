@@ -10,8 +10,8 @@
 @implementation EmptyViewCell {
     __weak IBOutlet UILabel *labelName;
     __weak IBOutlet UILabel *labelSubscription;
-
 }
+
 - (void)awakeFromNib {
     // Initialization code
 

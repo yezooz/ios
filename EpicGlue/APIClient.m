@@ -15,9 +15,7 @@
 #import "AMPDeviceInfo.h"
 
 
-@implementation APIClient {
-
-}
+@implementation APIClient
 
 + (instancetype)instance {
     static APIClient *_instance = nil;

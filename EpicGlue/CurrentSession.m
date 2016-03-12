@@ -6,9 +6,7 @@
 #import "CurrentSession.h"
 #import "Settings.h"
 
-@implementation CurrentSession {
-
-}
+@implementation CurrentSession
 
 + (instancetype)instance {
     static CurrentSession *_instance = nil;

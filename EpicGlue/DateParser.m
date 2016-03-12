@@ -6,9 +6,7 @@
 #import "DateParser.h"
 
 
-@implementation DateParser {
-
-}
+@implementation DateParser
 
 // Converting "2013-04-18T08:49:58.157+0000" to NSDate
 + (NSDate *)dateFromString:(NSString *)dateString {

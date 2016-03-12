@@ -139,8 +139,6 @@ NSString *const ENRefreshProfileSuccess = @"ENRefreshProfileSuccess";
 NSString *const ENRefreshProfileFailure = @"ENRefreshProfileFailure";
 NSString *const ENRefreshProfileDone = @"ENRefreshProfileDone";
 
-@implementation Constants {
-
-}
+@implementation Constants
 
 @end

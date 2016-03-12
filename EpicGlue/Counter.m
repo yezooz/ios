@@ -6,9 +6,8 @@
 #import "Counter.h"
 
 
-@implementation Counter {
+@implementation Counter
 
-}
 - (instancetype)initWithValue:(NSNumber *)value {
     self = [super init];
     if (self) {

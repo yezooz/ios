@@ -6,9 +6,7 @@
 #import "Filter.h"
 
 
-@implementation Filter {
-
-}
+@implementation Filter
 
 - (id)getValue {
     return nil;

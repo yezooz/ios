@@ -11,9 +11,7 @@
 #import "Settings.h"
 
 
-@implementation DataSource {
-
-}
+@implementation DataSource
 
 - (instancetype)init {
     self = [super init];

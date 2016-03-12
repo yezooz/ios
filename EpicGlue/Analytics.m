@@ -8,9 +8,7 @@
 #import "Analytics.h"
 
 
-@implementation Analytics {
-
-}
+@implementation Analytics
 
 + (instancetype)instance {
     static Analytics *_instance = nil;
