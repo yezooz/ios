@@ -89,6 +89,7 @@
 
     if (service.isLocked) {
         [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"lockCanvas"] forState:UIControlStateNormal];
+        // TODO: use helper
         [cell.buttonLockUnlock setTintColor:[UIColor colorWithRed:(CGFloat) (25 / 255.0) green:(CGFloat) (151 / 255.0) blue:(CGFloat) (255.0 / 255.0) alpha:1.0]];
 
         cell.buttonLockUnlock.tag = section;
@@ -133,11 +134,13 @@
         if (!source.valueAllowed && [source.subscriptions count] > 0) {
             cell.labelSources.text = source.name;
             [cell.buttonAdd setImage:[UIImage imageNamed:@"cross"] forState:UIControlStateNormal];
+            // TODO: use helper
             [cell.buttonAdd setTintColor:[UIColor colorWithRed:(CGFloat) (25.0 / 255.0) green:(CGFloat) (151.0 / 255.0) blue:(CGFloat) (255.0 / 255.0) alpha:1.0]];
         }
         else if (source.isLocked) {
             cell.labelSources.text = source.name;
             [cell.buttonAdd setImage:[UIImage imageNamed:@"lockCanvas"] forState:UIControlStateNormal];
+            // TODO: use helper
             [cell.buttonAdd setTintColor:[UIColor colorWithRed:(CGFloat) (25.0 / 255.0) green:(CGFloat) (151.0 / 255.0) blue:(CGFloat) (255.0 / 255.0) alpha:1.0]];
         }
         else {

@@ -29,6 +29,7 @@
 #import "SelectedService.h"
 #import "HeaderServiceTableViewCell.h"
 #import "HeaderCommonTableViewCell.h"
+#import "UIColor+RGB.h"
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
@@ -38,6 +39,7 @@
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllAndUnread;
 @property(strong, nonatomic) IBOutlet UIButton *buttonLogout;
 @property(nonatomic) SubscriptionListMode listMode;
+@property NSInteger numberOfSpecialSections;
 
 - (void)updateMenu;
 
@@ -64,6 +66,8 @@
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderCommonTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderCommonTableViewCell"];
     [self.tableView registerNib:[UINib nibWithNibName:@"HeaderServiceTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderServiceTableViewCell"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
+
+    self.numberOfSpecialSections = 2;
 
     // Upgrade Button
     //    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
@@ -150,13 +154,29 @@
     }
     self.visibleServices = arr;
 
-    return [arr count];
+    return [arr count] + _numberOfSpecialSections;
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    if (self.numberOfSpecialSections >= 1 && section == 0) {
+        return [self headerForShowEverything];
+    } else if ((self.numberOfSpecialSections >= 2 && section == 1)) {
+        return [self headerForSubscribe];
+    } else {
+        return [self headerForServiceAtSection:section-self.numberOfSpecialSections];
+    }
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    return 50;
+}
+
+#pragma mark - Sections Helpers
+
+- (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section {
     Service *service = self.visibleServices[(NSUInteger) section];
 
-    HeaderServiceTableViewCell *headerView = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderServiceTableViewCell"];
+    HeaderServiceTableViewCell *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderServiceTableViewCell"];
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
@@ -172,14 +192,58 @@
     return headerView;
 }
 
-- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return 50;
+- (UITableViewHeaderFooterView *)headerForShowEverything {
+    HeaderCommonTableViewCell *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderCommonTableViewCell"];
+    headerView.delegate = self;
+    headerView.labelName.text = @"Everything";
+    headerView.buttonExpand.hidden = YES;
+
+    headerView.innerHeaderView.backgroundColor = [self colorForShowEverythingHeader];
+
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+    [headerView setTag:0];
+
+    return headerView;
+}
+
+- (UITableViewHeaderFooterView *)headerForSubscribe {
+    HeaderCommonTableViewCell *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderCommonTableViewCell"];
+    headerView.delegate = self;
+    headerView.labelName.text = @"Subscribe";
+    headerView.buttonExpand.hidden = NO;
+
+    headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
+
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+    [headerView setTag:1];
+
+    return headerView;
+}
+
+- (UIColor *)colorForShowEverythingHeader {
+    return [UIColor fromIntegerRed:2 Green:200 Blue:83];
+}
+
+- (UIColor *)colorForSubscribeHeader {
+    return [UIColor fromIntegerRed:255 Green:229 Blue:127];
+}
+
+- (UIColor *)colorForOddCell {
+    return [UIColor fromIntegerRed:255 Green:255 Blue:255];
+}
+
+- (UIColor *)colorForEvenCell {
+    return [UIColor fromIntegerRed:230 Green:233 Blue:235];
 }
 
 #pragma mark - Rows
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    Service *s = self.visibleServices[(NSUInteger) (section)];
+    if (section - self.numberOfSpecialSections < 0) {
+        return 0;
+    }
+
+    Service *s = self.visibleServices[(NSUInteger) (section - self.numberOfSpecialSections)];
     int count = 0;
     for (Source *source in s.sources) {
         for (Subscription *subscription in source.subscriptions) {

@@ -6,21 +6,23 @@
 #import <UIKit/UIKit.h>
 #import "Settings.h"
 #import "ItemColors.h"
+#import "UIColor+RGB.h"
 
 @implementation Settings
 
 + (ItemColors *)colorForServiceName:(NSString *)name {
-    NSDictionary *colors = @{
-            Instagram : [UIColor colorWithRed:(CGFloat) (18.0 / 255.0) green:(CGFloat) (86.0 / 255.0) blue:(CGFloat) (136.0 / 255.0) alpha:1.0],
-            HackerNews : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (102.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0],
-            Twitter : [UIColor colorWithRed:(CGFloat) (29.0 / 255.0) green:(CGFloat) (161.0 / 255.0) blue:(CGFloat) (242.0 / 255.0) alpha:1.0],
-            ProductHunt : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (85.0 / 255.0) blue:(CGFloat) (47.0 / 255.0) alpha:1.0],
-            Kickstarter : [UIColor colorWithRed:(CGFloat) (43.0 / 255.0) green:(CGFloat) (222.0 / 255.0) blue:(CGFloat) (115.0 / 255.0) alpha:1.0],
-            Reddit : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (69.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0],
-            Facebook : [UIColor colorWithRed:(CGFloat) (59.0 / 255.0) green:(CGFloat) (89.0 / 255.0) blue:(CGFloat) (153.0 / 255.0) alpha:1.0],
-            YouTube : [UIColor colorWithRed:(CGFloat) (230.0 / 255.0) green:(CGFloat) (33.0 / 255.0) blue:(CGFloat) (23.0 / 255.0) alpha:1.0],
-            Tumblr : [UIColor colorWithRed:(CGFloat) (54.0 / 255.0) green:(CGFloat) (70.0 / 255.0) blue:(CGFloat) (93.0 / 255.0) alpha:1.0],
-            RSS : [UIColor colorWithRed:(CGFloat) (255.0 / 255.0) green:(CGFloat) (162.0 / 255.0) blue:(CGFloat) (0.0 / 255.0) alpha:1.0]
+    NSDictionary *colors;
+    colors = @{
+        Instagram : [UIColor fromIntegerRed:18 Green:86 Blue:136],
+        HackerNews : [UIColor fromIntegerRed:255 Green:102 Blue:0],
+        Twitter : [UIColor fromIntegerRed:29 Green:161 Blue:242],
+        ProductHunt : [UIColor fromIntegerRed:255 Green:85 Blue:47],
+        Kickstarter : [UIColor fromIntegerRed:43 Green:222 Blue:115],
+        Reddit : [UIColor fromIntegerRed:255 Green:69 Blue:0],
+        Facebook : [UIColor fromIntegerRed:59 Green:89 Blue:153],
+        YouTube : [UIColor fromIntegerRed:230 Green:33 Blue:23],
+        Tumblr : [UIColor fromIntegerRed:54 Green:70 Blue:93],
+        RSS : [UIColor fromIntegerRed:255 Green:162 Blue:0]
     };
 
     UIColor *baseColor = [UIColor whiteColor];

@@ -6,9 +6,7 @@
 #import "Helpers.h"
 
 
-@implementation Helpers {
-
-}
+@implementation Helpers
 
 + (MediaSize)mediaSizeByString:(NSString *)name {
     if ([name isEqualToString:@"large"]) {

@@ -46,6 +46,7 @@
 
     // For LabelDescription
 //    NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
+    // TODO: use helper
 //    linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
 //    linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 //    linkAttributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];

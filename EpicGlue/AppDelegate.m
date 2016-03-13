@@ -31,6 +31,7 @@
     [DDLog addLogger:[DDASLLogger sharedInstance]];
     [DDLog addLogger:[DDTTYLogger sharedInstance]];
 
+    // TODO: use helper
     [[UINavigationBar appearance] setTintColor:[UIColor colorWithRed:0.137 green:0.347 blue:0.559 alpha:1.000]];
 
     storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];

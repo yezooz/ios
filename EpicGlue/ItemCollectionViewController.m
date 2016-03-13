@@ -81,6 +81,7 @@
     {
         {
             imageViewGlued = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"glued"]];
+            // TODO: use helper
             imageViewGlued.tintColor = [UIColor colorWithRed:(CGFloat) (5.0 / 255.0) green:(CGFloat) (195.0 / 255.0) blue:(CGFloat) (84.0 / 255.0) alpha:1];
             imageViewGlued.translatesAutoresizingMaskIntoConstraints = NO;
             [self.navigationController.navigationBar addSubview:imageViewGlued];
@@ -111,9 +112,6 @@
             imageViewCrocodileTeeth.translatesAutoresizingMaskIntoConstraints = NO;
 
             imageViewCrocodileTeeth.tintColor = [UIColor redColor];
-
-
-//            imageViewCrocodileTeeth.tintColor = [UIColor colorWithRed:255.0/256.0 green:229.0/256.0 blue:127.0/256.0 alpha:1.0];
 
             [crocodileTeethContainerView addSubview:imageViewCrocodileTeeth];
 
@@ -156,6 +154,7 @@
                 isGlue = NO;
                 isTeeth = YES;
                 [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+                // TODO: use helper
                 [self.unreadButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
                 self.unreadButton.userInteractionEnabled = NO;
                 self.gluedButton.userInteractionEnabled = YES;
@@ -172,6 +171,7 @@
                 isTeeth = NO;
 
                 [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+                // TODO: use helper
                 [self.gluedButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
                 self.unreadButton.userInteractionEnabled = YES;
                 self.gluedButton.userInteractionEnabled = NO;
@@ -198,6 +198,7 @@
         searchBarNav.layer.borderColor = viewSearch.backgroundColor.CGColor;
         searchBarNav.layer.borderWidth = 1;
         //        searchBar.layer.backgroundColor = [UIColor whiteColor].CGColor;
+        // TODO: use helper
         [searchBarNav setTintColor:[UIColor colorWithRed:0.216 green:0.506 blue:0.690 alpha:1.000]];
         searchBarNav.delegate = self;
         [viewSearch addSubview:searchBarNav];
@@ -555,6 +556,7 @@
 
                         // For LabelTitle
                         NSMutableDictionary *linkAttributedTitle = [NSMutableDictionary dictionary];
+                        // TODO: use helper
                         linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
                         linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 
@@ -626,6 +628,7 @@
                         {
                             // For Description link
                             NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
+                            // TODO: use helper
                             linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
                             linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
                             linkAttributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
@@ -997,6 +1000,7 @@
     isGlue = NO;
     isTeeth = YES;
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    // TODO: use helper
     [self.unreadButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled = NO;
     self.gluedButton.userInteractionEnabled = YES;
@@ -1018,6 +1022,7 @@
     isTeeth = NO;
 
     [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    // TODO: use helper
     [self.gluedButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled = YES;
     self.gluedButton.userInteractionEnabled = NO;

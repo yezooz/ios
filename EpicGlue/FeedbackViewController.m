@@ -107,6 +107,7 @@ static NSString *const kTextViewKey = @"Write here.";
     cell.textLabel.text = arrayTableData[(NSUInteger) indexPath.row];
     cell.textLabel.textColor = [UIColor whiteColor];
 
+    // TODO: use helper
     if (indexPath.row % 2 == 0) {
         cell.backgroundColor = [UIColor colorWithRed:(CGFloat) (49.0 / 255.0) green:(CGFloat) (57.0 / 255.0) blue:(CGFloat) (60.0 / 255.0) alpha:1];
     }

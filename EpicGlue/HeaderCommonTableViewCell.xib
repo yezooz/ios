@@ -14,24 +14,28 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="j6u-6s-n3L">
                     <rect key="frame" x="0.0" y="0.0" width="400" height="40"/>
                     <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="253" horizontalCompressionResistancePriority="755" verticalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dp2-TO-eJT">
-                            <rect key="frame" x="355" y="9" width="15" height="22"/>
-                            <color key="tintColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
-                            <state key="normal" image="downArrow">
-                                <color key="titleColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
-                            </state>
-                        </button>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Everything" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KY1-Ce-1E7">
-                            <rect key="frame" x="21" y="11" width="69" height="18"/>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Subscribe" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KY1-Ce-1E7">
+                            <rect key="frame" x="21" y="11" width="63" height="18"/>
                             <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
                             <nil key="highlightedColor"/>
                         </label>
+                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="253" horizontalCompressionResistancePriority="755" verticalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dp2-TO-eJT">
+                            <rect key="frame" x="355" y="9" width="25" height="25"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="25" id="Lge-wB-1b7"/>
+                                <constraint firstAttribute="height" constant="25" id="ToX-uz-MnM"/>
+                            </constraints>
+                            <color key="tintColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
+                            <state key="normal" image="addbigCanvas">
+                                <color key="titleColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
+                            </state>
+                        </button>
                     </subviews>
-                    <color key="backgroundColor" red="0.90196078430000004" green="0.91372549020000005" blue="0.92156862750000001" alpha="1" colorSpace="calibratedRGB"/>
+                    <color key="backgroundColor" red="0.92156862750000001" green="0.28932053397516655" blue="0.0002664186195130964" alpha="1" colorSpace="calibratedRGB"/>
                     <constraints>
-                        <constraint firstItem="KY1-Ce-1E7" firstAttribute="centerY" secondItem="Dp2-TO-eJT" secondAttribute="centerY" id="8dT-Ks-yCR"/>
+                        <constraint firstItem="KY1-Ce-1E7" firstAttribute="centerY" secondItem="Dp2-TO-eJT" secondAttribute="centerY" constant="-1.5" id="8dT-Ks-yCR"/>
                         <constraint firstItem="KY1-Ce-1E7" firstAttribute="centerY" secondItem="j6u-6s-n3L" secondAttribute="centerY" id="Juq-Vh-25b"/>
-                        <constraint firstAttribute="trailing" secondItem="Dp2-TO-eJT" secondAttribute="trailing" constant="30" id="LdX-zW-C1w"/>
+                        <constraint firstAttribute="trailing" secondItem="Dp2-TO-eJT" secondAttribute="trailing" constant="20" id="LdX-zW-C1w"/>
                         <constraint firstItem="KY1-Ce-1E7" firstAttribute="leading" secondItem="j6u-6s-n3L" secondAttribute="leading" constant="21" id="tZ9-Fe-lvp"/>
                     </constraints>
                 </view>
@@ -45,6 +49,7 @@
             <nil key="simulatedStatusBarMetrics"/>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
+                <outlet property="buttonExpand" destination="Dp2-TO-eJT" id="cFb-RW-mBq"/>
                 <outlet property="innerHeaderView" destination="j6u-6s-n3L" id="TnR-hr-v9N"/>
                 <outlet property="labelName" destination="KY1-Ce-1E7" id="nbb-qO-rKU"/>
             </connections>
@@ -52,6 +57,6 @@
         </view>
     </objects>
     <resources>
-        <image name="downArrow" width="15" height="15"/>
+        <image name="addbigCanvas" width="42" height="43"/>
     </resources>
 </document>
