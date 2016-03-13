@@ -196,7 +196,7 @@
             self.buttonRetry.hidden = YES;
             [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
 
-            }                                           failure:^(NSError *error) {
+            } failure:^(NSError *error) {
                 weakSelf.buttonRetry.hidden = NO;
 
                 NSLog(@"Fail: %@\nError: %@", urlImage, error);

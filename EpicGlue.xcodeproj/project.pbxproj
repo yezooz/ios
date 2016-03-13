@@ -940,31 +940,47 @@
 		EA544EF01AB45FC800B22EF6 /* Cells */ = {
 			isa = PBXGroup;
 			children = (
+				EADBA3261C9525E300319185 /* Subscriptions */,
+				EADBA3251C9525B800319185 /* RightMenu */,
 				C0E0B8551B4CCD2F00279581 /* CollectionViewCell.h */,
 				C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */,
 				C0E0B8571B4CCD2F00279581 /* CollectionViewCell.xib */,
 				85F10E4D1C86F043003C6B88 /* PlanCollectionViewCell.h */,
 				85F10E4E1C86F043003C6B88 /* PlanCollectionViewCell.m */,
 				85F10E4F1C86F043003C6B88 /* PlanCollectionViewCell.xib */,
+				1CF4E1981C82C81E002262B2 /* EmptyViewCell.h */,
+				1CF4E1991C82C81E002262B2 /* EmptyViewCell.m */,
+				1CF4E19A1C82C81E002262B2 /* EmptyViewCell.xib */,
+			);
+			name = Cells;
+			sourceTree = "<group>";
+		};
+		EADBA3251C9525B800319185 /* RightMenu */ = {
+			isa = PBXGroup;
+			children = (
 				1CC0889D1B58C4CC004EE41A /* RightMenuViewCell.h */,
 				1CC0889E1B58C4CC004EE41A /* RightMenuViewCell.m */,
-				4CABB3111BC6AD1A00BB6B7D /* SourcesViewCell.h */,
 				EADBA3201C944FBF00319185 /* HeaderServiceTableViewCell.h */,
 				EADBA3211C944FBF00319185 /* HeaderServiceTableViewCell.m */,
 				EADBA3221C944FBF00319185 /* HeaderServiceTableViewCell.xib */,
 				EADBA31B1C944F9E00319185 /* HeaderCommonTableViewCell.h */,
 				EADBA31C1C944F9E00319185 /* HeaderCommonTableViewCell.m */,
 				EADBA31D1C944F9E00319185 /* HeaderCommonTableViewCell.xib */,
+			);
+			name = RightMenu;
+			sourceTree = "<group>";
+		};
+		EADBA3261C9525E300319185 /* Subscriptions */ = {
+			isa = PBXGroup;
+			children = (
+				4CABB3111BC6AD1A00BB6B7D /* SourcesViewCell.h */,
 				4CABB3121BC6AD1A00BB6B7D /* SourcesViewCell.m */,
 				4CABB3141BC6AD3100BB6B7D /* SubscribeViewCell.h */,
 				4CABB3151BC6AD3100BB6B7D /* SubscribeViewCell.m */,
 				3CE730D71BCFE7D60008E2EE /* ServiceViewCell.h */,
 				3CE730D81BCFE7D60008E2EE /* ServiceViewCell.m */,
-				1CF4E1981C82C81E002262B2 /* EmptyViewCell.h */,
-				1CF4E1991C82C81E002262B2 /* EmptyViewCell.m */,
-				1CF4E19A1C82C81E002262B2 /* EmptyViewCell.xib */,
 			);
-			name = Cells;
+			name = Subscriptions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

@@ -13,7 +13,7 @@
 - (void)awakeFromNib {
     [super awakeFromNib];
 
-    [[_colorView layer] setCornerRadius:(_colorView.frame.size.height / 2)];
+    _colorView.layer.cornerRadius = _colorView.frame.size.height / 2;
 }
 
 @end

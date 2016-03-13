@@ -11,7 +11,6 @@
 @implementation PlanCollectionViewCell
 
 - (void)awakeFromNib {
-    // Initialization code
     self.buttonChoose.layer.masksToBounds = YES;
     self.buttonChoose.layer.cornerRadius = self.buttonChoose.frame.size.height / 2;
 
@@ -20,7 +19,7 @@
 }
 
 - (IBAction)buttonChooseAction:(id)sender {
-    NSLog(@"ChooseButtonAction  %i", self.buttonChoose.tag);
+    NSLog(@"ChooseButtonAction  %li", (long)self.buttonChoose.tag);
 }
 
 @end

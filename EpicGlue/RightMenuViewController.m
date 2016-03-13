@@ -61,7 +61,8 @@
     self.buttonLogout.hidden = YES;
 
     // TableView
-    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderView" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderView"];
+    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderCommonTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderCommonTableViewCell"];
+    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderServiceTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderServiceTableViewCell"];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
     // Upgrade Button
