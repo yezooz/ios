@@ -12,7 +12,7 @@
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super self];
-    _subscriptionId = (NSInteger) json[@"id"];
+    _subscriptionId = [json[@"id"] integerValue];
     _icon = json[@"icon"];
     _value = json[@"value"];
 //    _lastRefreshAt = [DateParser dateFromString:[json objectForKey:@"last_refresh_at"]];
@@ -26,5 +26,19 @@
 
     return self;
 }
+
+- (instancetype)initWithSubscriptionId:(NSInteger)subscriptionId {
+    self = [super init];
+    if (self) {
+        _subscriptionId = subscriptionId;
+    }
+
+    return self;
+}
+
++ (instancetype)subscriptionWithSubscriptionId:(NSInteger)subscriptionId {
+    return [[self alloc] initWithSubscriptionId:subscriptionId];
+}
+
 
 @end

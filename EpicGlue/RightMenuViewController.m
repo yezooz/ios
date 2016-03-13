@@ -239,11 +239,12 @@
 #pragma mark - Rows
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section - self.numberOfSpecialSections < 0) {
+    NSInteger row = section - self.numberOfSpecialSections;
+    if (row < 0) {
         return 0;
     }
 
-    Service *s = self.visibleServices[(NSUInteger) (section - self.numberOfSpecialSections)];
+    Service *s = self.visibleServices[(NSUInteger) row];
     int count = 0;
     for (Source *source in s.sources) {
         for (Subscription *subscription in source.subscriptions) {
@@ -269,7 +270,9 @@
 
     // Description
     if ([selectedService.subscription.value length] > 0) {
-        cell.labelDescription.text = selectedService.subscription.value;
+//        cell.labelDescription.text = selectedService.subscription.value;
+//        cell.labelName.text = [NSString stringWithFormat:@"%@ %@", cell.labelName.text, selectedService.subscription.value];
+        cell.labelName.text = selectedService.subscription.value;
     } else {
         cell.labelDescription.text = @"";
     }
@@ -295,40 +298,23 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    Service *service = self.visibleServices[(NSUInteger) (indexPath.section)];
-    Source *source = nil;
-    Subscription *subscription = nil;
+    SelectedService *selectedService = [self selectedServiceByIndexPath:indexPath];
 
-    int total = 0;
-    for (Source *src in service.sources) {
-        for (Subscription *sub in src.subscriptions) {
-            if (!self.selectedAll && [sub.counter.value intValue] == 0) {
-                continue;
-            }
-
-            if (total++ == indexPath.row) {
-                source = src;
-                subscription = sub;
-
-                break;
-            }
-        }
-    }
-    [[ItemManager instance] setNewDataSourceWithSubscription:subscription];
+    [[ItemManager instance] setNewDataSourceWithSubscription:selectedService.subscription];
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
     self.selected = indexPath;
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
-    [[UserManager instance] setSelectedSourceId:source.sourceId
-                                        service:service.shortName
-                              andSubscriptionId:subscription.subscriptionId];
+    [[UserManager instance] setSelectedSourceId:selectedService.source.sourceId
+                                        service:selectedService.service.shortName
+                              andSubscriptionId:selectedService.subscription.subscriptionId];
 
     [Analytics event:EVSelectSubscription withProperties:@{
-            @"service" : service.name,
-            @"source" : source.name,
-            @"subscription" : @(subscription.subscriptionId)
+            @"service" : selectedService.service.name,
+            @"source" : selectedService.source.name,
+            @"subscription" : @(selectedService.subscription.subscriptionId)
     }];
 }
 
@@ -348,11 +334,11 @@
 }
 
 - (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath {
-    Service *service = [self currentListOfServicesToDisplay][(NSUInteger) indexPath.section];
+    NSInteger row = indexPath.section - self.numberOfSpecialSections;
+
+    Service *service = [self currentListOfServicesToDisplay][(NSUInteger) row];
     Source *source = nil;
     Subscription *subscription = nil;
-
-    NSInteger row = indexPath.row;
 
     int currentRow = 0;
     for (Source *src in service.sources) {
@@ -361,7 +347,7 @@
                 continue;
             }
 
-            if (currentRow++ == row) {
+            if (currentRow++ == indexPath.row) {
                 source = src;
                 subscription = sub;
 

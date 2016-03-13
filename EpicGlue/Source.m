@@ -13,7 +13,7 @@
 
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _sourceId = (NSInteger) json[@"id"];
+    _sourceId = [json[@"id"] integerValue];
     _name = json[@"name"];
     _sourceDescription = json[@"description"];
     _icon = json[@"icon"];

@@ -47,7 +47,7 @@
         }
 
         if (session.selectedSubscriptionId != 0) {
-            Subscription *s = [[Subscription alloc] initWithJSON:@{@"id" : @(session.selectedSubscriptionId)}];
+            Subscription *s = [Subscription subscriptionWithSubscriptionId:session.selectedSubscriptionId];
             [_instance setNewDataSourceWithSubscription:s];
         }
         else if (session.selectedServiceShortName != nil) {

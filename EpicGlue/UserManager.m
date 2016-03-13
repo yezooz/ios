@@ -59,9 +59,9 @@
 
 - (void)setSelectedSourceId:(NSInteger)sourceId service:(NSString *)service andSubscriptionId:(NSInteger)subscriptionId {
     CurrentSession *session = [CurrentSession instance];
-    [session setSelectedSourceId:sourceId];
-    [session setSelectedServiceShortName:service];
-    [session setSelectedSubscriptionId:subscriptionId];
+    session.selectedSourceId = sourceId;
+    session.selectedServiceShortName = service;
+    session.selectedSubscriptionId = subscriptionId;
 }
 
 - (User *)user {

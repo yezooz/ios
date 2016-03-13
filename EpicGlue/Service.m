@@ -13,7 +13,7 @@
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _category = [ServiceCategory fromJSON:json[@"category"]];
-    _serviceId = (NSInteger) (NSNumber *) json[@"id"];
+    _serviceId = [json[@"id"] integerValue];
     _shortName = json[@"short_name"];
     _name = json[@"name"];
     _serviceDescription = json[@"description"];

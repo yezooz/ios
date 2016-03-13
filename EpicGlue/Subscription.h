@@ -22,4 +22,9 @@
 
 @property(atomic) Counter *counter;
 
+- (instancetype)initWithSubscriptionId:(NSInteger)subscriptionId;
+
++ (instancetype)subscriptionWithSubscriptionId:(NSInteger)subscriptionId;
+
+
 @end
