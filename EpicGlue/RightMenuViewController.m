@@ -88,7 +88,7 @@
 - (void)loadDefaultSettings {
     // All/Unread
     self.segmentAllAndUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
-    self.selectedAll = [[CurrentSession instance] selectedSideBarOption] == 0;
+    self.selectedShowAll = [[CurrentSession instance] selectedSideBarOption] == 0;
 
     // Username
     NSString *username = [[[UserManager instance] user] username];
@@ -144,7 +144,7 @@
     NSMutableArray *arr = [NSMutableArray array];
     for (int i = 0; i < [[[SubscriptionManager instance] usersList] count]; ++i) {
         Service *s = [[[SubscriptionManager instance] usersList] serviceAtIndex:i];
-        if (self.selectedAll) {
+        if (self.selectedShowAll) {
             [arr addObject:s];
         } else {
             if ([s.counter.value intValue] > 0) {
@@ -154,7 +154,7 @@
     }
     self.visibleServices = arr;
 
-    return [arr count] + _numberOfSpecialSections;
+    return [arr count] + self.numberOfSpecialSections;
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
@@ -195,7 +195,7 @@
 - (UITableViewHeaderFooterView *)headerForShowEverything {
     HeaderCommonTableViewCell *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderCommonTableViewCell"];
     headerView.delegate = self;
-    headerView.labelName.text = @"Everything";
+    headerView.labelName.text = NSLocalizedString(@"Everything", nil);
     headerView.buttonExpand.hidden = YES;
 
     headerView.innerHeaderView.backgroundColor = [self colorForShowEverythingHeader];
@@ -209,7 +209,7 @@
 - (UITableViewHeaderFooterView *)headerForSubscribe {
     HeaderCommonTableViewCell *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderCommonTableViewCell"];
     headerView.delegate = self;
-    headerView.labelName.text = @"Subscribe";
+    headerView.labelName.text = NSLocalizedString(@"Subscribe", nil);
     headerView.buttonExpand.hidden = NO;
 
     headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
@@ -248,7 +248,7 @@
     int count = 0;
     for (Source *source in s.sources) {
         for (Subscription *subscription in source.subscriptions) {
-            if (self.selectedAll) {
+            if (self.selectedShowAll) {
                 count++;
             } else {
                 if ([subscription.counter.value intValue] > 0) {
@@ -343,7 +343,7 @@
     int currentRow = 0;
     for (Source *src in service.sources) {
         for (Subscription *sub in src.subscriptions) {
-            if (!self.selectedAll && [sub.counter.value intValue] == 0) {
+            if (!self.selectedShowAll && [sub.counter.value intValue] == 0) {
                 continue;
             }
 
@@ -407,14 +407,8 @@
 
 - (IBAction)buttonUpgrade:(UIButton *)sender {
     DDLogInfo(@"UPGRADE");
-//    PayViewController *payController = (PayViewController *) [[self storyboard] instantiateViewControllerWithIdentifier:@"PayViewController"];
-////    payController.modalPresentationStyle = UIModalPresentationOverFullScreen;
-////    payController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
-//    [self presentViewController:payController animated:YES completion:nil];
-////    [self.slidingViewController resetTopViewAnimated:YES];
 
     PlanListCollectionViewController *planList = [[self storyboard] instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
-
     [self presentViewController:planList animated:YES completion:nil];
 
 //    [[NSNotificationCenter defaultCenter] postNotificationName:@"UpgradeNotify" object:nil];
@@ -424,7 +418,6 @@
     DDLogInfo(@"SUBSCRIBE");
 
     UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
-//    navController.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     [self presentViewController:navController animated:YES completion:nil];
 }
 
@@ -486,7 +479,7 @@
 - (IBAction)segmentAllAndUnread:(UISegmentedControl *)sender {
     [[CurrentSession instance] setSelectedSideBarOption:(NSUInteger) self.segmentAllAndUnread.selectedSegmentIndex];
 
-    self.selectedAll = self.segmentAllAndUnread.selectedSegmentIndex == 0;
+    self.selectedShowAll = self.segmentAllAndUnread.selectedSegmentIndex == 0;
     [self.tableView reloadData];
 }
 
