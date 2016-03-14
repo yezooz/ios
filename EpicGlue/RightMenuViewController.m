@@ -27,8 +27,8 @@
 #import "ItemColors.h"
 #import "PlanListCollectionViewController.h"
 #import "SelectedService.h"
-#import "HeaderServiceTableViewCell.h"
-#import "HeaderCommonTableViewCell.h"
+#import "ServiceHeader.h"
+#import "CommonHeader.h"
 #import "UIColor+RGB.h"
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate>
@@ -46,7 +46,15 @@
 
 - (void)loadDefaultSettings;
 
-- (void)setCounterByService:(Service *)service forHeaderView:(HeaderServiceTableViewCell *)headerView;
+- (UITableViewHeaderFooterView *)headerForShowEverything;
+
+- (UITableViewHeaderFooterView *)headerForSubscribe;
+
+- (UITableViewHeaderFooterView *)headerForManage;
+
+- (UITableViewHeaderFooterView *)headerForFeedback;
+
+- (void)setCounterByService:(Service *)service forHeaderView:(ServiceHeader *)headerView;
 
 - (NSString *)cellIdentifier;
 @end
@@ -87,8 +95,8 @@
 }
 
 - (void)registerClasses {
-    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderCommonTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderCommonTableViewCell"];
-    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderServiceTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderServiceTableViewCell"];
+    [self.tableView registerNib:[UINib nibWithNibName:@"CommonHeader" bundle:nil] forHeaderFooterViewReuseIdentifier:@"CommonHeader"];
+    [self.tableView registerNib:[UINib nibWithNibName:@"ServiceHeader" bundle:nil] forHeaderFooterViewReuseIdentifier:@"ServiceHeader"];
 }
 
 - (void)loadDefaultSettings {
@@ -148,8 +156,8 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     NSMutableArray *arr = [NSMutableArray array];
-    for (int i = 0; i < [[[SubscriptionManager instance] usersList] count]; ++i) {
-        Service *s = [[[SubscriptionManager instance] usersList] serviceAtIndex:i];
+    for (int i = 0; i < [SubscriptionManager instance].usersList.count; ++i) {
+        Service *s = [[SubscriptionManager instance].usersList serviceAtIndex:i];
         if (self.selectedShowAll) {
             [arr addObject:s];
         } else {
@@ -166,11 +174,18 @@
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     if (self.numberOfSpecialHeaders >= 1 && section == 0) {
         return [self headerForShowEverything];
-    } else if ((self.numberOfSpecialHeaders >= 2 && section == 1)) {
-        return [self headerForSubscribe];
-    } else {
-        return [self headerForServiceAtSection:section - self.numberOfSpecialHeaders];
     }
+    if (self.numberOfSpecialHeaders >= 2 && section == 1) {
+        return [self headerForSubscribe];
+    }
+    if (self.numberOfSpecialFooters >= 1 && self.numberOfSpecialHeaders + [self.visibleServices count] == section) {
+        return [self headerForManage];
+    }
+    if (self.numberOfSpecialFooters >= 2 && self.numberOfSpecialHeaders + [self.visibleServices count] + 1 == section) {
+        return [self headerForFeedback];
+    }
+
+    return [self headerForServiceAtSection:section - self.numberOfSpecialHeaders];
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
@@ -182,7 +197,7 @@
 - (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section {
     Service *service = self.visibleServices[(NSUInteger) section];
 
-    HeaderServiceTableViewCell *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderServiceTableViewCell"];
+    ServiceHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"ServiceHeader"];
     headerView.delegate = self;
     headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
@@ -199,7 +214,7 @@
 }
 
 - (UITableViewHeaderFooterView *)headerForShowEverything {
-    HeaderCommonTableViewCell *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderCommonTableViewCell"];
+    CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
     headerView.labelName.text = NSLocalizedString(@"Everything", nil);
     headerView.buttonExpand.hidden = YES;
@@ -213,10 +228,39 @@
 }
 
 - (UITableViewHeaderFooterView *)headerForSubscribe {
-    HeaderCommonTableViewCell *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"HeaderCommonTableViewCell"];
+    CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
     headerView.labelName.text = NSLocalizedString(@"Subscribe", nil);
     headerView.buttonExpand.hidden = NO;
+
+    headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
+
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+    [headerView setTag:1];
+
+    return headerView;
+}
+
+- (UITableViewHeaderFooterView *)headerForManage {
+    CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
+    headerView.delegate = self;
+    headerView.labelName.text = NSLocalizedString(@"Manage", nil);
+    headerView.buttonExpand.hidden = NO;
+
+    headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
+
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+    [headerView setTag:1];
+
+    return headerView;
+}
+
+- (UITableViewHeaderFooterView *)headerForFeedback {
+    CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
+    headerView.delegate = self;
+    headerView.labelName.text = NSLocalizedString(@"Feedback", nil);
+    headerView.buttonExpand.hidden = NO;
+//    headerView.buttonExpand.imageView = [UIImage imageNamed:@""];
 
     headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
 
@@ -245,8 +289,13 @@
 #pragma mark - Rows
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger row = section - self.numberOfSpecialSections;
+    NSInteger row = section - self.numberOfSpecialHeaders;
     if (row < 0) {
+        return 0;
+    }
+
+    // Time for footers
+    if (row >= [self.visibleServices count]) {
         return 0;
     }
 
@@ -326,7 +375,7 @@
 
 #pragma mark - Row Helpers
 
-- (void)setCounterByService:(Service *)service forHeaderView:(HeaderServiceTableViewCell *)headerView {
+- (void)setCounterByService:(Service *)service forHeaderView:(ServiceHeader *)headerView {
     if ([service.counter.value longValue] >= 1000) {
         headerView.labelCount.textAlignment = NSTextAlignmentLeft;
         headerView.labelCount.text = @"(999+)";
@@ -340,7 +389,7 @@
 }
 
 - (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath {
-    NSInteger row = indexPath.section - self.numberOfSpecialSections;
+    NSInteger row = indexPath.section - self.numberOfSpecialHeaders;
 
     Service *service = [self currentListOfServicesToDisplay][(NSUInteger) row];
     Source *source = nil;

@@ -1,13 +1,13 @@
 //
-//  HeaderCommonTableViewCell.m
+//  CommonHeader.m
 //  EpicGlue
 //
 //  Created by Marek Mikuliszyn on 12/03/16.
 //  Copyright © 2016 Only Epic Apps. All rights reserved.
 //
 
-#import "HeaderCommonTableViewCell.h"
+#import "CommonHeader.h"
 
-@implementation HeaderCommonTableViewCell
+@implementation CommonHeader
 
 @end

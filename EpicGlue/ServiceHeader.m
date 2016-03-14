@@ -1,14 +1,14 @@
 //
-//  HeaderServiceTableViewCell.m
+//  ServiceHeader.m
 //  EpicGlue
 //
 //  Created by Marek Mikuliszyn on 12/03/16.
 //  Copyright © 2016 Only Epic Apps. All rights reserved.
 //
 
-#import "HeaderServiceTableViewCell.h"
+#import "ServiceHeader.h"
 
-@implementation HeaderServiceTableViewCell
+@implementation ServiceHeader
 
 - (void)awakeFromNib {
     [super awakeFromNib];

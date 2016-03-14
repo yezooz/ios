@@ -1,5 +1,5 @@
 //
-//  HeaderServiceTableViewCell.h
+//  ServiceHeader.h
 //  EpicGlue
 //
 //  Created by Marek Mikuliszyn on 12/03/16.
@@ -12,7 +12,7 @@
 
 @end
 
-@interface HeaderServiceTableViewCell : UITableViewHeaderFooterView
+@interface ServiceHeader : UITableViewHeaderFooterView
 @property(strong, nonatomic) IBOutlet UILabel *labelName;
 @property(strong, nonatomic) IBOutlet UIButton *buttonExpand;
 @property(strong, nonatomic) IBOutlet UIView *innerHeaderView;
