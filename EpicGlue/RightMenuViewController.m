@@ -39,7 +39,8 @@
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllAndUnread;
 @property(strong, nonatomic) IBOutlet UIButton *buttonLogout;
 @property(nonatomic) SubscriptionListMode listMode;
-@property NSInteger numberOfSpecialSections;
+@property(assign) NSInteger numberOfSpecialHeaders;
+@property(assign) NSInteger numberOfSpecialFooters;
 
 - (void)updateMenu;
 
@@ -63,11 +64,11 @@
     self.buttonLogout.hidden = YES;
 
     // TableView
-    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderCommonTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderCommonTableViewCell"];
-    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderServiceTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderServiceTableViewCell"];
+    [self registerClasses];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
-    self.numberOfSpecialSections = 2;
+    self.numberOfSpecialHeaders = 2;
+    self.numberOfSpecialFooters = 2;
 
     // Upgrade Button
     //    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
@@ -83,6 +84,11 @@
     [super viewDidLayoutSubviews];
 
     [self updateMenu];
+}
+
+- (void)registerClasses {
+    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderCommonTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderCommonTableViewCell"];
+    [self.tableView registerNib:[UINib nibWithNibName:@"HeaderServiceTableViewCell" bundle:nil] forHeaderFooterViewReuseIdentifier:@"HeaderServiceTableViewCell"];
 }
 
 - (void)loadDefaultSettings {
@@ -154,16 +160,16 @@
     }
     self.visibleServices = arr;
 
-    return [arr count] + self.numberOfSpecialSections;
+    return [arr count] + self.numberOfSpecialHeaders + self.numberOfSpecialFooters;
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    if (self.numberOfSpecialSections >= 1 && section == 0) {
+    if (self.numberOfSpecialHeaders >= 1 && section == 0) {
         return [self headerForShowEverything];
-    } else if ((self.numberOfSpecialSections >= 2 && section == 1)) {
+    } else if ((self.numberOfSpecialHeaders >= 2 && section == 1)) {
         return [self headerForSubscribe];
     } else {
-        return [self headerForServiceAtSection:section-self.numberOfSpecialSections];
+        return [self headerForServiceAtSection:section - self.numberOfSpecialHeaders];
     }
 }
 
@@ -244,8 +250,8 @@
         return 0;
     }
 
-    Service *s = self.visibleServices[(NSUInteger) row];
     int count = 0;
+    Service *s = self.visibleServices[(NSUInteger) row];
     for (Source *source in s.sources) {
         for (Subscription *subscription in source.subscriptions) {
             if (self.selectedShowAll) {
