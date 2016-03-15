@@ -18,11 +18,6 @@
 @property(assign) BOOL selectedShowAll;
 @property(nonatomic) NSArray *visibleServices;
 @property(nonatomic, copy) NSIndexPath *selected;
-
 @property(unsafe_unretained) id <RightViewControllerDelegate> delegate;
-
-- (void)setNotifications;
-
-- (void)sectionSelected:(UIGestureRecognizer *)gestureRecognizer;
 
 @end

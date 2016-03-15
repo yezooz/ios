@@ -44,14 +44,44 @@
 
 - (void)updateMenu;
 
+- (IBAction)buttonUpgrade:(UIButton *)sender;
+
+- (void)showEverything:(UIGestureRecognizer *)sender;
+
+- (void)showSubscribe:(UIGestureRecognizer *)sender;
+
+- (void)showManage:(UIGestureRecognizer *)sender;
+
+- (void)showFeedback:(UIGestureRecognizer *)sender;
+
+- (void)showService:(UIGestureRecognizer *)sender;
+
+- (void)setup;
+
+- (void)registerClasses;
 - (void)loadDefaultSettings;
 
+- (void)setNotifications;
+
+- (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section;
 - (UITableViewHeaderFooterView *)headerForShowEverything;
 - (UITableViewHeaderFooterView *)headerForSubscribe;
 - (UITableViewHeaderFooterView *)headerForManage;
 - (UITableViewHeaderFooterView *)headerForFeedback;
 
+- (UIColor *)colorForShowEverythingHeader;
+
+- (UIColor *)colorForSubscribeHeader;
+
+- (UIColor *)colorForOddCell;
+
+- (UIColor *)colorForEvenCell;
+
 - (void)setCounterByService:(Service *)service forHeaderView:(ServiceHeader *)headerView;
+
+- (NSArray *)currentListOfServicesToDisplay;
+
+- (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath;
 
 - (NSString *)cellIdentifier;
 @end
@@ -231,7 +261,6 @@
     headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showSubscribe:)]];
-//    [headerView setTag:1];
 
     return headerView;
 }
@@ -245,7 +274,6 @@
     headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showManage:)]];
-//    [headerView setTag:1];
 
     return headerView;
 }
@@ -260,7 +288,6 @@
     headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showFeedback:)]];
-//    [headerView setTag:1];
 
     return headerView;
 }
