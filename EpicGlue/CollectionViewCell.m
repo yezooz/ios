@@ -92,6 +92,7 @@
 
 - (void)setItem:(Item *)item {
 //    DDLogInfo(@"setItem:%@", item.itemId);
+
     _item = item;
     [self.labelComment setText:[NSString stringWithFormat:@"(%ld)", (long) item.comments]];
     [self.labelLike setText:[NSString stringWithFormat:@"(%ld)", (long) item.points]];
@@ -109,7 +110,7 @@
     }
 
     [self.buttonAvatarName setTitle:item.author forState:UIControlStateNormal];
-    self.labelTime.text = [NSString stringWithFormat:@"POSTED %@ BY %@", [item.createdAt dateTimeAgo], [item author]];
+    self.labelTime.text = [CollectionViewCell timeString:item];
 
     if (![item.title isEqual:[NSNull null]]) {
         NSError *error = nil;
@@ -125,20 +126,6 @@
         }
     }
 
-    //    [self.buttonServiceImage setImage:[UIImage imageNamed:item.service] forState:UIControlStateNormal];
-
-//    self.viewInternalContentView.layer.shadowColor = [[Settings colorForServiceName:item.service].buttonNormal CGColor];
-//     ItemColors *colors=[Settings colorForServiceName:item.service];
-//    self.viewInternalContentView.backgroundColor = colors.background;
-    //
-//    if (item.isRead)
-//    {
-//        self.viewInternalContentView.backgroundColor = [UIColor grayColor];
-//    } else
-//    {
-//        self.viewInternalContentView.backgroundColor = [UIColor whiteColor];
-//    }
-
     __weak typeof(self) weakSelf = self;
 
     // for Image URL and Video URL
@@ -147,23 +134,17 @@
         NSURL *urlImage = [NSURL URLWithString:img.URL];
 
         // XlImageView
-//        [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
 
         self.buttonRetry.hidden = YES;
 
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
-
-//            NSLog(@"Success:%@",urlImage);
             weakSelf.buttonPlayVideo.hidden = NO;
-
-
         }                                           failure:^(NSError *error) {
-
             NSLog(@"Fail: %@\nError: %@", urlImage, error);
 
             weakSelf.buttonRetry.hidden = NO;
             weakSelf.buttonPlayVideo.hidden = YES;
-
         }];
 
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
@@ -179,8 +160,6 @@
 
         [self.viewImageContentView removeConstraint:constraintImageContainerZeroHeight];
         [self.viewImageContentView addConstraint:constraintAspectRatio];
-
-
     } else if ([item.media numberOfImages] > 0) {
         Image *img = [item.media largeImage];
 
@@ -202,7 +181,6 @@
 
                 NSLog(@"Fail: %@\nError: %@", urlImage, error);
             }];
-
 
             [self.imageView setUserInteractionEnabled:YES];
 
@@ -249,7 +227,6 @@
 - (IBAction)retryAction:(UIButton *)sender {
     __weak typeof(self) weakSelf = self;
 
-    // for Image URL and Video URL
     if ([_item.media numberOfVideos] > 0) {
         Image *img = [_item.media largeImage];
         NSURL *urlImage = [NSURL URLWithString:img.URL];
@@ -302,7 +279,6 @@
     }
 }
 
-
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (buttonIndex != [actionSheet cancelButtonIndex]) {
         NSURL *url = [NSURL URLWithString:self.item.url];
@@ -316,14 +292,12 @@
     [self.delegate gluedCodeButtonAction:self];
 }
 
-
 - (IBAction)buttonShareAction:(id)sender {
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(actionForShareButton:)]) {
         [self.delegate actionForShareButton:self];
     }
 
 }
-
 
 - (IBAction)buttonLinkAction:(id)sender {
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)]) {
@@ -360,7 +334,6 @@
         [self.delegate collectionViewCell:self didExpand:isExpand];
     }
 }
-
 
 - (IBAction)buttonAvatarName:(UIButton *)sender {
     //    NSString *avatarNameStr = [NSString stringWithFormat:@"@%@", self.item.author];
@@ -430,7 +403,7 @@
 // Time String
 
 + (NSString *)timeString:(Item *)item {
-    return [NSString stringWithFormat:@"POSTED %@ BY %@", [item.createdAt dateTimeAgo], [item author]];
+    return [NSString stringWithFormat:@"POSTED %@ IN %@", [item.createdAt dateTimeAgo], item.service];
 }
 
 + (NSMutableDictionary *)linkAttributedTitle:(Item *)item {

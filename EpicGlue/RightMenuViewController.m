@@ -241,13 +241,15 @@
 - (UITableViewHeaderFooterView *)headerForShowEverything {
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
+    headerView.backgroundView = ({
+        UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
+        view.backgroundColor = [self colorForShowEverythingHeader];
+        view;
+    });
     headerView.labelName.text = NSLocalizedString(@"Everything", nil);
-    headerView.buttonExpand.hidden = YES;
-
-    headerView.innerHeaderView.backgroundColor = [self colorForShowEverythingHeader];
+    headerView.icon.hidden = YES;
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showEverything:)]];
-//    [headerView setTag:0];
 
     return headerView;
 }
@@ -255,10 +257,14 @@
 - (UITableViewHeaderFooterView *)headerForSubscribe {
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
+    headerView.backgroundView = ({
+        UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
+        view.backgroundColor = [self colorForSubscribeHeader];
+        view;
+    });
     headerView.labelName.text = NSLocalizedString(@"Subscribe", nil);
-    headerView.buttonExpand.hidden = NO;
-
-    headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
+    headerView.icon.hidden = NO;
+    headerView.icon.image = [UIImage imageNamed:@"addWhite"];
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showSubscribe:)]];
 
@@ -268,10 +274,14 @@
 - (UITableViewHeaderFooterView *)headerForManage {
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
+    headerView.backgroundView = ({
+        UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
+        view.backgroundColor = [self colorForSubscribeHeader];
+        view;
+    });
     headerView.labelName.text = NSLocalizedString(@"Manage", nil);
-    headerView.buttonExpand.hidden = NO;
-
-    headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
+    headerView.icon.hidden = NO;
+    headerView.icon.image = [UIImage imageNamed:@"Setting"];
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showManage:)]];
 
@@ -281,11 +291,14 @@
 - (UITableViewHeaderFooterView *)headerForFeedback {
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
+    headerView.backgroundView = ({
+        UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
+        view.backgroundColor = [self colorForSubscribeHeader];
+        view;
+    });
     headerView.labelName.text = NSLocalizedString(@"Feedback", nil);
-    headerView.buttonExpand.hidden = NO;
-//    headerView.buttonExpand.imageView = [UIImage imageNamed:@""];
-
-    headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
+    headerView.icon.hidden = NO;
+    headerView.icon.image = [UIImage imageNamed:@"send"];
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showFeedback:)]];
 
