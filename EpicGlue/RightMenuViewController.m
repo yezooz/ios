@@ -39,19 +39,16 @@
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllAndUnread;
 @property(strong, nonatomic) IBOutlet UIButton *buttonLogout;
 @property(nonatomic) SubscriptionListMode listMode;
-@property(assign) NSInteger numberOfSpecialHeaders;
-@property(assign) NSInteger numberOfSpecialFooters;
+@property(nonatomic) NSArray *specialHeaders;
+@property(nonatomic) NSArray *specialFooters;
 
 - (void)updateMenu;
 
 - (void)loadDefaultSettings;
 
 - (UITableViewHeaderFooterView *)headerForShowEverything;
-
 - (UITableViewHeaderFooterView *)headerForSubscribe;
-
 - (UITableViewHeaderFooterView *)headerForManage;
-
 - (UITableViewHeaderFooterView *)headerForFeedback;
 
 - (void)setCounterByService:(Service *)service forHeaderView:(ServiceHeader *)headerView;
@@ -66,32 +63,32 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    [self loadDefaultSettings];
+    [self setup];
 
     // Hide logout Button
     self.buttonLogout.hidden = YES;
 
     // TableView
-    [self registerClasses];
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
-    self.numberOfSpecialHeaders = 2;
-    self.numberOfSpecialFooters = 2;
-
-    // Upgrade Button
-    //    [self.buttonUpgrade.layer setShadowOffset:CGSizeMake(5, 5)];
-    //    [self.buttonUpgrade.layer setShadowColor:[[UIColor colorWithWhite:0.330 alpha:1.000] CGColor]];
-    //    [self.buttonUpgrade.layer setShadowOpacity:0.5];
-
     [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-
-    [self setNotifications];
 }
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
 
     [self updateMenu];
+}
+
+#pragma mark - Setup
+
+- (void)setup {
+    [self loadDefaultSettings];
+    [self registerClasses];
+    [self setNotifications];
+
+    self.specialHeaders = @[@"headerForShowEverything", @"headerForSubscribe"];
+    self.specialFooters = @[@"headerForManage", @"headerForFeedback"];
 }
 
 - (void)registerClasses {
@@ -119,8 +116,6 @@
     // List display mode
     self.listMode = [[CurrentSession instance] subscriptionListMode];
 }
-
-#pragma mark - Notifications
 
 - (void)setNotifications {
     [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
@@ -168,24 +163,24 @@
     }
     self.visibleServices = arr;
 
-    return [arr count] + self.numberOfSpecialHeaders + self.numberOfSpecialFooters;
+    return [arr count] + [self.specialHeaders count] + [self.specialFooters count];
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    if (self.numberOfSpecialHeaders >= 1 && section == 0) {
-        return [self headerForShowEverything];
+    if ([self.specialHeaders count] >= 1 && section == 0) {
+        return [self performSelector:NSSelectorFromString(self.specialHeaders[0])];
     }
-    if (self.numberOfSpecialHeaders >= 2 && section == 1) {
-        return [self headerForSubscribe];
+    if ([self.specialHeaders count] >= 2 && section == 1) {
+        return [self performSelector:NSSelectorFromString(self.specialHeaders[1])];
     }
-    if (self.numberOfSpecialFooters >= 1 && self.numberOfSpecialHeaders + [self.visibleServices count] == section) {
-        return [self headerForManage];
+    if ([self.specialFooters count] >= 1 && section == [self.specialFooters count] + [self.visibleServices count]) {
+        return [self performSelector:NSSelectorFromString(self.specialFooters[0])];
     }
-    if (self.numberOfSpecialFooters >= 2 && self.numberOfSpecialHeaders + [self.visibleServices count] + 1 == section) {
-        return [self headerForFeedback];
+    if ([self.specialFooters count] >= 2 && section == [self.specialFooters count] + [self.visibleServices count] + 1) {
+        return [self performSelector:NSSelectorFromString(self.specialFooters[1])];
     }
 
-    return [self headerForServiceAtSection:section - self.numberOfSpecialHeaders];
+    return [self headerForServiceAtSection:section - [self.specialHeaders count]];
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
@@ -205,8 +200,8 @@
     ItemColors *color = [Settings colorForServiceName:service.shortName];
     headerView.colorView.backgroundColor = [color buttonActive];
 
-    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
-    [headerView setTag:section];
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showService:)]];
+    [headerView setTag:section - [self.specialHeaders count]];
 
     [self setCounterByService:service forHeaderView:headerView];
 
@@ -221,8 +216,8 @@
 
     headerView.innerHeaderView.backgroundColor = [self colorForShowEverythingHeader];
 
-    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
-    [headerView setTag:0];
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showEverything:)]];
+//    [headerView setTag:0];
 
     return headerView;
 }
@@ -235,8 +230,8 @@
 
     headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
 
-    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
-    [headerView setTag:1];
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showSubscribe:)]];
+//    [headerView setTag:1];
 
     return headerView;
 }
@@ -249,8 +244,8 @@
 
     headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
 
-    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
-    [headerView setTag:1];
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showManage:)]];
+//    [headerView setTag:1];
 
     return headerView;
 }
@@ -264,8 +259,8 @@
 
     headerView.innerHeaderView.backgroundColor = [self colorForSubscribeHeader];
 
-    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
-    [headerView setTag:1];
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showFeedback:)]];
+//    [headerView setTag:1];
 
     return headerView;
 }
@@ -289,7 +284,7 @@
 #pragma mark - Rows
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger row = section - self.numberOfSpecialHeaders;
+    NSInteger row = section - [self.specialHeaders count];
     if (row < 0) {
         return 0;
     }
@@ -389,7 +384,7 @@
 }
 
 - (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath {
-    NSInteger row = indexPath.section - self.numberOfSpecialHeaders;
+    NSInteger row = indexPath.section - [self.specialHeaders count];
 
     Service *service = [self currentListOfServicesToDisplay][(NSUInteger) row];
     Source *source = nil;
@@ -413,11 +408,8 @@
 
     return [SelectedService selectedServiceWithService:service source:source subscription:subscription];
 }
-
 - (NSString *)cellIdentifier {
-    SubscriptionListMode mode = SubscriptionListModeUnread;
-
-    switch (mode) {
+    switch (_listMode) {
         case SubscriptionListModeUnread:
         case SubscriptionListModeGlued:
             return @"NameCell";
@@ -469,14 +461,9 @@
 //    [[NSNotificationCenter defaultCenter] postNotificationName:@"UpgradeNotify" object:nil];
 }
 
-- (IBAction)SubscribeButton:(UIButton *)sender {
-    DDLogInfo(@"SUBSCRIBE");
+- (void)showEverything:(UIGestureRecognizer *)sender {
+    DDLogInfo(@"showEverything");
 
-    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
-    [self presentViewController:navController animated:YES completion:nil];
-}
-
-- (IBAction)showEverything:(id)sender {
     if (self.selected != nil) {
         [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
     }
@@ -493,7 +480,29 @@
     [Analytics event:EVSelectAll];
 }
 
-- (void)sectionSelected:(UIGestureRecognizer *)sender {
+- (void)showSubscribe:(UIGestureRecognizer *)sender {
+    DDLogInfo(@"showSubscribe");
+
+    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
+    [self presentViewController:navController animated:YES completion:nil];
+}
+
+- (void)showManage:(UIGestureRecognizer *)sender {
+    DDLogInfo(@"showManage");
+}
+
+- (void)showFeedback:(UIGestureRecognizer *)sender {
+    DDLogInfo(@"showFeedback");
+
+    FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
+    [self presentViewController:feedController animated:YES completion:nil];
+
+//    [Analytics event:EVSelectAll];
+}
+
+- (void)showService:(UIGestureRecognizer *)sender {
+    DDLogInfo(@"showService %d", sender.view.tag);
+
     if (self.selected != nil) {
         [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
     }
@@ -536,15 +545,6 @@
 
     self.selectedShowAll = self.segmentAllAndUnread.selectedSegmentIndex == 0;
     [self.tableView reloadData];
-}
-
-- (IBAction)buttonFeedback:(UIButton *)sender {
-    FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
-    [self presentViewController:feedController animated:YES completion:nil];
-}
-
-- (IBAction)selectedCellItem:(UIButton *)sender {
-    
 }
 
 @end
