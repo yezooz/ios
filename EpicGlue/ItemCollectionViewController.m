@@ -74,7 +74,6 @@
     isFirstTimeShow = NO;
 //    isPlanSelected = YES;
 
-
     dictExpanded = [[NSMutableDictionary alloc] init];
 
     //navigation bar item
@@ -86,10 +85,10 @@
             imageViewGlued.translatesAutoresizingMaskIntoConstraints = NO;
             [self.navigationController.navigationBar addSubview:imageViewGlued];
 
-            int glueXposition = 34;
-            if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {glueXposition = 42;}
+            int glueXPosition = 34;
+            if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {glueXPosition = 42;}
 
-            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlued attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:glueXposition];
+            NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewGlued attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeCenterX multiplier:1.0 constant:glueXPosition];
 
             NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlued attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
 
@@ -118,11 +117,8 @@
             //crocodileTeethContainerView
             {
                 NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeLeading multiplier:1.0 constant:0];
-
                 NSLayoutConstraint *constraintTrailing = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeTrailing multiplier:1.0 constant:0];
-
                 NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
-
                 NSLayoutConstraint *constraintHeight = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:10];
 
                 [crocodileTeethContainerView addConstraint:constraintHeight];
@@ -134,11 +130,8 @@
             //imageViewCrocodileTeeth
             {
                 NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeLeading multiplier:1.0 constant:-20];
-
                 NSLayoutConstraint *constraintTrailing = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeTrailing multiplier:1.0 constant:20];
-
                 NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeTop multiplier:1.0 constant:0];
-
                 NSLayoutConstraint *constraintBottom = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
 
                 [crocodileTeethContainerView addConstraints:@[constraintLeading, constraintTrailing, constraintTop, constraintBottom]];
@@ -220,10 +213,7 @@
 
     // Cells
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([CollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class])];
-
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([EmptyViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class])];
-
-
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([PlanCollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class])];
 
 
@@ -277,7 +267,7 @@
     ];
 }
 
-////new code of show crocodileTeeth and show image
+// new code of show crocodileTeeth and show image
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
 
@@ -285,7 +275,6 @@
         appDelegate.slidingController.anchorLeftRevealAmount = appDelegate.slidingController.view.frame.size.width - (appDelegate.slidingController.view.frame.size.width / 4);
     }
 }
-///end
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
@@ -347,12 +336,11 @@
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-//    DDLogDebug(@"currentItemList count = %ld", (long)[[[ItemManager instance] currentItemList] count]);
     return MAX([[[ItemManager instance] currentItemList] count], 1);
 }
 
 - (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section {
-    return UIEdgeInsetsMake(5.0, 0.0, self.view.frame.size.height, 0.0);
+    return UIEdgeInsetsMake(20.0, 0.0, self.view.frame.size.height, 0.0);
 }
 
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
@@ -445,26 +433,13 @@
 }
 
 - (CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section {
-    return 17;
+    return 20;
 }
 
 #pragma mark Set pre read
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
     if (isTeeth) {
-//        for (UICollectionViewCell *cell in [self.collectionView visibleCells])
-//        {
-//            NSIndexPath *indexPath = [self.collectionView indexPathForCell:cell];
-//            NSLog(@"%@",indexPath);
-//            NSLog(@"Section Number %ld", (long)indexPath.section);
-//            NSLog(@"Row Number %ld", (long)indexPath.row);
-//            
-//            if (scrolledInt <(int)indexPath.row)
-//            {
-//                scrolledInt = (int)indexPath.row;
-//            }
-//        }
-//        [self.collectionViewLayout invalidateLayout];
         if ([[[ItemManager instance] currentItemList] count] > 0) {
             isFirstTimeShow = YES;
         }
@@ -493,7 +468,6 @@
     BOOL isExpand = [dictExpanded[item.itemId] boolValue];
     CGSize itemCellSize;
     if ([[[ItemManager instance] currentItemList] count] > 0) {
-//        itemCellSize =[CollectionViewCell cellSizeWithItem:item forCellWidth:cellWidth isExpanded:isExpand];
         {
             {
 //                CGFloat cellWidth = self.view.frame.size.width - 20;
@@ -662,41 +636,6 @@
                     CGFloat height = buttonGlueItTop + buttonGlueItHeight + imageContentViewTop + imageHeight + titleLabelTop + titleHeight + timeLabelTop + timeHeight + descriptionLabelTop + descriptionHeight + expandViewTop + expandView + expandViewButtonHeight;
 
                     itemCellSize = CGSizeMake(cellWidth, height);
-
-                    //        CGFloat differences = cell.viewInternalContentView.frame.size.height-height;
-                    //
-                    ////        if (differences > 1.0 || differences < -1.0)
-                    //        {
-                    //            CGFloat TitleLabelDifference = cell.labelTitle.frame.size.height - titleHeight;
-                    ////            if (TitleLabelDifference > 1.0 || TitleLabelDifference < -1.0)
-                    //            {
-                    //                NSLog(@"Titlelabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelTitle.frame),titleHeight,TitleLabelDifference);
-                    ////
-                    ////                NSLog(@"Title Attribute:%@",cell.labelTitle.attributedText);
-                    ////                NSLog(@"Title Manual Attribute:%@",titleAttributedString);
-                    //            }
-                    //
-                    //            CGFloat timeLabelDifference = cell.labelTime.frame.size.height - timeHeight;
-                    ////            if (timeLabelDifference > 1.0 || timeLabelDifference < -1.0)
-                    //            {
-                    //                NSLog(@"Timelabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelTime.frame),timeHeight,timeLabelDifference);
-                    //
-                    ////                NSLog(@"Timelabel Attribute:%@",cell.labelTime.text);
-                    ////                NSLog(@"Timelabel Manual Attribute:%@",timeString);
-                    //            }
-                    //
-                    //            CGFloat descriptionLabelDifference = cell.labelDescription.frame.size.height - descriptionHeight;
-                    ////            if (descriptionLabelDifference > 1.0 || descriptionLabelDifference < -1.0)
-                    //            {
-                    //                NSLog(@"DescriptionLabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelDescription.frame),descriptionHeight,descriptionLabelDifference);
-                    //
-                    ////                NSLog(@"DescriptionLabel Attribute:%@",cell.labelDescription.attributedText);
-                    ////                NSLog(@"DescriptionLabel Manual Attribute:%@",descAttributedString);
-                    //            }
-                    //
-                    //            NSLog(@"Automatic: %@, Manual: %@, Difference: %.1f", NSStringFromCGSize(cell.viewInternalContentView.frame.size),NSStringFromCGSize(CGSizeMake(cellWidth, height)),differences);
-                    //            NSLog(@"\n\n");
-                    //        }
                 }
 
             }
