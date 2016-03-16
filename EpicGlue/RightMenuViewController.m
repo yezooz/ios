@@ -187,11 +187,10 @@
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     switch (self.listMode) {
         case SubscriptionListModeManage:
-            return [self numberOfSectionsForManageMode];
         case SubscriptionListModeAdd:
-            return [self numberOfSectionsForSubscribeMode];
+            return [[self currentListOfServicesToDisplay] count] + 1;
         default:
-            return [self numberOfSections];
+            return [[self currentListOfServicesToDisplay] count] + [self.specialHeaders count] + [self.specialFooters count];
     }
 }
 
@@ -212,31 +211,6 @@
 
 #pragma mark Sections Helpers
 
-- (NSInteger)numberOfSections {
-    NSMutableArray *arr = [NSMutableArray array];
-    for (int i = 0; i < [SubscriptionManager instance].usersList.count; ++i) {
-        Service *s = [[SubscriptionManager instance].usersList serviceAtIndex:i];
-        if (self.selectedShowAll) {
-            [arr addObject:s];
-        } else {
-            if ([s.counter.value intValue] > 0) {
-                [arr addObject:s];
-            }
-        }
-    }
-    self.visibleServices = arr;
-
-    return [arr count] + [self.specialHeaders count] + [self.specialFooters count];
-}
-
-- (NSInteger)numberOfSectionsForManageMode {
-    return 1;
-}
-
-- (NSInteger)numberOfSectionsForSubscribeMode {
-    return 1;
-}
-
 - (UIView *)headerInSection:(NSInteger)section {
     if ([self.specialHeaders count] >= 1 && section == 0) {
         return [self performSelector:NSSelectorFromString(self.specialHeaders[0])];
@@ -244,10 +218,10 @@
     if ([self.specialHeaders count] >= 2 && section == 1) {
         return [self performSelector:NSSelectorFromString(self.specialHeaders[1])];
     }
-    if ([self.specialFooters count] >= 1 && section == [self.specialFooters count] + [self.visibleServices count]) {
+    if ([self.specialFooters count] >= 1 && section == [self.specialFooters count] + [[self currentListOfServicesToDisplay] count]) {
         return [self performSelector:NSSelectorFromString(self.specialFooters[0])];
     }
-    if ([self.specialFooters count] >= 2 && section == [self.specialFooters count] + [self.visibleServices count] + 1) {
+    if ([self.specialFooters count] >= 2 && section == [self.specialFooters count] + [[self currentListOfServicesToDisplay] count] + 1) {
         return [self performSelector:NSSelectorFromString(self.specialFooters[1])];
     }
 
@@ -259,8 +233,7 @@
         return [self headerForManage];
     }
 
-    // TODO
-    return [self headerForManage];
+    return [self headerForServiceAtSection:section - 1];
 }
 
 - (UIView *)headerForSubscribeModeInSection:(NSInteger)section {
@@ -268,12 +241,11 @@
         return [self headerForSubscribe];
     }
 
-    // TODO
-    return [self headerForSubscribe];
+    return [self headerForServiceAtSection:section - 1];
 }
 
 - (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section {
-    Service *service = self.visibleServices[(NSUInteger) section];
+    Service *service = [self currentListOfServicesToDisplay][(NSUInteger) section];
 
     ServiceHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"ServiceHeader"];
     headerView.delegate = self;
@@ -317,7 +289,11 @@
     });
     headerView.labelName.text = NSLocalizedString(@"Subscribe", nil);
     headerView.icon.hidden = NO;
-    headerView.icon.image = [UIImage imageNamed:@"addWhite"];
+    if (self.listMode == SubscriptionListModeAdd) {
+        headerView.icon.image = [UIImage imageNamed:@"cancel"];
+    } else {
+        headerView.icon.image = [UIImage imageNamed:@"addWhite"];
+    }
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showSubscribe:)]];
 
@@ -336,7 +312,7 @@
     headerView.icon.hidden = NO;
 
     if (self.listMode == SubscriptionListModeManage) {
-        headerView.icon.image = [UIImage imageNamed:@"delete"];
+        headerView.icon.image = [UIImage imageNamed:@"cancel"];
     } else {
         headerView.icon.image = [UIImage imageNamed:@"Setting"];
     }
@@ -382,18 +358,38 @@
 #pragma mark - Rows
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    NSInteger row = section - [self.specialHeaders count];
-    if (row < 0) {
-        return 0;
-    }
+    NSArray *visibleServices = [self currentListOfServicesToDisplay];
+    NSInteger row = 0;
 
-    // Time for footers
-    if (row >= [self.visibleServices count]) {
-        return 0;
+    // TODO: refactor
+    if (self.listMode == SubscriptionListModeAdd) {
+        if (section == 0) {
+            return 0;
+        } else {
+            row = section - 1;
+        }
+    } else if (self.listMode == SubscriptionListModeManage) {
+        if (section == 0) {
+            return 0;
+        } else {
+            row = section - 1;
+        }
+    } else {
+        row = section - [self.specialHeaders count];
+
+        // Headers
+        if (row < 0) {
+            return 0;
+        }
+
+        // Footers
+        if (row >= [visibleServices count]) {
+            return 0;
+        }
     }
 
     int count = 0;
-    Service *s = self.visibleServices[(NSUInteger) row];
+    Service *s = visibleServices[(NSUInteger) row];
     for (Source *source in s.sources) {
         for (Subscription *subscription in source.subscriptions) {
             if (self.selectedShowAll) {
@@ -478,11 +474,42 @@
 }
 
 - (NSArray *)currentListOfServicesToDisplay {
-    return self.visibleServices;
+    switch (self.listMode) {
+        case SubscriptionListModeManage:
+        case SubscriptionListModeUnread:
+        case SubscriptionListModeGlued:
+            return [self listOfServicesWithList:[SubscriptionManager instance].usersList];
+        case SubscriptionListModeAdd:
+            return [self listOfServicesWithList:[SubscriptionManager instance].everythingList];
+    }
+}
+
+- (NSArray *)listOfServicesWithList:(SubscriptionList *)list {
+    NSMutableArray *arr = [NSMutableArray array];
+    for (int i = 0; i < list.count; ++i) {
+        Service *s = [list serviceAtIndex:i];
+
+        // TODO: refactor
+        if (self.selectedShowAll || self.listMode == SubscriptionListModeAdd) {
+            [arr addObject:s];
+        } else {
+            if ([s.counter.value intValue] > 0) {
+                [arr addObject:s];
+            }
+        }
+    }
+
+    return arr;
 }
 
 - (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath {
-    NSInteger row = indexPath.section - [self.specialHeaders count];
+    // TODO: refactor
+    NSInteger row = 0;
+    if (self.listMode == SubscriptionListModeManage || self.listMode == SubscriptionListModeAdd) {
+        row = indexPath.section - 1;
+    } else {
+        row = indexPath.section - [self.specialHeaders count];
+    }
 
     Service *service = [self currentListOfServicesToDisplay][(NSUInteger) row];
     Source *source = nil;
@@ -514,6 +541,7 @@
             return @"NameCell";
         case SubscriptionListModeManage:
         case SubscriptionListModeAdd:
+            // TODO: Fix
             return @"NameWithIconCell";
         default:
             return @"NameCell";
@@ -610,7 +638,7 @@
         [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
     }
 
-    Service *service = self.visibleServices[(NSUInteger) (sender.view.tag)];
+    Service *service = [self currentListOfServicesToDisplay][(NSUInteger) (sender.view.tag)];
 
     [[ItemManager instance] setNewDataSourceWithService:service];
     [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];

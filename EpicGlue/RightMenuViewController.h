@@ -16,8 +16,8 @@
 
 @interface RightMenuViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 @property(assign) BOOL selectedShowAll;
-@property(nonatomic) NSArray *visibleServices;
 @property(nonatomic, copy) NSIndexPath *selected;
+
 @property(unsafe_unretained) id <RightViewControllerDelegate> delegate;
 
 @end
