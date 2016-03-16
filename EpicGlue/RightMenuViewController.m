@@ -59,14 +59,19 @@
 - (void)setup;
 
 - (void)registerClasses;
+
 - (void)loadDefaultSettings;
 
 - (void)setNotifications;
 
 - (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section;
+
 - (UITableViewHeaderFooterView *)headerForShowEverything;
+
 - (UITableViewHeaderFooterView *)headerForSubscribe;
+
 - (UITableViewHeaderFooterView *)headerForManage;
+
 - (UITableViewHeaderFooterView *)headerForFeedback;
 
 - (UIColor *)colorForShowEverythingHeader;
@@ -180,6 +185,34 @@
 #pragma mark - Sections
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    switch (self.listMode) {
+        case SubscriptionListModeManage:
+            return [self numberOfSectionsForManageMode];
+        case SubscriptionListModeAdd:
+            return [self numberOfSectionsForSubscribeMode];
+        default:
+            return [self numberOfSections];
+    }
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    switch (self.listMode) {
+        case SubscriptionListModeManage:
+            return [self headerForManageModeInSection:section];
+        case SubscriptionListModeAdd:
+            return [self headerForSubscribeModeInSection:section];
+        default:
+            return [self headerInSection:section];
+    }
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    return 50;
+}
+
+#pragma mark Sections Helpers
+
+- (NSInteger)numberOfSections {
     NSMutableArray *arr = [NSMutableArray array];
     for (int i = 0; i < [SubscriptionManager instance].usersList.count; ++i) {
         Service *s = [[SubscriptionManager instance].usersList serviceAtIndex:i];
@@ -196,7 +229,15 @@
     return [arr count] + [self.specialHeaders count] + [self.specialFooters count];
 }
 
-- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+- (NSInteger)numberOfSectionsForManageMode {
+    return 1;
+}
+
+- (NSInteger)numberOfSectionsForSubscribeMode {
+    return 1;
+}
+
+- (UIView *)headerInSection:(NSInteger)section {
     if ([self.specialHeaders count] >= 1 && section == 0) {
         return [self performSelector:NSSelectorFromString(self.specialHeaders[0])];
     }
@@ -213,11 +254,23 @@
     return [self headerForServiceAtSection:section - [self.specialHeaders count]];
 }
 
-- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return 50;
+- (UIView *)headerForManageModeInSection:(NSInteger)section {
+    if (section == 0) {
+        return [self headerForManage];
+    }
+
+    // TODO
+    return [self headerForManage];
 }
 
-#pragma mark - Sections Helpers
+- (UIView *)headerForSubscribeModeInSection:(NSInteger)section {
+    if (section == 0) {
+        return [self headerForSubscribe];
+    }
+
+    // TODO
+    return [self headerForSubscribe];
+}
 
 - (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section {
     Service *service = self.visibleServices[(NSUInteger) section];
@@ -281,7 +334,12 @@
     });
     headerView.labelName.text = NSLocalizedString(@"Manage", nil);
     headerView.icon.hidden = NO;
-    headerView.icon.image = [UIImage imageNamed:@"Setting"];
+
+    if (self.listMode == SubscriptionListModeManage) {
+        headerView.icon.image = [UIImage imageNamed:@"delete"];
+    } else {
+        headerView.icon.image = [UIImage imageNamed:@"Setting"];
+    }
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showManage:)]];
 
@@ -448,6 +506,7 @@
 
     return [SelectedService selectedServiceWithService:service source:source subscription:subscription];
 }
+
 - (NSString *)cellIdentifier {
     switch (_listMode) {
         case SubscriptionListModeUnread:
@@ -523,12 +582,16 @@
 - (void)showSubscribe:(UIGestureRecognizer *)sender {
     DDLogInfo(@"showSubscribe");
 
-    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
-    [self presentViewController:navController animated:YES completion:nil];
+//    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
+//    [self presentViewController:navController animated:YES completion:nil];
+
+    self.listMode = self.listMode == SubscriptionListModeAdd ? SubscriptionListModeUnread : SubscriptionListModeAdd;
 }
 
 - (void)showManage:(UIGestureRecognizer *)sender {
     DDLogInfo(@"showManage");
+
+    self.listMode = self.listMode == SubscriptionListModeManage ? SubscriptionListModeUnread : SubscriptionListModeManage;
 }
 
 - (void)showFeedback:(UIGestureRecognizer *)sender {
@@ -537,7 +600,7 @@
     FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     [self presentViewController:feedController animated:YES completion:nil];
 
-//    [Analytics event:EVSelectAll];
+    [Analytics event:EVSelectAll];
 }
 
 - (void)showService:(UIGestureRecognizer *)sender {
@@ -584,6 +647,14 @@
     [[CurrentSession instance] setSelectedSideBarOption:(NSUInteger) self.segmentAllAndUnread.selectedSegmentIndex];
 
     self.selectedShowAll = self.segmentAllAndUnread.selectedSegmentIndex == 0;
+    [self.tableView reloadData];
+}
+
+#pragma mark Setters
+
+- (void)setListMode:(SubscriptionListMode)listMode {
+    _listMode = listMode;
+
     [self.tableView reloadData];
 }
 
