@@ -1,7 +1,7 @@
-platform :ios, '7.0'
+platform :ios, '8.0'
 
 target 'EpicGlue' do
-  pod 'AFNetworking', '~> 2.5.4'
+  pod 'AFNetworking', '~> 3.0.4'
   pod 'ECSlidingViewController', '~> 2.0.3'
   pod 'MBProgressHUD', '~> 0.9'
   pod 'SDWebImage', '~> 3.7.2'
