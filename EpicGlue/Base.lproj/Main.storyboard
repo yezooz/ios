@@ -473,7 +473,7 @@
                                                     <outlet property="labelName" destination="Y0p-4K-5hZ" id="xDA-ac-30q"/>
                                                 </connections>
                                             </tableViewCell>
-                                            <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="TitleWithIconCell" rowHeight="50" id="av4-h8-bbD" customClass="RightMenuViewCell">
+                                            <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="NameWithIconCell" rowHeight="50" id="av4-h8-bbD" customClass="RightMenuViewCell">
                                                 <rect key="frame" x="0.0" y="123" width="250" height="50"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="av4-h8-bbD" id="KHR-at-eej">

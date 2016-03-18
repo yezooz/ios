@@ -363,6 +363,8 @@
 
     // TODO: refactor
     if (self.listMode == SubscriptionListModeAdd) {
+//        return 0;
+//
         if (section == 0) {
             return 0;
         } else {
@@ -390,7 +392,13 @@
 
     int count = 0;
     Service *s = visibleServices[(NSUInteger) row];
+
     for (Source *source in s.sources) {
+        if (self.listMode == SubscriptionListModeAdd) {
+            count++;
+            continue;
+        }
+
         for (Subscription *subscription in source.subscriptions) {
             if (self.selectedShowAll) {
                 count++;
@@ -517,6 +525,11 @@
 
     int currentRow = 0;
     for (Source *src in service.sources) {
+        if (self.listMode == SubscriptionListModeAdd && currentRow++ == indexPath.row) {
+            source = src;
+            break;
+        }
+
         for (Subscription *sub in src.subscriptions) {
             if (!self.selectedShowAll && [sub.counter.value intValue] == 0) {
                 continue;
