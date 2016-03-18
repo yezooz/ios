@@ -249,16 +249,20 @@
 
     ServiceHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"ServiceHeader"];
     headerView.delegate = self;
-    headerView.buttonExpand.tag = section;
     headerView.labelName.text = service.name;
+
+    if (self.listMode == SubscriptionListModeAdd) {
+        headerView.labelCount.text = @"";
+        headerView.imageViewIcon.hidden = YES;
+    } else {
+        [self setCounterByService:service forHeaderView:headerView];
+    }
 
     ItemColors *color = [Settings colorForServiceName:service.shortName];
     headerView.colorView.backgroundColor = [color buttonActive];
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showService:)]];
     [headerView setTag:section - [self.specialHeaders count]];
-
-    [self setCounterByService:service forHeaderView:headerView];
 
     return headerView;
 }
@@ -421,19 +425,30 @@
     cell.labelName.text = selectedService.source.name;
 
     // Description
-    if ([selectedService.subscription.value length] > 0) {
-//        cell.labelDescription.text = selectedService.subscription.value;
-//        cell.labelName.text = [NSString stringWithFormat:@"%@ %@", cell.labelName.text, selectedService.subscription.value];
-        cell.labelName.text = selectedService.subscription.value;
-    } else {
+    if (self.listMode == SubscriptionListModeAdd) {
         cell.labelDescription.text = @"";
-    }
+        cell.labelCount.text = @"";
 
-    // Counter
-    if ([selectedService.subscription.counter.value longValue] > 1000) {
-        cell.labelCount.text = @"(999+)";
+        if (selectedService.source.isLocked) {
+            cell.imageIcon.image = [UIImage imageNamed:@"Lock"];
+        } else {
+            cell.imageIcon.image = [UIImage imageNamed:@"addWhite"];
+        }
     } else {
-        cell.labelCount.text = [NSString stringWithFormat:@"(%ld)", [selectedService.subscription.counter.value longValue]];
+        if ([selectedService.subscription.value length] > 0) {
+    //        cell.labelDescription.text = selectedService.subscription.value;
+    //        cell.labelName.text = [NSString stringWithFormat:@"%@ %@", cell.labelName.text, selectedService.subscription.value];
+            cell.labelName.text = selectedService.subscription.value;
+        } else {
+            cell.labelDescription.text = @"";
+        }
+
+        // Counter
+        if ([selectedService.subscription.counter.value longValue] > 1000) {
+            cell.labelCount.text = @"(999+)";
+        } else {
+            cell.labelCount.text = [NSString stringWithFormat:@"(%ld)", [selectedService.subscription.counter.value longValue]];
+        }
     }
 
     // Select row
@@ -525,9 +540,12 @@
 
     int currentRow = 0;
     for (Source *src in service.sources) {
-        if (self.listMode == SubscriptionListModeAdd && currentRow++ == indexPath.row) {
-            source = src;
-            break;
+        if (self.listMode == SubscriptionListModeAdd) {
+            if (currentRow++ == indexPath.row) {
+                source = src;
+                break;
+            }
+            continue;
         }
 
         for (Subscription *sub in src.subscriptions) {

@@ -3,6 +3,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="9530"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
     </dependencies>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
@@ -20,13 +21,6 @@
                             <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="253" horizontalCompressionResistancePriority="755" verticalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Yw1-tT-No8">
-                            <rect key="frame" x="355" y="9" width="15" height="22"/>
-                            <color key="tintColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
-                            <state key="normal" image="downArrow">
-                                <color key="titleColor" red="0.14901960780000001" green="0.14901960780000001" blue="0.14901960780000001" alpha="1" colorSpace="calibratedRGB"/>
-                            </state>
-                        </button>
                         <view contentMode="scaleToFill" horizontalHuggingPriority="252" verticalHuggingPriority="252" horizontalCompressionResistancePriority="752" verticalCompressionResistancePriority="752" translatesAutoresizingMaskIntoConstraints="NO" id="sid-YI-BBd">
                             <rect key="frame" x="20" y="15" width="10" height="10"/>
                             <color key="backgroundColor" red="0.96862745100000003" green="0.67450980390000004" blue="0.066666666669999999" alpha="1" colorSpace="calibratedRGB"/>
@@ -40,18 +34,25 @@
                             <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
                             <nil key="highlightedColor"/>
                         </label>
+                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="EiQ-8O-V8I">
+                            <rect key="frame" x="367" y="7" width="25" height="25"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="25" id="yQr-Eg-QIl"/>
+                            </constraints>
+                        </imageView>
                     </subviews>
                     <color key="backgroundColor" red="0.90196078430000004" green="0.91372549020000005" blue="0.92156862750000001" alpha="1" colorSpace="calibratedRGB"/>
                     <constraints>
+                        <constraint firstItem="EiQ-8O-V8I" firstAttribute="bottom" secondItem="n38-XV-ytT" secondAttribute="bottomMargin" id="0dE-HO-nZJ"/>
                         <constraint firstItem="IQo-K2-Ug4" firstAttribute="centerY" secondItem="n38-XV-ytT" secondAttribute="centerY" id="1a7-gz-LSh"/>
                         <constraint firstItem="0kT-VG-x6O" firstAttribute="leading" secondItem="IQo-K2-Ug4" secondAttribute="trailing" constant="5" id="4C7-xr-txl"/>
-                        <constraint firstAttribute="trailing" secondItem="Yw1-tT-No8" secondAttribute="trailing" constant="30" id="Arf-5Y-KXg"/>
                         <constraint firstItem="0kT-VG-x6O" firstAttribute="centerY" secondItem="n38-XV-ytT" secondAttribute="centerY" id="J4r-hl-b4Z"/>
+                        <constraint firstItem="EiQ-8O-V8I" firstAttribute="trailing" secondItem="n38-XV-ytT" secondAttribute="trailingMargin" id="KIs-ay-X20"/>
+                        <constraint firstItem="EiQ-8O-V8I" firstAttribute="centerY" secondItem="0kT-VG-x6O" secondAttribute="centerY" id="OR1-kW-7l1"/>
+                        <constraint firstItem="EiQ-8O-V8I" firstAttribute="leading" secondItem="0kT-VG-x6O" secondAttribute="trailing" constant="17" id="Qaq-eg-LWK"/>
                         <constraint firstItem="IQo-K2-Ug4" firstAttribute="leading" secondItem="sid-YI-BBd" secondAttribute="trailing" constant="10" id="ZSO-ls-7Yb"/>
                         <constraint firstItem="sid-YI-BBd" firstAttribute="leading" secondItem="n38-XV-ytT" secondAttribute="leading" constant="20" id="eLm-8V-z1S"/>
                         <constraint firstItem="sid-YI-BBd" firstAttribute="centerY" secondItem="n38-XV-ytT" secondAttribute="centerY" id="nAk-kE-QiO"/>
-                        <constraint firstItem="Yw1-tT-No8" firstAttribute="leading" secondItem="0kT-VG-x6O" secondAttribute="trailing" constant="5" id="vse-MX-6Mq"/>
-                        <constraint firstItem="Yw1-tT-No8" firstAttribute="centerY" secondItem="n38-XV-ytT" secondAttribute="centerY" id="zPE-rN-0Gt"/>
                     </constraints>
                 </view>
             </subviews>
@@ -65,6 +66,7 @@
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
                 <outlet property="colorView" destination="sid-YI-BBd" id="ymM-cf-KJS"/>
+                <outlet property="imageViewIcon" destination="EiQ-8O-V8I" id="ve7-n3-gkb"/>
                 <outlet property="innerHeaderView" destination="n38-XV-ytT" id="6mx-iV-gz7"/>
                 <outlet property="labelCount" destination="0kT-VG-x6O" id="Vc5-Uf-pZ1"/>
                 <outlet property="labelName" destination="IQo-K2-Ug4" id="yba-pf-bSX"/>
@@ -72,7 +74,4 @@
             <point key="canvasLocation" x="249" y="186"/>
         </view>
     </objects>
-    <resources>
-        <image name="downArrow" width="15" height="15"/>
-    </resources>
 </document>
