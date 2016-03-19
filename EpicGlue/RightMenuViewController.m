@@ -149,7 +149,7 @@
     self.labelCurrentPlan.attributedText = currentPlanString;
 
     // List display mode
-    self.listMode = [[CurrentSession instance] subscriptionListMode];
+    _listMode = [[CurrentSession instance] subscriptionListMode];
 }
 
 - (void)setNotifications {
@@ -254,6 +254,9 @@
     if (self.listMode == SubscriptionListModeAdd) {
         headerView.labelCount.text = @"";
         headerView.imageViewIcon.hidden = YES;
+    } else if (self.listMode == SubscriptionListModeManage) {
+        headerView.labelCount.text = @"";
+        headerView.imageViewIcon.hidden = YES;
     } else {
         [self setCounterByService:service forHeaderView:headerView];
     }
@@ -294,6 +297,8 @@
     headerView.labelName.text = NSLocalizedString(@"Subscribe", nil);
     headerView.icon.hidden = NO;
     if (self.listMode == SubscriptionListModeAdd) {
+        headerView.icon.image = [UIImage imageNamed:@"cancel"];
+    } else if (self.listMode == SubscriptionListModeManage) {
         headerView.icon.image = [UIImage imageNamed:@"cancel"];
     } else {
         headerView.icon.image = [UIImage imageNamed:@"addWhite"];
@@ -367,8 +372,6 @@
 
     // TODO: refactor
     if (self.listMode == SubscriptionListModeAdd) {
-//        return 0;
-//
         if (section == 0) {
             return 0;
         } else {
@@ -404,7 +407,7 @@
         }
 
         for (Subscription *subscription in source.subscriptions) {
-            if (self.selectedShowAll) {
+            if (self.selectedShowAll || self.listMode == SubscriptionListModeManage) {
                 count++;
             } else {
                 if ([subscription.counter.value intValue] > 0) {
@@ -421,11 +424,8 @@
 
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:[self cellIdentifier]];
 
-    // Name
-    cell.labelName.text = selectedService.source.name;
-
-    // Description
     if (self.listMode == SubscriptionListModeAdd) {
+        cell.labelName.text = selectedService.source.name;
         cell.labelDescription.text = @"";
         cell.labelCount.text = @"";
 
@@ -434,16 +434,24 @@
         } else {
             cell.imageIcon.image = [UIImage imageNamed:@"addWhite"];
         }
+    } else if (self.listMode == SubscriptionListModeManage) {
+        if ([selectedService.subscription.value length] > 0) {
+            cell.labelName.text = selectedService.subscription.value;
+        } else {
+            cell.labelName.text = selectedService.source.name;
+        }
+
+        cell.labelDescription.text = @"";
+        cell.labelCount.text = @"";
+        cell.imageIcon.image = [UIImage imageNamed:@"delete"];
     } else {
         if ([selectedService.subscription.value length] > 0) {
-    //        cell.labelDescription.text = selectedService.subscription.value;
-    //        cell.labelName.text = [NSString stringWithFormat:@"%@ %@", cell.labelName.text, selectedService.subscription.value];
             cell.labelName.text = selectedService.subscription.value;
+            cell.labelDescription.text = @"";
         } else {
             cell.labelDescription.text = @"";
         }
 
-        // Counter
         if ([selectedService.subscription.counter.value longValue] > 1000) {
             cell.labelCount.text = @"(999+)";
         } else {
@@ -715,6 +723,7 @@
     _listMode = listMode;
 
     [self.tableView reloadData];
+    [self.tableView setContentOffset:CGPointZero animated:NO];
 }
 
 @end
