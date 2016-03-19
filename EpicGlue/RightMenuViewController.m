@@ -211,6 +211,37 @@
 
 #pragma mark Sections Helpers
 
+- (void)sectionSelected:(UIGestureRecognizer *)sender {
+    Service *service = [self currentListOfServicesToDisplay][(NSUInteger) sender.view.tag];
+
+    if (self.listMode == SubscriptionListModeAdd) {
+        if (service.isLocked) {
+            [self unlockService:service];
+        }
+        return;
+    }
+    if (self.listMode == SubscriptionListModeManage) {
+        return;
+    }
+
+    if (self.selected != nil) {
+        [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
+    }
+
+    [[ItemManager instance] setNewDataSourceWithService:service];
+    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+
+    [self.slidingViewController resetTopViewAnimated:YES];
+
+    [[UserManager instance] setSelectedSourceId:0
+                                        service:service.shortName
+                              andSubscriptionId:0];
+
+    [Analytics event:EVSelectService withProperties:@{
+            @"service" : service.name,
+    }];
+}
+
 - (UIView *)headerInSection:(NSInteger)section {
     if ([self.specialHeaders count] >= 1 && section == 0) {
         return [self performSelector:NSSelectorFromString(self.specialHeaders[0])];
@@ -264,8 +295,8 @@
     ItemColors *color = [Settings colorForServiceName:service.shortName];
     headerView.colorView.backgroundColor = [color buttonActive];
 
-    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showService:)]];
-    [headerView setTag:section - [self.specialHeaders count]];
+    [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(sectionSelected:)]];
+    [headerView setTag:section];
 
     return headerView;
 }
@@ -457,12 +488,11 @@
         } else {
             cell.labelCount.text = [NSString stringWithFormat:@"(%ld)", [selectedService.subscription.counter.value longValue]];
         }
-    }
 
-    // Select row
-    if ([[CurrentSession instance] selectedSubscriptionId] == selectedService.subscription.subscriptionId) {
-        self.selected = indexPath;
-        [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
+        if ([[CurrentSession instance] selectedSubscriptionId] == selectedService.subscription.subscriptionId) {
+            self.selected = indexPath;
+            [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
+        }
     }
 
     cell.colorView.backgroundColor = [Settings colorForServiceName:selectedService.service.shortName].buttonActive;
@@ -475,22 +505,42 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     SelectedService *selectedService = [self selectedServiceByIndexPath:indexPath];
 
-    [[ItemManager instance] setNewDataSourceWithSubscription:selectedService.subscription];
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    if (self.listMode == SubscriptionListModeAdd) {
+        if (selectedService.source.isLocked) {
+            if ([self unlockService:selectedService.service]) {
+                DDLogInfo(@"Unlocked service");
+            } else {
+                DDLogError(@"Failed to unlock service");
+            }
+        } else if ([self subscribeToSource:selectedService withValue:@""]) {
+            DDLogInfo(@"Subscribed");
+        } else {
+            DDLogError(@"Failed to subscribe");
+        }
+    } else if (self.listMode == SubscriptionListModeManage) {
+        if ([self unsubscribeFromSource:selectedService]) {
+            DDLogInfo(@"Unsubscribed");
+        } else {
+            DDLogError(@"Failed to unsubscribe");
+        }
+    } else {
+        [[ItemManager instance] setNewDataSourceWithSubscription:selectedService.subscription];
+        [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
 
-    self.selected = indexPath;
+        self.selected = indexPath;
 
-    [self.slidingViewController resetTopViewAnimated:YES];
+        [self.slidingViewController resetTopViewAnimated:YES];
 
-    [[UserManager instance] setSelectedSourceId:selectedService.source.sourceId
-                                        service:selectedService.service.shortName
-                              andSubscriptionId:selectedService.subscription.subscriptionId];
+        [[UserManager instance] setSelectedSourceId:selectedService.source.sourceId
+                                            service:selectedService.service.shortName
+                                  andSubscriptionId:selectedService.subscription.subscriptionId];
 
-    [Analytics event:EVSelectSubscription withProperties:@{
-            @"service" : selectedService.service.name,
-            @"source" : selectedService.source.name,
-            @"subscription" : @(selectedService.subscription.subscriptionId)
-    }];
+        [Analytics event:EVSelectSubscription withProperties:@{
+                @"service" : selectedService.service.name,
+                @"source" : selectedService.source.name,
+                @"subscription" : @(selectedService.subscription.subscriptionId)
+        }];
+    }
 }
 
 #pragma mark - Row Helpers
@@ -670,27 +720,34 @@
     [Analytics event:EVSelectAll];
 }
 
-- (void)showService:(UIGestureRecognizer *)sender {
-    DDLogInfo(@"showService %d", sender.view.tag);
+- (BOOL)unsubscribeFromSource:(SelectedService *)selectedService {
+    DDLogInfo(@"Unsubscribe from source %@ %@", selectedService.source.name, selectedService.subscription.value);
 
-    if (self.selected != nil) {
-        [self.tableView deselectRowAtIndexPath:self.selected animated:YES];
-    }
+    return YES;
+}
 
-    Service *service = [self currentListOfServicesToDisplay][(NSUInteger) (sender.view.tag)];
+- (BOOL)unsubscribeFromService:(SelectedService *)selectedService {
+    DDLogInfo(@"Unsubscribe from source %@", selectedService.source.name);
 
-    [[ItemManager instance] setNewDataSourceWithService:service];
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    return YES;
+}
 
-    [self.slidingViewController resetTopViewAnimated:YES];
+- (BOOL)subscribeToSource:(SelectedService *)selectedService {
+    DDLogInfo(@"Subscribe to source %@", selectedService.source.name);
 
-    [[UserManager instance] setSelectedSourceId:0
-                                        service:service.shortName
-                              andSubscriptionId:0];
+    return YES;
+}
 
-    [Analytics event:EVSelectService withProperties:@{
-            @"service" : service.name,
-    }];
+- (BOOL)subscribeToSource:(SelectedService *)selectedService withValue:(NSString *)value {
+    DDLogInfo(@"Subscribe to source %@ with %@", selectedService.source.name, value);
+
+    return YES;
+}
+
+- (BOOL)unlockService:(Service *)service {
+    DDLogInfo(@"Unlock %@", service.name);
+
+    return YES;
 }
 
 - (IBAction)buttonLogout:(UIButton *)sender {
