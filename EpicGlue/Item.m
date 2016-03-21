@@ -23,8 +23,8 @@
     _url = json[@"url"];
     _urlIn = json[@"url_in"];
     _urlExt = json[@"url_ext"];
-    _points = (NSInteger) json[@"point"];
-    _comments = (NSInteger) json[@"comments"];
+    _points = [json[@"point"] integerValue];
+    _comments = [json[@"comments"] integerValue];
     _location = [Location fromJSON:json];
     _tags = json[@"tags"];
     _subs = json[@"subs"];
