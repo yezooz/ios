@@ -30,8 +30,15 @@
 #import "ServiceHeader.h"
 #import "CommonHeader.h"
 #import "UIColor+RGB.h"
+#import "UnsubscribeRequest.h"
+#import "SubscribeRequest.h"
 
-@interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate>
+typedef NS_ENUM(NSInteger, SelectedServiceAction) {
+    Subscribe,
+    Unsubscribe
+};
+
+@interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
@@ -39,6 +46,8 @@
 @property(strong, nonatomic) IBOutlet UISegmentedControl *segmentAllAndUnread;
 @property(strong, nonatomic) IBOutlet UIButton *buttonLogout;
 @property(nonatomic) SubscriptionListMode listMode;
+@property(nonatomic) SelectedService *currentlySelectedService;
+@property(nonatomic) SelectedServiceAction currentlySelectedServiceAction;
 @property(nonatomic) NSArray *specialHeaders;
 @property(nonatomic) NSArray *specialFooters;
 
@@ -513,17 +522,26 @@
             } else {
                 DDLogError(@"Failed to unlock service");
             }
-        } else if ([self subscribeToSource:selectedService withValue:@""]) {
-            DDLogInfo(@"Subscribed");
         } else {
-            DDLogError(@"Failed to subscribe");
+            _currentlySelectedService = selectedService;
+            _currentlySelectedServiceAction = Subscribe;
+
+            UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Subscribe" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+            if (selectedService.source.valueAllowed) {
+                alert.alertViewStyle = UIAlertViewStylePlainTextInput;
+                [[alert textFieldAtIndex:0] setPlaceholder:selectedService.source.valueHint];
+            } else {
+                alert.alertViewStyle = UIAlertViewStyleDefault;
+            }
+            [alert show];
         }
     } else if (self.listMode == SubscriptionListModeManage) {
-        if ([self unsubscribeFromSource:selectedService]) {
-            DDLogInfo(@"Unsubscribed");
-        } else {
-            DDLogError(@"Failed to unsubscribe");
-        }
+        _currentlySelectedService = selectedService;
+        _currentlySelectedServiceAction = Unsubscribe;
+
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Unsubscribe" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+        alert.alertViewStyle = UIAlertViewStyleDefault;
+        [alert show];
     } else {
         [[ItemManager instance] setNewDataSourceWithSubscription:selectedService.subscription];
         [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
@@ -721,8 +739,25 @@
     [Analytics event:EVSelectAll];
 }
 
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex != [alertView cancelButtonIndex]) {
+        if (_currentlySelectedServiceAction == Subscribe) {
+            if ([[[alertView textFieldAtIndex:0] text] length] > 0) {
+                [self subscribeToSource:_currentlySelectedService withValue:[[alertView textFieldAtIndex:0] text]];
+            } else if (!_currentlySelectedService.source.valueAllowed) {
+                [self subscribeToSource:_currentlySelectedService];
+            }
+        }
+        if (_currentlySelectedServiceAction == Unsubscribe && _currentlySelectedService.subscription != nil) {
+            [self unsubscribeFromSource:_currentlySelectedService];
+        }
+    }
+}
+
 - (BOOL)unsubscribeFromSource:(SelectedService *)selectedService {
     DDLogInfo(@"Unsubscribe from source %@ %@", selectedService.source.name, selectedService.subscription.value);
+
+    [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id" : @(selectedService.subscription.subscriptionId)}]];
 
     return YES;
 }
@@ -736,11 +771,15 @@
 - (BOOL)subscribeToSource:(SelectedService *)selectedService {
     DDLogInfo(@"Subscribe to source %@", selectedService.source.name);
 
+    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId)}]];
+
     return YES;
 }
 
 - (BOOL)subscribeToSource:(SelectedService *)selectedService withValue:(NSString *)value {
     DDLogInfo(@"Subscribe to source %@ with %@", selectedService.source.name, value);
+
+    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId), @"value": value}]];
 
     return YES;
 }
