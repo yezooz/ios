@@ -480,6 +480,7 @@
             cell.labelName.text = selectedService.subscription.value;
             cell.labelDescription.text = @"";
         } else {
+            cell.labelName.text = selectedService.source.name;
             cell.labelDescription.text = @"";
         }
 
@@ -607,7 +608,7 @@
         }
 
         for (Subscription *sub in src.subscriptions) {
-            if (!self.selectedShowAll && [sub.counter.value intValue] == 0) {
+            if (self.listMode != SubscriptionListModeManage && (!self.selectedShowAll && [sub.counter.value intValue] == 0)) {
                 continue;
             }
 
@@ -747,6 +748,19 @@
 - (BOOL)unlockService:(Service *)service {
     DDLogInfo(@"Unlock %@", service.name);
 
+    // TODO: what is suggested pattern for async calls? notifications?
+
+    NSBlockOperation *operation = [NSBlockOperation blockOperationWithBlock:^{
+        // TODO: open WebView to unlock service
+        // TODO: refresh list
+    }];
+    [operation setQueuePriority:NSOperationQueuePriorityHigh];
+    [operation waitUntilFinished];
+
+    return YES;
+}
+
+- (BOOL)unlockServiceOperation {
     return YES;
 }
 
