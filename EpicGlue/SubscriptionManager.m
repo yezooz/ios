@@ -32,7 +32,7 @@
         _instance = [[self alloc] init];
         _instance.everythingList = [[SubscriptionList alloc] init];
         _instance.usersList = [[SubscriptionList alloc] init];
-        _instance.counter = [[Counter alloc] initWithValue:@0];
+        _instance.counter = [[Counter alloc] initWithValue:0];
 
         [_instance setNotifications];
     });
@@ -117,9 +117,9 @@
 }
 
 - (void)parseSubscriptions:(JSONResponse *)json {
-    self.everythingList = [[SubscriptionList alloc] init];
-    self.usersList = [[SubscriptionList alloc] init];
-    self.counter = [[Counter alloc] initWithValue:@0];
+    SubscriptionList *everythingList = [[SubscriptionList alloc] init];
+    SubscriptionList *usersList = [[SubscriptionList alloc] init];
+    Counter *counter = [[Counter alloc] initWithValue:0];
 
     for (NSDictionary *dict in json.array) {
         Service *service = [Service fromJSON:dict];
@@ -133,29 +133,33 @@
 
         if (emptyCount != [[service sources] count]) {
             [service.counter addObserver:[SubscriptionManager instance] forKeyPath:@"value" options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld context:nil];
-            [self.usersList addService:service];
+            [usersList addService:service];
         }
-        [self.everythingList addService:service];
+        [everythingList addService:service];
     }
 
-    long total = 0;
-    for (Service *service in self.usersList.list) {
-        long serviceTotal = 0;
+    NSInteger total = 0;
+    for (Service *service in usersList.list) {
+        NSInteger serviceTotal = 0;
         for (Source *src in service.sources) {
             long sourceTotal = 0;
             for (Subscription *sub in src.subscriptions) {
-                sourceTotal += [sub.counter.value longValue];
+                sourceTotal += sub.counter.value;
             }
-            src.counter.value = @(sourceTotal);
+            src.counter.value = sourceTotal;
             serviceTotal += sourceTotal;
         }
-        service.counter.value = @(serviceTotal);
+        service.counter.value = serviceTotal;
         total += serviceTotal;
     }
-    self.counter.value = @(total);
+    counter.value = total;
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:self.usersList];
-    [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:self.everythingList];
+    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:usersList];
+    [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:everythingList];
+
+    self.usersList = usersList;
+    self.everythingList = everythingList;
+    self.counter = counter;
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath
@@ -163,21 +167,21 @@
                         change:(NSDictionary *)change
                        context:(void *)context {
     if ([keyPath isEqualToString:@"value"]) {
-        NSNumber *old = @0;
+        NSInteger old = 0;
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
-            old = (NSNumber *) change[NSKeyValueChangeOldKey];
+            old = [change[NSKeyValueChangeOldKey] integerValue];
         }
-        NSNumber *new = (NSNumber *) change[NSKeyValueChangeNewKey];
+        NSInteger new = [change[NSKeyValueChangeNewKey] integerValue];
 
-        if ([old longValue] == [new longValue]) {
+        if (old == new) {
             return;
         }
 
-        if ([self.counter.value longValue] == 0) {
-            self.counter.value = @([new longValue]);
+        if (self.counter.value == 0) {
+            self.counter.value = new;
         }
         else {
-            self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
+            self.counter.value = self.counter.value + (new - old);
         }
     }
 }
@@ -192,13 +196,13 @@
     BOOL hasUpdated = NO;
 
     for (NSString *key in [json allKeys]) {
-        NSNumber *value = json[key];
+        NSInteger value = [json[key] integerValue];
 
         for (Service *service in [[[SubscriptionManager instance] usersList] list]) {
             for (Source *source in service.sources) {
                 for (Subscription *subscription in source.subscriptions) {
                     if (subscription.subscriptionId == [key integerValue]) {
-                        if (![subscription.counter.value isEqualToNumber:value]) {
+                        if (subscription.counter.value != value) {
                             subscription.counter.value = value;
 
                             hasUpdated = YES;
@@ -212,21 +216,21 @@
     }
 
     if (hasUpdated) {
-        long total = 0;
+        NSInteger total = 0;
         for (Service *service in self.usersList.list) {
             long serviceTotal = 0;
             for (Source *src in service.sources) {
                 long sourceTotal = 0;
                 for (Subscription *sub in src.subscriptions) {
-                    sourceTotal += [sub.counter.value longValue];
+                    sourceTotal += sub.counter.value;
                 }
-                src.counter.value = @(sourceTotal);
+                src.counter.value = sourceTotal;
                 serviceTotal += sourceTotal;
             }
-            service.counter.value = @(serviceTotal);
+            service.counter.value = serviceTotal;
             total += serviceTotal;
         }
-        self.counter.value = @(total);
+        self.counter.value = total;
 
         [[NSNotificationCenter defaultCenter] postNotificationName:CountersUpdatedNotification object:nil];
     }

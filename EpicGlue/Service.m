@@ -21,7 +21,7 @@
     _isLocked = [json[@"is_locked"] boolValue];
     _unlockURL = json[@"unlock_url"];
 
-    _counter = [[Counter alloc] initWithValue:@0];
+    _counter = [[Counter alloc] initWithValue:0];
 
     NSMutableArray *sources = [NSMutableArray array];
     for (NSDictionary *serviceJSON in json[@"sources"]) {
@@ -40,24 +40,24 @@
                         change:(NSDictionary *)change
                        context:(void *)context {
     if ([keyPath isEqualToString:@"value"]) {
-        NSNumber *old = @0;
+        NSInteger old = 0;
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
-            old = (NSNumber *) change[NSKeyValueChangeOldKey];
+            old = [change[NSKeyValueChangeOldKey] integerValue];
         }
-        NSNumber *new = (NSNumber *) change[NSKeyValueChangeNewKey];
+        NSInteger new = [change[NSKeyValueChangeNewKey] integerValue];
 
-        if ([old longValue] == [new longValue]) {
+        if (old == new) {
             return;
         }
 
 //        DDLogInfo(@"service|changed from %@ to %@", change[NSKeyValueChangeOldKey], change[NSKeyValueChangeNewKey]);
 
-        if ([self.counter.value longValue] == 0) {
+        if (self.counter.value == 0) {
 //            DDLogInfo(@"%@.value = %ld", self.shortName, [new longValue]);
-            self.counter.value = @([new longValue]);
+            self.counter.value = new;
         } else {
 //            DDLogInfo(@"%@.value = %ld + (%ld - %ld)", self.shortName, [self.counter.value longValue], [new longValue], [old longValue]);
-            self.counter.value = @([self.counter.value longValue] + ([new longValue] - [old longValue]));
+            self.counter.value = self.counter.value + (new - old);
         }
     }
 }

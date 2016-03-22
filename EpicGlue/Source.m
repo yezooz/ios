@@ -23,7 +23,7 @@
     _valueHint = @"value_hint";
     _isLocked = [json[@"is_locked"] boolValue];
 
-    _counter = [[Counter alloc] initWithValue:@0];
+    _counter = [[Counter alloc] initWithValue:0];
 
     NSMutableArray *subs = [[NSMutableArray alloc] init];
     for (NSDictionary *subDict in json[@"subscriptions"]) {
@@ -31,7 +31,7 @@
 
         [s.counter addObserver:self forKeyPath:@"value" options:NSKeyValueObservingOptionNew context:nil];
 
-        s.counter.value = subDict[@"count"];
+        s.counter.value = [subDict[@"count"] integerValue];
         [subs addObject:s];
     }
     _subscriptions = subs;
@@ -46,7 +46,7 @@
     if ([keyPath isEqualToString:@"value"]) {
 //        DDLogInfo(@"source|changed to %@", change[NSKeyValueChangeNewKey]);
 
-        self.counter.value = (NSNumber *) change[NSKeyValueChangeNewKey];
+        self.counter.value = [change[NSKeyValueChangeNewKey] integerValue];
     }
 }
 

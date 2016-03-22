@@ -3,14 +3,15 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
+#import <Kiwi/KWValue.h>
 #import "SubscribeRequest.h"
 
 
 @implementation SubscribeRequest {
 
 @private
-    NSNumber *_sourceId;
-    NSNumber *_profileId;
+    NSInteger _sourceId;
+    NSInteger _profileId;
     NSString *_value;
 }
 @synthesize sourceId = _sourceId;
@@ -23,15 +24,15 @@
 
 - (id)initWithJSON:(NSDictionary *)json {
     self = [super init];
-    _sourceId = json[@"source_id"];
-    _profileId = json[@"profile_id"];
+    _sourceId = [json[@"source_id"] integerValue];
+    _profileId = [json[@"profile_id"] integerValue];
     _value = json[@"value"];
 
     return self;
 }
 
 - (BOOL)isValid {
-    return self.sourceId != nil;
+    return self.sourceId != 0;
 }
 
 

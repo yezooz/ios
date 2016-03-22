@@ -8,8 +8,8 @@
 
 @interface SubscribeRequest : NSObject <Request>
 
-@property(nonatomic) NSNumber *sourceId;
-@property(nonatomic) NSNumber *profileId;
+@property(nonatomic) NSInteger sourceId;
+@property(nonatomic) NSInteger profileId;
 @property(nonatomic) NSString *value;
 
 @end

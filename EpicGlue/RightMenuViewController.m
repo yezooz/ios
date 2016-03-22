@@ -32,6 +32,7 @@
 #import "UIColor+RGB.h"
 #import "UnsubscribeRequest.h"
 #import "SubscribeRequest.h"
+#import "SubscriptionClient.h"
 
 typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     Subscribe,
@@ -450,7 +451,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
             if (self.selectedShowAll || self.listMode == SubscriptionListModeManage) {
                 count++;
             } else {
-                if ([subscription.counter.value intValue] > 0) {
+                if (subscription.counter.value > 0) {
                     count++;
                 }
             }
@@ -493,10 +494,10 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
             cell.labelDescription.text = @"";
         }
 
-        if ([selectedService.subscription.counter.value longValue] > 1000) {
+        if (selectedService.subscription.counter.value > 1000) {
             cell.labelCount.text = @"(999+)";
         } else {
-            cell.labelCount.text = [NSString stringWithFormat:@"(%ld)", [selectedService.subscription.counter.value longValue]];
+            cell.labelCount.text = [NSString stringWithFormat:@"(%i)", selectedService.subscription.counter.value];
         }
 
         if ([[CurrentSession instance] selectedSubscriptionId] == selectedService.subscription.subscriptionId) {
@@ -565,11 +566,11 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 #pragma mark - Row Helpers
 
 - (void)setCounterByService:(Service *)service forHeaderView:(ServiceHeader *)headerView {
-    if ([service.counter.value longValue] >= 1000) {
+    if (service.counter.value >= 1000) {
         headerView.labelCount.textAlignment = NSTextAlignmentLeft;
         headerView.labelCount.text = @"(999+)";
     } else {
-        headerView.labelCount.text = [NSString stringWithFormat:@"(%ld)", [service.counter.value longValue]];
+        headerView.labelCount.text = [NSString stringWithFormat:@"(%i)", service.counter.value];
     }
 }
 
@@ -593,7 +594,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         if (self.selectedShowAll || self.listMode == SubscriptionListModeAdd) {
             [arr addObject:s];
         } else {
-            if ([s.counter.value intValue] > 0) {
+            if (s.counter.value > 0) {
                 [arr addObject:s];
             }
         }
@@ -626,7 +627,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         }
 
         for (Subscription *sub in src.subscriptions) {
-            if (self.listMode != SubscriptionListModeManage && (!self.selectedShowAll && [sub.counter.value intValue] == 0)) {
+            if (self.listMode != SubscriptionListModeManage && (!self.selectedShowAll && sub.counter.value == 0)) {
                 continue;
             }
 
@@ -757,7 +758,10 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 - (BOOL)unsubscribeFromSource:(SelectedService *)selectedService {
     DDLogInfo(@"Unsubscribe from source %@ %@", selectedService.source.name, selectedService.subscription.value);
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id" : @(selectedService.subscription.subscriptionId)}]];
+//    [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id" : @(selectedService.subscription.subscriptionId)}]];
+
+    // TODO: display spinner
+    [[SubscriptionClient instance] unsubscribe:selectedService.subscription.subscriptionId];
 
     return YES;
 }
@@ -771,7 +775,10 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 - (BOOL)subscribeToSource:(SelectedService *)selectedService {
     DDLogInfo(@"Subscribe to source %@", selectedService.source.name);
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId)}]];
+//    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId)}]];
+
+    // TODO: display spinner
+    [[SubscriptionClient instance] subscribeTo:selectedService.source.sourceId];
 
     return YES;
 }
@@ -779,7 +786,10 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 - (BOOL)subscribeToSource:(SelectedService *)selectedService withValue:(NSString *)value {
     DDLogInfo(@"Subscribe to source %@ with %@", selectedService.source.name, value);
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId), @"value": value}]];
+//    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId), @"value": value}]];
+
+    // TODO: display spinner
+    [[SubscriptionClient instance] subscribeTo:selectedService.source.sourceId withValue:value];
 
     return YES;
 }

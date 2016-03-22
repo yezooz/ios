@@ -21,12 +21,12 @@
 
 - (void)getCounters;
 
-- (void)subscribeTo:(NSNumber *)source;
+- (void)subscribeTo:(NSInteger)source;
 
-- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value;
+- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value;
 
-- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value andProfile:(NSNumber *)profile;
+- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value andProfile:(NSInteger)profile;
 
-- (void)unsubscribe:(NSUInteger)userSubId;
+- (void)unsubscribe:(NSInteger)userSubId;
 
 @end

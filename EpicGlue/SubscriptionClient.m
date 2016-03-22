@@ -44,24 +44,24 @@
     }];
 }
 
-- (void)subscribeTo:(NSNumber *)source {
-    [self subscribeTo:source withValue:nil andProfile:nil];
+- (void)subscribeTo:(NSInteger)source {
+    [self subscribeTo:source withValue:nil andProfile:0];
 }
 
-- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value {
-    [self subscribeTo:source withValue:value andProfile:nil];
+- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value {
+    [self subscribeTo:source withValue:value andProfile:0];
 }
 
-- (void)subscribeTo:(NSNumber *)source withValue:(NSString *)value andProfile:(NSNumber *)profile {
-    NSMutableDictionary *payloadDict = [@{@"source_id" : source} mutableCopy];
+- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value andProfile:(NSInteger)profile {
+    NSMutableDictionary *payloadDict = [@{@"source_id" : @(source)} mutableCopy];
     if (value != nil) {
         payloadDict[@"value"] = value;
     }
-    if (profile != nil) {
-        payloadDict[@"profile_id"] = profile;
+    if (profile != 0) {
+        payloadDict[@"profile_id"] = @(profile);
     }
 
-    [self   PUT:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:payloadDict] onSuccess:^(JSONResponse *json) {
+    [self PUT:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:payloadDict] onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeSuccess object:[SubscribeResponse fromJSON:json]];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
@@ -69,7 +69,7 @@
     }];
 }
 
-- (void)unsubscribe:(NSUInteger)userSubId {
+- (void)unsubscribe:(NSInteger)userSubId {
     [self DELETE:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}] onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeSuccess object:[UnsubscribeResponse fromJSON:json]];
     }  onFailure:^(APIError *error) {

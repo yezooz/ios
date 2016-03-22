@@ -8,11 +8,10 @@
 
 @interface Counter : NSObject
 
-// TODO: NSInteger
-@property(atomic) NSNumber *value;
+@property(atomic) NSInteger value;
 
-- (instancetype)initWithValue:(NSNumber *)value;
+- (instancetype)initWithValue:(NSInteger)value;
 
-+ (instancetype)counterWithValue:(NSNumber *)value;
++ (instancetype)counterWithValue:(NSInteger)value;
 
 @end
