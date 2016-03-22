@@ -116,6 +116,29 @@
     [[SubscriptionClient instance] getLists];
 }
 
+- (void)removeCurrentKVO {
+    for (Service *service in self.usersList.list) {
+        @try {
+            [service.counter removeObserver:[SubscriptionManager instance] forKeyPath:@"value"];
+        }
+        @catch(id anException) {}
+
+        for (Source *source in service.sources) {
+            @try{
+                [source.counter removeObserver:[SubscriptionManager instance] forKeyPath:@"value"];
+            }
+            @catch(id anException) {}
+
+            for (Subscription *subscription in source.subscriptions) {
+                @try {
+                    [subscription.counter removeObserver:[SubscriptionManager instance] forKeyPath:@"value"];
+                }
+                @catch(id anException) {}
+            }
+        }
+    }
+}
+
 - (void)parseSubscriptions:(JSONResponse *)json {
     SubscriptionList *everythingList = [[SubscriptionList alloc] init];
     SubscriptionList *usersList = [[SubscriptionList alloc] init];
@@ -123,7 +146,7 @@
 
     for (NSDictionary *dict in json.array) {
         Service *service = [Service fromJSON:dict];
-        int emptyCount = 0;
+        NSInteger emptyCount = 0;
 
         for (Source *source in [service sources]) {
             if ([source.subscriptions count] == 0) {
@@ -142,7 +165,7 @@
     for (Service *service in usersList.list) {
         NSInteger serviceTotal = 0;
         for (Source *src in service.sources) {
-            long sourceTotal = 0;
+            NSInteger sourceTotal = 0;
             for (Subscription *sub in src.subscriptions) {
                 sourceTotal += sub.counter.value;
             }
@@ -154,12 +177,15 @@
     }
     counter.value = total;
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:usersList];
-    [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:everythingList];
+    // Replace current values
+    [self removeCurrentKVO];
 
     self.usersList = usersList;
     self.everythingList = everythingList;
     self.counter = counter;
+
+    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:self.usersList];
+    [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:self.everythingList];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath
