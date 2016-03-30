@@ -53,8 +53,6 @@
         if (success != nil) {
             success(items);
         }
-
-        [[HUDNotification instance] hide];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"Failed %@", error.localizedDescription);
 

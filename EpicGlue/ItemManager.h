@@ -28,8 +28,6 @@
 
 + (instancetype)instance;
 
-- (void)setNotifications;
-
 - (void)load;
 
 - (void)loadEarlier;

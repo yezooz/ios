@@ -758,8 +758,6 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 - (BOOL)unsubscribeFromSource:(SelectedService *)selectedService {
     DDLogInfo(@"Unsubscribe from source %@ %@", selectedService.source.name, selectedService.subscription.value);
 
-//    [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id" : @(selectedService.subscription.subscriptionId)}]];
-
     [[SubscriptionClient instance] unsubscribe:selectedService.subscription.subscriptionId];
 
     return YES;
@@ -774,8 +772,6 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 - (BOOL)subscribeToSource:(SelectedService *)selectedService {
     DDLogInfo(@"Subscribe to source %@", selectedService.source.name);
 
-//    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId)}]];
-
     [[SubscriptionClient instance] subscribeTo:selectedService.source.sourceId];
 
     return YES;
@@ -783,8 +779,6 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 - (BOOL)subscribeToSource:(SelectedService *)selectedService withValue:(NSString *)value {
     DDLogInfo(@"Subscribe to source %@ with %@", selectedService.source.name, value);
-
-//    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId), @"value": value}]];
 
     [[SubscriptionClient instance] subscribeTo:selectedService.source.sourceId withValue:value];
 

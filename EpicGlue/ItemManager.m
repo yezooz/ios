@@ -64,15 +64,9 @@
             _instance.dataSource = [[DataSource alloc] init];
             [_instance.dataSource setOnlyNotRead:YES];
         }
-
-        [_instance setNotifications];
     });
 
     return _instance;
-}
-
-- (void)setNotifications {
-
 }
 
 - (int)count {
@@ -106,27 +100,39 @@
 }
 
 - (void)readAll {
+    [[HUDNotification instance] displayMessage:@"Mark all current items as read"];
+
     [[SyncItemClient instance] readAll:self.dataSource onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
         [Analytics event:EVReadAll];
+        [[HUDNotification instance] hide];
     }                        onFailure:^(APIError *error) {
         DDLogInfo(@"failed to sync items");
+        [[HUDNotification instance] hide];
     }                           notify:nil];
 }
 
 - (void)pinItem:(Item *)item {
+    [[HUDNotification instance] displayMessage:@"Glue item"];
+
     [[SyncItemClient instance] pinItem:item onSuccess:^(JSONResponse *json) {
         [Analytics event:EVPinItem];
+        [[HUDNotification instance] hide];
     }                        onFailure:^(APIError *error) {
         DDLogInfo(@"failed to pin item");
+        [[HUDNotification instance] hide];
     }                           notify:nil];
 }
 
 - (void)unpinItem:(Item *)item {
+    [[HUDNotification instance] displayMessage:@"Unglue item"];
+
     [[SyncItemClient instance] unpinItem:item onSuccess:^(JSONResponse *json) {
         [Analytics event:EVUnpinItem];
+        [[HUDNotification instance] hide];
     }                          onFailure:^(APIError *error) {
         DDLogInfo(@"failed to pin item");
+        [[HUDNotification instance] hide];
     }                             notify:nil];
 }
 

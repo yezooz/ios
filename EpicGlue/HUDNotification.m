@@ -36,9 +36,10 @@
 }
 
 - (void)displayMessage:(NSString *)msg {
+    DDLogInfo(@"HUD inProgress=%d (show)", self.inProgress);
+
     if (self.inProgress == 0) {
         MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.window animated:YES];
-        hud.labelText = msg;
         hud.labelText = msg;
         [hud show:YES];
     }
@@ -47,10 +48,18 @@
 }
 
 - (void)hide {
+    DDLogInfo(@"HUD inProgress=%d (hide)", self.inProgress);
+
     self.inProgress--;
 
+    if (self.inProgress < 0) {
+        self.inProgress = 0;
+    }
+
     if (self.inProgress == 0) {
-        [MBProgressHUD hideHUDForView:self.window animated:YES];
+        [UIView animateWithDuration:1.0 animations:^{
+            [MBProgressHUD hideHUDForView:self.window animated:YES];
+        }];
     }
 }
 

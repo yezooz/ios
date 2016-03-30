@@ -847,6 +847,8 @@
                                                       }
 
                                                       self.lastContentOffset = 0;
+
+                                                      [[HUDNotification instance] hide];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:NewerItemsAvailableNotification
@@ -861,6 +863,8 @@
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
+
+                                                      [[HUDNotification instance] hide];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:OlderItemsAvailableNotification
@@ -875,6 +879,8 @@
                                                       [refreshControl endRefreshing];
 
                                                       [self.collectionView reloadData];
+
+                                                      [[HUDNotification instance] hide];
                                                   }];
 
     // Enter Foreground Method
