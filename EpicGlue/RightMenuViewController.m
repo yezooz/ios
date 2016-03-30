@@ -239,7 +239,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     }
 
     [[ItemManager instance] setNewDataSourceWithService:service];
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    [[ItemManager instance] load];
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
@@ -545,7 +545,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         [alert show];
     } else {
         [[ItemManager instance] setNewDataSourceWithSubscription:selectedService.subscription];
-        [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+        [[ItemManager instance] load];
 
         self.selected = indexPath;
 
@@ -705,7 +705,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     }
 
     [[ItemManager instance] setNewDataSource];
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    [[ItemManager instance] load];
 
     [self.slidingViewController resetTopViewAnimated:YES];
 
@@ -760,7 +760,6 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 //    [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id" : @(selectedService.subscription.subscriptionId)}]];
 
-    // TODO: display spinner
     [[SubscriptionClient instance] unsubscribe:selectedService.subscription.subscriptionId];
 
     return YES;
@@ -777,7 +776,6 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 //    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId)}]];
 
-    // TODO: display spinner
     [[SubscriptionClient instance] subscribeTo:selectedService.source.sourceId];
 
     return YES;
@@ -788,7 +786,6 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 //    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(selectedService.source.sourceId), @"value": value}]];
 
-    // TODO: display spinner
     [[SubscriptionClient instance] subscribeTo:selectedService.source.sourceId withValue:value];
 
     return YES;
@@ -844,6 +841,10 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
     [self.tableView reloadData];
     [self.tableView setContentOffset:CGPointZero animated:NO];
+}
+
+- (void)showService:(UIGestureRecognizer *)sender {
+
 }
 
 @end

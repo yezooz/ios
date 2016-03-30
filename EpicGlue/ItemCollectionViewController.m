@@ -47,7 +47,6 @@
     BOOL isGlue, isTeeth, isFirstTimeShow;
     int scrolledInt;
 
-
     UIImageView *imageViewCrocodileTeeth, *imageViewGlued;
     NSArray *planArray;
 
@@ -61,6 +60,7 @@
 
 @property(nonatomic) NSTimer *timer;
 @property(nonatomic) CGFloat lastContentOffset;
+@property(nonatomic) HUDNotification *hudNotification;
 
 @end
 
@@ -104,9 +104,6 @@
             [self.navigationController.navigationBar addSubview:crocodileTeethContainerView];
 
             UIImage *image = [[UIImage imageNamed:@"tooth-img"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
-            //
-//            [[UIColor redColor] set];
-            //
             imageViewCrocodileTeeth = [[UIImageView alloc] initWithImage:image];
             imageViewCrocodileTeeth.translatesAutoresizingMaskIntoConstraints = NO;
 
@@ -154,7 +151,7 @@
 
                 [ItemManager instance].selectedTab = Unread;
 
-                [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+                [[ItemManager instance] load];
             }
             else {
                 imageViewGlued.hidden = NO;
@@ -171,7 +168,7 @@
 
                 [ItemManager instance].selectedTab = Glued;
 
-                [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+                [[ItemManager instance] load];
             }
         }
     }
@@ -219,8 +216,6 @@
 
     [self setNotifications];
 
-//    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
-
     self.timer = [NSTimer scheduledTimerWithTimeInterval:15
                                                   target:self
                                                 selector:@selector(onTimer)
@@ -239,31 +234,31 @@
     //Just for the plan cell
 
     planArray = @[
-        @{
-            @"name" : NSLocalizedString(@"BASIC PLAN", nil),
-            @"price_per_month" : NSLocalizedString(@"$10", @"Basic Plan Price"),
-            @"benefits" : @[
-                NSLocalizedString(@"basic benefit 1", nil),
-                NSLocalizedString(@"basic benefit 2", nil),
-                NSLocalizedString(@"basic benefit 3", nil)
+            @{
+                    @"name" : NSLocalizedString(@"BASIC PLAN", nil),
+                    @"price_per_month" : NSLocalizedString(@"$10", @"Basic Plan Price"),
+                    @"benefits" : @[
+                    NSLocalizedString(@"basic benefit 1", nil),
+                    NSLocalizedString(@"basic benefit 2", nil),
+                    NSLocalizedString(@"basic benefit 3", nil)
             ]
-        }, @{
-            @"name" : NSLocalizedString(@"PRO PLAN", nil),
-            @"price_per_month" : NSLocalizedString(@"$20", @"Pro Plan Price"),
-            @"benefits" : @[
-                NSLocalizedString(@"pro benefit 1", nil),
-                NSLocalizedString(@"pro benefit 2", nil),
-                NSLocalizedString(@"pro benefit 3", nil)
-            ]
-        }, @{
-            @"name" : NSLocalizedString(@"STARTER PLAN", nil),
-            @"price_per_month" : NSLocalizedString(@"Free", @"Starter Plan Price"),
-            @"benefits" : @[
-                NSLocalizedString(@"free benefit 1", nil),
-                NSLocalizedString(@"free benefit 2", nil),
-                NSLocalizedString(@"free benefit 3", nil)
-            ]
-        }
+            }, @{
+                    @"name" : NSLocalizedString(@"PRO PLAN", nil),
+                    @"price_per_month" : NSLocalizedString(@"$20", @"Pro Plan Price"),
+                    @"benefits" : @[
+                            NSLocalizedString(@"pro benefit 1", nil),
+                            NSLocalizedString(@"pro benefit 2", nil),
+                            NSLocalizedString(@"pro benefit 3", nil)
+                    ]
+            }, @{
+                    @"name" : NSLocalizedString(@"STARTER PLAN", nil),
+                    @"price_per_month" : NSLocalizedString(@"Free", @"Starter Plan Price"),
+                    @"benefits" : @[
+                            NSLocalizedString(@"free benefit 1", nil),
+                            NSLocalizedString(@"free benefit 2", nil),
+                            NSLocalizedString(@"free benefit 3", nil)
+                    ]
+            }
     ];
 }
 
@@ -317,7 +312,7 @@
 }
 
 - (void)refresh {
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:self.collectionView]];
+    [[ItemManager instance] load];
 }
 
 - (void)loadLatest {
@@ -847,8 +842,6 @@
 
                                                       [self.collectionView reloadData];
 
-//                                                      DDLogDebug(@"Got %d items", (int)[itemList count]);
-
                                                       if ([itemList count] > 0) {
                                                           [self scrollToTop];
                                                       }
@@ -884,6 +877,24 @@
                                                       [self.collectionView reloadData];
                                                   }];
 
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENShowSpinner
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"ENShowSpinner");
+
+                                                      [[HUDNotification alloc] display];
+                                                  }];
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENHideSpinner
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"ENHideSpinner");
+
+                                                      [[HUDNotification alloc] hide];
+                                                  }];
+
     // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
@@ -899,7 +910,6 @@
             [self refresh];
             [self scrollToTop];
             [self.collectionView reloadData];
-
         }
     }];
 
@@ -948,7 +958,7 @@
     [self hideSearchBar];
     [ItemManager instance].selectedTab = Unread;
 
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    [[ItemManager instance] load];
     [self scrollToTop];
     [self.collectionView reloadData];
 
@@ -971,7 +981,7 @@
     [self hideSearchBar];
     [ItemManager instance].selectedTab = Glued;
 
-    [[ItemManager instance] loadWithNotification:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    [[ItemManager instance] load];
     [self scrollToTop];
     [self.collectionView reloadData];
 }

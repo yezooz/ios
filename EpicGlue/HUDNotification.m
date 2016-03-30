@@ -8,44 +8,40 @@
 #import "MBProgressHUD.h"
 
 
-@implementation HUDNotification {
+@interface HUDNotification ()
 
-}
+@end
 
-- (instancetype)initWithView:(UIView *)view {
-    self = [super init];
-    self.view = view;
-    return self;
-}
+@implementation HUDNotification
+
 
 - (void)display {
-    if (self.hud == nil) {
-        self.hud = [[MBProgressHUD alloc] initWithView:self.view];
-        [self.view addSubview:self.hud];
-    }
-    [self.hud show:YES];
-    [self.hud hide:YES afterDelay:10];
-}
-
-- (void)hide {
-    if (self.hud == nil) {
-        [MBProgressHUD hideHUDForView:self.view animated:YES];
-    } else {
-        [self.hud hide:YES];
-    }
+    UIWindow *window = [[[UIApplication sharedApplication] windows] lastObject];
+    [MBProgressHUD showHUDAddedTo:window animated:YES];
 }
 
 - (void)displayMessage:(NSString *)msg {
-    if (self.hud == nil) {
-        self.hud = [[MBProgressHUD alloc] initWithView:self.view];
-        [self.view addSubview:self.hud];
-    }
-
-    self.hud.customView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"37x-Checkmark.png"]];
-    self.hud.mode = MBProgressHUDModeCustomView;
-    self.hud.labelText = msg;
-    [self.hud show:YES];
-    [self.hud hide:YES afterDelay:2];
+    UIWindow *window = [[[UIApplication sharedApplication] windows] lastObject];
+    MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:window animated:YES];
+    hud.labelText = msg;
 }
+
+- (void)hide {
+    UIWindow *window = [[[UIApplication sharedApplication] windows] lastObject];
+    [MBProgressHUD hideHUDForView:window animated:YES];
+}
+
+//- (void)displayMessage:(NSString *)msg {
+//    if (self.hud == nil) {
+//        self.hud = [[MBProgressHUD alloc] initWithView:self.view];
+//        [self.view addSubview:self.hud];
+//    }
+//
+//    self.hud.customView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"37x-Checkmark.png"]];
+//    self.hud.mode = MBProgressHUDModeCustomView;
+//    self.hud.labelText = msg;
+//    [self.hud show:YES];
+//    [self.hud hide:YES afterDelay:2];
+//}
 
 @end

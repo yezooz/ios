@@ -12,9 +12,8 @@
 
 @interface HUDNotification : NSObject <Notification>
 
-@property(nonatomic) UIView *view;
-@property(nonatomic) MBProgressHUD *hud;
-
-- (HUDNotification *)initWithView:(UIView *)view;
+- (void)display;
+- (void)displayMessage:(NSString *)msg;
+- (void)hide;
 
 @end

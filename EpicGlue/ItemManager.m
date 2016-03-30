@@ -24,6 +24,10 @@
 #import "Counter.h"
 #import "CurrentSession.h"
 
+@interface ItemManager ()
+@property(nonatomic, strong) dispatch_queue_t itemManagerQueue;
+@end
+
 @implementation ItemManager {
 
 }
@@ -37,6 +41,8 @@
         _instance.readItems = [[ItemHashList alloc] init];
         _instance.currentReadItemList = [[ItemHashList alloc] init];
         _instance.currentItemList = [[ItemList alloc] init];
+
+        _instance.itemManagerQueue = dispatch_queue_create("com.epicglue.item_manager", DISPATCH_QUEUE_SERIAL);
 
         CurrentSession *session = [CurrentSession instance];
         if (session.selectedTopBarOption == 0) {
@@ -77,12 +83,8 @@
     [[ItemClient instance] getItems:[self.dataSource buildFilter] onSuccess:nil onFailure:nil notify:nil];
 }
 
-- (void)loadWithNotification:(id <Notification>)notification; {
-    [[ItemClient instance] getItems:[self.dataSource buildFilter] onSuccess:nil onFailure:nil notify:notification];
-}
-
 - (void)loadEarlier {
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    dispatch_async(self.itemManagerQueue, ^{
         [self.dataSource setAfter:nil];
         [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
         [self load];
@@ -92,7 +94,7 @@
 }
 
 - (void)loadLater {
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    dispatch_async(self.itemManagerQueue, ^{
         [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
         [self.dataSource setBefore:nil];
         [self load];
@@ -107,7 +109,7 @@
         [Analytics event:EVReadAll];
     }                        onFailure:^(APIError *error) {
         DDLogInfo(@"failed to sync items");
-    }                           notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    }                           notify:nil];
 }
 
 - (void)pinItem:(Item *)item {
@@ -115,7 +117,7 @@
         [Analytics event:EVPinItem];
     }                        onFailure:^(APIError *error) {
         DDLogInfo(@"failed to pin item");
-    }                           notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    }                           notify:nil];
 }
 
 - (void)unpinItem:(Item *)item {
@@ -123,7 +125,7 @@
         [Analytics event:EVUnpinItem];
     }                          onFailure:^(APIError *error) {
         DDLogInfo(@"failed to pin item");
-    }                             notify:[[HUDNotification alloc] initWithView:[[[[[UIApplication sharedApplication] delegate] window] rootViewController] view]]];
+    }                             notify:nil];
 }
 
 - (void)addReadItem:(Item *)item {
@@ -160,28 +162,28 @@
 }
 
 - (void)syncReadItems {
-//    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-    if ([self.readItems count] == 0) {
-        return;
-    }
-
-    NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
-
-    [[SyncItemClient instance] sync:self.readItems onSuccess:^(JSONResponse *json) {
-        DDLogInfo(@"synced read items");
-
-        for (NSString *hash in synced) {
-            [self.dataSource removeItemHashFromBlacklist:hash];
-
-            [self.readItems removeHash:hash];
+    dispatch_async(self.itemManagerQueue, ^{
+        if ([self.readItems count] == 0) {
+            return;
         }
 
-        [Analytics event:EVReadItem];
+        NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
 
-    }                     onFailure:^(APIError *error) {
-        DDLogInfo(@"failed to sync items");
-    }                        notify:nil];
-//    });
+        [[SyncItemClient instance] sync:self.readItems onSuccess:^(JSONResponse *json) {
+            DDLogInfo(@"synced read items");
+
+            for (NSString *hash in synced) {
+                [self.dataSource removeItemHashFromBlacklist:hash];
+
+                [self.readItems removeHash:hash];
+            }
+
+            [Analytics event:EVReadItem];
+
+        }                     onFailure:^(APIError *error) {
+            DDLogInfo(@"failed to sync items");
+        }                        notify:nil];
+    });
 }
 
 // TODO: simplify 3 methods below

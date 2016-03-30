@@ -13,15 +13,15 @@
 }
 
 - (void)displayError:(APIError *)error {
-    if (self.hud == nil) {
-        self.hud = [[MBProgressHUD alloc] initWithView:self.view];
-        [self.view addSubview:self.hud];
-    }
-
-    self.hud.mode = MBProgressHUDModeCustomView;
-    self.hud.labelText = error.localizedDescription;
-    [self.hud show:YES];
-    [self.hud hide:YES afterDelay:2];
+//    if (self.hud == nil) {
+//        self.hud = [[MBProgressHUD alloc] initWithView:self.view];
+//        [self.view addSubview:self.hud];
+//    }
+//
+//    self.hud.mode = MBProgressHUDModeCustomView;
+//    self.hud.labelText = error.localizedDescription;
+//    [self.hud show:YES];
+//    [self.hud hide:YES afterDelay:2];
 }
 
 @end

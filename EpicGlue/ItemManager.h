@@ -32,8 +32,6 @@
 
 - (void)load;
 
-- (void)loadWithNotification:(id <Notification>)notification;
-
 - (void)loadEarlier;
 
 - (void)loadLater;

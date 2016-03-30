@@ -84,7 +84,6 @@
                                                       else {
                                                           DDLogError(@"%@", @"Object is not SubscribeResponse");
                                                       }
-
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:ENUnsubscribeSuccess
@@ -117,7 +116,7 @@
 }
 
 - (void)removeCurrentKVO {
-    for (Service *service in self.usersList.list) {
+    for (Service *service in self.everythingList.list) {
         @try {
             [service.counter removeObserver:[SubscriptionManager instance] forKeyPath:@"value"];
         }
