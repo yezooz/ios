@@ -80,6 +80,8 @@
 }
 
 - (void)load {
+    [[HUDNotification instance] displayMessage:@"Loading Items"];
+
     [[ItemClient instance] getItems:[self.dataSource buildFilter] onSuccess:nil onFailure:nil notify:nil];
 }
 

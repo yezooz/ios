@@ -118,9 +118,6 @@ FOUNDATION_EXPORT NSString *const ENRefreshProfileSuccess;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileFailure;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileDone;
 
-FOUNDATION_EXPORT NSString *const ENShowSpinner;
-FOUNDATION_EXPORT NSString *const ENHideSpinner;
-
 FOUNDATION_EXPORT NSString *const NewItemsNotification;
 FOUNDATION_EXPORT NSString *const NewerItemsAvailableNotification;
 FOUNDATION_EXPORT NSString *const OlderItemsAvailableNotification;

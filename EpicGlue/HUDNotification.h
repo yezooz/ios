@@ -12,6 +12,8 @@
 
 @interface HUDNotification : NSObject <Notification>
 
++ (instancetype)instance;
+
 - (void)display;
 - (void)displayMessage:(NSString *)msg;
 - (void)hide;

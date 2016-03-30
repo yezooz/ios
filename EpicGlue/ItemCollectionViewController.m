@@ -877,24 +877,6 @@
                                                       [self.collectionView reloadData];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENShowSpinner
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"ENShowSpinner");
-
-                                                      [[HUDNotification alloc] display];
-                                                  }];
-
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENHideSpinner
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"ENHideSpinner");
-
-                                                      [[HUDNotification alloc] hide];
-                                                  }];
-
     // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];

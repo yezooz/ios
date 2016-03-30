@@ -9,6 +9,7 @@
 #import "Settings.h"
 #import "JSONResponse.h"
 #import "Analytics.h"
+#import "HUDNotification.h"
 
 
 @implementation ItemClient {
@@ -30,9 +31,10 @@
        onSuccess:(void (^)(ItemList *items))success
        onFailure:(void (^)(APIError *error))failure
           notify:(id <Notification>)notification {
-    [self   GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]] onSuccess:^(JSONResponse *json) {
+    [self GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]] onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
         [items setItems:json.array];
+
         NSLog(@"%@", json.array);
 
         if ([query rangeOfString:@"before:"].location != NSNotFound) {
@@ -51,6 +53,8 @@
         if (success != nil) {
             success(items);
         }
+
+        [[HUDNotification instance] hide];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"Failed %@", error.localizedDescription);
 
@@ -58,7 +62,8 @@
             failure(error);
         }
 
-    }    notify:notification];
+        [[HUDNotification instance] hide];
+    } notify:notification];
 }
 
 @end

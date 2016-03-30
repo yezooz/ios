@@ -9,39 +9,49 @@
 
 
 @interface HUDNotification ()
-
+@property (nonatomic) UIWindow *window;
+@property (atomic) NSInteger inProgress;
 @end
 
 @implementation HUDNotification
 
++ (instancetype)instance {
+    static HUDNotification *_instance = nil;
+    static dispatch_once_t once;
+
+    dispatch_once(&once, ^{
+        _instance = [[self alloc] init];
+        _instance.window = [[[UIApplication sharedApplication] windows] lastObject];
+        _instance.inProgress = 0;
+    });
+
+    return _instance;
+}
 
 - (void)display {
-    UIWindow *window = [[[UIApplication sharedApplication] windows] lastObject];
-    [MBProgressHUD showHUDAddedTo:window animated:YES];
+    if (self.inProgress == 0) {
+        [MBProgressHUD showHUDAddedTo:self.window animated:YES];
+    }
+    self.inProgress++;
 }
 
 - (void)displayMessage:(NSString *)msg {
-    UIWindow *window = [[[UIApplication sharedApplication] windows] lastObject];
-    MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:window animated:YES];
-    hud.labelText = msg;
+    if (self.inProgress == 0) {
+        MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.window animated:YES];
+        hud.labelText = msg;
+        hud.labelText = msg;
+        [hud show:YES];
+    }
+
+    self.inProgress++;
 }
 
 - (void)hide {
-    UIWindow *window = [[[UIApplication sharedApplication] windows] lastObject];
-    [MBProgressHUD hideHUDForView:window animated:YES];
-}
+    self.inProgress--;
 
-//- (void)displayMessage:(NSString *)msg {
-//    if (self.hud == nil) {
-//        self.hud = [[MBProgressHUD alloc] initWithView:self.view];
-//        [self.view addSubview:self.hud];
-//    }
-//
-//    self.hud.customView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"37x-Checkmark.png"]];
-//    self.hud.mode = MBProgressHUDModeCustomView;
-//    self.hud.labelText = msg;
-//    [self.hud show:YES];
-//    [self.hud hide:YES afterDelay:2];
-//}
+    if (self.inProgress == 0) {
+        [MBProgressHUD hideHUDForView:self.window animated:YES];
+    }
+}
 
 @end

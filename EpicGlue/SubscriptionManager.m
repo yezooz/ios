@@ -18,6 +18,7 @@
 #import "SubscribeRequest.h"
 #import "UnsubscribeRequest.h"
 #import "UnsubscribeResponse.h"
+#import "HUDNotification.h"
 
 
 @implementation SubscriptionManager {
@@ -112,6 +113,8 @@
 #pragma mark Fetch Subscriptions
 
 - (void)fetch {
+    [[HUDNotification instance] displayMessage:@"Loading Subscriptions"];
+
     [[SubscriptionClient instance] getLists];
 }
 

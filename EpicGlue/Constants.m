@@ -119,9 +119,6 @@ NSString *const ENLikeItemsRequest = @"ENLikeItemsRequest";
 NSString *const ENLikeItemsSuccess = @"ENLikeItemsSuccess";
 NSString *const ENLikeItemsFailure = @"ENLikeItemsFailure";
 
-NSString *const ENShowSpinner = @"ENShowSpinner";
-NSString *const ENHideSpinner = @"ENHideSpinner";
-
 NSString *const ENRegisterByEmailRequest = @"ENRegisterByEmailRequest";
 NSString *const ENRegisterByEmailSuccess = @"ENRegisterByEmailSuccess";
 NSString *const ENRegisterByEmailFailure = @"ENRegisterByEmailFailure";

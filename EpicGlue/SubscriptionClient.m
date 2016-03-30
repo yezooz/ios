@@ -11,6 +11,7 @@
 #import "Payload.h"
 #import "UnsubscribeResponse.h"
 #import "SubscribeResponse.h"
+#import "HUDNotification.h"
 
 
 @implementation SubscriptionClient {
@@ -31,8 +32,12 @@
 - (void)getLists {
     [self GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseSubscriptions:json];
+
+        [[HUDNotification instance] hide];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
+
+        [[HUDNotification instance] hide];
     }];
 }
 
@@ -61,28 +66,32 @@
         payloadDict[@"profile_id"] = @(profile);
     }
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:ENShowSpinner object:nil];
+    [[HUDNotification instance] displayMessage:@"Subscribing to ..."];
 
     [self PUT:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:payloadDict] onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeSuccess object:[SubscribeResponse fromJSON:json]];
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENHideSpinner object:nil];
+
+        [[HUDNotification instance] hide];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
         [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeFailure object:error];
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENHideSpinner object:nil];
+
+        [[HUDNotification instance] hide];
     }];
 }
 
 - (void)unsubscribe:(NSInteger)userSubId {
-    [[NSNotificationCenter defaultCenter] postNotificationName:ENShowSpinner object:nil];
+    [[HUDNotification instance] displayMessage:@"Unsubscribing"];
 
     [self DELETE:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}] onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeSuccess object:[UnsubscribeResponse fromJSON:json]];
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENHideSpinner object:nil];
+
+        [[HUDNotification instance] hide];
     }  onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
         [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeFailure object:error];
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENHideSpinner object:nil];
+
+        [[HUDNotification instance] hide];
     }];
 }
 
