@@ -4,9 +4,23 @@
 //
 
 #import "RegisterByDeviceIdResponse.h"
+#import "JSONResponse.h"
 
 
-@implementation RegisterByDeviceIdResponse {
+@implementation RegisterByDeviceIdResponse
 
++ (instancetype)fromJSON:(JSONResponse *)json {
+    return [[RegisterByDeviceIdResponse alloc] initWithJSON:json];
 }
+
+- (instancetype)initWithJSON:(JSONResponse *)json {
+    self = [super init];
+    _token = json.dict[@"token"];
+    return self;
+}
+
+- (BOOL)isValid {
+    return [self.token length] == 32;
+}
+
 @end

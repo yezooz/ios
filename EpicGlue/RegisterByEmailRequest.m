@@ -6,15 +6,13 @@
 #import "RegisterByEmailRequest.h"
 
 
-@implementation RegisterByEmailRequest {
+@implementation RegisterByEmailRequest
 
-}
-
-+ (id)fromJSON:(NSDictionary *)json {
++ (instancetype)fromJSON:(NSDictionary *)json {
     return [[RegisterByEmailRequest alloc] initWithJSON:json];
 }
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _email = json[@"email"];
     _password = json[@"password"];

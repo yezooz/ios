@@ -119,18 +119,13 @@ NSString *const ENLikeItemsRequest = @"ENLikeItemsRequest";
 NSString *const ENLikeItemsSuccess = @"ENLikeItemsSuccess";
 NSString *const ENLikeItemsFailure = @"ENLikeItemsFailure";
 
+// Register & Login
 NSString *const ENRegisterByEmailRequest = @"ENRegisterByEmailRequest";
 NSString *const ENRegisterByEmailSuccess = @"ENRegisterByEmailSuccess";
 NSString *const ENRegisterByEmailFailure = @"ENRegisterByEmailFailure";
-NSString *const ENRegisterByFacebookRequest = @"ENRegisterByFacebookRequest";
-NSString *const ENRegisterByFacebookSuccess = @"ENRegisterByFacebookSuccess";
-NSString *const ENRegisterByFacebookFailure = @"ENRegisterByFacebookFailure";
-NSString *const ENRegisterByTwitterRequest = @"ENRegisterByTwitterRequest";
-NSString *const ENRegisterByTwitterSuccess = @"ENRegisterByTwitterSuccess";
-NSString *const ENRegisterByTwitterFailure = @"ENRegisterByTwitterFailure";
-NSString *const ENRegisterByInstagramRequest = @"ENRegisterByInstagramRequest";
-NSString *const ENRegisterByInstagramSuccess = @"ENRegisterByInstagramSuccess";
-NSString *const ENRegisterByInstagramFailure = @"ENRegisterByInstagramFailure";
+NSString *const ENRegisterByDeviceIdRequest = @"ENRegisterByDeviceIdRequest";
+NSString *const ENRegisterByDeviceIdSuccess = @"ENRegisterByDeviceIdSuccess";
+NSString *const ENRegisterByDeviceIdFailure = @"ENRegisterByDeviceIdFailure";
 NSString *const ENLoginByEmailRequest = @"ENLoginByEmailRequest";
 NSString *const ENLoginByEmailSuccess = @"ENLoginByEmailSuccess";
 NSString *const ENLoginByEmailFailure = @"ENLoginByEmailFailure";

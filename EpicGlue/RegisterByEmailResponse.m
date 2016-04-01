@@ -7,15 +7,13 @@
 #import "JSONResponse.h"
 
 
-@implementation RegisterByEmailResponse {
+@implementation RegisterByEmailResponse
 
-}
-
-+ (id)fromJSON:(JSONResponse *)json {
++ (instancetype)fromJSON:(JSONResponse *)json {
     return [[RegisterByEmailResponse alloc] initWithJSON:json];
 }
 
-- (id)initWithJSON:(JSONResponse *)json {
+- (instancetype)initWithJSON:(JSONResponse *)json {
     self = [super init];
     _token = json.dict[@"token"];
     return self;

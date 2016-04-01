@@ -4,7 +4,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Response.h"
 
 
-@interface RegisterByDeviceIdResponse : NSObject
+@interface RegisterByDeviceIdResponse : NSObject <Response>
+
+@property(readonly) NSString *token;
+
 @end

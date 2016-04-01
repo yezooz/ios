@@ -4,7 +4,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Request.h"
 
 
-@interface RegisterByDeviceIdRequest : NSObject
+@interface RegisterByDeviceIdRequest : NSObject <Request>
+
+@property(nonatomic, copy) NSString *deviceId;
+
 @end

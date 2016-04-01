@@ -10,6 +10,7 @@
 #import "Payload.h"
 #import "LoginByEmailResponse.h"
 #import "RegisterByEmailResponse.h"
+#import "RegisterByDeviceIdResponse.h"
 
 
 @implementation UserClient {
@@ -67,7 +68,17 @@
 }
 
 - (void)registerViaDeviceId:(NSString *)deviceId {
-
+    Payload *payload = [Payload withDictionary:@{@"device_id" : [[NSUUID UUID] UUIDString]}];
+    
+    [self POST:[self getURLWithSuffix:@"register/device"]
+   withPayload:payload
+     onSuccess:^(JSONResponse *json) {
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdSuccess object:[RegisterByDeviceIdResponse fromJSON:json]];
+     }
+     onFailure:^(APIError *error) {
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdFailure object:error];
+     }
+        notify:nil];
 }
 
 @end

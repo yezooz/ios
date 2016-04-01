@@ -50,7 +50,6 @@
 		62DD20645E612E973D01CD1D /* RefreshProfileRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2B36737E6AF3A7361B5B /* RefreshProfileRequest.m */; };
 		62DD206DC3C03D23160D52EE /* ItemClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD27F506CEC1AC0E889C9B /* ItemClient.m */; };
 		62DD2092A79ECA814D645748 /* ServiceProfile.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22B0E63409D33BF999BA /* ServiceProfile.m */; };
-		62DD210ACD0DD1A2AFCF0DF8 /* SpecialViews.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2BD392DA95AD03E95D38 /* SpecialViews.m */; };
 		62DD210F203E869300FF9D85 /* APIClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2298C3E89958A77EC3A9 /* APIClient.m */; };
 		62DD2154C2F61AA325459CBA /* Model.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD234D84405AAFE0F872E7 /* Model.m */; };
 		62DD21EE823703245641A999 /* LoginByEmailResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD275D662F8FAB7A710562 /* LoginByEmailResponse.m */; };
@@ -331,7 +330,6 @@
 		62DD2B6E720898CB9F532641 /* Task.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Task.h; sourceTree = "<group>"; };
 		62DD2B9E52F412AD9D750395 /* Token.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Token.m; sourceTree = "<group>"; };
 		62DD2BCBBD9A2C65C24A14B4 /* HUDErrorNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HUDErrorNotification.h; sourceTree = "<group>"; };
-		62DD2BD392DA95AD03E95D38 /* SpecialViews.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpecialViews.m; sourceTree = "<group>"; };
 		62DD2BD9A1D317D50975D84E /* ItemList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemList.m; sourceTree = "<group>"; };
 		62DD2C14E85D624DE47CB1AE /* Media.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Media.h; sourceTree = "<group>"; };
 		62DD2C307B14E701E1AB90EB /* Localizable.strings */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
@@ -351,7 +349,6 @@
 		62DD2E7A41F6FE62F660F7F2 /* RegisterByDeviceIdRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByDeviceIdRequest.m; sourceTree = "<group>"; };
 		62DD2E8DD8B43E741C1B7166 /* Filter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Filter.h; sourceTree = "<group>"; };
 		62DD2E91BEA0B4D5B5FF4748 /* LoginByEmailRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginByEmailRequest.h; sourceTree = "<group>"; };
-		62DD2EB7FF040DFA1C5E2B9D /* SpecialViews.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpecialViews.h; sourceTree = "<group>"; };
 		62DD2EE9BE66BF3EFB5F969B /* RegisterByEmailResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByEmailResponse.m; sourceTree = "<group>"; };
 		62DD2F0888605E01B9E40829 /* RefreshProfileRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RefreshProfileRequest.h; sourceTree = "<group>"; };
 		62DD2F2B270BBE33AFAF9A6B /* APIError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIError.h; sourceTree = "<group>"; };
@@ -697,8 +694,8 @@
 			isa = PBXGroup;
 			children = (
 				62DD20F24C00F2DD73E7BD02 /* RegisterByEmailRequest.m */,
-				62DD2EE9BE66BF3EFB5F969B /* RegisterByEmailResponse.m */,
 				62DD203974654B053A3143DD /* RegisterByEmailRequest.h */,
+				62DD2EE9BE66BF3EFB5F969B /* RegisterByEmailResponse.m */,
 				62DD2306F17CEEAA2D637176 /* RegisterByEmailResponse.h */,
 			);
 			name = RegisterByEmail;
@@ -974,8 +971,6 @@
 				EADBA31B1C944F9E00319185 /* CommonHeader.h */,
 				EADBA31C1C944F9E00319185 /* CommonHeader.m */,
 				EADBA31D1C944F9E00319185 /* CommonHeader.xib */,
-				62DD2BD392DA95AD03E95D38 /* SpecialViews.m */,
-				62DD2EB7FF040DFA1C5E2B9D /* SpecialViews.h */,
 			);
 			name = RightMenu;
 			sourceTree = "<group>";
@@ -1322,7 +1317,6 @@
 				62DD2CD291118121F4A92625 /* Counter.m in Sources */,
 				62DD2A52CA201E85710BC5CE /* SelectedService.m in Sources */,
 				62DD26F56CFECCE215884B0C /* UIColor+RGB.m in Sources */,
-				62DD210ACD0DD1A2AFCF0DF8 /* SpecialViews.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -6,7 +6,21 @@
 #import "RegisterByDeviceIdRequest.h"
 
 
-@implementation RegisterByDeviceIdRequest {
+@implementation RegisterByDeviceIdRequest
 
++ (instancetype)fromJSON:(NSDictionary *)json {
+    return [[RegisterByDeviceIdRequest alloc] initWithJSON:json];
 }
+
+- (instancetype)initWithJSON:(NSDictionary *)json {
+    self = [super init];
+    _deviceId = json[@"device_id"];
+    
+    return self;
+}
+
+- (BOOL)isValid {
+    return [self.deviceId length] < 32;
+}
+
 @end
