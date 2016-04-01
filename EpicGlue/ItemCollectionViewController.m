@@ -350,6 +350,7 @@
         cell.buttonArrow.tag = indexPath.item;
         cell.buttonAvatarName.tag = indexPath.item;
         cell.indexPath = indexPath;
+        
         ItemColors *color = [Settings colorForServiceName:cell.item.service];
         cell.viewInternalContentView.backgroundColor = color.background;
         cell.colorView.backgroundColor = color.buttonNormal;
@@ -394,8 +395,7 @@
         [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
 
         cell.bottomHideView.backgroundColor = color.background;
-        //    cell.bottomView.backgroundColor = color.buttonActive;
-        /// End color
+        
         [cell expand:[dictExpanded[cell.item.itemId] boolValue]];
         return cell;
     }
@@ -418,6 +418,7 @@
         if (self.lastContentOffset > self.collectionView.contentOffset.y) {
             return;
         }
+        
         Item *item = [[ItemManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
 
         DDLogInfo(@"Read %@", item.itemId);
@@ -465,8 +466,6 @@
     if ([[[ItemManager instance] currentItemList] count] > 0) {
         {
             {
-//                CGFloat cellWidth = self.view.frame.size.width - 20;
-
                 // Getting ImageView Height
                 CGFloat imageContentRatio;
 
@@ -632,11 +631,8 @@
 
                     itemCellSize = CGSizeMake(cellWidth, height);
                 }
-
             }
-
         }
-
     }
 
     else {
@@ -670,7 +666,7 @@
             rectButtonPopUPIPad = CGRectMake(445, 100, 10, 10);
         }
         else {
-            //             landscape
+            // landscape
             rectButtonPopUPIPad = CGRectMake(700, 100, 10, 10);
         }
     }
@@ -746,7 +742,6 @@
 }
 
 - (void)clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen {
-    NSLog(@"LOAD ");
 //    [self.collectionView reloadData];
     [self.collectionViewLayout invalidateLayout];
 }
@@ -757,38 +752,30 @@
     if (self.lastContentOffset < scrollView.contentOffset.y) {
         self.lastContentOffset = scrollView.contentOffset.y;
     }
-//    [self.collectionViewLayout invalidateLayout];
 }
 
 #pragma mark new code for glue it action
 
 - (void)gluedCodeButtonAction:(CollectionViewCell *)cell {
     if ([ItemManager instance].selectedTab == Glued) {
-//        DDLogInfo(@"UNPIN");
-
         [self.collectionView performBatchUpdates:^{
             NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
 
             [[ItemManager instance].currentItemList removeItemAtIndex:i];
             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-        }                             completion:^(BOOL finished) {
-
-        }];
+        } completion:^(BOOL finished) {}];
+        
         [[ItemManager instance] unpinItem:cell.item];
     }
     else {
-//        DDLogInfo(@"PIN");
-
         [self.collectionView performBatchUpdates:^{
             NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
 
             [[ItemManager instance].currentItemList removeItemAtIndex:i];
             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-        }                             completion:^(BOOL finished) {
-
-        }];
+        } completion:^(BOOL finished) {}];
 
         [[ItemManager instance] addReadItem:cell.item];
         [[ItemManager instance] pinItem:cell.item];
@@ -912,9 +899,7 @@
 
         [self syncReadItems];
         [self.collectionView reloadData];
-
     }];
-
 }
 
 #pragma mark - Menu Button Actions
@@ -1027,8 +1012,9 @@
 #pragma mark - SearchBarDelegate Method
 
 - (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
-    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"Any data CONTAINS[c] %@", searchText];
-    DDLogInfo(@"STRING - %@", predicate);
+    //NSPredicate *predicate = [NSPredicate predicateWithFormat:@"Any data CONTAINS[c] %@", searchText];
+    //DDLogInfo(@"STRING - %@", predicate);
+    
     [self.collectionView reloadData];
 }
 
@@ -1059,8 +1045,6 @@
         [cell.viewInternalContentView setNeedsLayout];
         [cell.viewInternalContentView layoutIfNeeded];
     }];
-//    [self.collectionView reloadData];
-//    [self.collectionView reloadItemsAtIndexPaths:@[cell.indexPath]];
 }
 
 @end

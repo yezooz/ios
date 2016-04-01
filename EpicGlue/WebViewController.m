@@ -107,8 +107,6 @@
     hud.labelText = @"Copied";
     [hud show:YES];
     [hud hide:YES afterDelay:3];
-
-
 }
 
 #pragma mark - Orientations Method
