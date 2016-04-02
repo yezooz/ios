@@ -443,6 +443,11 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
     for (Source *source in s.sources) {
         if (self.listMode == SubscriptionListModeAdd) {
+            // Already subscribed to that source
+            if (!source.valueAllowed && [source.subscriptions count] > 0) {
+                continue;
+            }
+
             count++;
             continue;
         }
@@ -619,6 +624,11 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     int currentRow = 0;
     for (Source *src in service.sources) {
         if (self.listMode == SubscriptionListModeAdd) {
+            // Already subscribed to that source
+            if (!src.valueAllowed && [src.subscriptions count] > 0) {
+                continue;
+            }
+
             if (currentRow++ == indexPath.row) {
                 source = src;
                 break;
