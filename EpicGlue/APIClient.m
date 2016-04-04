@@ -266,31 +266,30 @@ withPayload:(Payload *)payload
     self.inFlight++;
 
     [self.manager DELETE:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json) {
-                if (success != nil) {
-                    success(json);
-                }
+        if (success != nil) {
+            success(json);
+        }
 
-                if (notification != nil) {
-                    [notification hide];
-                }
+        if (notification != nil) {
+            [notification hide];
+        }
 
-                self.inFlight--;
-            }
-                 failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-                     DDLogInfo(@"Error: %@", error);
+        self.inFlight--;
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+         DDLogInfo(@"Error: %@", error);
 
-                     if (failure != nil) {
-                         failure((APIError *) error);
-                     }
+         if (failure != nil) {
+             failure((APIError *) error);
+         }
 
-                     if (notification != nil) {
-                         [notification hide];
-                     }
+         if (notification != nil) {
+             [notification hide];
+         }
 
-                     self.inFlight--;
+         self.inFlight--;
 
-                     [Analytics event:EVAPIFail];
-                 }];
+         [Analytics event:EVAPIFail];
+     }];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath
