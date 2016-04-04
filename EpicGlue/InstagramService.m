@@ -1,0 +1,50 @@
+//
+// Created by Marek Mikuliszyn on 04/04/16.
+// Copyright (c) 2016 Only Epic Apps. All rights reserved.
+//
+
+#import "InstagramService.h"
+
+
+@implementation InstagramService
+
++ (NSString *)name {
+    return @"Instagram";
+}
+
+- (NSString *)authUrl {
+    return @"https://api.instagram.com/oauth/authorize";
+}
+
+- (void)processResponse:(NSDictionary *)response {
+    // TODO: need an object to hold these values
+    // TODO: submit to server
+
+    NSString *accessToken = response[@"access_token"];
+    NSDictionary *user = @{
+            @"id": response[@"user"][@"id"],
+            @"website": response[@"user"][@"website"],
+            @"profile_picture": response[@"user"][@"profile_picture"],
+            @"bio": response[@"user"][@"bio"],
+            @"full_name": response[@"user"][@"full_name"],
+            @"username": response[@"user"][@"username"]
+    };
+}
+
+- (NSString *)accessTokenUrl {
+    return @"https://api.instagram.com/oauth/access_token";
+}
+
+- (NSString *)clientId {
+    return @"9fb281a3fc0b4fb383c1767e0623f671";
+}
+
+- (NSString *)clientSecret {
+    return @"269931ada8484bb39a51f961abb34ad9";
+}
+
+- (NSString *)callbackUrl {
+    return @"epicglue://instagram";
+}
+
+@end

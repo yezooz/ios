@@ -33,6 +33,8 @@
 #import "UnsubscribeRequest.h"
 #import "SubscribeRequest.h"
 #import "SubscriptionClient.h"
+#import "AFOAuth2Manager.h"
+#import "InstagramService.h"
 
 typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     Subscribe,
@@ -796,21 +798,17 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 }
 
 - (BOOL)unlockService:(Service *)service {
+    // TODO: make it universal
+
     DDLogInfo(@"Unlock %@", service.name);
 
-    // TODO: what is suggested pattern for async calls? notifications?
+    InstagramService *instagram = [[InstagramService alloc] init];
 
-    NSBlockOperation *operation = [NSBlockOperation blockOperationWithBlock:^{
-        // TODO: open WebView to unlock service
-        // TODO: refresh list
-    }];
-    [operation setQueuePriority:NSOperationQueuePriorityHigh];
-    [operation waitUntilFinished];
+    NSString *url = [NSString stringWithFormat:@"%@?client_id=%@&redirect_uri=%@&response_type=code", [instagram authUrl],
+                    [instagram clientId], [instagram callbackUrl]];
 
-    return YES;
-}
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:url]];
 
-- (BOOL)unlockServiceOperation {
     return YES;
 }
 
@@ -845,10 +843,6 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
     [self.tableView reloadData];
     [self.tableView setContentOffset:CGPointZero animated:NO];
-}
-
-- (void)showService:(UIGestureRecognizer *)sender {
-
 }
 
 @end

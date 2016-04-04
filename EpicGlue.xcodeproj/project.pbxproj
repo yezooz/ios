@@ -58,6 +58,7 @@
 		62DD22DD1F03FA5E5DE3F437 /* Settings.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD29DFFD5D62AE7CDEAD9E /* Settings.m */; };
 		62DD23128BBF0B7BC29E2F39 /* RegisterByDeviceIdResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD272981E2FEFFFDF850D6 /* RegisterByDeviceIdResponse.m */; };
 		62DD231A21390321CA131BD4 /* RegisterByDeviceIdRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2E7A41F6FE62F660F7F2 /* RegisterByDeviceIdRequest.m */; };
+		62DD2344908DEA64643E7C33 /* ProductHuntService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2EED55217CD1B6FB4170 /* ProductHuntService.m */; };
 		62DD235478F3683B6CDCAD74 /* SearchForNewerItemsTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21A7EE6F708BB79342CA /* SearchForNewerItemsTask.m */; };
 		62DD236D3E1C69D9AF9CAE3F /* SyncItemClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */; };
 		62DD2370AC549113C78B4AB7 /* Helpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2165778231B42572A560 /* Helpers.m */; };
@@ -101,9 +102,11 @@
 		62DD2CD291118121F4A92625 /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25B3DC9D15EBEE9C9808 /* Counter.m */; };
 		62DD2CD932429A7D14F52907 /* PinItemTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22CF01F10DA98DAB72B9 /* PinItemTask.m */; };
 		62DD2CE6A3C205F83469947A /* Task.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD26E909FCD22D0A64EE4F /* Task.m */; };
+		62DD2D07CFDD7CBE5586F5DE /* TwitterService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2750657C3417A06EF8A0 /* TwitterService.m */; };
 		62DD2D3ACBEA7EE70C3090A6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 62DD2C307B14E701E1AB90EB /* Localizable.strings */; };
 		62DD2D4CCB4DB3227FFC7680 /* ItemHashList.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2373DA0233FD4451DAA2 /* ItemHashList.m */; };
 		62DD2D4D8C36AE015E819599 /* HUDNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD259295B27048CC1CAF6A /* HUDNotification.m */; };
+		62DD2D6AC21083DA1050E725 /* RedditService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22FD20B65B5CBEFD074B /* RedditService.m */; };
 		62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A2ADDEC786B8BFA609 /* HUDErrorNotification.m */; };
 		62DD2DDB24A7BF4E9EF655FE /* SubscribeResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD286DB3AB5CE510DE1D3D /* SubscribeResponse.m */; };
 		62DD2E43AA587F7F15D15B53 /* TaskQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28F47A9A6BA282A9CC6B /* TaskQueue.m */; };
@@ -111,6 +114,7 @@
 		62DD2E6FEA494987254F4782 /* SubscribeRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A848C59D16F17EA77C6 /* SubscribeRequest.m */; };
 		62DD2ED7514B513691B64BDA /* Location.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD27173FDCEA6E3782AC8F /* Location.m */; };
 		62DD2ED95D70A8B94D0556C0 /* RegisterByEmailRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20F24C00F2DD73E7BD02 /* RegisterByEmailRequest.m */; };
+		62DD2EE6BA892ADC3CCCA3C4 /* InstagramService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD226B7A5EF90E29A9A1BB /* InstagramService.m */; };
 		62DD2F3A199BA57B1E81A67B /* CurrentSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A497FC36DA715338F9 /* CurrentSession.m */; };
 		62DD2F55702756CD4BBD30F3 /* Payload.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD274B9B19CD969EB98EDA /* Payload.m */; };
 		62DD2F5F584142BE9E6A3E1D /* LoadOlderItemsTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25BECAF1725D1D163596 /* LoadOlderItemsTask.m */; };
@@ -225,6 +229,7 @@
 		62DD2062F86A7E5A6E382708 /* Settings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Settings.h; sourceTree = "<group>"; };
 		62DD2068F83A064AFFFED5F7 /* LoadOlderItemsTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoadOlderItemsTask.h; sourceTree = "<group>"; };
 		62DD2080EF8A8822F313C1F9 /* UnsubscribeResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnsubscribeResponse.h; sourceTree = "<group>"; };
+		62DD209A1BC91D86D83FA9EB /* InstagramService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InstagramService.h; sourceTree = "<group>"; };
 		62DD20BC1ED3B8DED06E3DDC /* RefreshProfileResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RefreshProfileResponse.m; sourceTree = "<group>"; };
 		62DD20D3C2B98CC79B3C39D9 /* UserClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserClient.h; sourceTree = "<group>"; };
 		62DD20F24C00F2DD73E7BD02 /* RegisterByEmailRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByEmailRequest.m; sourceTree = "<group>"; };
@@ -239,12 +244,14 @@
 		62DD22312840B8366D47DA4E /* RegisterByDeviceIdResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterByDeviceIdResponse.h; sourceTree = "<group>"; };
 		62DD22428AFDA4B5F2094370 /* User.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = User.m; sourceTree = "<group>"; };
 		62DD2266875DF71A0182D85F /* ShredItemTask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ShredItemTask.m; sourceTree = "<group>"; };
+		62DD226B7A5EF90E29A9A1BB /* InstagramService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InstagramService.m; sourceTree = "<group>"; };
 		62DD2277D802D11ADA4BB330 /* APIClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIClient.h; sourceTree = "<group>"; };
 		62DD2298C3E89958A77EC3A9 /* APIClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = APIClient.m; sourceTree = "<group>"; };
 		62DD22AA73AD7AC021D24C0A /* Media.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Media.m; sourceTree = "<group>"; };
 		62DD22B0E63409D33BF999BA /* ServiceProfile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceProfile.m; sourceTree = "<group>"; };
 		62DD22B424491A2A2B8B051C /* PinItemTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PinItemTask.h; sourceTree = "<group>"; };
 		62DD22CF01F10DA98DAB72B9 /* PinItemTask.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PinItemTask.m; sourceTree = "<group>"; };
+		62DD22FD20B65B5CBEFD074B /* RedditService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RedditService.m; sourceTree = "<group>"; };
 		62DD2306F17CEEAA2D637176 /* RegisterByEmailResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterByEmailResponse.h; sourceTree = "<group>"; };
 		62DD234D84405AAFE0F872E7 /* Model.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Model.m; sourceTree = "<group>"; };
 		62DD2373DA0233FD4451DAA2 /* ItemHashList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemHashList.m; sourceTree = "<group>"; };
@@ -253,6 +260,7 @@
 		62DD23BD03AD3C7E4C135ADF /* Service.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Service.h; sourceTree = "<group>"; };
 		62DD23E86CA420DBA307D800 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = EpicGlue/AppDelegate.m; sourceTree = "<group>"; };
 		62DD23F754A600E12DC7E77A /* ShredItemTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ShredItemTask.h; sourceTree = "<group>"; };
+		62DD242A78229827215A6914 /* TwitterService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TwitterService.h; sourceTree = "<group>"; };
 		62DD242FBF5A6415C32AD58D /* Analytics.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Analytics.m; sourceTree = "<group>"; };
 		62DD247B178D5C17161F8EA6 /* UIColor+RGB.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+RGB.h"; sourceTree = "<group>"; };
 		62DD247CCFD4DA31E102443B /* ItemSyncError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemSyncError.h; sourceTree = "<group>"; };
@@ -287,6 +295,7 @@
 		62DD2728222B4F114B52E5BE /* DataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DataSource.m; sourceTree = "<group>"; };
 		62DD272981E2FEFFFDF850D6 /* RegisterByDeviceIdResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByDeviceIdResponse.m; sourceTree = "<group>"; };
 		62DD274B9B19CD969EB98EDA /* Payload.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Payload.m; sourceTree = "<group>"; };
+		62DD2750657C3417A06EF8A0 /* TwitterService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TwitterService.m; sourceTree = "<group>"; };
 		62DD27536A72CAD0AE5EA5E1 /* ItemFetchError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemFetchError.h; sourceTree = "<group>"; };
 		62DD275D662F8FAB7A710562 /* LoginByEmailResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginByEmailResponse.m; sourceTree = "<group>"; };
 		62DD2791B6AA95C902EA740B /* UserSocialProfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserSocialProfile.h; sourceTree = "<group>"; };
@@ -294,11 +303,13 @@
 		62DD27C3325A6673EC549F43 /* SubscriptionClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionClient.m; sourceTree = "<group>"; };
 		62DD27F506CEC1AC0E889C9B /* ItemClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemClient.m; sourceTree = "<group>"; };
 		62DD27FD39939079AA50F571 /* SubscriptionClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscriptionClient.h; sourceTree = "<group>"; };
+		62DD280A0FD63F01152201E8 /* RedditService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RedditService.h; sourceTree = "<group>"; };
 		62DD282078A77B1C64F1E5F8 /* HUDNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HUDNotification.h; sourceTree = "<group>"; };
 		62DD2826B0898CE6981C6E82 /* Plan.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Plan.m; sourceTree = "<group>"; };
 		62DD28378184FB327E8E856F /* SyncableItemList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SyncableItemList.h; sourceTree = "<group>"; };
 		62DD286DB3AB5CE510DE1D3D /* SubscribeResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscribeResponse.m; sourceTree = "<group>"; };
 		62DD2890D451889A18F92AA5 /* ServiceCategory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceCategory.m; sourceTree = "<group>"; };
+		62DD289E4D48A7DEC3276E00 /* ConnectResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectResponse.h; sourceTree = "<group>"; };
 		62DD28A56E1396D74E001EE4 /* UnsubscribeResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UnsubscribeResponse.m; sourceTree = "<group>"; };
 		62DD28ADDAB640CE57485E79 /* ItemColors.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemColors.m; sourceTree = "<group>"; };
 		62DD28D856792FB2E320C9E7 /* Request.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Request.h; sourceTree = "<group>"; };
@@ -309,6 +320,7 @@
 		62DD291B51271B323D108703 /* Subscription.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Subscription.h; sourceTree = "<group>"; };
 		62DD291F44CEE426944C013A /* ServiceCategory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceCategory.h; sourceTree = "<group>"; };
 		62DD296A8946F632B6BD605C /* Notification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Notification.h; sourceTree = "<group>"; };
+		62DD297C4313D4AEFCD258FA /* ProductHuntService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProductHuntService.h; sourceTree = "<group>"; };
 		62DD2988E60465A58B4CB58D /* UserManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserManager.h; sourceTree = "<group>"; };
 		62DD29A23799460CA30A50B4 /* ItemFetchError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemFetchError.m; sourceTree = "<group>"; };
 		62DD29B67497CCC04D752B3F /* UnsubscribeRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnsubscribeRequest.h; sourceTree = "<group>"; };
@@ -353,10 +365,12 @@
 		62DD2E8DD8B43E741C1B7166 /* Filter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Filter.h; sourceTree = "<group>"; };
 		62DD2E91BEA0B4D5B5FF4748 /* LoginByEmailRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginByEmailRequest.h; sourceTree = "<group>"; };
 		62DD2EE9BE66BF3EFB5F969B /* RegisterByEmailResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByEmailResponse.m; sourceTree = "<group>"; };
+		62DD2EED55217CD1B6FB4170 /* ProductHuntService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProductHuntService.m; sourceTree = "<group>"; };
 		62DD2F0888605E01B9E40829 /* RefreshProfileRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RefreshProfileRequest.h; sourceTree = "<group>"; };
 		62DD2F2B270BBE33AFAF9A6B /* APIError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIError.h; sourceTree = "<group>"; };
 		62DD2F4C6D1CC1A2D498D358 /* UserClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserClient.m; sourceTree = "<group>"; };
 		62DD2F4FDB9198F6F99A43AB /* Service.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Service.m; sourceTree = "<group>"; };
+		62DD2F5F3BC6C20988E70BAA /* ConnectableService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectableService.h; sourceTree = "<group>"; };
 		62DD2F87EF4F01C5DBF59DAA /* SelectedService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelectedService.h; sourceTree = "<group>"; };
 		62DD2F8C788136BA6CD2FA0A /* DateParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DateParser.h; sourceTree = "<group>"; };
 		62DD2F8DA7D5436F152468F6 /* ItemManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemManager.m; sourceTree = "<group>"; };
@@ -548,6 +562,23 @@
 				62DD22312840B8366D47DA4E /* RegisterByDeviceIdResponse.h */,
 			);
 			name = RegisterByDeviceId;
+			sourceTree = "<group>";
+		};
+		62DD2091E3695603F4782373 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				62DD2F5F3BC6C20988E70BAA /* ConnectableService.h */,
+				62DD226B7A5EF90E29A9A1BB /* InstagramService.m */,
+				62DD209A1BC91D86D83FA9EB /* InstagramService.h */,
+				62DD22FD20B65B5CBEFD074B /* RedditService.m */,
+				62DD280A0FD63F01152201E8 /* RedditService.h */,
+				62DD2750657C3417A06EF8A0 /* TwitterService.m */,
+				62DD242A78229827215A6914 /* TwitterService.h */,
+				62DD2EED55217CD1B6FB4170 /* ProductHuntService.m */,
+				62DD297C4313D4AEFCD258FA /* ProductHuntService.h */,
+				62DD289E4D48A7DEC3276E00 /* ConnectResponse.h */,
+			);
+			name = Services;
 			sourceTree = "<group>";
 		};
 		62DD20CADC9CBE34740C323D /* Common */ = {
@@ -903,6 +934,7 @@
 				62DD2B1EEE9B88EF9A5D4D0E /* Video.h */,
 				62DD234D84405AAFE0F872E7 /* Model.m */,
 				62DD25A95D0E2B3F8538AFAB /* Model.h */,
+				62DD2091E3695603F4782373 /* Services */,
 			);
 			name = Model;
 			sourceTree = "<group>";
@@ -1000,12 +1032,15 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = EA320A771AA8CB7C008A3F02 /* Build configuration list for PBXNativeTarget "EpicGlue" */;
 			buildPhases = (
+				AFF1FFF91D20AD6A50876CDE /* 📦 Check Pods Manifest.lock */,
 				19D4C36B64013F44A09DED5D /* uD83DuDCE6 Check Pods Manifest.lock */,
 				EA320A4D1AA8CB7C008A3F02 /* Sources */,
 				EA320A4E1AA8CB7C008A3F02 /* Frameworks */,
 				EA320A4F1AA8CB7C008A3F02 /* Resources */,
 				E89C0AA3F6DABB9E726A19D2 /* uD83DuDCE6 Embed Pods Frameworks */,
 				C78FF7926815846C9943D747 /* uD83DuDCE6 Copy Pods Resources */,
+				0799DA957D9D8E54C7C2D75C /* 📦 Embed Pods Frameworks */,
+				EC5B5D9B89BD5E7D125AD2F2 /* 📦 Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1020,12 +1055,15 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = EA320A7A1AA8CB7C008A3F02 /* Build configuration list for PBXNativeTarget "EpicGlueTests" */;
 			buildPhases = (
+				5509177E6225DA9694D7ABB4 /* 📦 Check Pods Manifest.lock */,
 				5BDECF61DD95E179F9CD9A3E /* uD83DuDCE6 Check Pods Manifest.lock */,
 				EA320A691AA8CB7C008A3F02 /* Sources */,
 				EA320A6A1AA8CB7C008A3F02 /* Frameworks */,
 				EA320A6B1AA8CB7C008A3F02 /* Resources */,
 				6614327ED12D665136416482 /* uD83DuDCE6 Embed Pods Frameworks */,
 				703507A5D02882A570CE6CD9 /* uD83DuDCE6 Copy Pods Resources */,
+				2BC15121964A131A9CB3455E /* 📦 Embed Pods Frameworks */,
+				053E51335253BC2B18C1D728 /* 📦 Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1121,6 +1159,36 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		053E51335253BC2B18C1D728 /* 📦 Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "\uD83D\uDCE6 Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		0799DA957D9D8E54C7C2D75C /* 📦 Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "\uD83D\uDCE6 Embed Pods Frameworks";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		19D4C36B64013F44A09DED5D /* uD83DuDCE6 Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1129,6 +1197,36 @@
 			inputPaths = (
 			);
 			name = "uD83DuDCE6 Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		2BC15121964A131A9CB3455E /* 📦 Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "\uD83D\uDCE6 Embed Pods Frameworks";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		5509177E6225DA9694D7ABB4 /* 📦 Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "\uD83D\uDCE6 Check Pods Manifest.lock";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1181,6 +1279,21 @@
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		AFF1FFF91D20AD6A50876CDE /* 📦 Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "\uD83D\uDCE6 Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
 		C78FF7926815846C9943D747 /* uD83DuDCE6 Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1209,6 +1322,21 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		EC5B5D9B89BD5E7D125AD2F2 /* 📦 Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "\uD83D\uDCE6 Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1323,6 +1451,10 @@
 				62DD2A52CA201E85710BC5CE /* SelectedService.m in Sources */,
 				62DD26F56CFECCE215884B0C /* UIColor+RGB.m in Sources */,
 				62DD2723D65A496C8FA00BDE /* UIColor+Service.m in Sources */,
+				62DD2EE6BA892ADC3CCCA3C4 /* InstagramService.m in Sources */,
+				62DD2D6AC21083DA1050E725 /* RedditService.m in Sources */,
+				62DD2D07CFDD7CBE5586F5DE /* TwitterService.m in Sources */,
+				62DD2344908DEA64643E7C33 /* ProductHuntService.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

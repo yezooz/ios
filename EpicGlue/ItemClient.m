@@ -35,7 +35,7 @@
         ItemList *items = [[ItemList alloc] init];
         [items setItems:json.array];
 
-        NSLog(@"%@", json.array);
+//        NSLog(@"%@", json.array);
 
         if ([query rangeOfString:@"before:"].location != NSNotFound) {
             [[NSNotificationCenter defaultCenter] postNotificationName:NewerItemsAvailableNotification object:items];
