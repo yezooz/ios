@@ -9,8 +9,8 @@
 
 
 @interface HUDNotification ()
-@property (nonatomic) UIWindow *window;
-@property (atomic) NSInteger inProgress;
+@property(nonatomic) UIWindow *window;
+@property(atomic) NSInteger inProgress;
 @end
 
 @implementation HUDNotification

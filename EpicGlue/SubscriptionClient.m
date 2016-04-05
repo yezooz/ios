@@ -30,7 +30,7 @@
 }
 
 - (void)getLists {
-    [self GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
+    [self   GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseSubscriptions:json];
 
         [[HUDNotification instance] hide];
@@ -42,7 +42,7 @@
 }
 
 - (void)getCounters {
-    [self GET:[self getURLWithSuffix:@"subscriptions/count"] onSuccess:^(JSONResponse *json) {
+    [self   GET:[self getURLWithSuffix:@"subscriptions/count"] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseCounters:json.dict];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
@@ -68,7 +68,7 @@
 
     [[HUDNotification instance] displayMessage:@"Subscribing to ..."];
 
-    [self PUT:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:payloadDict] onSuccess:^(JSONResponse *json) {
+    [self   PUT:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:payloadDict] onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeSuccess object:[SubscribeResponse fromJSON:json]];
 
         [[HUDNotification instance] hide];

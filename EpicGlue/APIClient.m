@@ -275,21 +275,21 @@ withPayload:(Payload *)payload
         }
 
         self.inFlight--;
-    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-         DDLogInfo(@"Error: %@", error);
+    }            failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        DDLogInfo(@"Error: %@", error);
 
-         if (failure != nil) {
-             failure((APIError *) error);
-         }
+        if (failure != nil) {
+            failure((APIError *) error);
+        }
 
-         if (notification != nil) {
-             [notification hide];
-         }
+        if (notification != nil) {
+            [notification hide];
+        }
 
-         self.inFlight--;
+        self.inFlight--;
 
-         [Analytics event:EVAPIFail];
-     }];
+        [Analytics event:EVAPIFail];
+    }];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath

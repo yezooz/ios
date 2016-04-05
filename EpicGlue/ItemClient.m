@@ -31,7 +31,7 @@
        onSuccess:(void (^)(ItemList *items))success
        onFailure:(void (^)(APIError *error))failure
           notify:(id <Notification>)notification {
-    [self GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]] onSuccess:^(JSONResponse *json) {
+    [self   GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]] onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
         [items setItems:json.array];
 
@@ -61,7 +61,7 @@
         }
 
         [[HUDNotification instance] hide];
-    } notify:notification];
+    }    notify:notification];
 }
 
 @end

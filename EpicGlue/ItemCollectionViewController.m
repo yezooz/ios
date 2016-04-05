@@ -350,7 +350,7 @@
         cell.buttonArrow.tag = indexPath.item;
         cell.buttonAvatarName.tag = indexPath.item;
         cell.indexPath = indexPath;
-        
+
         ItemColors *color = [Settings colorForServiceName:cell.item.service];
         cell.viewInternalContentView.backgroundColor = color.background;
         cell.colorView.backgroundColor = color.buttonNormal;
@@ -395,7 +395,7 @@
         [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
 
         cell.bottomHideView.backgroundColor = color.background;
-        
+
         [cell expand:[dictExpanded[cell.item.itemId] boolValue]];
         return cell;
     }
@@ -418,7 +418,7 @@
         if (self.lastContentOffset > self.collectionView.contentOffset.y) {
             return;
         }
-        
+
         Item *item = [[ItemManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
 
         DDLogInfo(@"Read %@", item.itemId);
@@ -764,8 +764,9 @@
             [[ItemManager instance].currentItemList removeItemAtIndex:i];
             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-        } completion:^(BOOL finished) {}];
-        
+        }                             completion:^(BOOL finished) {
+        }];
+
         [[ItemManager instance] unpinItem:cell.item];
     }
     else {
@@ -775,7 +776,8 @@
             [[ItemManager instance].currentItemList removeItemAtIndex:i];
             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
             [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-        } completion:^(BOOL finished) {}];
+        }                             completion:^(BOOL finished) {
+        }];
 
         [[ItemManager instance] addReadItem:cell.item];
         [[ItemManager instance] pinItem:cell.item];
@@ -1014,7 +1016,7 @@
 - (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
     //NSPredicate *predicate = [NSPredicate predicateWithFormat:@"Any data CONTAINS[c] %@", searchText];
     //DDLogInfo(@"STRING - %@", predicate);
-    
+
     [self.collectionView reloadData];
 }
 

@@ -16,7 +16,6 @@
 #import "Source.h"
 #import "Subscription.h"
 #import "ItemManager.h"
-#import "HUDNotification.h"
 #import "Counter.h"
 #import "Analytics.h"
 #import "UserManager.h"
@@ -30,10 +29,7 @@
 #import "ServiceHeader.h"
 #import "CommonHeader.h"
 #import "UIColor+RGB.h"
-#import "UnsubscribeRequest.h"
-#import "SubscribeRequest.h"
 #import "SubscriptionClient.h"
-#import "AFOAuth2Manager.h"
 #import "InstagramService.h"
 
 typedef NS_ENUM(NSInteger, SelectedServiceAction) {

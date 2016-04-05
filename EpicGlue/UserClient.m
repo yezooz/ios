@@ -69,7 +69,7 @@
 
 - (void)registerViaDeviceId:(NSString *)deviceId {
     Payload *payload = [Payload withDictionary:@{@"device_id" : [[NSUUID UUID] UUIDString]}];
-    
+
     [self POST:[self getURLWithSuffix:@"register/device"]
    withPayload:payload
      onSuccess:^(JSONResponse *json) {

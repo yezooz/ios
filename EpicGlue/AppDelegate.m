@@ -289,8 +289,7 @@
     return dict;
 }
 
-- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation
-{
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
     // TODO: refactor
     if ([url.scheme isEqualToString:@"epicglue"]) {
         NSArray *queryParams = [[url query] componentsSeparatedByString:@"&"];
@@ -300,23 +299,22 @@
         NSLog(@"My code is %@", code);
 
 
-
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
 
         InstagramService *instagram = [[InstagramService alloc] init];
 
         NSDictionary *params = @{
-                @"client_id": [instagram clientId],
-                @"client_secret": [instagram clientSecret],
-                @"grant_type": @"authorization_code",
-                @"redirect_uri": [instagram callbackUrl],
-                @"code": code
+                @"client_id" : [instagram clientId],
+                @"client_secret" : [instagram clientSecret],
+                @"grant_type" : @"authorization_code",
+                @"redirect_uri" : [instagram callbackUrl],
+                @"code" : code
         };
 
         [manager POST:[[instagram accessTokenUrl] absoluteString] parameters:params success:^(AFHTTPRequestOperation *operation, id responseObject) {
             NSLog(@"%@", params);
             NSLog(@"JSON: %@", responseObject);
-        }                                                            failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        }     failure:^(AFHTTPRequestOperation *operation, NSError *error) {
             NSLog(@"%@", params);
             NSLog(@"Error: %@ %@", error.localizedDescription, error.localizedFailureReason);
         }];

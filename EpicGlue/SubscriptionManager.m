@@ -123,19 +123,19 @@
         @try {
             [service.counter removeObserver:[SubscriptionManager instance] forKeyPath:@"value"];
         }
-        @catch(id anException) {}
+        @catch (id anException) {}
 
         for (Source *source in service.sources) {
-            @try{
+            @try {
                 [source.counter removeObserver:[SubscriptionManager instance] forKeyPath:@"value"];
             }
-            @catch(id anException) {}
+            @catch (id anException) {}
 
             for (Subscription *subscription in source.subscriptions) {
                 @try {
                     [subscription.counter removeObserver:[SubscriptionManager instance] forKeyPath:@"value"];
                 }
-                @catch(id anException) {}
+                @catch (id anException) {}
             }
         }
     }

@@ -15,7 +15,7 @@
 - (instancetype)initWithJSON:(NSDictionary *)json {
     self = [super init];
     _deviceId = json[@"device_id"];
-    
+
     return self;
 }
 

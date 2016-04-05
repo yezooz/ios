@@ -16,7 +16,9 @@
 + (instancetype)instance;
 
 - (void)display;
+
 - (void)displayMessage:(NSString *)msg;
+
 - (void)hide;
 
 @end

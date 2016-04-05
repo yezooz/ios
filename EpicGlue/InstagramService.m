@@ -26,12 +26,12 @@
 
     NSString *accessToken = response[@"access_token"];
     NSDictionary *user = @{
-            @"id": response[@"user"][@"id"],
-            @"website": response[@"user"][@"website"],
-            @"profile_picture": response[@"user"][@"profile_picture"],
-            @"bio": response[@"user"][@"bio"],
-            @"full_name": response[@"user"][@"full_name"],
-            @"username": response[@"user"][@"username"]
+            @"id" : response[@"user"][@"id"],
+            @"website" : response[@"user"][@"website"],
+            @"profile_picture" : response[@"user"][@"profile_picture"],
+            @"bio" : response[@"user"][@"bio"],
+            @"full_name" : response[@"user"][@"full_name"],
+            @"username" : response[@"user"][@"username"]
     };
 }
 
