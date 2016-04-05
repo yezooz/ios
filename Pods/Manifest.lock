@@ -20,8 +20,6 @@ PODS:
   - AFNetworking/UIKit (2.5.4):
     - AFNetworking/NSURLConnection
     - AFNetworking/NSURLSession
-  - AFOAuth2Manager (2.2.0):
-    - AFNetworking/NSURLConnection (~> 2.2)
   - Amplitude-iOS (3.6.0)
   - BlocksKit (2.2.5):
     - BlocksKit/All (= 2.2.5)
@@ -63,7 +61,6 @@ PODS:
 
 DEPENDENCIES:
   - AFNetworking (~> 2.5.4)
-  - AFOAuth2Manager
   - Amplitude-iOS
   - BlocksKit (~> 2.2.5)
   - CocoaLumberjack (~> 2.2.0)
@@ -89,7 +86,6 @@ CHECKOUT OPTIONS:
 
 SPEC CHECKSUMS:
   AFNetworking: 05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
-  AFOAuth2Manager: 952eb62e8fd8022971e64c6e8fe28b9e999224af
   Amplitude-iOS: bc8163268d4107130364eaa674e111b41b073b78
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
   CocoaLumberjack: 17fe8581f84914d5d7e6360f7c70022b173c3ae0
@@ -104,6 +100,6 @@ SPEC CHECKSUMS:
   UIImage-Color: 29d79c2acdd1836eae9815836a14fddfcd2db38f
   WYPopoverController: a9db25ac2841a686acdc0f3a99bdb21545db32f4
 
-PODFILE CHECKSUM: 606ef4c78ab9f0971547bdc89b72df3201c9faea
+PODFILE CHECKSUM: e354050229605251a51ff82418f2730ddce02566
 
-COCOAPODS: 1.0.0.beta.5
+COCOAPODS: 1.0.0.beta.6
