@@ -66,8 +66,6 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 - (void)showFeedback:(UIGestureRecognizer *)sender;
 
-- (void)showService:(UIGestureRecognizer *)sender;
-
 - (void)setup;
 
 - (void)registerClasses;
@@ -504,7 +502,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         if (selectedService.subscription.counter.value > 1000) {
             cell.labelCount.text = @"(999+)";
         } else {
-            cell.labelCount.text = [NSString stringWithFormat:@"(%i)", selectedService.subscription.counter.value];
+            cell.labelCount.text = [NSString stringWithFormat:@"(%li)", (long) selectedService.subscription.counter.value];
         }
 
         if ([[CurrentSession instance] selectedSubscriptionId] == selectedService.subscription.subscriptionId) {
@@ -577,7 +575,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         headerView.labelCount.textAlignment = NSTextAlignmentLeft;
         headerView.labelCount.text = @"(999+)";
     } else {
-        headerView.labelCount.text = [NSString stringWithFormat:@"(%i)", service.counter.value];
+        headerView.labelCount.text = [NSString stringWithFormat:@"(%li)", (long) service.counter.value];
     }
 }
 
@@ -804,10 +802,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
     InstagramService *instagram = [[InstagramService alloc] init];
 
-    NSString *url = [NSString stringWithFormat:@"%@?client_id=%@&redirect_uri=%@&response_type=code", [instagram authUrl],
-                    [instagram clientId], [instagram callbackUrl]];
-
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:url]];
+    [[UIApplication sharedApplication] openURL:[instagram authUrl]];
 
     return YES;
 }

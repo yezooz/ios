@@ -8,7 +8,7 @@
 @protocol ConnectableService <NSObject>
 + (NSString *)name;
 
-- (NSString *)authUrl;
+- (NSURL *)authUrl;
 
 - (void)processResponse:(NSDictionary *)response;
 
@@ -19,5 +19,5 @@
 
 - (NSString *)callbackUrl;
 
-- (NSString *)accessTokenUrl;
+- (NSURL *)accessTokenUrl;
 @end

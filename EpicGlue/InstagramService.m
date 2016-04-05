@@ -12,8 +12,12 @@
     return @"Instagram";
 }
 
-- (NSString *)authUrl {
-    return @"https://api.instagram.com/oauth/authorize";
+- (NSURL *)authUrl {
+    NSString *baseUrl = @"https://api.instagram.com/oauth/authorize";
+    NSString *url = [NSString stringWithFormat:@"%@?client_id=%@&redirect_uri=%@&response_type=code", baseUrl,
+                                               [self clientId], [self callbackUrl]];
+
+    return [NSURL URLWithString:url];
 }
 
 - (void)processResponse:(NSDictionary *)response {
@@ -31,8 +35,8 @@
     };
 }
 
-- (NSString *)accessTokenUrl {
-    return @"https://api.instagram.com/oauth/access_token";
+- (NSURL *)accessTokenUrl {
+    return [NSURL URLWithString:@"https://api.instagram.com/oauth/access_token"];
 }
 
 - (NSString *)clientId {

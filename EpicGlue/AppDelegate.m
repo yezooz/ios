@@ -295,7 +295,7 @@
     if ([url.scheme isEqualToString:@"epicglue"]) {
         NSArray *queryParams = [[url query] componentsSeparatedByString:@"&"];
         NSArray *codeParam = [queryParams filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"SELF BEGINSWITH %@", @"code="]];
-        NSString *codeQuery = [codeParam objectAtIndex:0];
+        NSString *codeQuery = codeParam[0];
         NSString *code = [codeQuery stringByReplacingOccurrencesOfString:@"code=" withString:@""];
         NSLog(@"My code is %@", code);
 
@@ -313,10 +313,10 @@
                 @"code": code
         };
 
-        [manager POST:[instagram accessTokenUrl] parameters:params success:^(AFHTTPRequestOperation *operation, id responseObject) {
+        [manager POST:[[instagram accessTokenUrl] absoluteString] parameters:params success:^(AFHTTPRequestOperation *operation, id responseObject) {
             NSLog(@"%@", params);
             NSLog(@"JSON: %@", responseObject);
-        }                                           failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        }                                                            failure:^(AFHTTPRequestOperation *operation, NSError *error) {
             NSLog(@"%@", params);
             NSLog(@"Error: %@ %@", error.localizedDescription, error.localizedFailureReason);
         }];
