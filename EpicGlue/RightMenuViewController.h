@@ -6,6 +6,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "FHSTwitterEngine.h"
 
 @class SubscriptionList;
 @class RightMenuViewController;
@@ -14,7 +15,7 @@
 
 @end
 
-@interface RightMenuViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
+@interface RightMenuViewController : UIViewController <UITableViewDataSource, UITableViewDelegate, FHSTwitterEngineAccessTokenDelegate>
 @property(assign) BOOL selectedShowAll;
 @property(nonatomic, copy) NSIndexPath *selected;
 

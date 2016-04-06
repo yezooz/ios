@@ -31,8 +31,6 @@
 #import "UIColor+RGB.h"
 #import "SubscriptionClient.h"
 #import "InstagramService.h"
-#import "ProductHuntService.h"
-#import "RedditService.h"
 #import "TwitterService.h"
 
 typedef NS_ENUM(NSInteger, SelectedServiceAction) {
@@ -797,7 +795,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 - (BOOL)unlockService:(Service *)service {
     DDLogInfo(@"Unlock %@", service.name);
 
-    id<ConnectableService> connectToService = nil;
+    id <ConnectableService> connectToService = nil;
 //    if ([service.shortName isEqualToString:Instagram]) {
 //        connectToService = [[InstagramService alloc] init];
 //    } else if ([service.shortName isEqualToString:ProductHunt]) {
@@ -808,10 +806,30 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 //    }
 
     // TEMP
-    connectToService = [[RedditService alloc] init];
-//    connectToService = [[TwitterService alloc] init];
+//    connectToService = [[RedditService alloc] init];
+    connectToService = [[TwitterService alloc] init];
 
-    [[UIApplication sharedApplication] openURL:[connectToService authUrl]];
+    // Twitter
+//    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
+//    [manager.requestSerializer setValue:@"OAuth oauth_consumer_key=\"eVgB2VmLwKZnGLZ4BgEH0mZta\", oauth_nonce=\"fb8e063e339373a363acfca3b7c4bcd6\", oauth_signature=\"y2b2HIf7CnmBttBWw2mTXOxjT%2B8%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1459973738\", oauth_token=\"74512696-LOhaA3X53BprHFC0OhrtsmxZGrzJHcDJCW4ymYWPd\", oauth_version=\"1.0\"" forHTTPHeaderField:@"Authorization"];
+//    manager.responseSerializer = [AFHTTPResponseSerializer serializer];
+//    manager.responseSerializer.acceptableContentTypes = [NSSet setWithObjects:@"text/html", nil];
+//    [manager POST:@"https://api.twitter.com/oauth/request_token?oauth_callback=epicglue%3A%2F%2Ftwitter" parameters:nil success:^(AFHTTPRequestOperation *operation, id responseObject) {
+//            DDLogInfo(@"%@", responseObject);
+//        }                                                            failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+//            DDLogInfo(@"%@", [[connectToService authUrl] absoluteString]);
+//            DDLogInfo(@"Error: %@ %@", error.localizedDescription, error.localizedFailureReason);
+//    }];
+
+    [[FHSTwitterEngine sharedEngine] permanentlySetConsumerKey:[connectToService clientId] andSecret:[connectToService clientSecret]];
+    [[FHSTwitterEngine sharedEngine] setDelegate:self];
+
+    UIViewController *loginController = [[FHSTwitterEngine sharedEngine] loginControllerWithCompletionHandler:^(BOOL success) {
+        NSLog(success ? @"L0L success" : @"O noes!!! Loggen faylur!!!");
+    }];
+    [self presentViewController:loginController animated:YES completion:nil];
+
+//    [[UIApplication sharedApplication] openURL:[connectToService authUrl]];
 
     return YES;
 }
@@ -848,5 +866,14 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     [self.tableView reloadData];
     [self.tableView setContentOffset:CGPointZero animated:NO];
 }
+
+- (NSString *)loadAccessToken {
+    return nil;
+}
+
+- (void)storeAccessToken:(NSString *)accessToken {
+
+}
+
 
 @end
