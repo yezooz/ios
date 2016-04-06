@@ -31,6 +31,9 @@
 #import "UIColor+RGB.h"
 #import "SubscriptionClient.h"
 #import "InstagramService.h"
+#import "ProductHuntService.h"
+#import "RedditService.h"
+#import "TwitterService.h"
 
 typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     Subscribe,
@@ -792,13 +795,23 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 }
 
 - (BOOL)unlockService:(Service *)service {
-    // TODO: make it universal
-
     DDLogInfo(@"Unlock %@", service.name);
 
-    InstagramService *instagram = [[InstagramService alloc] init];
+    id<ConnectableService> connectToService = nil;
+//    if ([service.shortName isEqualToString:Instagram]) {
+//        connectToService = [[InstagramService alloc] init];
+//    } else if ([service.shortName isEqualToString:ProductHunt]) {
+//        connectToService = [[ProductHuntService alloc] init];
+//    } else {
+//        NSLog(@"%@ is not supported yet", service.shortName);
+//        return NO;
+//    }
 
-    [[UIApplication sharedApplication] openURL:[instagram authUrl]];
+    // TEMP
+    connectToService = [[RedditService alloc] init];
+//    connectToService = [[TwitterService alloc] init];
+
+    [[UIApplication sharedApplication] openURL:[connectToService authUrl]];
 
     return YES;
 }

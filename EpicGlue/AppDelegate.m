@@ -20,6 +20,8 @@
 #import "OnboardingViewController.h"
 #import "AFHTTPRequestOperationManager.h"
 #import "InstagramService.h"
+#import "ProductHuntService.h"
+#import "RedditService.h"
 
 
 @interface AppDelegate () {
@@ -275,43 +277,44 @@
     return onboardingVC;
 }
 
-- (NSDictionary *)parseQueryString:(NSString *)query {
-    NSMutableDictionary *dict = [[NSMutableDictionary alloc] initWithCapacity:6];
-    NSArray *pairs = [query componentsSeparatedByString:@"&"];
-
-    for (NSString *pair in pairs) {
-        NSArray *elements = [pair componentsSeparatedByString:@"="];
-        NSString *key = [elements[0] stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-        NSString *val = [elements[1] stringByReplacingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-
-        dict[key] = val;
-    }
-    return dict;
-}
-
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
-    // TODO: refactor
     if ([url.scheme isEqualToString:@"epicglue"]) {
-        NSArray *queryParams = [[url query] componentsSeparatedByString:@"&"];
-        NSArray *codeParam = [queryParams filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"SELF BEGINSWITH %@", @"code="]];
-        NSString *codeQuery = codeParam[0];
-        NSString *code = [codeQuery stringByReplacingOccurrencesOfString:@"code=" withString:@""];
-        NSLog(@"My code is %@", code);
-
-
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
 
-        InstagramService *instagram = [[InstagramService alloc] init];
+        id<ConnectableService> serviceToConnect = nil;
+        if ([url.host isEqualToString:Instagram]) {
+            serviceToConnect = [[InstagramService alloc] init];
+        } else if ([url.host isEqualToString:ProductHunt]) {
+            serviceToConnect = [[ProductHuntService alloc] init];
+        } else if ([url.host isEqualToString:Reddit]) {
+            serviceToConnect = [[RedditService alloc] init];
+        } else {
+            NSLog(@"%@ is not supported yet", url.host);
+            return NO;
+        }
 
-        NSDictionary *params = @{
-                @"client_id" : [instagram clientId],
-                @"client_secret" : [instagram clientSecret],
+        NSDictionary *params = nil;
+
+        if ([url.host isEqualToString:Reddit]) {
+            params = @{
                 @"grant_type" : @"authorization_code",
-                @"redirect_uri" : [instagram callbackUrl],
-                @"code" : code
-        };
+                @"redirect_uri" : [serviceToConnect callbackUrl],
+                @"code" : [self parseCode:url]
+            };
 
-        [manager POST:[[instagram accessTokenUrl] absoluteString] parameters:params success:^(AFHTTPRequestOperation *operation, id responseObject) {
+            manager.requestSerializer = [AFHTTPRequestSerializer serializer];
+            [manager.requestSerializer setAuthorizationHeaderFieldWithUsername:[serviceToConnect clientId] password:[serviceToConnect clientSecret]];
+        } else {
+            params = @{
+                @"client_id" : [serviceToConnect clientId],
+                @"client_secret" : [serviceToConnect clientSecret],
+                @"grant_type" : @"authorization_code",
+                @"redirect_uri" : [serviceToConnect callbackUrl],
+                @"code" : [self parseCode:url]
+            };
+        }
+
+        [manager POST:[[serviceToConnect accessTokenUrl] absoluteString] parameters:params success:^(AFHTTPRequestOperation *operation, id responseObject) {
             NSLog(@"%@", params);
             NSLog(@"JSON: %@", responseObject);
         }     failure:^(AFHTTPRequestOperation *operation, NSError *error) {
@@ -322,15 +325,18 @@
         return YES;
     }
 
-    NSLog(@"url recieved: %@", url);
-    NSLog(@"query string: %@", [url query]);
-    NSLog(@"host: %@", [url host]);
-    NSLog(@"url path: %@", [url path]);
-    NSDictionary *dict = [self parseQueryString:[url query]];
-    NSLog(@"query dict: %@", dict);
     return YES;
+}
 
-    return NO;
+- (NSString *)parseCode:(NSURL *)url
+{
+    NSArray *queryParams = [[url query] componentsSeparatedByString:@"&"];
+    NSArray *codeParam = [queryParams filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"SELF BEGINSWITH %@", @"code="]];
+    NSString *codeQuery = codeParam[0];
+    NSString *code = [codeQuery stringByReplacingOccurrencesOfString:@"code=" withString:@""];
+
+    NSLog(@"My code is %@", code);
+    return code;
 }
 
 @end

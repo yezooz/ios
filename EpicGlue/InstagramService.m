@@ -40,11 +40,19 @@
 }
 
 - (NSString *)clientId {
+#ifdef DEBUG
     return @"9fb281a3fc0b4fb383c1767e0623f671";
+#else
+    return @"31eddad528cc4eed9e5cb2e79d0dff3e";
+#endif
 }
 
 - (NSString *)clientSecret {
+#ifdef DEBUG
     return @"269931ada8484bb39a51f961abb34ad9";
+#else
+    return @"f62d65f310894b80964225c7783f7c88";
+#endif
 }
 
 - (NSString *)callbackUrl {
