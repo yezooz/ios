@@ -866,13 +866,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 }
 
 - (void)storeAccessToken:(NSString *)accessToken {
-    NSMutableDictionary *object = [NSMutableDictionary dictionary];
-    for (NSString *group in [accessToken componentsSeparatedByString:@"&"]) {
-        NSArray *keyValue = [group componentsSeparatedByString:@"="];
-        object[keyValue[0]] = keyValue[1];
-    }
-
-    NSLog(@"%@", object);
+    TwitterService *service = [[TwitterService alloc] init];
+    [service processResponse:@{@"access_token" : accessToken}];
 }
 
 
