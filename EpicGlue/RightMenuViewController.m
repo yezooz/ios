@@ -32,6 +32,8 @@
 #import "SubscriptionClient.h"
 #import "InstagramService.h"
 #import "TwitterService.h"
+#import "ProductHuntService.h"
+#import "RedditService.h"
 
 typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     Subscribe,
@@ -796,40 +798,30 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     DDLogInfo(@"Unlock %@", service.name);
 
     id <ConnectableService> connectToService = nil;
-//    if ([service.shortName isEqualToString:Instagram]) {
-//        connectToService = [[InstagramService alloc] init];
-//    } else if ([service.shortName isEqualToString:ProductHunt]) {
-//        connectToService = [[ProductHuntService alloc] init];
-//    } else {
-//        NSLog(@"%@ is not supported yet", service.shortName);
-//        return NO;
-//    }
+    if ([service.shortName isEqualToString:Instagram]) {
+        connectToService = [[InstagramService alloc] init];
+    } else if ([service.shortName isEqualToString:ProductHunt]) {
+        connectToService = [[ProductHuntService alloc] init];
+    } else if ([service.shortName isEqualToString:Reddit]) {
+        connectToService = [[RedditService alloc] init];
+    } else if ([service.shortName isEqualToString:Twitter]) {
+        connectToService = [[TwitterService alloc] init];
 
-    // TEMP
-//    connectToService = [[RedditService alloc] init];
-    connectToService = [[TwitterService alloc] init];
+        [[FHSTwitterEngine sharedEngine] permanentlySetConsumerKey:[connectToService clientId] andSecret:[connectToService clientSecret]];
+        [[FHSTwitterEngine sharedEngine] setDelegate:self];
 
-    // Twitter
-//    AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
-//    [manager.requestSerializer setValue:@"OAuth oauth_consumer_key=\"eVgB2VmLwKZnGLZ4BgEH0mZta\", oauth_nonce=\"fb8e063e339373a363acfca3b7c4bcd6\", oauth_signature=\"y2b2HIf7CnmBttBWw2mTXOxjT%2B8%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1459973738\", oauth_token=\"74512696-LOhaA3X53BprHFC0OhrtsmxZGrzJHcDJCW4ymYWPd\", oauth_version=\"1.0\"" forHTTPHeaderField:@"Authorization"];
-//    manager.responseSerializer = [AFHTTPResponseSerializer serializer];
-//    manager.responseSerializer.acceptableContentTypes = [NSSet setWithObjects:@"text/html", nil];
-//    [manager POST:@"https://api.twitter.com/oauth/request_token?oauth_callback=epicglue%3A%2F%2Ftwitter" parameters:nil success:^(AFHTTPRequestOperation *operation, id responseObject) {
-//            DDLogInfo(@"%@", responseObject);
-//        }                                                            failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-//            DDLogInfo(@"%@", [[connectToService authUrl] absoluteString]);
-//            DDLogInfo(@"Error: %@ %@", error.localizedDescription, error.localizedFailureReason);
-//    }];
+        UIViewController *loginController = [[FHSTwitterEngine sharedEngine] loginControllerWithCompletionHandler:^(BOOL success) {
 
-    [[FHSTwitterEngine sharedEngine] permanentlySetConsumerKey:[connectToService clientId] andSecret:[connectToService clientSecret]];
-    [[FHSTwitterEngine sharedEngine] setDelegate:self];
+        }];
+        [self presentViewController:loginController animated:YES completion:nil];
 
-    UIViewController *loginController = [[FHSTwitterEngine sharedEngine] loginControllerWithCompletionHandler:^(BOOL success) {
-        NSLog(success ? @"L0L success" : @"O noes!!! Loggen faylur!!!");
-    }];
-    [self presentViewController:loginController animated:YES completion:nil];
+        return YES;
+    } else {
+        NSLog(@"%@ is not supported yet", service.shortName);
+        return NO;
+    }
 
-//    [[UIApplication sharedApplication] openURL:[connectToService authUrl]];
+    [[UIApplication sharedApplication] openURL:[connectToService authUrl]];
 
     return YES;
 }
@@ -867,12 +859,20 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     [self.tableView setContentOffset:CGPointZero animated:NO];
 }
 
+#pragma mark FHSTwitterEngineAccessTokenDelegate
+
 - (NSString *)loadAccessToken {
     return nil;
 }
 
 - (void)storeAccessToken:(NSString *)accessToken {
+    NSMutableDictionary *object = [NSMutableDictionary dictionary];
+    for (NSString *group in [accessToken componentsSeparatedByString:@"&"]) {
+        NSArray *keyValue = [group componentsSeparatedByString:@"="];
+        object[keyValue[0]] = keyValue[1];
+    }
 
+    NSLog(@"%@", object);
 }
 
 
