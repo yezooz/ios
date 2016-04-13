@@ -57,6 +57,7 @@
 @property(strong, nonatomic) IBOutlet UIButton *gluedButton;
 
 @property(nonatomic) NSTimer *timer;
+@property(nonatomic) BOOL viewInTransition;
 @property(nonatomic) CGFloat lastContentOffset;
 @property(nonatomic) HUDNotification *hudNotification;
 
@@ -255,6 +256,16 @@
     [self.collectionView reloadData];
 }
 
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+
+    self.viewInTransition = NO;
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    self.viewInTransition = YES;
+}
+
 - (void)onTimer {
     [self syncReadItems];
 
@@ -378,6 +389,11 @@
 //        }
 
         if (self.lastContentOffset > self.collectionView.contentOffset.y) {
+            return;
+        }
+
+        // Shredding
+        if (self.viewInTransition) {
             return;
         }
 
@@ -778,6 +794,8 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", NewItemsNotification);
 
+                                                      self.viewInTransition = YES;
+
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance] setCurrentItemList:itemList];
 
@@ -790,6 +808,7 @@
                                                       }
 
                                                       self.lastContentOffset = 0;
+                                                      self.viewInTransition = NO;
 
                                                       [[HUDNotification instance] hide];
                                                   }];
@@ -832,6 +851,8 @@
 
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"UIApplicationWillEnterForegroundNotification");
+
+        self.viewInTransition = NO;
     }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
@@ -842,10 +863,14 @@
             [self scrollToTop];
             [self.collectionView reloadData];
         }
+
+        self.viewInTransition = NO;
     }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
         DDLogInfo(@"UIApplicationDidEnterBackgroundNotification");
+
+        self.viewInTransition = YES;
     }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
