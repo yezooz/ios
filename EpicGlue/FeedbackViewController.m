@@ -6,6 +6,7 @@
 //
 
 #import "FeedbackViewController.h"
+#import "UIColor+RGB.h"
 
 static NSString *const kTextViewKey = @"Write here.";
 
@@ -109,10 +110,10 @@ static NSString *const kTextViewKey = @"Write here.";
 
     // TODO: use helper
     if (indexPath.row % 2 == 0) {
-        cell.backgroundColor = [UIColor colorWithRed:(CGFloat) (49.0 / 255.0) green:(CGFloat) (57.0 / 255.0) blue:(CGFloat) (60.0 / 255.0) alpha:1];
+        cell.backgroundColor = [UIColor fromIntegerRed:49 Green:57 Blue:60];
     }
     else {
-        cell.backgroundColor = [UIColor colorWithRed:(CGFloat) (42.0 / 255.0) green:(CGFloat) (49.0 / 255.0) blue:(CGFloat) (51 / 255.0) alpha:1];
+        cell.backgroundColor = [UIColor fromIntegerRed:42 Green:49 Blue:51];
     }
 
     return cell;

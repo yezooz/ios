@@ -40,16 +40,8 @@
 
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
 
-//    self.imageView.contentMode = UIViewContentModeScaleToFill;
     self.viewInternalContentView.layer.cornerRadius = 10.0;
     self.blurImageView.clipsToBounds = YES;
-
-    // For LabelDescription
-//    NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
-    // TODO: use helper
-//    linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-//    linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-//    linkAttributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
 
     self.labelDescription.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelDescription.delegate = self;
@@ -57,37 +49,28 @@
         self.labelDescription.linkAttributes = [[self class] linkAttributedDescription:self.item];
     }
 
-    // For LabelTitle
-//    NSMutableDictionary *linkAttributedTitle = [NSMutableDictionary dictionary];
-//    linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
-//    linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
-//    linkAttributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
-
     self.labelTitle.enabledTextCheckingTypes = NSTextCheckingTypeLink;
     self.labelTitle.delegate = self;
     if (self.item != nil) {
         self.labelTitle.linkAttributes = [[self class] linkAttributedTitle:self.item];
     }
 
-    //New Code
-    {
-        self.linkView.layer.masksToBounds = YES;
-        self.linkView.layer.cornerRadius = self.linkView.frame.size.height / 2;
-        self.likeView.layer.masksToBounds = YES;
-        self.likeView.layer.cornerRadius = self.linkView.frame.size.height / 2;
-        self.commentView.layer.masksToBounds = YES;
-        self.commentView.layer.cornerRadius = self.linkView.frame.size.height / 2;
-        self.likeImageView.tintColor = [UIColor whiteColor];
-        self.colorView.layer.cornerRadius = self.colorView.frame.size.height / 2;
-        self.buttonGlueIt.layer.cornerRadius = self.buttonGlueIt.frame.size.height / 2;
-        self.buttonGlueIt.layer.masksToBounds = YES;
+    self.linkView.layer.masksToBounds = YES;
+    self.linkView.layer.cornerRadius = self.linkView.frame.size.height / 2;
+    self.likeView.layer.masksToBounds = YES;
+    self.likeView.layer.cornerRadius = self.linkView.frame.size.height / 2;
+    self.commentView.layer.masksToBounds = YES;
+    self.commentView.layer.cornerRadius = self.linkView.frame.size.height / 2;
+    self.likeImageView.tintColor = [UIColor whiteColor];
+    self.colorView.layer.cornerRadius = self.colorView.frame.size.height / 2;
+    self.buttonGlueIt.layer.cornerRadius = self.buttonGlueIt.frame.size.height / 2;
+    self.buttonGlueIt.layer.masksToBounds = YES;
 
-        self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height / 2;
-        self.buttonComment.clipsToBounds = YES;
+    self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height / 2;
+    self.buttonComment.clipsToBounds = YES;
 
-        self.shareView.layer.cornerRadius = self.shareView.frame.size.height / 2;
-        self.shareView.clipsToBounds = YES;
-    }
+    self.shareView.layer.cornerRadius = self.shareView.frame.size.height / 2;
+    self.shareView.clipsToBounds = YES;
 }
 
 - (void)setItem:(Item *)item {
@@ -170,8 +153,6 @@
             self.buttonPlayVideo.hidden = YES;
         } else {
             NSURL *urlImage = [NSURL URLWithString:img.URL];
-
-//            [self.imageView setImageWithProgressIndicatorAndURL:urlImage];
 
             self.buttonRetry.hidden = YES;
             [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
@@ -296,7 +277,6 @@
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(actionForShareButton:)]) {
         [self.delegate actionForShareButton:self];
     }
-
 }
 
 - (IBAction)buttonLinkAction:(id)sender {
@@ -549,64 +529,5 @@
 
     return CGSizeMake(cellWidth, height);
 }
-
-#pragma mark - FIXME
-//    static CollectionViewCell *cell = nil;
-//
-//    if (cell == nil)
-//    {
-//        cell = [[[NSBundle mainBundle] loadNibNamed:NSStringFromClass([CollectionViewCell class]) owner:nil options:nil] firstObject];
-//    }
-//
-//    CGRect rect = cell.frame;
-//    rect.size.width = cellWidth;
-//    cell.frame = rect;
-//
-//    cell.item = item;
-//    [cell expand:[[dictExpanded objectForKey:cell.item.itemId] boolValue]];
-//
-//    [cell.viewInternalContentView setNeedsLayout];
-//    [cell setNeedsLayout];
-//    [cell layoutIfNeeded];
-//-----------------------------------//
-
-//        CGFloat differences = cell.viewInternalContentView.frame.size.height-height;
-//
-////        if (differences > 1.0 || differences < -1.0)
-//        {
-//            CGFloat TitleLabelDifference = cell.labelTitle.frame.size.height - titleHeight;
-////            if (TitleLabelDifference > 1.0 || TitleLabelDifference < -1.0)
-//            {
-//                NSLog(@"Titlelabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelTitle.frame),titleHeight,TitleLabelDifference);
-////
-////                NSLog(@"Title Attribute:%@",cell.labelTitle.attributedText);
-////                NSLog(@"Title Manual Attribute:%@",titleAttrubutedString);
-//            }
-//
-//            CGFloat timeLabelDifference = cell.labelTime.frame.size.height - timeHeight;
-////            if (timeLabelDifference > 1.0 || timeLabelDifference < -1.0)
-//            {
-//                NSLog(@"Timelabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelTime.frame),timeHeight,timeLabelDifference);
-//
-////                NSLog(@"Timelabel Attribute:%@",cell.labelTime.text);
-////                NSLog(@"Timelabel Manual Attribute:%@",timeString);
-//            }
-//
-//            CGFloat descriptionLabelDifference = cell.labelDescription.frame.size.height - descriptionHeight;
-////            if (descriptionLabelDifference > 1.0 || descriptionLabelDifference < -1.0)
-//            {
-//                NSLog(@"DescriptionLabel: %@, Manual: %.1f, Difference: %.1f",NSStringFromCGRect(cell.labelDescription.frame),descriptionHeight,descriptionLabelDifference);
-//
-////                NSLog(@"DescriptionLabel Attribute:%@",cell.labelDescription.attributedText);
-////                NSLog(@"DescriptionLabel Manual Attribute:%@",descAttributedString);
-//            }
-//
-//            NSLog(@"Automatic: %@, Manual: %@, Difference: %.1f", NSStringFromCGSize(cell.viewInternalContentView.frame.size),NSStringFromCGSize(CGSizeMake(cellWidth, height)),differences);
-//            NSLog(@"\n\n");
-//        }
-//    }
-
-//    return cell.viewInternalContentView.frame.size;
-
 
 @end

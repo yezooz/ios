@@ -29,7 +29,7 @@
 #import "UIImage+Color.h"
 #import "NSDate+TimeAgo.h"
 #import "EmptyViewCell.h"
-
+#import "UIColor+RGB.h"
 #import "PlanCollectionViewCell.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate, EmptyCellDelegate, RightViewControllerDelegate> {
@@ -72,16 +72,14 @@
     [super viewDidLoad];
     isSelectedArrow = NO;
     isFirstTimeShow = NO;
-//    isPlanSelected = YES;
 
-    dictExpanded = [[NSMutableDictionary alloc] init];
+    dictExpanded = [NSMutableDictionary dictionary];
 
     //navigation bar item
     {
         {
             imageViewGlued = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"glued"]];
-            // TODO: use helper
-            imageViewGlued.tintColor = [UIColor colorWithRed:(CGFloat) (5.0 / 255.0) green:(CGFloat) (195.0 / 255.0) blue:(CGFloat) (84.0 / 255.0) alpha:1];
+            imageViewGlued.tintColor = [UIColor fromIntegerRed:5 Green:195 Blue:84];
             imageViewGlued.translatesAutoresizingMaskIntoConstraints = NO;
             [self.navigationController.navigationBar addSubview:imageViewGlued];
 
@@ -525,7 +523,7 @@
                         // For LabelTitle
                         NSMutableDictionary *linkAttributedTitle = [NSMutableDictionary dictionary];
                         // TODO: use helper
-                        linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+                        linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor fromIntegerRed:0 Green:122 Blue:255];
                         linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 
                         linkAttributedTitle[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:15];
@@ -597,7 +595,7 @@
                             // For Description link
                             NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
                             // TODO: use helper
-                            linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor colorWithRed:0.0 green:(CGFloat) (122.0 / 255.0) blue:1.0 alpha:1];
+                            linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor fromIntegerRed:0 Green:122 Blue:255];
                             linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
                             linkAttributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
 
@@ -925,7 +923,7 @@
     isTeeth = YES;
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     // TODO: use helper
-    [self.unreadButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
+    [self.unreadButton setTitleColor:[UIColor fromIntegerRed:255 Green:229 Blue:127] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled = NO;
     self.gluedButton.userInteractionEnabled = YES;
 
@@ -946,8 +944,7 @@
     isTeeth = NO;
 
     [self.unreadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    // TODO: use helper
-    [self.gluedButton setTitleColor:[UIColor colorWithRed:(CGFloat) (255.0 / 256.0) green:(CGFloat) (229.0 / 256.0) blue:(CGFloat) (127.0 / 256.0) alpha:1.0] forState:UIControlStateNormal];
+    [self.gluedButton setTitleColor:[UIColor fromIntegerRed:255 Green:229 Blue:127] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled = YES;
     self.gluedButton.userInteractionEnabled = NO;
 
