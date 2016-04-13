@@ -18,7 +18,6 @@
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate>
 
-
 @property(strong, nonatomic) IBOutlet UILabel *labelComment;
 @property(strong, nonatomic) IBOutlet UILabel *labelLike;
 @property(strong, nonatomic) IBOutlet UIButton *buttonRetry;

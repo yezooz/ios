@@ -28,9 +28,7 @@
 @property(nonatomic, strong) dispatch_queue_t itemManagerQueue;
 @end
 
-@implementation ItemManager {
-
-}
+@implementation ItemManager
 
 + (instancetype)instance {
     static ItemManager *_instance = nil;
@@ -142,7 +140,6 @@
     }
     [self.readItems addHash:item.itemId];
     [self.currentReadItemList addHash:item.itemId];
-
 
     [self.dataSource addItemHashToBlacklist:item.itemId];
 
