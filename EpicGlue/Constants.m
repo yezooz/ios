@@ -14,7 +14,7 @@ NSString *const UserAgent = @"Epic Glue App [DEV]";
 #else
 NSString *const ApiServer = @"http://api.epicglue.com";
 NSString *const ApiVersion = @"v1";
-NSString *const AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
+NSString *const AnalyticsTokenAmplitude = @"7edf37d3065bbbc0a7710ec312dbcde0";
 NSString *const UserAgent = @"Epic Glue App";
 #endif
 
