@@ -38,7 +38,7 @@
     cell.labelTime.text = @"per month";
     cell.labelPrice.text = [plan priceString];
 
-    if ([plan isFree]) {
+    if ([plan isPurchasable]) {
         cell.labelTime.hidden = YES;
         cell.buttonChoose.hidden = YES;
     } else {

@@ -23,7 +23,11 @@
 }
 
 - (BOOL)isFree {
-    return _price == nil;
+    return [_price isEqualToNumber:@(0.0)];
+}
+
+- (BOOL)isPurchasable {
+    return [_productId isEqualToString:@""];
 }
 
 - (NSString *)priceString {

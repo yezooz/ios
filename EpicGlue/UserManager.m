@@ -18,6 +18,8 @@
 #import "RegisterByEmailResponse.h"
 #import "IAPHelper.h"
 #import "IAPShare.h"
+#import "Amplitude.h"
+#import "Analytics.h"
 
 
 @implementation UserManager {
@@ -84,8 +86,8 @@
             }],
             [Plan fromJSON:@{
                     @"name" : NSLocalizedString(@"FREE PLAN", nil),
-                    @"price" : @"Free",
-                    @"product_id" : [NSNull null],
+                    @"price" : @(0.0),
+                    @"product_id" : @"",
                     @"benefits" : @[
                             NSLocalizedString(@"free benefit 1", nil),
                             NSLocalizedString(@"free benefit 2", nil),
@@ -115,14 +117,23 @@
 
             switch (trans.transactionState) {
                 case SKPaymentTransactionStatePurchased:
-                    [self paidForPlan:plan withReceipt:receiptData.base64Encode];
+                    [self paidForPlan:plan withReceipt:receiptData];
+                    [Analytics event:EVPurchase withProperties:@{
+                            @"value" : plan.price,
+                            @"productId" : plan.productId,
+                    }];
+
                     NSLog(@"PAID");
                     break;
                 case SKPaymentTransactionStateFailed:
                     [self failedToPayForPlan:plan];
+                    [Analytics event:EVPurchaseCancel];
+
                     NSLog(@"FAILED");
                     break;
                 case SKPaymentTransactionStateRestored:
+                    [Analytics event:EVPurchaseRestore];
+
                     NSLog(@"RESTORED");
                     break;
                 case SKPaymentTransactionStatePurchasing:
@@ -135,8 +146,13 @@
     }];
 }
 
-- (void)paidForPlan:(Plan *)plan withReceipt:(NSString *)receipt {
-
+- (void)paidForPlan:(Plan *)plan withReceipt:(NSData *)receipt {
+    // Analytics
+    AMPRevenue *revenue = [[AMPRevenue revenue] setProductIdentifier:plan.productId];
+    [revenue setQuantity:1];
+    [revenue setPrice:plan.price];
+    [revenue setReceipt:receipt];
+    [[Amplitude instance] logRevenueV2:revenue];
 }
 
 - (void)failedToPayForPlan:(Plan *)plan {

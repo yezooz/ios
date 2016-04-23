@@ -19,5 +19,7 @@
 
 - (BOOL)isFree;
 
+- (BOOL)isPurchasable;
+
 - (NSString *)priceString;
 @end

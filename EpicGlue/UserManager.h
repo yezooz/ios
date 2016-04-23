@@ -30,7 +30,7 @@
 
 - (void)payForPlan:(Plan *)plan;
 
-- (void)paidForPlan:(Plan *)plan withReceipt:(NSString *)receipt;
+- (void)paidForPlan:(Plan *)plan withReceipt:(NSData *)receipt;
 
 - (void)failedToPayForPlan:(Plan *)plan;
 

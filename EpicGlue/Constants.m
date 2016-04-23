@@ -71,6 +71,7 @@ NSString *const EVSubscribe = @"Subscribe";
 NSString *const EVUnsubscribe = @"Unsubscribe";
 NSString *const EVPurchase = @"Purchase";
 NSString *const EVPurchaseCancel = @"Purchase Cancel";
+NSString *const EVPurchaseRestore = @"Purchase Restored";
 NSString *const EVPurchaseOpen = @"Purchase Open";
 NSString *const EVReachedEndOfStream = @"Reached End Of Stream";
 

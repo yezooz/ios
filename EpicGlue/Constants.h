@@ -161,6 +161,7 @@ FOUNDATION_EXPORT NSString *const EVSubscribe;
 FOUNDATION_EXPORT NSString *const EVUnsubscribe;
 FOUNDATION_EXPORT NSString *const EVPurchase;
 FOUNDATION_EXPORT NSString *const EVPurchaseCancel;
+FOUNDATION_EXPORT NSString *const EVPurchaseRestore;
 FOUNDATION_EXPORT NSString *const EVPurchaseOpen;
 FOUNDATION_EXPORT NSString *const EVReachedEndOfStream;
 
