@@ -21,6 +21,7 @@
 #import "IAPShare.h"
 #import "Analytics.h"
 #import "HUDNotification.h"
+#import "NSDateFormatter+Custom.h"
 
 
 @implementation UserManager
@@ -116,8 +117,6 @@
             switch (trans.transactionState) {
                 case SKPaymentTransactionStatePurchased:
                     [self paidForPlan:plan withTransaction:trans];
-
-//                    [[SKPaymentQueue defaultQueue] finishTransaction:trans];
 
                     NSLog(@"PAID");
                     break;
@@ -242,6 +241,30 @@
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not LoginByEmailResponse");
                                                       }
+                                                  }];
+
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENPaymentsAcknowledged
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENPaymentsAcknowledged);
+
+                                                      // Because it's not directly connected with backend, there is a risk
+                                                      // that backend reads different list than SKPaymentQueue. It would result
+                                                      // in payments server cannot acknowledge. Making another payment would potentially help
+
+                                                      // TODO: Only valid while the queue has observers
+                                                      for (SKPaymentTransaction *transaction in [SKPaymentQueue defaultQueue].transactions) {
+                                                          [[SKPaymentQueue defaultQueue] finishTransaction:transaction];
+
+                                                          [Analytics event:EVPurchaseAcknowledged withProperties:@{
+                                                                  @"product_id" : transaction.payment.productIdentifier,
+                                                                  @"transaction_id" : transaction.transactionIdentifier,
+                                                                  @"transaction_date" : [[NSDateFormatter ISO8601] stringFromDate:transaction.transactionDate]
+                                                          }];
+                                                      }
+
+                                                      [Analytics event:EVPurchasesAcknowledged];
                                                   }];
 }
 

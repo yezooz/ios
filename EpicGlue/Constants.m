@@ -74,6 +74,8 @@ NSString *const EVPurchaseCancel = @"Purchase Cancel";
 NSString *const EVPurchaseRestore = @"Purchase Restored";
 NSString *const EVPurchaseOpen = @"Purchase Open";
 NSString *const EVPurchaseStart = @"Purchase Start";
+NSString *const EVPurchaseAcknowledged = @"Purchase Acknowledged";
+NSString *const EVPurchasesAcknowledged = @"All Purchases Acknowledged";
 NSString *const EVReachedEndOfStream = @"Reached End Of Stream";
 
 // Epic Notifications
@@ -133,6 +135,7 @@ NSString *const ENRefreshProfileRequest = @"ENRefreshProfileRequest";
 NSString *const ENRefreshProfileSuccess = @"ENRefreshProfileSuccess";
 NSString *const ENRefreshProfileFailure = @"ENRefreshProfileFailure";
 NSString *const ENRefreshProfileDone = @"ENRefreshProfileDone";
+NSString *const ENPaymentsAcknowledged = @"ENPaymentsAcknowledged";
 
 @implementation Constants
 

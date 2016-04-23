@@ -95,12 +95,10 @@
            @"receipt" : receiptData.base64Encode
    }]
      onSuccess:^(JSONResponse *json) {
-         NSLog(@"%@", json.dict);
-         NSLog(@"PAID");
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENPaymentsAcknowledged object:nil];
      }
      onFailure:^(APIError *error) {
-         NSLog(@"%@", error.localizedDescription);
-         NSLog(@"PAY ERROR");
+         NSLog(@"Payment failed %@", error.localizedDescription);
      }
         notify:nil];
 

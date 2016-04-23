@@ -111,6 +111,7 @@ FOUNDATION_EXPORT NSString *const ENRefreshProfileRequest;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileSuccess;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileFailure;
 FOUNDATION_EXPORT NSString *const ENRefreshProfileDone;
+FOUNDATION_EXPORT NSString *const ENPaymentsAcknowledged;
 
 FOUNDATION_EXPORT NSString *const NewItemsNotification;
 FOUNDATION_EXPORT NSString *const NewerItemsAvailableNotification;
@@ -164,6 +165,8 @@ FOUNDATION_EXPORT NSString *const EVPurchaseCancel;
 FOUNDATION_EXPORT NSString *const EVPurchaseRestore;
 FOUNDATION_EXPORT NSString *const EVPurchaseOpen;
 FOUNDATION_EXPORT NSString *const EVPurchaseStart;
+FOUNDATION_EXPORT NSString *const EVPurchaseAcknowledged;
+FOUNDATION_EXPORT NSString *const EVPurchasesAcknowledged;
 FOUNDATION_EXPORT NSString *const EVReachedEndOfStream;
 
 FOUNDATION_EXPORT NSString *const EGCurrentUser;
