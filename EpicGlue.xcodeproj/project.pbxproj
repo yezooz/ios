@@ -1044,6 +1044,7 @@
 				EC5B5D9B89BD5E7D125AD2F2 /* uD83DuDCE6 Copy Pods Resources */,
 				590AB6178A462E962186D3ED /* 📦 Embed Pods Frameworks */,
 				582A9B5D41F4C9CBB55222E3 /* 📦 Copy Pods Resources */,
+				EA22947E1CC55040004A4122 /* Crashlytics */,
 			);
 			buildRules = (
 			);
@@ -1419,6 +1420,20 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		EA22947E1CC55040004A4122 /* Crashlytics */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = Crashlytics;
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Fabric/run\" 5637750997f95e74ad4ed348321c1971e46e1cb2 9a45fd148b730f065720d7b03d365ff3ae0ea71e26b58c1c68d50ab7a5ca4d0a";
 		};
 		EC5B5D9B89BD5E7D125AD2F2 /* uD83DuDCE6 Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;

@@ -11,6 +11,7 @@
 #import <ECSlidingViewController/ECSlidingViewController.h>
 #import "RightMenuViewController.h"
 
+
 @interface AppDelegate : UIResponder <UIApplicationDelegate, UISplitViewControllerDelegate>
 
 @property(strong, nonatomic) UIWindow *window;
