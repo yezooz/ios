@@ -15,6 +15,9 @@ target 'EpicGlue' do
   pod 'WYPopoverController', :git => 'https://github.com/sammcewan/WYPopoverController.git'
   pod 'RMStore', '~> 0.7'
   pod 'UIImage-Color', '~> 1.1.1'
+  pod 'Fabric'
+  pod 'Crashlytics'
+  pod 'IAPHelper'
 end
 
 target 'EpicGlueTests' do
