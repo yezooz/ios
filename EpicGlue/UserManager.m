@@ -20,6 +20,7 @@
 #import "IAPShare.h"
 #import "Amplitude.h"
 #import "Analytics.h"
+#import "HUDNotification.h"
 
 
 @implementation UserManager {
@@ -98,7 +99,8 @@
 }
 
 - (void)payForPlan:(Plan *)plan {
-    // TODO: START SPINNER
+    [[HUDNotification instance] displayMessage:@"Purchasing"];
+
     if (![IAPShare sharedHelper].iap) {
 
         NSSet *dataSet = [[NSSet alloc] initWithObjects:plan.productId, nil];
@@ -141,7 +143,7 @@
                     break;
             }
 
-            // TODO: STOP SPINNER
+            [[HUDNotification instance] hide];
         }];
     }];
 }
