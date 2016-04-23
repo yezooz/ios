@@ -60,45 +60,46 @@
     return [[CurrentSession instance] setOnboardingComplete:YES];
 }
 
-- (NSArray *)getPlans {
+- (NSArray<Plan *> *)getPlans {
     return @[
-            @{
+            [Plan fromJSON:@{
                     @"name" : NSLocalizedString(@"PRO PLAN", nil),
-                    @"price_per_month" : @(2.99),
+                    @"price" : @(2.99),
                     @"product_id" : @"com.epicglue.plan.pro.1",
                     @"benefits" : @[
-                    NSLocalizedString(@"pro benefit 1", nil),
-                    NSLocalizedString(@"pro benefit 2", nil),
-                    NSLocalizedString(@"pro benefit 3", nil)
-            ]
-            }, @{
+                            NSLocalizedString(@"pro benefit 1", nil),
+                            NSLocalizedString(@"pro benefit 2", nil),
+                            NSLocalizedString(@"pro benefit 3", nil)
+                    ]
+            }],
+            [Plan fromJSON:@{
                     @"name" : NSLocalizedString(@"UNLIMITED PLAN", nil),
-                    @"price_per_month" : @(14.99),
+                    @"price" : @(14.99),
                     @"product_id" : @"com.epicglue.plan.unlimited.1",
                     @"benefits" : @[
                             NSLocalizedString(@"pro benefit 1", nil),
                             NSLocalizedString(@"pro benefit 2", nil),
                             NSLocalizedString(@"pro benefit 3", nil)
                     ]
-            }, @{
+            }],
+            [Plan fromJSON:@{
                     @"name" : NSLocalizedString(@"FREE PLAN", nil),
-                    @"price_per_month" : @"Free",
+                    @"price" : @"Free",
                     @"product_id" : [NSNull null],
                     @"benefits" : @[
                             NSLocalizedString(@"free benefit 1", nil),
                             NSLocalizedString(@"free benefit 2", nil),
                             NSLocalizedString(@"free benefit 3", nil)
                     ]
-            }
+            }]
     ];
 }
 
-- (void)payForPlan:(NSUInteger)key {
+- (void)payForPlan:(Plan *)plan {
     // TODO: START SPINNER
-    NSDictionary *plan = [[UserManager instance] getPlans][key];
-
     if (![IAPShare sharedHelper].iap) {
-        NSSet *dataSet = [[NSSet alloc] initWithObjects:plan[@"product_id"], nil];
+
+        NSSet *dataSet = [[NSSet alloc] initWithObjects:plan.productId, nil];
         [IAPShare sharedHelper].iap = [[IAPHelper alloc] initWithProductIdentifiers:dataSet];
     }
 
@@ -111,19 +112,35 @@
 
         [[IAPShare sharedHelper].iap buyProduct:response.products[0] onCompletion:^(SKPaymentTransaction *trans) {
             NSData *receiptData = [NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]];
-            if (trans.error != nil) {
-                NSLog(@"%@", trans.error.localizedDescription);
 
-                NSLog(@"NOT PAID");
-            } else {
-                NSLog(@"%@", receiptData.base64Encode);
-
-                NSLog(@"PAID");
+            switch (trans.transactionState) {
+                case SKPaymentTransactionStatePurchased:
+                    [self paidForPlan:plan withReceipt:receiptData.base64Encode];
+                    NSLog(@"PAID");
+                    break;
+                case SKPaymentTransactionStateFailed:
+                    [self failedToPayForPlan:plan];
+                    NSLog(@"FAILED");
+                    break;
+                case SKPaymentTransactionStateRestored:
+                    NSLog(@"RESTORED");
+                    break;
+                case SKPaymentTransactionStatePurchasing:
+                case SKPaymentTransactionStateDeferred:
+                    break;
             }
 
             // TODO: STOP SPINNER
         }];
     }];
+}
+
+- (void)paidForPlan:(Plan *)plan withReceipt:(NSString *)receipt {
+
+}
+
+- (void)failedToPayForPlan:(Plan *)plan {
+
 }
 
 - (void)setSelectedSourceId:(NSInteger)sourceId service:(NSString *)service andSubscriptionId:(NSInteger)subscriptionId {

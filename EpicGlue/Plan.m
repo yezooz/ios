@@ -12,13 +12,25 @@
     self = [super init];
 
     _name = json[@"name"];
-    _shortName = json[@"short_name"];
     _planDescription = json[@"description"];
+    _productId = json[@"product_id"];
+    _benefits = json[@"benefits"];
+    _price = json[@"price"];
     _ttl = (NSInteger) json[@"ttl"];
     _ttlDescription = json[@"ttl_description"];
-    _price = json[@"price"];
 
     return self;
+}
+
+- (BOOL)isFree {
+    return _price == nil;
+}
+
+- (NSString *)priceString {
+    if (_price == nil) {
+        return @"Free";
+    }
+    return [NSString stringWithFormat:@"%.2f", [_price floatValue]];
 }
 
 @end

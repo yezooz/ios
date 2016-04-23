@@ -10,6 +10,7 @@
 #import "PlanListCollectionViewController.h"
 #import "PlanCollectionViewCell.h"
 #import "UserManager.h"
+#import "Plan.h"
 
 
 @implementation PlanListCollectionViewController
@@ -32,22 +33,19 @@
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
     PlanCollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class]) forIndexPath:indexPath];
 
-    NSDictionary *planDict = [[UserManager instance] getPlans][(NSUInteger) indexPath.row];
-    cell.labelPlan.text = [planDict valueForKey:@"name"];
+    Plan *plan = [[UserManager instance] getPlans][(NSUInteger) indexPath.row];
+    cell.labelPlan.text = plan.name;
     cell.labelTime.text = @"per month";
+    cell.labelPrice.text = [plan priceString];
 
-    if ([[planDict valueForKey:@"price_per_month"] floatValue] == 0.0) { // Free
-        cell.labelPrice.text = [planDict valueForKey:@"price_per_month"];
+    if ([plan isFree]) {
         cell.labelTime.hidden = YES;
         cell.buttonChoose.hidden = YES;
-    } else { // Paid
-        cell.labelPrice.text = [NSString stringWithFormat:@"%.2f", [[planDict valueForKey:@"price_per_month"] floatValue]];
+    } else {
         cell.labelTime.hidden = NO;
         cell.buttonChoose.hidden = NO;
     }
     cell.tag = indexPath.row;
-
-    NSArray *stringArray = [planDict valueForKey:@"benefits"];
 
     NSTextAttachment *textAttachment = [[NSTextAttachment alloc] init];
     textAttachment.image = [UIImage imageNamed:@"CircleSmall.png"];
@@ -57,7 +55,7 @@
     NSMutableString *benefitsString;
     NSMutableAttributedString *attributedString = [[NSMutableAttributedString alloc] initWithString:@" "];
 
-    for (NSString *string in stringArray) {
+    for (NSString *string in [plan benefits]) {
         [attributedString appendAttributedString:attrStringWithImage];
         benefitsString = [NSMutableString stringWithFormat:@"   %@ \n ", string];
 

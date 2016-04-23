@@ -10,10 +10,14 @@
 @interface Plan : Model
 
 @property(readonly) NSString *name;
-@property(readonly) NSString *shortName;
 @property(readonly) NSString *planDescription;
+@property(readonly) NSString *productId;
+@property(readonly) NSArray<NSString *> *benefits;
+@property(readonly) NSNumber *price;
 @property(readonly) NSInteger ttl;
 @property(readonly) NSString *ttlDescription;
-@property(readonly) NSNumber *price;
 
+- (BOOL)isFree;
+
+- (NSString *)priceString;
 @end
