@@ -73,6 +73,7 @@ NSString *const EVPurchase = @"Purchase";
 NSString *const EVPurchaseCancel = @"Purchase Cancel";
 NSString *const EVPurchaseRestore = @"Purchase Restored";
 NSString *const EVPurchaseOpen = @"Purchase Open";
+NSString *const EVPurchaseStart = @"Purchase Start";
 NSString *const EVReachedEndOfStream = @"Reached End Of Stream";
 
 // Epic Notifications

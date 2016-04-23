@@ -11,6 +11,8 @@
 #import "PlanCollectionViewCell.h"
 #import "UserManager.h"
 #import "Plan.h"
+#import "Constants.h"
+#import "Analytics.h"
 
 
 @implementation PlanListCollectionViewController
@@ -18,6 +20,8 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([PlanCollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class])];
+
+    [Analytics event:EVPurchaseOpen];
 }
 
 #pragma mark <UICollectionViewDataSource>
