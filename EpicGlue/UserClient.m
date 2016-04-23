@@ -1,3 +1,5 @@
+#import <FHSTwitterEngine/FHSTwitterEngine.h>
+#import <StoreKit/StoreKit.h>
 #import "APIError.h"
 // Created by Marek Mikuliszyn on 19/09/15.
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
@@ -11,6 +13,10 @@
 #import "LoginByEmailResponse.h"
 #import "RegisterByEmailResponse.h"
 #import "RegisterByDeviceIdResponse.h"
+#import "Plan.h"
+#import "AMPRevenue.h"
+#import "Amplitude.h"
+#import "Analytics.h"
 
 
 @implementation UserClient {
@@ -79,6 +85,36 @@
          [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdFailure object:error];
      }
         notify:nil];
+}
+
+- (void)payForPlan:(Plan *)plan usingTransaction:(SKPaymentTransaction *)transaction {
+    NSData *receiptData = [NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]];
+
+    [self POST:[self getURLWithSuffix:@"payment/pay"]
+   withPayload:[Payload withDictionary:@{
+           @"receipt" : receiptData.base64Encode
+   }]
+     onSuccess:^(JSONResponse *json) {
+         NSLog(@"%@", json.dict);
+         NSLog(@"PAID");
+     }
+     onFailure:^(APIError *error) {
+         NSLog(@"%@", error.localizedDescription);
+         NSLog(@"PAY ERROR");
+     }
+        notify:nil];
+
+    // Analytics
+    [Analytics event:EVPurchase withProperties:@{
+            @"value" : plan.price,
+            @"productId" : plan.productId,
+    }];
+
+    AMPRevenue *revenue = [[AMPRevenue revenue] setProductIdentifier:plan.productId];
+    [revenue setQuantity:1];
+    [revenue setPrice:plan.price];
+    [revenue setReceipt:receiptData];
+    [[Amplitude instance] logRevenueV2:revenue];
 }
 
 @end

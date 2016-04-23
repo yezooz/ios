@@ -4,6 +4,7 @@
 //
 
 #import <FHSTwitterEngine/FHSTwitterEngine.h>
+#import <StoreKit/StoreKit.h>
 #import "UserManager.h"
 #import "Plan.h"
 #import "User.h"
@@ -18,14 +19,11 @@
 #import "RegisterByEmailResponse.h"
 #import "IAPHelper.h"
 #import "IAPShare.h"
-#import "Amplitude.h"
 #import "Analytics.h"
 #import "HUDNotification.h"
 
 
-@implementation UserManager {
-
-}
+@implementation UserManager
 
 + (instancetype)instance {
     static UserManager *_instance = nil;
@@ -115,15 +113,11 @@
 //        }
 
         [[IAPShare sharedHelper].iap buyProduct:response.products[0] onCompletion:^(SKPaymentTransaction *trans) {
-            NSData *receiptData = [NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]];
-
             switch (trans.transactionState) {
                 case SKPaymentTransactionStatePurchased:
-                    [self paidForPlan:plan withReceipt:receiptData];
-                    [Analytics event:EVPurchase withProperties:@{
-                            @"value" : plan.price,
-                            @"productId" : plan.productId,
-                    }];
+                    [self paidForPlan:plan withTransaction:trans];
+
+//                    [[SKPaymentQueue defaultQueue] finishTransaction:trans];
 
                     NSLog(@"PAID");
                     break;
@@ -148,13 +142,8 @@
     }];
 }
 
-- (void)paidForPlan:(Plan *)plan withReceipt:(NSData *)receipt {
-    // Analytics
-    AMPRevenue *revenue = [[AMPRevenue revenue] setProductIdentifier:plan.productId];
-    [revenue setQuantity:1];
-    [revenue setPrice:plan.price];
-    [revenue setReceipt:receipt];
-    [[Amplitude instance] logRevenueV2:revenue];
+- (void)paidForPlan:(Plan *)plan withTransaction:(SKPaymentTransaction *)transaction {
+    [[UserClient instance] payForPlan:plan usingTransaction:transaction];
 }
 
 - (void)failedToPayForPlan:(Plan *)plan {

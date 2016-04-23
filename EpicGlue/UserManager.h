@@ -7,6 +7,9 @@
 
 @class User;
 @class Plan;
+@class JSONResponse;
+@class APIError;
+@class SKPaymentTransaction;
 
 @interface UserManager : NSObject
 
@@ -30,7 +33,7 @@
 
 - (void)payForPlan:(Plan *)plan;
 
-- (void)paidForPlan:(Plan *)plan withReceipt:(NSData *)receipt;
+- (void)paidForPlan:(Plan *)plan withTransaction:(SKPaymentTransaction *)transaction;
 
 - (void)failedToPayForPlan:(Plan *)plan;
 

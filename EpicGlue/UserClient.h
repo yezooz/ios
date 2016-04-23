@@ -6,6 +6,8 @@
 #import <Foundation/Foundation.h>
 #import "APIClient.h"
 
+@class Plan;
+
 
 @interface UserClient : APIClient
 
@@ -18,5 +20,7 @@
 - (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password;
 
 - (void)registerViaDeviceId:(NSString *)deviceId;
+
+- (void)payForPlan:(Plan *)plan usingTransaction:(SKPaymentTransaction *)transaction;
 
 @end
