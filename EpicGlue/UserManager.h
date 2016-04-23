@@ -25,6 +25,10 @@
 
 - (void)onboardingComplete;
 
+- (NSArray *)getPlans;
+
+- (void)payForPlan:(NSUInteger)key;
+
 - (void)setSelectedSourceId:(NSInteger)sourceId
                     service:(NSString *)service
           andSubscriptionId:(NSInteger)subscriptionId;

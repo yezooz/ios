@@ -3,6 +3,7 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
+#import <FHSTwitterEngine/FHSTwitterEngine.h>
 #import "UserManager.h"
 #import "Plan.h"
 #import "User.h"
@@ -15,6 +16,8 @@
 #import "LoginByEmailResponse.h"
 #import "RefreshProfileResponse.h"
 #import "RegisterByEmailResponse.h"
+#import "IAPHelper.h"
+#import "IAPShare.h"
 
 
 @implementation UserManager {
@@ -55,6 +58,72 @@
 
 - (void)onboardingComplete {
     return [[CurrentSession instance] setOnboardingComplete:YES];
+}
+
+- (NSArray *)getPlans {
+    return @[
+            @{
+                    @"name" : NSLocalizedString(@"PRO PLAN", nil),
+                    @"price_per_month" : @(2.99),
+                    @"product_id" : @"com.epicglue.plan.pro.1",
+                    @"benefits" : @[
+                    NSLocalizedString(@"pro benefit 1", nil),
+                    NSLocalizedString(@"pro benefit 2", nil),
+                    NSLocalizedString(@"pro benefit 3", nil)
+            ]
+            }, @{
+                    @"name" : NSLocalizedString(@"UNLIMITED PLAN", nil),
+                    @"price_per_month" : @(14.99),
+                    @"product_id" : @"com.epicglue.plan.unlimited.1",
+                    @"benefits" : @[
+                            NSLocalizedString(@"pro benefit 1", nil),
+                            NSLocalizedString(@"pro benefit 2", nil),
+                            NSLocalizedString(@"pro benefit 3", nil)
+                    ]
+            }, @{
+                    @"name" : NSLocalizedString(@"FREE PLAN", nil),
+                    @"price_per_month" : @"Free",
+                    @"product_id" : [NSNull null],
+                    @"benefits" : @[
+                            NSLocalizedString(@"free benefit 1", nil),
+                            NSLocalizedString(@"free benefit 2", nil),
+                            NSLocalizedString(@"free benefit 3", nil)
+                    ]
+            }
+    ];
+}
+
+- (void)payForPlan:(NSUInteger)key {
+    // TODO: START SPINNER
+    NSDictionary *plan = [[UserManager instance] getPlans][key];
+
+    if (![IAPShare sharedHelper].iap) {
+        NSSet *dataSet = [[NSSet alloc] initWithObjects:plan[@"product_id"], nil];
+        [IAPShare sharedHelper].iap = [[IAPHelper alloc] initWithProductIdentifiers:dataSet];
+    }
+
+    [IAPShare sharedHelper].iap.production = NO;
+
+    [[IAPShare sharedHelper].iap requestProductsWithCompletion:^(SKProductsRequest *request, SKProductsResponse *response) {
+//        for (SKProduct *product in response.products) {
+//            NSLog(@"Product %@ = %.2f", product.productIdentifier, [product.price floatValue]);
+//        }
+
+        [[IAPShare sharedHelper].iap buyProduct:response.products[0] onCompletion:^(SKPaymentTransaction *trans) {
+            NSData *receiptData = [NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]];
+            if (trans.error != nil) {
+                NSLog(@"%@", trans.error.localizedDescription);
+
+                NSLog(@"NOT PAID");
+            } else {
+                NSLog(@"%@", receiptData.base64Encode);
+
+                NSLog(@"PAID");
+            }
+
+            // TODO: STOP SPINNER
+        }];
+    }];
 }
 
 - (void)setSelectedSourceId:(NSInteger)sourceId service:(NSString *)service andSubscriptionId:(NSInteger)subscriptionId {

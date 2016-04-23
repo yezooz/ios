@@ -7,6 +7,7 @@
 //
 
 #import "PlanCollectionViewCell.h"
+#import "UserManager.h"
 
 @implementation PlanCollectionViewCell
 
@@ -19,7 +20,11 @@
 }
 
 - (IBAction)buttonChooseAction:(id)sender {
-    NSLog(@"ChooseButtonAction  %li", (long) self.buttonChoose.tag);
+    NSDictionary *plan = [[UserManager instance] getPlans][(NSUInteger) self.buttonChoose.tag];
+
+    NSLog(@"Pay for plan %@", plan[@"name"]);
+
+    [[UserManager instance] payForPlan:(NSUInteger) self.buttonChoose.tag];
 }
 
 @end
