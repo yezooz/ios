@@ -71,7 +71,8 @@
 
     // Amplitude
     if ([um isLoggedIn]) {
-        [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:um.user.username];
+        NSString *userId = [NSString stringWithFormat:@"%d", um.user.userId];
+        [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
 
         [Analytics event:EVAppOpen];
     } else {
