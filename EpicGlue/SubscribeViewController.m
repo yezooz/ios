@@ -90,7 +90,6 @@
 
     if (service.isLocked) {
         [cell.buttonLockUnlock setImage:[UIImage imageNamed:@"lockCanvas"] forState:UIControlStateNormal];
-        // TODO: use helper
         [cell.buttonLockUnlock setTintColor:[UIColor fromIntegerRed:25 Green:151 Blue:255]];
 
         cell.buttonLockUnlock.tag = section;
