@@ -12,6 +12,7 @@
 #import "UnsubscribeResponse.h"
 #import "SubscribeResponse.h"
 #import "HUDNotification.h"
+#import "ConnectableService.h"
 
 
 @implementation SubscriptionClient {
@@ -42,7 +43,7 @@
 }
 
 - (void)getCounters {
-    [self   GET:[self getURLWithSuffix:@"subscriptions/count"] onSuccess:^(JSONResponse *json) {
+    [self  POST:[self getURLWithSuffix:@"items/count"] withPayload:nil onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseCounters:json.dict];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
@@ -93,6 +94,14 @@
 
         [[HUDNotification instance] hide];
     }];
+}
+
+- (void)connect:(id <ConnectableService> *)service {
+
+}
+
+- (void)disconnect:(id <ConnectableService> *)service {
+
 }
 
 @end

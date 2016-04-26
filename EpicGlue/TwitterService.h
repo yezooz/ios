@@ -8,4 +8,10 @@
 
 
 @interface TwitterService : NSObject <ConnectableService>
+
+@property(nonatomic, copy) NSString *token;
+@property(nonatomic, copy) NSString *tokenSecret;
+@property(nonatomic, copy) NSString *xAuthExpires;
+@property(nonatomic, copy) NSDictionary *user;
+
 @end

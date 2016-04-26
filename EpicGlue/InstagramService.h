@@ -9,4 +9,7 @@
 
 @interface InstagramService : NSObject <ConnectableService>
 
+@property(nonatomic, copy) NSString *token;
+@property(nonatomic, copy) NSDictionary *user;
+
 @end

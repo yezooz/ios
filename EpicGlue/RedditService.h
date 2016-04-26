@@ -8,4 +8,12 @@
 
 
 @interface RedditService : NSObject <ConnectableService>
+
+@property(nonatomic, copy) NSString *token;
+@property(nonatomic, copy) NSString *refreshToken;
+@property(nonatomic, copy) NSString *expiresIn;
+@property(nonatomic, copy) NSString *tokenType;
+@property(nonatomic, copy) NSString *scope;
+@property(nonatomic, copy) NSDictionary *user;
+
 @end

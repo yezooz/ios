@@ -28,6 +28,14 @@
         object[keyValue[0]] = keyValue[1];
     }
 
+    self.token = object[@"oauth_token"];
+    self.tokenSecret = object[@"oauth_token_secret"];
+    self.xAuthExpires = object[@"x_auth_expires"];
+    self.user = @{
+            @"id" : object[@"user_id"],
+            @"name" : object[@"screen_name"]
+    };
+
     NSLog(@"%@", object);
 }
 

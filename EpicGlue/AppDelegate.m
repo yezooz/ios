@@ -281,6 +281,8 @@
     return onboardingVC;
 }
 
+#pragma mark - openURL
+
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
     if ([url.scheme isEqualToString:@"epicglue"]) {
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
@@ -339,7 +341,7 @@
     NSString *codeQuery = codeParam[0];
     NSString *code = [codeQuery stringByReplacingOccurrencesOfString:@"code=" withString:@""];
 
-    NSLog(@"My code is %@", code);
+//    NSLog(@"My code is %@", code);
     return code;
 }
 

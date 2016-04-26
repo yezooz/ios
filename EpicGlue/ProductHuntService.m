@@ -17,6 +17,7 @@
     NSString *url = [NSString stringWithFormat:@"%@?client_id=%@&redirect_uri=%@&response_type=code&scope=public+private", baseUrl,
                                                [self clientId], [self callbackUrl]];
 
+    NSLog(@"%@", url);
     return [NSURL URLWithString:url];
 }
 
@@ -29,8 +30,12 @@
     // TODO: need an object to hold these values
     // TODO: submit to server
 
-    NSString *accessToken = response[@"access_token"];
+    self.token = response[@"access_token"];
+    self.expiresIn = response[@"expires_in"];
+    self.scope = response[@"scope"];
+    self.tokenType = response[@"token_type"];
 
+    self.user = nil;
     // TODO: request /v1/me to get user object
 //    NSDictionary *user = @{
 //            @"id" : response[@"user"][@"id"],

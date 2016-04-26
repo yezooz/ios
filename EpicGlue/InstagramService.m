@@ -24,8 +24,8 @@
     // TODO: need an object to hold these values
     // TODO: submit to server
 
-    NSString *accessToken = response[@"access_token"];
-    NSDictionary *user = @{
+    self.token = response[@"access_token"];
+    self.user = @{
             @"id" : response[@"user"][@"id"],
             @"website" : response[@"user"][@"website"],
             @"profile_picture" : response[@"user"][@"profile_picture"],

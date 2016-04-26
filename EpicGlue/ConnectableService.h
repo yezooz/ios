@@ -12,12 +12,24 @@
 
 - (void)processResponse:(NSDictionary *)response;
 
+- (void)setToken:(NSString *)token;
+
+- (void)setUser:(NSDictionary *)user;
+
 @optional
 - (NSString *)clientId;
 
 - (NSString *)clientSecret;
 
+- (NSString *)tokenType;
+
+- (NSString *)scope;
+
+- (NSString *)expiresIn;
+
 - (NSString *)callbackUrl;
 
 - (NSURL *)accessTokenUrl;
+
+- (void)setRefreshToken:(NSString *)token;
 @end

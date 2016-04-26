@@ -33,8 +33,11 @@
     // TODO: need an object to hold these values
     // TODO: submit to server
 
-    NSString *accessToken = response[@"access_token"];
-    NSString *refreshToken = response[@"refresh_token"];
+    self.token = response[@"access_token"];
+    self.refreshToken = response[@"refresh_token"];
+    self.expiresIn = response[@"expires_in"];
+    self.tokenType = response[@"token_type"];
+    self.scope = response[@"scope"];
 }
 
 - (NSURL *)accessTokenUrl {
