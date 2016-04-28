@@ -21,6 +21,13 @@
     _isLocked = [json[@"is_locked"] boolValue];
     _unlockURL = json[@"unlock_url"];
 
+    if (json[@"user_id"] != nil) {
+        _userId = json[@"user_id"];
+    }
+    if (json[@"username"] != nil) {
+        _username = json[@"username"];
+    }
+
     _counter = [[Counter alloc] initWithValue:0];
 
     NSMutableArray *sources = [NSMutableArray array];

@@ -99,6 +99,7 @@
         [self   PUT:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:[service toPayload]] onSuccess:^(JSONResponse *json) {
             NSLog(@"Connected!");
 
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
             [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadItemsRequest object:nil];
         } onFailure:^(APIError *error) {
             NSLog(@"Connect Error %@", error.localizedDescription);
@@ -107,9 +108,10 @@
 }
 
 - (void)disconnect:(id <ConnectableService>)service {
-    [self DELETE:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:[service toPayload]] onSuccess:^(JSONResponse *json) {
-        NSLog(@"Connected!");
+    [self DELETE:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:service.user] onSuccess:^(JSONResponse *json) {
+        NSLog(@"Disconnected!");
 
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
         [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadItemsRequest object:nil];
     }  onFailure:^(APIError *error) {
         NSLog(@"Connect Error %@", error.localizedDescription);

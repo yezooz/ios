@@ -37,7 +37,8 @@
 
 typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     Subscribe,
-    Unsubscribe
+    Unsubscribe,
+    Disconnect
 };
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
@@ -230,6 +231,18 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         return;
     }
     if (self.listMode == SubscriptionListModeManage) {
+        if (service.userId == nil) {
+            return;
+        }
+
+        // Disconnect service
+        _currentlySelectedServiceAction = Disconnect;
+        _currentlySelectedService = [[SelectedService alloc] initWithService:service source:nil subscription:nil];
+
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Disconnect" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+        alert.alertViewStyle = UIAlertViewStyleDefault;
+        [alert show];
+
         return;
     }
 
@@ -761,6 +774,9 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         if (_currentlySelectedServiceAction == Unsubscribe && _currentlySelectedService.subscription != nil) {
             [self unsubscribeFromSource:_currentlySelectedService];
         }
+        if (_currentlySelectedServiceAction == Disconnect) {
+            [self disconnectService:_currentlySelectedService.service];
+        }
     }
 }
 
@@ -822,6 +838,31 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     [[UIApplication sharedApplication] openURL:[connectToService authUrl]];
 
     return YES;
+}
+
+- (void)disconnectService:(Service *)service {
+    DDLogInfo(@"Disconnect %@", service.name);
+
+    id <ConnectableService> connectToService = nil;
+    if ([service.shortName isEqualToString:Instagram]) {
+        connectToService = [[InstagramService alloc] init];
+    } else if ([service.shortName isEqualToString:ProductHunt]) {
+        connectToService = [[ProductHuntService alloc] init];
+    } else if ([service.shortName isEqualToString:Reddit]) {
+        connectToService = [[RedditService alloc] init];
+    } else if ([service.shortName isEqualToString:Twitter]) {
+        connectToService = [[TwitterService alloc] init];
+    } else {
+        NSLog(@"%@ is not supported yet", service.shortName);
+        return;
+    }
+
+    [connectToService setUser:@{
+            @"service" : service.shortName,
+            @"id" : service.userId,
+            @"username" : service.username
+    }];
+    [[SubscriptionClient instance] disconnect:connectToService];
 }
 
 - (IBAction)buttonLogout:(UIButton *)sender {

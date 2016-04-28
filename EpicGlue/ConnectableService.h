@@ -16,6 +16,8 @@
 
 - (void)setToken:(NSString *)token;
 
+- (NSDictionary *)user;
+
 - (void)setUser:(NSDictionary *)user;
 
 - (NSDictionary *)toPayload;

@@ -21,6 +21,8 @@
 @property(readonly) NSString *icon;
 @property(readonly) BOOL isLocked;
 @property(readonly) NSString *unlockURL;
+@property(readonly) NSString *userId;
+@property(readonly) NSString *username;
 
 @property(atomic) Counter *counter;
 
