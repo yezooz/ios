@@ -22,6 +22,7 @@
 #import "InstagramService.h"
 #import "ProductHuntService.h"
 #import "RedditService.h"
+#import "SubscriptionClient.h"
 #import <Fabric/Fabric.h>
 #import <Crashlytics/Crashlytics.h>
 
@@ -321,8 +322,12 @@
         }
 
         [manager POST:[[serviceToConnect accessTokenUrl] absoluteString] parameters:params success:^(AFHTTPRequestOperation *operation, id responseObject) {
-            NSLog(@"%@", params);
+//            NSLog(@"%@", params);
             NSLog(@"JSON: %@", responseObject);
+
+            [serviceToConnect processResponse:responseObject];
+
+            [[SubscriptionClient instance] connect:serviceToConnect];
         }     failure:^(AFHTTPRequestOperation *operation, NSError *error) {
             NSLog(@"%@", params);
             NSLog(@"Error: %@ %@", error.localizedDescription, error.localizedFailureReason);

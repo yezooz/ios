@@ -35,6 +35,15 @@
     };
 }
 
+- (NSDictionary *)toPayload {
+    return @{
+            @"service" : @"instagram",
+            @"username" : self.user[@"username"],
+            @"user_id" : self.user[@"id"],
+            @"token" : self.token,
+    };
+}
+
 - (NSURL *)accessTokenUrl {
     return [NSURL URLWithString:@"https://api.instagram.com/oauth/access_token"];
 }

@@ -16,6 +16,8 @@
 
 - (void)setUser:(NSDictionary *)user;
 
+- (NSDictionary *)toPayload;
+
 @optional
 - (NSString *)clientId;
 

@@ -24,9 +24,15 @@
     }
 
     if ([json isKindOfClass:[NSDictionary class]]) {
+        if ([[(NSDictionary *) json allKeys] count] == 0) {
+            return nil;
+        }
         return [[JSONResponse alloc] initWithDict:json];
     }
     else if ([json isKindOfClass:[NSArray class]]) {
+        if ([(NSArray *) json count] == 0) {
+            return nil;
+        }
         return [[JSONResponse alloc] initWithArray:json];
     }
     return nil;

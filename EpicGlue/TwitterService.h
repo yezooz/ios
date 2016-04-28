@@ -14,4 +14,5 @@
 @property(nonatomic, copy) NSString *xAuthExpires;
 @property(nonatomic, copy) NSDictionary *user;
 
+- (void)processResponse:(NSDictionary *)response;
 @end

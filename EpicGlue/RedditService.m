@@ -5,6 +5,7 @@
 
 #import "RedditService.h"
 #import "Constants.h"
+#import "NSDateFormatter+Custom.h"
 
 
 @implementation RedditService
@@ -35,9 +36,30 @@
 
     self.token = response[@"access_token"];
     self.refreshToken = response[@"refresh_token"];
-    self.expiresIn = response[@"expires_in"];
     self.tokenType = response[@"token_type"];
     self.scope = response[@"scope"];
+
+    self.user = @{
+            @"username" : @"yezooz",
+            @"id" : @"1"
+    };
+
+    // TODO: check type
+    self.expiresIn = response[@"expires_in"];
+}
+
+- (NSDictionary *)toPayload {
+    NSDate *expiryDate = [NSDate dateWithTimeIntervalSinceNow:[self.expiresIn integerValue]];
+
+    return @{
+            @"service" : @"reddit",
+            @"username" : self.user[@"username"],
+            @"user_id" : self.user[@"id"],
+            @"token" : self.token,
+            @"token_refresh" : self.refreshToken,
+            @"scope" : self.scope,
+            @"expiry_date" : [[NSDateFormatter ISO8601] stringFromDate:expiryDate]
+    };
 }
 
 - (NSURL *)accessTokenUrl {

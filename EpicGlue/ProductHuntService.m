@@ -4,6 +4,7 @@
 //
 
 #import "ProductHuntService.h"
+#import "NSDateFormatter+Custom.h"
 
 
 @implementation ProductHuntService
@@ -35,6 +36,10 @@
     self.scope = response[@"scope"];
     self.tokenType = response[@"token_type"];
 
+    NSNumberFormatter *f = [[NSNumberFormatter alloc] init];
+    f.numberStyle = NSNumberFormatterDecimalStyle;
+    self.expiresIn = [f numberFromString:response[@"expires_in"]];
+
     self.user = nil;
     // TODO: request /v1/me to get user object
 //    NSDictionary *user = @{
@@ -45,6 +50,22 @@
 //            @"full_name" : response[@"user"][@"full_name"],
 //            @"username" : response[@"user"][@"username"]
 //    };
+}
+
+- (NSDictionary *)toPayload {
+    NSDate *expiryDate = [NSDate dateWithTimeIntervalSinceNow:[self.expiresIn integerValue]];
+
+    // TODO: request user
+
+    return @{
+//            @"username": self.user[@"username"],
+//            @"service_user_id": self.user[@"id"],
+            @"service" : @"product_hunt",
+            @"token" : self.token,
+            @"token_type" : self.tokenType,
+            @"scope" : self.scope,
+            @"expiry_date" : [[NSDateFormatter ISO8601] stringFromDate:expiryDate]
+    };
 }
 
 - (NSURL *)accessTokenUrl {

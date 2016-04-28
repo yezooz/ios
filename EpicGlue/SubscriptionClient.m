@@ -15,9 +15,7 @@
 #import "ConnectableService.h"
 
 
-@implementation SubscriptionClient {
-
-}
+@implementation SubscriptionClient
 
 + (instancetype)instance {
     static SubscriptionClient *_instance = nil;
@@ -96,11 +94,17 @@
     }];
 }
 
-- (void)connect:(id <ConnectableService> *)service {
+- (void)connect:(id <ConnectableService>)service {
+    [self   PUT:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:[service toPayload]] onSuccess:^(JSONResponse *json) {
+        NSLog(@"Connected!");
 
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadItemsRequest object:nil];
+    } onFailure:^(APIError *error) {
+        NSLog(@"Connect Error %@", error.localizedDescription);
+    }];
 }
 
-- (void)disconnect:(id <ConnectableService> *)service {
+- (void)disconnect:(id <ConnectableService>)service {
 
 }
 

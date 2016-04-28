@@ -33,10 +33,20 @@
     self.xAuthExpires = object[@"x_auth_expires"];
     self.user = @{
             @"id" : object[@"user_id"],
-            @"name" : object[@"screen_name"]
+            @"username" : object[@"screen_name"]
     };
 
     NSLog(@"%@", object);
+}
+
+- (NSDictionary *)toPayload {
+    return @{
+            @"service" : @"twitter",
+            @"username" : self.user[@"username"],
+            @"user_id" : self.user[@"id"],
+            @"token" : self.token,
+            @"token_secret" : self.tokenSecret,
+    };
 }
 
 - (NSString *)clientId {

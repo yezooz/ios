@@ -11,6 +11,7 @@
 @class Counter;
 @class Source;
 @class ServiceProfile;
+@protocol ConnectableService;
 
 
 @interface SubscriptionClient : APIClient
@@ -29,4 +30,7 @@
 
 - (void)unsubscribe:(NSInteger)userSubId;
 
+- (void)connect:(id <ConnectableService>)service;
+
+- (void)disconnect:(id <ConnectableService>)service;
 @end
