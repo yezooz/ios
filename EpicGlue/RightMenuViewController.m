@@ -810,9 +810,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         [[FHSTwitterEngine sharedEngine] permanentlySetConsumerKey:[connectToService clientId] andSecret:[connectToService clientSecret]];
         [[FHSTwitterEngine sharedEngine] setDelegate:self];
 
-        UIViewController *loginController = [[FHSTwitterEngine sharedEngine] loginControllerWithCompletionHandler:^(BOOL success) {
-
-        }];
+        UIViewController *loginController = [[FHSTwitterEngine sharedEngine] loginControllerWithCompletionHandler:nil];
         [self presentViewController:loginController animated:YES completion:nil];
 
         return YES;
@@ -868,6 +866,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 - (void)storeAccessToken:(NSString *)accessToken {
     TwitterService *service = [[TwitterService alloc] init];
     [service processResponse:@{@"access_token" : accessToken}];
+    [[SubscriptionClient instance] connect:service];
 }
 
 
