@@ -95,17 +95,25 @@
 }
 
 - (void)connect:(id <ConnectableService>)service {
-    [self   PUT:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:[service toPayload]] onSuccess:^(JSONResponse *json) {
-        NSLog(@"Connected!");
+    [service getUserInfo:^(ServiceUserInfo *userInfo) {
+        [self   PUT:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:[service toPayload]] onSuccess:^(JSONResponse *json) {
+            NSLog(@"Connected!");
 
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadItemsRequest object:nil];
-    } onFailure:^(APIError *error) {
-        NSLog(@"Connect Error %@", error.localizedDescription);
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadItemsRequest object:nil];
+        } onFailure:^(APIError *error) {
+            NSLog(@"Connect Error %@", error.localizedDescription);
+        }];
     }];
 }
 
 - (void)disconnect:(id <ConnectableService>)service {
+    [self DELETE:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:[service toPayload]] onSuccess:^(JSONResponse *json) {
+        NSLog(@"Connected!");
 
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadItemsRequest object:nil];
+    }  onFailure:^(APIError *error) {
+        NSLog(@"Connect Error %@", error.localizedDescription);
+    }];
 }
 
 @end

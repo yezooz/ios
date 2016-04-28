@@ -5,6 +5,8 @@
 
 #import <Foundation/Foundation.h>
 
+@class ServiceUserInfo;
+
 @protocol ConnectableService <NSObject>
 + (NSString *)name;
 
@@ -18,6 +20,8 @@
 
 - (NSDictionary *)toPayload;
 
+- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success;
+
 @optional
 - (NSString *)clientId;
 
@@ -27,7 +31,7 @@
 
 - (NSString *)scope;
 
-- (NSString *)expiresIn;
+- (NSNumber *)expiresIn;
 
 - (NSString *)callbackUrl;
 

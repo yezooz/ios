@@ -62,6 +62,7 @@
 		62DD235478F3683B6CDCAD74 /* SearchForNewerItemsTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21A7EE6F708BB79342CA /* SearchForNewerItemsTask.m */; };
 		62DD236D3E1C69D9AF9CAE3F /* SyncItemClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */; };
 		62DD2370AC549113C78B4AB7 /* Helpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2165778231B42572A560 /* Helpers.m */; };
+		62DD23B9B166ACFDDAC81EB0 /* ServiceUserInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AE012C54907895F5E0C /* ServiceUserInfo.m */; };
 		62DD23EECCCB89C3690B7A9F /* SubscriptionClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD27C3325A6673EC549F43 /* SubscriptionClient.m */; };
 		62DD24225B221ED525F88689 /* Subscription.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20372E7625EE80EC68AD /* Subscription.m */; };
 		62DD242C50C1F831FB422A52 /* ShredItemTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2266875DF71A0182D85F /* ShredItemTask.m */; };
@@ -286,6 +287,7 @@
 		62DD25D44366DB7E88594E3B /* Source.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Source.m; sourceTree = "<group>"; };
 		62DD25DF3F1254F03AEAA102 /* Helpers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Helpers.h; sourceTree = "<group>"; };
 		62DD25F87C685F6CF888069A /* TaskQueue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TaskQueue.h; sourceTree = "<group>"; };
+		62DD25FD829BEAB78A13C9E8 /* ServiceUserInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceUserInfo.h; sourceTree = "<group>"; };
 		62DD26129BA8ED3C45EAE56D /* ItemClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemClient.h; sourceTree = "<group>"; };
 		62DD2639E588E04D406E1103 /* JSONResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSONResponse.h; sourceTree = "<group>"; };
 		62DD265270AB402F6270B1B9 /* ItemSyncError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemSyncError.m; sourceTree = "<group>"; };
@@ -343,6 +345,7 @@
 		62DD2A941123347616850412 /* Item.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Item.h; sourceTree = "<group>"; };
 		62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DateParser.m; sourceTree = "<group>"; };
 		62DD2AA7C439FAC75862C447 /* UserSocialProfile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserSocialProfile.m; sourceTree = "<group>"; };
+		62DD2AE012C54907895F5E0C /* ServiceUserInfo.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceUserInfo.m; sourceTree = "<group>"; };
 		62DD2B1EEE9B88EF9A5D4D0E /* Video.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Video.h; sourceTree = "<group>"; };
 		62DD2B36737E6AF3A7361B5B /* RefreshProfileRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RefreshProfileRequest.m; sourceTree = "<group>"; };
 		62DD2B598B68099D3CCBEE35 /* ItemColors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemColors.h; sourceTree = "<group>"; };
@@ -585,6 +588,8 @@
 				62DD2EED55217CD1B6FB4170 /* ProductHuntService.m */,
 				62DD297C4313D4AEFCD258FA /* ProductHuntService.h */,
 				62DD289E4D48A7DEC3276E00 /* ConnectResponse.h */,
+				62DD2AE012C54907895F5E0C /* ServiceUserInfo.m */,
+				62DD25FD829BEAB78A13C9E8 /* ServiceUserInfo.h */,
 			);
 			name = Services;
 			sourceTree = "<group>";
@@ -1578,6 +1583,7 @@
 				62DD2E602A3BE64C975BF3B7 /* NSDateFormatter+Custom.m in Sources */,
 				62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */,
 				62DD264F555920EF7AC2C7D2 /* CurrentSession.m in Sources */,
+				62DD23B9B166ACFDDAC81EB0 /* ServiceUserInfo.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

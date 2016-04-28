@@ -4,6 +4,7 @@
 //
 
 #import "InstagramService.h"
+#import "ServiceUserInfo.h"
 
 
 @implementation InstagramService
@@ -66,6 +67,15 @@
 
 - (NSString *)callbackUrl {
     return @"epicglue://instagram";
+}
+
+- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success {
+    ServiceUserInfo *userInfo = [[ServiceUserInfo alloc] init];
+    // TEMP
+    userInfo.userId = self.user[@"id"];
+    userInfo.username = self.user[@"username"];
+
+    success(userInfo);
 }
 
 @end

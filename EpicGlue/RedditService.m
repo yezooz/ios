@@ -6,6 +6,9 @@
 #import "RedditService.h"
 #import "Constants.h"
 #import "NSDateFormatter+Custom.h"
+#import "Settings.h"
+#import "AFHTTPRequestOperationManager.h"
+#import "ServiceUserInfo.h"
 
 
 @implementation RedditService
@@ -32,19 +35,11 @@
 //    }
 
     // TODO: need an object to hold these values
-    // TODO: submit to server
 
     self.token = response[@"access_token"];
     self.refreshToken = response[@"refresh_token"];
     self.tokenType = response[@"token_type"];
     self.scope = response[@"scope"];
-
-    self.user = @{
-            @"username" : @"yezooz",
-            @"id" : @"1"
-    };
-
-    // TODO: check type
     self.expiresIn = response[@"expires_in"];
 }
 
@@ -84,6 +79,28 @@
 
 - (NSString *)callbackUrl {
     return @"epicglue://reddit";
+}
+
+- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success {
+    AFHTTPRequestOperationManager *api = [AFHTTPRequestOperationManager manager];
+    [api.requestSerializer setValue:[NSString stringWithFormat:@"bearer %@", self.token] forHTTPHeaderField:@"Authorization"];
+    [api.requestSerializer setValue:@"EpicGlue DEV" forHTTPHeaderField:@"User-Agent"];
+
+    [api  GET:@"https://oauth.reddit.com/api/v1/me" parameters:nil success:^(AFHTTPRequestOperation *operation, NSDictionary *responseObject) {
+        ServiceUserInfo *userInfo = [[ServiceUserInfo alloc] init];
+
+        // TEMP
+        userInfo.userId = responseObject[@"id"];
+        userInfo.username = responseObject[@"name"];
+        self.user = @{
+                @"id" : userInfo.userId,
+                @"username" : userInfo.username
+        };
+
+        success(userInfo);
+    } failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+        DDLogInfo(@"failed %@", error.localizedDescription);
+    }];
 }
 
 @end

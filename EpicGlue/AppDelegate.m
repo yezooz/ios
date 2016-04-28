@@ -322,7 +322,6 @@
         }
 
         [manager POST:[[serviceToConnect accessTokenUrl] absoluteString] parameters:params success:^(AFHTTPRequestOperation *operation, id responseObject) {
-//            NSLog(@"%@", params);
             NSLog(@"JSON: %@", responseObject);
 
             [serviceToConnect processResponse:responseObject];

@@ -5,6 +5,7 @@
 
 #import "TwitterService.h"
 #import "Constants.h"
+#import "ServiceUserInfo.h"
 
 
 @implementation TwitterService
@@ -67,6 +68,15 @@
 
 - (NSString *)callbackUrl {
     return @"epicglue://twitter";
+}
+
+- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success {
+    ServiceUserInfo *userInfo = [[ServiceUserInfo alloc] init];
+    // TEMP
+    userInfo.userId = self.user[@"id"];
+    userInfo.username = self.user[@"username"];
+
+    success(userInfo);
 }
 
 @end
