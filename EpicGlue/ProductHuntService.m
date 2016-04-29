@@ -39,17 +39,6 @@
     NSNumberFormatter *f = [[NSNumberFormatter alloc] init];
     f.numberStyle = NSNumberFormatterDecimalStyle;
     self.expiresIn = [f numberFromString:response[@"expires_in"]];
-
-    self.user = nil;
-    // TODO: request /v1/me to get user object
-//    NSDictionary *user = @{
-//            @"id" : response[@"user"][@"id"],
-//            @"website" : response[@"user"][@"website"],
-//            @"profile_picture" : response[@"user"][@"profile_picture"],
-//            @"bio" : response[@"user"][@"bio"],
-//            @"full_name" : response[@"user"][@"full_name"],
-//            @"username" : response[@"user"][@"username"]
-//    };
 }
 
 - (NSDictionary *)toPayload {
@@ -66,6 +55,23 @@
             @"scope" : self.scope,
             @"expiry_date" : [[NSDateFormatter ISO8601] stringFromDate:expiryDate]
     };
+}
+
+- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success
+{
+    // TODO: request /v1/me to get user object
+//    NSDictionary *user = @{
+//            @"id" : response[@"user"][@"id"],
+//            @"website" : response[@"user"][@"website"],
+//            @"profile_picture" : response[@"user"][@"profile_picture"],
+//            @"bio" : response[@"user"][@"bio"],
+//            @"full_name" : response[@"user"][@"full_name"],
+//            @"username" : response[@"user"][@"username"]
+//    };
+
+    // TODO: implement
+
+    success(nil);
 }
 
 - (NSURL *)accessTokenUrl {
