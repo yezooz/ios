@@ -13,6 +13,7 @@
 #import "SubscribeResponse.h"
 #import "HUDNotification.h"
 #import "ConnectableService.h"
+#import "CurrentSession.h"
 
 
 @implementation SubscriptionClient
@@ -41,7 +42,13 @@
 }
 
 - (void)getCounters {
-    [self  POST:[self getURLWithSuffix:@"items/count"] withPayload:nil onSuccess:^(JSONResponse *json) {
+    NSDictionary *param = @{@"is_unread" : @(YES)};
+    if ([[CurrentSession instance] selectedTopBarOption] == 1) {
+        param = @{@"is_glued" : @(YES)};
+    }
+    NSLog(@"%d = %@", [[CurrentSession instance] subscriptionListMode], param);
+
+    [self  POST:[self getURLWithSuffix:@"items/count"] withPayload:[Payload withDictionary:param] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseCounters:json.dict];
     } onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
