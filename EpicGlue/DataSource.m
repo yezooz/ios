@@ -124,10 +124,10 @@
         [filters addObject:@"unread"];
     }
     if (self.onlyPinned) {
-        [filters addObject:@"pin"];
+        [filters addObject:@"glue"];
     }
     if (self.onlyNotPinned) {
-        [filters addObject:@"not_pin"];
+        [filters addObject:@"no_glue"];
     }
 
     DDLogInfo(@"%@", [filters componentsJoinedByString:@"|"]);
