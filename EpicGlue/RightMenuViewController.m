@@ -159,7 +159,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     self.labelCurrentPlan.attributedText = currentPlanString;
 
     // List display mode
-    _listMode = [[CurrentSession instance] subscriptionListMode];
+    self.listMode = [[CurrentSession instance] subscriptionListMode];
 }
 
 - (void)setNotifications {
@@ -666,7 +666,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 }
 
 - (NSString *)cellIdentifier {
-    switch (_listMode) {
+    switch (self.listMode) {
         case SubscriptionListModeUnread:
         case SubscriptionListModeGlued:
             return @"NameCell";
@@ -893,6 +893,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 - (void)setListMode:(SubscriptionListMode)listMode {
     _listMode = listMode;
+
+//    [[CurrentSession instance] setSubscriptionListMode:listMode];
 
     [self.tableView reloadData];
     [self.tableView setContentOffset:CGPointZero animated:NO];
