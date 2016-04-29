@@ -53,7 +53,6 @@
                                                       else {
                                                           DDLogError(@"%@", @"Object is not SubscribeResponse");
                                                       }
-
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscribeSuccess
@@ -91,7 +90,6 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", ENUnsubscribeSuccess);
                                                       if ([notification.object isKindOfClass:[UnsubscribeResponse class]]) {
-//                                                          UnsubscribeResponse *res = notification.object;
                                                           [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
                                                       }
                                                       else {
@@ -104,13 +102,12 @@
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", ENReloadSubscriptionLists);
-                                                      [[SubscriptionClient instance] getLists];
+                                                      [self fetch];
                                                   }];
 }
 
 #pragma mark Fetch Subscriptions
 
-// TODO: why noone uses it?
 - (void)fetch {
     [[HUDNotification instance] displayMessage:@"Loading Subscriptions"];
 
