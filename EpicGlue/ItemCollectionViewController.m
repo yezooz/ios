@@ -339,7 +339,7 @@
 
             cell.blurImageView.image = nil;
             if (isFirstTimeShow) {
-                if (cell.item.isRead == true && cell.item.hasPin == false) {
+                if (cell.item.isRead && !cell.item.isGlued) {
                     cell.blurImageView.image = [UIImage imageNamed:@"blurImage.png"];
                     cell.blurImageView.clipsToBounds = YES;
                 }
