@@ -36,9 +36,9 @@
 
 - (void)readAll;
 
-- (void)pinItem:(Item *)item;
+- (void)glueItem:(Item *)item;
 
-- (void)unpinItem:(Item *)item;
+- (void)unglueItem:(Item *)item;
 
 - (void)addReadItem:(Item *)item;
 

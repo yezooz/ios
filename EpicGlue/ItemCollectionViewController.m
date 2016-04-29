@@ -740,7 +740,7 @@
         }                             completion:^(BOOL finished) {
         }];
 
-        [[ItemManager instance] unpinItem:cell.item];
+        [[ItemManager instance] unglueItem:cell.item];
     }
     else {
         [self.collectionView performBatchUpdates:^{
@@ -753,7 +753,7 @@
         }];
 
         [[ItemManager instance] addReadItem:cell.item];
-        [[ItemManager instance] pinItem:cell.item];
+        [[ItemManager instance] glueItem:cell.item];
     }
 }
 

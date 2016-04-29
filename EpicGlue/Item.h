@@ -26,7 +26,7 @@
 @property(readonly) NSString *urlExt;
 @property(readonly) NSArray *tags;
 @property(nonatomic) BOOL isRead;
-@property(nonatomic) BOOL hasPin;
+@property(nonatomic) BOOL isGlued;
 @property(readonly) Location *location;
 @property(readonly) NSInteger points;
 @property(readonly) NSInteger comments;

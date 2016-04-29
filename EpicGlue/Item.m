@@ -29,7 +29,7 @@
     _tags = json[@"tags"];
     _subs = json[@"subs"];
     _isRead = [json[@"is_read"] boolValue];
-    _hasPin = [json[@"is_pinned"] boolValue];
+    _isGlued = [json[@"is_glued"] boolValue];
     _createdAt = [DateParser dateFromString:json[@"created_at"]];
     _updatedAt = [DateParser dateFromString:json[@"updated_at"]];
 

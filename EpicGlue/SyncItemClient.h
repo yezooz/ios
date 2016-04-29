@@ -24,14 +24,14 @@
       onFailure:(void (^)(APIError *error))failure
          notify:(id <Notification>)notification;
 
-- (void)pinItem:(Item *)item
-      onSuccess:(void (^)(JSONResponse *json))success
-      onFailure:(void (^)(APIError *error))failure
-         notify:(id <Notification>)notification;
+- (void)glueItem:(Item *)item
+       onSuccess:(void (^)(JSONResponse *json))success
+       onFailure:(void (^)(APIError *error))failure
+          notify:(id <Notification>)notification;
 
-- (void)unpinItem:(Item *)item
-        onSuccess:(void (^)(JSONResponse *json))success
-        onFailure:(void (^)(APIError *error))failure
-           notify:(id <Notification>)notification;
+- (void)unglueItem:(Item *)item
+         onSuccess:(void (^)(JSONResponse *json))success
+         onFailure:(void (^)(APIError *error))failure
+            notify:(id <Notification>)notification;
 
 @end

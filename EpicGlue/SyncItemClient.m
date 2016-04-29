@@ -52,25 +52,27 @@
     [self POST:[self getURLWithDS:ds] withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 
-- (void)pinItem:(Item *)item
-      onSuccess:(void (^)(JSONResponse *json))success
-      onFailure:(void (^)(APIError *error))failure
-         notify:(id <Notification>)notification {
+- (void)glueItem:(Item *)item
+       onSuccess:(void (^)(JSONResponse *json))success
+       onFailure:(void (^)(APIError *error))failure
+          notify:(id <Notification>)notification
+{
     DataSource *ds = [[DataSource alloc] init];
     [ds addItem:item];
 
-    NSURL *url = [self getURLWithSuffix:[NSString stringWithFormat:@"items/pin?q=%@", [ds buildFilter]]];
+    NSURL *url = [self getURLWithSuffix:[NSString stringWithFormat:@"items/glue?q=%@", [ds buildFilter]]];
     [self POST:url withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 
-- (void)unpinItem:(Item *)item
-        onSuccess:(void (^)(JSONResponse *json))success
-        onFailure:(void (^)(APIError *error))failure
-           notify:(id <Notification>)notification {
+- (void)unglueItem:(Item *)item
+         onSuccess:(void (^)(JSONResponse *json))success
+         onFailure:(void (^)(APIError *error))failure
+            notify:(id <Notification>)notification
+{
     DataSource *ds = [[DataSource alloc] init];
     [ds addItem:item];
 
-    NSURL *url = [self getURLWithSuffix:[NSString stringWithFormat:@"items/pin?q=%@", [ds buildFilter]]];
+    NSURL *url = [self getURLWithSuffix:[NSString stringWithFormat:@"items/glue?q=%@", [ds buildFilter]]];
     [self DELETE:url withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 

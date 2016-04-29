@@ -110,28 +110,30 @@
     }                           notify:nil];
 }
 
-- (void)pinItem:(Item *)item {
+- (void)glueItem:(Item *)item
+{
     [[HUDNotification instance] displayMessage:@"Glue item"];
 
-    [[SyncItemClient instance] pinItem:item onSuccess:^(JSONResponse *json) {
-        [Analytics event:EVPinItem];
+    [[SyncItemClient instance] glueItem:item onSuccess:^(JSONResponse *json) {
+        [Analytics event:EVGlueItem];
         [[HUDNotification instance] hide];
-    }                        onFailure:^(APIError *error) {
-        DDLogInfo(@"failed to pin item");
+    }                         onFailure:^(APIError *error) {
+        DDLogInfo(@"failed to glue item");
         [[HUDNotification instance] hide];
-    }                           notify:nil];
+    }                            notify:nil];
 }
 
-- (void)unpinItem:(Item *)item {
+- (void)unglueItem:(Item *)item
+{
     [[HUDNotification instance] displayMessage:@"Unglue item"];
 
-    [[SyncItemClient instance] unpinItem:item onSuccess:^(JSONResponse *json) {
-        [Analytics event:EVUnpinItem];
+    [[SyncItemClient instance] unglueItem:item onSuccess:^(JSONResponse *json) {
+        [Analytics event:EVUnglueItem];
         [[HUDNotification instance] hide];
-    }                          onFailure:^(APIError *error) {
-        DDLogInfo(@"failed to pin item");
+    }                           onFailure:^(APIError *error) {
+        DDLogInfo(@"failed to unglue item");
         [[HUDNotification instance] hide];
-    }                             notify:nil];
+    }                              notify:nil];
 }
 
 - (void)addReadItem:(Item *)item {
