@@ -21,9 +21,7 @@
 #import "HUDNotification.h"
 
 
-@implementation SubscriptionManager {
-
-}
+@implementation SubscriptionManager
 
 + (instancetype)instance {
     static SubscriptionManager *_instance = nil;
@@ -112,6 +110,7 @@
 
 #pragma mark Fetch Subscriptions
 
+// TODO: why noone uses it?
 - (void)fetch {
     [[HUDNotification instance] displayMessage:@"Loading Subscriptions"];
 
