@@ -153,30 +153,14 @@
         }
 
         if (emptyCount != [[service sources] count]) {
-            [service.counter addObserver:[SubscriptionManager instance] forKeyPath:@"value" options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld context:nil];
+//            [service.counter addObserver:[SubscriptionManager instance] forKeyPath:@"value" options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld context:nil];
             [usersList addService:service];
         }
         [everythingList addService:service];
     }
 
-    NSInteger total = 0;
-    for (Service *service in usersList.list) {
-        NSInteger serviceTotal = 0;
-        for (Source *src in service.sources) {
-            NSInteger sourceTotal = 0;
-            for (Subscription *sub in src.subscriptions) {
-                sourceTotal += sub.counter.value;
-            }
-            src.counter.value = sourceTotal;
-            serviceTotal += sourceTotal;
-        }
-        service.counter.value = serviceTotal;
-        total += serviceTotal;
-    }
-    counter.value = total;
-
     // Replace current values
-    [self removeCurrentKVO];
+//    [self removeCurrentKVO];
 
     self.usersList = usersList;
     self.everythingList = everythingList;

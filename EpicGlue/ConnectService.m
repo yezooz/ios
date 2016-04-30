@@ -6,7 +6,6 @@
 #import "ConnectService.h"
 
 
-@implementation ConnectService {
+@implementation ConnectService
 
-}
 @end
