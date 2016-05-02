@@ -147,13 +147,13 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     self.selectedShowAll = [[CurrentSession instance] selectedSideBarOption] == 0;
 
     // Username
-    NSString *username = [[[UserManager instance] user] username];
+    NSString *username = [UserManager instance].user.username;
     NSMutableAttributedString *userNameString = [[NSMutableAttributedString alloc] initWithString:[@"Hello," stringByAppendingString:username]];
     [userNameString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 6)];
     self.labelUsername.attributedText = userNameString;
 
     // Current Plan
-    NSString *currentPlan = [[[[UserManager instance] user] plan] name];
+    NSString *currentPlan = [UserManager instance].user.plan.name;
     NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[@"Your Plan is " stringByAppendingString:currentPlan]];
     [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(0, 12)];
     self.labelCurrentPlan.attributedText = currentPlanString;

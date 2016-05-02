@@ -53,22 +53,22 @@
     [SubscriptionManager instance];
     UserManager *um = [UserManager instance];
 
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToItemsScreens) name:ENRegisterByEmailSuccess object:nil];
+//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToItemsScreens) name:ENRegisterByEmailSuccess object:nil];
 
     if ([um hasCompletedOnboarding]) {
-        if ([um isLoggedIn]) {
+//        if ([um isLoggedIn]) {
             [self navigateToItemsScreens];
-        }
-        else {
-            [self navigateToHomeScreen];
-        }
+//        }
+//        else {
+//            [self navigateToHomeScreen];
+//        }
 
     } else {
         self.window.rootViewController = [self setUpNormalRootViewController];
     }
 
     // Logout
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToHomeScreen) name:ENLogout object:nil];
+//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToHomeScreen) name:ENLogout object:nil];
 
     // Amplitude
     if ([um isLoggedIn]) {
@@ -273,8 +273,8 @@
     // when the user hits the skip button.
     onboardingVC.allowSkipping = YES;
     onboardingVC.skipHandler = ^{
-
-        [self navigateToHomeScreen];
+//        [self navigateToHomeScreen];
+        [self navigateToItemsScreens];
 
         [[UserManager instance] onboardingComplete];
     };

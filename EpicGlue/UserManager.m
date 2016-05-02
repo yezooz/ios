@@ -13,15 +13,15 @@
 #import "CurrentSession.h"
 #import "UserClient.h"
 #import "RegisterByEmailRequest.h"
-#import "LoginByEmailRequest.h"
 #import "LoginByEmailResponse.h"
 #import "RefreshProfileResponse.h"
-#import "RegisterByEmailResponse.h"
 #import "IAPHelper.h"
 #import "IAPShare.h"
 #import "Analytics.h"
 #import "HUDNotification.h"
 #import "NSDateFormatter+Custom.h"
+#import "RegisterByDeviceIdResponse.h"
+#import "RegisterByDeviceIdRequest.h"
 
 
 @implementation UserManager
@@ -38,6 +38,10 @@
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
             if ([_instance isLoggedIn]) {
                 [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
+            } else {
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdRequest object:[RegisterByDeviceIdRequest fromJSON:@{
+                        @"device_id" : [[NSUUID UUID] UUIDString]
+                }]];
             }
         });
     });
@@ -46,7 +50,7 @@
 }
 
 - (bool)isLoggedIn {
-    return [[CurrentSession instance] userToken] != nil;
+    return [[[CurrentSession instance].currentUser allKeys] count] > 0;
 }
 
 - (void)logout {
@@ -157,7 +161,7 @@
 }
 
 - (User *)user {
-    return [User fromJSON:[[CurrentSession instance] currentUser]];
+    return [User fromJSON:[CurrentSession instance].currentUser];
 }
 
 - (NSString *)token {
@@ -188,59 +192,43 @@
                                                       }
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailRequest
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByDeviceIdRequest
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENRegisterByEmailRequest);
-                                                      if ([notification.object isKindOfClass:[RegisterByEmailRequest class]]) {
-                                                          RegisterByEmailRequest *req = notification.object;
-                                                          [[UserClient instance] registerViaEmail:req.email andPassword:req.password];
+                                                      DDLogInfo(@"%@", ENRegisterByDeviceIdRequest);
+                                                      if ([notification.object isKindOfClass:[RegisterByDeviceIdRequest class]]) {
+                                                          RegisterByDeviceIdRequest *req = notification.object;
+                                                          [[UserClient instance] registerViaDeviceId:req.deviceId];
                                                       } else {
-                                                          DDLogError(@"%@", @"Object is not RegisterByEmailRequest");
+                                                          DDLogError(@"%@", @"Object is not RegisterByDeviceIdRequest");
                                                       }
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailSuccess
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByDeviceIdSuccess
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENRegisterByEmailSuccess);
-                                                      if ([notification.object isKindOfClass:[RegisterByEmailResponse class]]) {
-                                                          RegisterByEmailResponse *res = notification.object;
+                                                      DDLogInfo(@"%@", ENRegisterByDeviceIdSuccess);
+                                                      if ([notification.object isKindOfClass:[RegisterByDeviceIdResponse class]]) {
+                                                          RegisterByDeviceIdResponse *res = notification.object;
                                                           [[CurrentSession instance] setUserToken:res.token];
+
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
+
+                                                          DDLogInfo(@"User logged in");
                                                       } else {
-                                                          DDLogError(@"%@", @"Object is not RegisterByEmailResponse");
+                                                          DDLogError(@"%@", @"Object is not RegisterByDeviceIdResponse");
                                                       }
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailRequest
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByDeviceIdFailure
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENLoginByEmailRequest);
-                                                      if ([notification.object isKindOfClass:[LoginByEmailRequest class]]) {
-                                                          LoginByEmailRequest *req = notification.object;
-                                                          [[UserClient instance] loginViaEmail:req.email andPassword:req.password];
-                                                      } else {
-                                                          DDLogError(@"%@", @"Object is not LoginByEmailRequest");
-                                                      }
-                                                  }];
+                                                      DDLogInfo(@"%@", ENRegisterByDeviceIdFailure);
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailSuccess
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENLoginByEmailSuccess);
-
-                                                      [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
-
-                                                      if ([notification.object isKindOfClass:[LoginByEmailResponse class]]) {
-                                                          LoginByEmailResponse *res = notification.object;
-                                                          [[CurrentSession instance] setUserToken:res.token];
-                                                      } else {
-                                                          DDLogError(@"%@", @"Object is not LoginByEmailResponse");
-                                                      }
+                                                      DDLogInfo(@"User NOT logged in");
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:ENPaymentsAcknowledged

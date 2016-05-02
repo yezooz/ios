@@ -17,14 +17,8 @@
 
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
-//            if (![defaults objectForKey:EGUserToken]) {
             // user_id = 3
-            [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
-            // user_id = 33
-//            [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMzfQ.4ScXRN7JUKCDnTP5Vu0-xntSiMcWZ3NJHKl7kWhoij0" forKey:EGUserToken];
-            // faizan
-//                [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjR9.FEjOdKz5e5qcon-NwHhz1It5i3_jajvnRryWpoX1RTc" forKey:EGUserToken];
-//            }
+//            [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:EGUserToken];
 
             _instance.currentUser = [defaults objectForKey:EGCurrentUser];
             _instance.userToken = [defaults stringForKey:EGUserToken];

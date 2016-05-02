@@ -20,7 +20,7 @@
 }
 
 - (BOOL)isValid {
-    return [self.deviceId length] < 32;
+    return [self.deviceId length] < 100;
 }
 
 @end
