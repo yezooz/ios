@@ -45,10 +45,10 @@
                 _instance.selectedSubscriptionId = (NSUInteger) [defaults integerForKey:EGSelectedSubscription];
             }
 
-            if ([defaults integerForKey:EGSelectedTopBarOption] == (NSInteger) @0) {
-                _instance.selectedTopBarOption = 0;
+            if ([defaults integerForKey:EGSelectedTopBarOption] == Unread) {
+                _instance.selectedTopBarOption = Unread;
             } else {
-                _instance.selectedTopBarOption = (NSUInteger) [defaults integerForKey:EGSelectedTopBarOption];
+                _instance.selectedTopBarOption = (SelectedTab) [defaults integerForKey:EGSelectedTopBarOption];
             }
 
             if ([defaults integerForKey:EGSelectedSideBarOption] == (NSInteger) @0) {
@@ -137,7 +137,7 @@
     [defaults setInteger:(NSInteger) selectedSubscriptionId forKey:EGSelectedSubscription];
 }
 
-- (void)setSelectedTopBarOption:(NSInteger)selectedTopBarOption {
+- (void)setSelectedTopBarOption:(SelectedTab)selectedTopBarOption {
     _selectedTopBarOption = selectedTopBarOption;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];

@@ -894,7 +894,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 - (void)setListMode:(SubscriptionListMode)listMode {
     _listMode = listMode;
 
-//    [[CurrentSession instance] setSubscriptionListMode:listMode];
+    [[CurrentSession instance] setSubscriptionListMode:listMode];
 
     [self.tableView reloadData];
     [self.tableView setContentOffset:CGPointZero animated:NO];

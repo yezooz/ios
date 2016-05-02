@@ -264,6 +264,8 @@
     } else if (_selectedTab == Glued) {
         [self.dataSource setOnlyPinned:YES];
     }
+
+    [[SubscriptionManager instance] fetchCounters];
 }
 
 - (void)setCurrentItemList:(ItemList *)currentItemList {

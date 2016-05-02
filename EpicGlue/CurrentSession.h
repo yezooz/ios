@@ -16,7 +16,7 @@
 @property(nonatomic) NSString *selectedServiceShortName;
 @property(nonatomic) NSInteger selectedSubscriptionId;
 @property(nonatomic) BOOL onboardingComplete;
-@property(nonatomic) NSInteger selectedTopBarOption;
+@property(nonatomic) SelectedTab selectedTopBarOption;
 @property(nonatomic) NSInteger selectedSideBarOption;
 @property(nonatomic) NSArray *readItemIds;
 @property(nonatomic) SubscriptionListMode subscriptionListMode;

@@ -69,6 +69,8 @@
                                                       DDLogInfo(@"%@", notification.name);
 
                                                       [self.tableView reloadData];
+
+                                                      [[SubscriptionManager instance] fetchCounters];
                                                   }];
 }
 

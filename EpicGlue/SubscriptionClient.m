@@ -43,7 +43,7 @@
 
 - (void)getCounters {
     NSDictionary *param = @{@"is_unread" : @(YES)};
-    if ([[CurrentSession instance] selectedTopBarOption] == 1) {
+    if ([CurrentSession instance].selectedTopBarOption == Glued) {
         param = @{@"is_glued" : @(YES)};
     }
     NSLog(@"%d = %@", [[CurrentSession instance] subscriptionListMode], param);

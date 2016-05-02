@@ -134,7 +134,7 @@
 
         //Initial selection
         {
-            if ([[CurrentSession instance] selectedTopBarOption] == 0) {
+            if ([CurrentSession instance].selectedTopBarOption == Unread) {
                 imageViewGlued.hidden = YES;
                 imageViewCrocodileTeeth.hidden = NO;
 
@@ -909,7 +909,7 @@
     self.unreadButton.userInteractionEnabled = NO;
     self.gluedButton.userInteractionEnabled = YES;
 
-    [[CurrentSession instance] setSelectedTopBarOption:(NSUInteger) 0];
+    [CurrentSession instance].selectedTopBarOption = Unread;
     [self hideSearchBar];
     [ItemManager instance].selectedTab = Unread;
 
@@ -930,8 +930,7 @@
     self.unreadButton.userInteractionEnabled = YES;
     self.gluedButton.userInteractionEnabled = NO;
 
-    [[CurrentSession instance] setSelectedTopBarOption:(NSUInteger) 1];
-
+    [CurrentSession instance].selectedTopBarOption = Glued;
     [self hideSearchBar];
     [ItemManager instance].selectedTab = Glued;
 
