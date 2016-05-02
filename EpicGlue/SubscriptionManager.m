@@ -160,14 +160,14 @@
     }
 
     // Replace current values
-//    [self removeCurrentKVO];
+    [self removeCurrentKVO];
 
     self.usersList = usersList;
     self.everythingList = everythingList;
     self.counter = counter;
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:self.usersList];
-    [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:self.everythingList];
+    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:nil];
+    [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:nil];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath
