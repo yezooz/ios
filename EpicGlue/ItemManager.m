@@ -30,8 +30,7 @@
 
 @implementation ItemManager
 
-+ (instancetype)instance
-{
++ (instancetype)instance {
     static ItemManager *_instance = nil;
     static dispatch_once_t once;
 
@@ -45,10 +44,10 @@
 
         CurrentSession *session = [CurrentSession instance];
         if (session.selectedTopBarOption == 0) {
-            _instance.selectedTab = Unread;
+            _instance.selectedTab = SelectedTabUnread;
         }
         else {
-            _instance.selectedTab = Glued;
+            _instance.selectedTab = SelectedTabGlued;
         }
 
         if (session.selectedSubscriptionId != 0) {
@@ -68,20 +67,26 @@
     return _instance;
 }
 
-- (int)count
-{
+- (int)count {
     return (int) [self.currentItemList count];
 }
 
-- (void)load
-{
-    [[HUDNotification instance] displayMessage:@"Loading Items"];
-
-    [[ItemClient instance] getItems:[self.dataSource buildFilter] onSuccess:nil onFailure:nil notify:nil];
+- (void)load {
+    [[ItemClient instance] getItems:[self.dataSource buildFilter]
+                          onSuccess:nil
+                          onFailure:nil
+                             notify:nil];
 }
 
-- (void)loadEarlier
-{
+- (void)loadDataSource:(DataSource *)dataSource {
+    [[ItemClient instance] getItems:[dataSource buildFilter]
+                          onSuccess:nil
+                          onFailure:nil
+                             notify:nil];
+}
+
+
+- (void)loadEarlier {
     dispatch_async(self.itemManagerQueue, ^{
         [self.dataSource setAfter:nil];
         [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
@@ -91,8 +96,7 @@
     });
 }
 
-- (void)loadLater
-{
+- (void)loadLater {
     dispatch_async(self.itemManagerQueue, ^{
         [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
         [self.dataSource setBefore:nil];
@@ -102,13 +106,10 @@
     });
 }
 
-- (void)readAll
-{
-    [[HUDNotification instance] displayMessage:@"Mark all current items as read"];
-
+- (void)readAll {
     [[SyncItemClient instance] readAll:self.dataSource
                              onSuccess:^(JSONResponse *json) {
-                                 [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
+                                 [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:[[ItemList alloc] init]];
                                  [Analytics event:EVReadAll];
                                  [[HUDNotification instance] hide];
                              }
@@ -119,8 +120,7 @@
                                 notify:nil];
 }
 
-- (void)glueItem:(Item *)item
-{
+- (void)glueItem:(Item *)item {
     [[HUDNotification instance] displayMessage:@"Glue item"];
 
     [[SyncItemClient instance] glueItem:item
@@ -131,12 +131,10 @@
                               onFailure:^(APIError *error) {
                                   DDLogInfo(@"failed to glue item");
                                   [[HUDNotification instance] hide];
-                              }
-                                 notify:nil];
+                              } notify:nil];
 }
 
-- (void)unglueItem:(Item *)item
-{
+- (void)unglueItem:(Item *)item {
     [[HUDNotification instance] displayMessage:@"Unglue item"];
 
     [[SyncItemClient instance] unglueItem:item
@@ -151,8 +149,7 @@
                                    notify:nil];
 }
 
-- (void)addReadItem:(Item *)item
-{
+- (void)addReadItem:(Item *)item {
     if (item == nil) {
         return;
     }
@@ -181,12 +178,11 @@
     }
 
     if (hasUpdated) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:CountersUpdatedNotification object:nil];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENCounters object:nil];
     }
 }
 
-- (void)syncReadItems
-{
+- (void)syncReadItems {
     dispatch_async(self.itemManagerQueue, ^{
         if ([self.readItems count] == 0) {
             return;
@@ -205,7 +201,6 @@
                                   }
 
                                   [Analytics event:EVReadItem];
-
                               }
                               onFailure:^(APIError *error) {
                                   DDLogInfo(@"failed to sync items");
@@ -216,8 +211,7 @@
 
 // TODO: simplify 3 methods below
 
-- (void)setNewDataSource
-{
+- (void)setNewDataSource {
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -226,17 +220,16 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if (self.selectedTab == Unread) {
+    if (self.selectedTab == SelectedTabUnread) {
         [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == Glued) {
+    } else if (self.selectedTab == SelectedTabGlued) {
         [ds setOnlyPinned:YES];
     }
 
     [self setDataSource:ds];
 }
 
-- (void)setNewDataSourceWithSubscription:(Subscription *)subscription
-{
+- (void)setNewDataSourceWithSubscription:(Subscription *)subscription {
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -245,9 +238,9 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if (self.selectedTab == Unread) {
+    if (self.selectedTab == SelectedTabUnread) {
         [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == Glued) {
+    } else if (self.selectedTab == SelectedTabGlued) {
         [ds setOnlyPinned:YES];
     }
     [ds addSubscription:subscription];
@@ -255,8 +248,7 @@
     [self setDataSource:ds];
 }
 
-- (void)setNewDataSourceWithService:(Service *)service
-{
+- (void)setNewDataSourceWithService:(Service *)service {
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -265,9 +257,9 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if (self.selectedTab == Unread) {
+    if (self.selectedTab == SelectedTabUnread) {
         [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == Glued) {
+    } else if (self.selectedTab == SelectedTabGlued) {
         [ds setOnlyPinned:YES];
     }
     [ds addService:service];
@@ -275,8 +267,7 @@
     [self setDataSource:ds];
 }
 
-- (void)setSelectedTab:(SelectedTab)newSelectedTab
-{
+- (void)setSelectedTab:(SelectedTab)newSelectedTab {
     _selectedTab = newSelectedTab;
 
     [self.dataSource setBefore:nil];
@@ -284,17 +275,16 @@
     [self.dataSource setOnlyNotRead:NO];
     [self.dataSource setOnlyPinned:NO];
 
-    if (_selectedTab == Unread) {
+    if (_selectedTab == SelectedTabUnread) {
         [self.dataSource setOnlyNotRead:YES];
-    } else if (_selectedTab == Glued) {
+    } else if (_selectedTab == SelectedTabGlued) {
         [self.dataSource setOnlyPinned:YES];
     }
 
     [[SubscriptionManager instance] fetchCounters];
 }
 
-- (void)setCurrentItemList:(ItemList *)currentItemList
-{
+- (void)setCurrentItemList:(ItemList *)currentItemList {
     _currentItemList = currentItemList;
     // Cleared currentReadItemList
     _currentReadItemList = [[ItemHashList alloc] init];

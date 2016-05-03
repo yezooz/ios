@@ -12,13 +12,11 @@
 #import "HUDNotification.h"
 
 
-@implementation ItemClient
-{
+@implementation ItemClient {
 
 }
 
-+ (instancetype)instance
-{
++ (instancetype)instance {
     static ItemClient *_instance = nil;
     static dispatch_once_t once;
 
@@ -32,8 +30,7 @@
 - (void)getItems:(NSString *)query
        onSuccess:(void (^)(ItemList *items))success
        onFailure:(void (^)(APIError *error))failure
-          notify:(id <Notification>)notification
-{
+          notify:(id <Notification>)notification {
     [self GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]]
     onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
