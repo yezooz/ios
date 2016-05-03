@@ -20,6 +20,7 @@
 #import "HUDNotification.h"
 #import "NSDateFormatter+Custom.h"
 #import "RegisterByDeviceIdResponse.h"
+#import "Amplitude.h"
 
 
 @implementation UserManager
@@ -187,6 +188,9 @@
                                                       if ([notification.object isKindOfClass:[RefreshProfileResponse class]]) {
                                                           RefreshProfileResponse *res = notification.object;
                                                           [[CurrentSession instance] setCurrentUser:res.userJSON];
+
+                                                          NSString *userId = [NSString stringWithFormat:@"%ld", (long) res.user.userId];
+                                                          [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not RefreshProfileSuccess");
                                                       }

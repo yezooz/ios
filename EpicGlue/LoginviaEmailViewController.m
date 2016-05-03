@@ -10,7 +10,6 @@
 #import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
 #import "ECSlidingViewController.h"
-#import "DDLogMacros.h"
 #import "AppDelegate.h"
 
 
@@ -137,7 +136,7 @@
 //                                                      object:nil
 //                                                       queue:nil
 //                                                  usingBlock:^(NSNotification *notification) {
-//                                                      DDLogInfo(@"%@", ENLoginByEmailSuccess);
+//                                                      DDLogVerbose(@"%@", notification.name);
 //
 //                                                      [self transition];
 //                                                  }];
@@ -146,7 +145,7 @@
 //                                                      object:nil
 //                                                       queue:nil
 //                                                  usingBlock:^(NSNotification *notification) {
-//                                                      DDLogInfo(@"%@", ENLoginByEmailFailure);
+//                                                      DDLogVerbose(@"%@", notification.name);
 //
 //                                                      APIError *err = notification.object;
 //

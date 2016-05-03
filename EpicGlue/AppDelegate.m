@@ -74,7 +74,7 @@
 
     // Amplitude
     if ([um isLoggedIn]) {
-        NSString *userId = [NSString stringWithFormat:@"%d", um.user.userId];
+        NSString *userId = [NSString stringWithFormat:@"%ld", (long) um.user.userId];
         [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
     } else {
         [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude];
