@@ -10,7 +10,6 @@
 #import "Service.h"
 #import "Source.h"
 #import "Subscription.h"
-#import "Constants.h"
 #import "JSONResponse.h"
 #import "DDLogMacros.h"
 #import "Settings.h"
@@ -89,12 +88,17 @@
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogInfo(@"%@", ENUnsubscribeSuccess);
-                                                      if ([notification.object isKindOfClass:[UnsubscribeResponse class]]) {
-                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-                                                      }
-                                                      else {
+
+                                                      if (![notification.object isKindOfClass:[UnsubscribeResponse class]]) {
                                                           DDLogError(@"%@", @"Object is not UnsubscribeResponse");
                                                       }
+
+                                                      UnsubscribeResponse *response = (UnsubscribeResponse *) notification.object;
+                                                      if (![response isValid]) {
+                                                          DDLogError(@"Invalid response");
+                                                      }
+
+                                                      [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:ENReloadSubscriptionLists
@@ -138,6 +142,7 @@
 }
 
 - (void)parseSubscriptions:(JSONResponse *)json {
+    // TODO: refactor, make it one filtered-on-demand list
     SubscriptionList *everythingList = [[SubscriptionList alloc] init];
     SubscriptionList *usersList = [[SubscriptionList alloc] init];
     Counter *counter = [[Counter alloc] initWithValue:0];

@@ -15,11 +15,7 @@
 
 - (void)me;
 
-//- (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password;
-
-//- (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password;
-
-- (void)registerViaDeviceId:(NSString *)deviceId;
+- (void)registerDeviceId:(NSString *)deviceId;
 
 - (void)payForPlan:(Plan *)plan usingTransaction:(SKPaymentTransaction *)transaction;
 

@@ -20,7 +20,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    if ([ItemManager instance].selectedTab == Glued) {
+    if ([ItemManager instance].selectedTab == SelectedTabGlued) {
         self.arrayData = @[NSLocalizedString(@"Unglue", nil), NSLocalizedString(@"Open in Safari", nil), NSLocalizedString(@"Share", nil)];
     } else {
         self.arrayData = @[NSLocalizedString(@"Glue", nil), NSLocalizedString(@"Open in Safari", nil), NSLocalizedString(@"Share", nil)];

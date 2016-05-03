@@ -35,54 +35,24 @@
 - (void)me {
     [self GET:[self getURLWithSuffix:@"me"]
     onSuccess:^(JSONResponse *json) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileSuccess object:[RefreshProfileResponse fromJSON:json]];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileResponse object:[RefreshProfileResponse fromJSON:json]];
     }
     onFailure:^(APIError *error) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileFailure object:error];
-    }
-       notify:nil];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileResponse object:[RefreshProfileResponse fromError:error]];
+    }];
 }
 
-//- (void)loginViaEmail:(NSString *)email andPassword:(NSString *)password {
-//    Payload *payload = [Payload withDictionary:@{@"email" : email, @"password" : password}];
-//
-//    [self POST:[self getURLWithSuffix:@"login"]
-//   withPayload:payload
-//     onSuccess:^(JSONResponse *json) {
-//         [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailSuccess object:[LoginByEmailResponse fromJSON:json]];
-//     }
-//     onFailure:^(APIError *error) {
-//         [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailFailure object:error];
-//     }
-//        notify:nil];
-//}
-//
-//- (void)registerViaEmail:(NSString *)email andPassword:(NSString *)password {
-//    Payload *payload = [Payload withDictionary:@{@"email" : email, @"password" : password}];
-//
-//    [self POST:[self getURLWithSuffix:@"register/email"]
-//   withPayload:payload
-//     onSuccess:^(JSONResponse *json) {
-//         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailSuccess object:[RegisterByEmailResponse fromJSON:json]];
-//     }
-//     onFailure:^(APIError *error) {
-//         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailFailure object:error];
-//     }
-//        notify:nil];
-//}
-
-- (void)registerViaDeviceId:(NSString *)deviceId {
+- (void)registerDeviceId:(NSString *)deviceId {
     Payload *payload = [Payload withDictionary:@{@"device_id" : [[NSUUID UUID] UUIDString]}];
 
     [self POST:[self getURLWithSuffix:@"register/device"]
    withPayload:payload
      onSuccess:^(JSONResponse *json) {
-         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdSuccess object:[RegisterByDeviceIdResponse fromJSON:json]];
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdResponse object:[RegisterByDeviceIdResponse fromJSON:json]];
      }
      onFailure:^(APIError *error) {
-         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdFailure object:error];
-     }
-        notify:nil];
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdResponse object:[RegisterByDeviceIdResponse fromError:error]];
+     }];
 }
 
 - (void)payForPlan:(Plan *)plan usingTransaction:(SKPaymentTransaction *)transaction {
@@ -97,8 +67,7 @@
      }
      onFailure:^(APIError *error) {
          NSLog(@"Payment failed %@", error.localizedDescription);
-     }
-        notify:nil];
+     }];
 
     // Analytics
     [Analytics event:EVPurchase withProperties:@{

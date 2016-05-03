@@ -199,7 +199,7 @@
                                                       DDLogInfo(@"%@", ENRegisterByDeviceIdRequest);
                                                       if ([notification.object isKindOfClass:[RegisterByDeviceIdRequest class]]) {
                                                           RegisterByDeviceIdRequest *req = notification.object;
-                                                          [[UserClient instance] registerViaDeviceId:req.deviceId];
+                                                          [[UserClient instance] registerDeviceId:req.deviceId];
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not RegisterByDeviceIdRequest");
                                                       }

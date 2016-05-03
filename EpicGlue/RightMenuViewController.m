@@ -35,11 +35,6 @@
 #import "ProductHuntService.h"
 #import "RedditService.h"
 
-typedef NS_ENUM(NSInteger, SelectedServiceAction) {
-    Subscribe,
-    Unsubscribe,
-    Disconnect
-};
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
