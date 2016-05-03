@@ -11,9 +11,6 @@
 #import "RightMenuViewController.h"
 #import "ECSlidingViewController.h"
 #import "DDLogMacros.h"
-#import "Settings.h"
-#import "LoginByEmailRequest.h"
-#import "APIError.h"
 #import "AppDelegate.h"
 
 
@@ -107,16 +104,16 @@
     else if ([textFieldPassword.text length] < 8) {
         messageAlert = @"Password must be 8 characters";
     }
-    else {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailRequest object:[LoginByEmailRequest fromJSON:@{
-                @"email" : textFieldEmail.text,
-                @"password" : textFieldPassword.text
-        }]];
-    }
 
     if (messageAlert) {
         UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:messageAlert delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
         [alertView show];
+    } else {
+        // Make request
+//        [[NSNotificationCenter defaultCenter] postNotificationName:ENLoginByEmailRequest object:[LoginByEmailRequest fromJSON:@{
+//                @"email" : textFieldEmail.text,
+//                @"password" : textFieldPassword.text
+//        }]];
     }
 }
 
@@ -136,26 +133,26 @@
 
 - (void)setNotifications
 {
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailSuccess
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENLoginByEmailSuccess);
-
-                                                      [self transition];
-                                                  }];
-
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailFailure
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENLoginByEmailFailure);
-
-                                                      APIError *err = notification.object;
-
-                                                      UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:err.localizedDescription delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
-                                                      [alertView show];
-                                                  }];
+//    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailSuccess
+//                                                      object:nil
+//                                                       queue:nil
+//                                                  usingBlock:^(NSNotification *notification) {
+//                                                      DDLogInfo(@"%@", ENLoginByEmailSuccess);
+//
+//                                                      [self transition];
+//                                                  }];
+//
+//    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailFailure
+//                                                      object:nil
+//                                                       queue:nil
+//                                                  usingBlock:^(NSNotification *notification) {
+//                                                      DDLogInfo(@"%@", ENLoginByEmailFailure);
+//
+//                                                      APIError *err = notification.object;
+//
+//                                                      UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:err.localizedDescription delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
+//                                                      [alertView show];
+//                                                  }];
 }
 
 - (void)transition

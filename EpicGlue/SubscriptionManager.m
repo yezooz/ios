@@ -51,8 +51,6 @@
 
 - (void)fetch
 {
-    [[HUDNotification instance] displayMessage:@"Loading Subscriptions"];
-
     [[SubscriptionClient instance] getLists];
 }
 
