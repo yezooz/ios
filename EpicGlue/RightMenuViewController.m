@@ -112,7 +112,7 @@
     // TableView
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
+    [[SubscriptionManager instance] fetch];
 }
 
 - (void)viewDidLayoutSubviews
@@ -164,7 +164,7 @@
 
 - (void)setNotifications
 {
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshedProfile
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
@@ -172,7 +172,7 @@
                                                       self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] planDescription];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscriptionList
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
@@ -181,14 +181,14 @@
                                                       [self.tableView reloadData];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:CountersUpdatedNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENCounters
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       dispatch_async(dispatch_get_main_queue(), ^{
-                                                          NSIndexPath *ipath = [self.tableView indexPathForSelectedRow];
+                                                          NSIndexPath *path = [self.tableView indexPathForSelectedRow];
                                                           [self.tableView reloadData];
-                                                          [self.tableView selectRowAtIndexPath:ipath animated:NO scrollPosition:UITableViewScrollPositionNone];
+                                                          [self.tableView selectRowAtIndexPath:path animated:NO scrollPosition:UITableViewScrollPositionNone];
                                                       });
                                                   }];
 }
@@ -241,7 +241,7 @@
         }
 
         // Disconnect service
-        _currentlySelectedServiceAction = Disconnect;
+        _currentlySelectedServiceAction = SelectedServiceActionDisconnect;
         _currentlySelectedService = [[SelectedService alloc] initWithService:service source:nil subscription:nil];
 
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Disconnect" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
@@ -562,7 +562,7 @@
             }
         } else {
             _currentlySelectedService = selectedService;
-            _currentlySelectedServiceAction = Subscribe;
+            _currentlySelectedServiceAction = SelectedServiceActionSubscribe;
 
             UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Subscribe" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
             if (selectedService.source.valueAllowed) {
@@ -575,7 +575,7 @@
         }
     } else if (self.listMode == SubscriptionListModeManage) {
         _currentlySelectedService = selectedService;
-        _currentlySelectedServiceAction = Unsubscribe;
+        _currentlySelectedServiceAction = SelectedServiceActionUnsubscribe;
 
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Unsubscribe" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
         alert.alertViewStyle = UIAlertViewStyleDefault;
@@ -622,6 +622,8 @@
         case SubscriptionListModeAdd:
             return [self listOfServicesWithList:[SubscriptionManager instance].everythingList];
     }
+
+    return nil;
 }
 
 - (NSArray *)listOfServicesWithList:(SubscriptionList *)list
@@ -796,17 +798,17 @@
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
     if (buttonIndex != [alertView cancelButtonIndex]) {
-        if (_currentlySelectedServiceAction == Subscribe) {
+        if (_currentlySelectedServiceAction == SelectedServiceActionSubscribe) {
             if ([[[alertView textFieldAtIndex:0] text] length] > 0) {
                 [self subscribeToSource:_currentlySelectedService withValue:[[alertView textFieldAtIndex:0] text]];
             } else if (!_currentlySelectedService.source.valueAllowed) {
                 [self subscribeToSource:_currentlySelectedService];
             }
         }
-        if (_currentlySelectedServiceAction == Unsubscribe && _currentlySelectedService.subscription != nil) {
+        if (_currentlySelectedServiceAction == SelectedServiceActionUnsubscribe && _currentlySelectedService.subscription != nil) {
             [self unsubscribeFromSource:_currentlySelectedService];
         }
-        if (_currentlySelectedServiceAction == Disconnect) {
+        if (_currentlySelectedServiceAction == SelectedServiceActionDisconnect) {
             [self disconnectService:_currentlySelectedService.service];
         }
     }
