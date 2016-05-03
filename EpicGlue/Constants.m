@@ -19,16 +19,16 @@ NSString *const UserAgent = @"Epic Glue App";
 #endif
 
 // Keys
-NSString *const kCurrentUser = @"EGCurrentUser";
-NSString *const kUserToken = @"EGUserToken";
-NSString *const kSelectedSource = @"EGSelectedSource";
-NSString *const kSelectedService = @"EGSelectedService";
-NSString *const kSelectedSubscription = @"EGSelectedSubscription";
-NSString *const kOnboardingComplete = @"EGOnboardingComplete";
-NSString *const kSelectedTopBarOption = @"EGSelectedTopBarOption";
-NSString *const kSelectedSideBarOption = @"EGSelectedSideBarOption";
-NSString *const kReadItemIds = @"EGReadItemIds";
-NSString *const kSubscriptionListMode = @"EGSubscriptionListMode";
+NSString *const kCurrentUser = @"kCurrentUser";
+NSString *const kUserToken = @"kUserToken";
+NSString *const kSelectedSource = @"kSelectedSource";
+NSString *const kSelectedService = @"kSelectedService";
+NSString *const kSelectedSubscription = @"kSelectedSubscription";
+NSString *const kOnboardingComplete = @"kOnboardingComplete";
+NSString *const kSelectedTopBarOption = @"kSelectedTopBarOption";
+NSString *const kSelectedSideBarOption = @"kSelectedSideBarOption";
+NSString *const kReadItemIds = @"kReadItemIds";
+NSString *const kSubscriptionListMode = @"kSubscriptionListMode";
 
 // Epic Notifications
 NSString *const ENItems = @"ENItems";
