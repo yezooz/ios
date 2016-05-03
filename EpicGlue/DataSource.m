@@ -13,7 +13,8 @@
 
 @implementation DataSource
 
-- (instancetype)init {
+- (instancetype)init
+{
     self = [super init];
     if (self) {
         _itemIDs = [NSMutableArray array];
@@ -37,53 +38,65 @@
     return self;
 }
 
-- (void)addItem:(Item *)item {
+- (void)addItem:(Item *)item
+{
     [self addItemHash:item.itemId];
 }
 
-- (void)addItemHash:(NSString *)hash {
+- (void)addItemHash:(NSString *)hash
+{
     [self.itemIDs addObject:hash];
 }
 
-- (void)addItemToBlacklist:(Item *)item {
+- (void)addItemToBlacklist:(Item *)item
+{
     [self addItemHashToBlacklist:item.itemId];
 }
 
-- (void)addItemHashToBlacklist:(NSString *)hash {
+- (void)addItemHashToBlacklist:(NSString *)hash
+{
     if (hash != nil) {
         [self.blacklistItemIDs addObject:hash];
     }
 }
 
-- (void)removeItemHashFromBlacklist:(NSString *)hash {
+- (void)removeItemHashFromBlacklist:(NSString *)hash
+{
     [self.blacklistItemIDs removeObject:hash];
 }
 
-- (void)addService:(Service *)service {
+- (void)addService:(Service *)service
+{
     [self.services addObject:service.shortName];
 }
 
-- (void)addSubscription:(Subscription *)subscription {
+- (void)addSubscription:(Subscription *)subscription
+{
     [self.subscriptions addObject:[NSString stringWithFormat:@"%d", subscription.subscriptionId]];
 }
 
-- (void)addSearchQuery:(NSString *)query {
+- (void)addSearchQuery:(NSString *)query
+{
     [self.searchQueries addObject:query];
 }
 
-- (void)addTag:(NSString *)tag {
+- (void)addTag:(NSString *)tag
+{
     [self.tags addObject:tag];
 }
 
-- (void)addAuthor:(NSString *)author {
+- (void)addAuthor:(NSString *)author
+{
     [self.authors addObject:author];
 }
 
-- (void)addMediaType:(NSString *)mediaType {
+- (void)addMediaType:(NSString *)mediaType
+{
     [self.mediaTypes addObject:mediaType];
 }
 
-- (NSString *)buildFilter {
+- (NSString *)buildFilter
+{
     NSMutableArray *filters = [NSMutableArray array];
 
     if ([self.itemIDs count] > 0) {

@@ -10,13 +10,13 @@
 #import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
 #import "RegisterByEmailRequest.h"
-#import "Constants.h"
 #import "DDLogMacros.h"
 #import "Settings.h"
 #import "APIError.h"
 #import "AppDelegate.h"
 
-@interface RegisterViewController () <UITextFieldDelegate> {
+@interface RegisterViewController () <UITextFieldDelegate>
+{
     IBOutlet UITextField *textFieldEmail;
     IBOutlet UITextField *textFieldPassword;
     IBOutlet UITextField *textFieldConfirmPass;
@@ -31,7 +31,8 @@
 
 @implementation RegisterViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
 
     textFieldConfirmPass.delegate = self;
@@ -53,7 +54,8 @@
     [self setNotifications];
 }
 
-- (void)keyboardWillChangeFrame:(NSNotification *)notification {
+- (void)keyboardWillChangeFrame:(NSNotification *)notification
+{
     CGFloat height = [notification.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size.height;
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
     NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue] << 16;
@@ -70,7 +72,8 @@
     }];
 }
 
-- (void)keyboardDidChangeFrame:(NSNotification *)notification {
+- (void)keyboardDidChangeFrame:(NSNotification *)notification
+{
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
     NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue] << 16;
 
@@ -86,7 +89,8 @@
     }];
 }
 
-- (void)dismissKeyboard {
+- (void)dismissKeyboard
+{
     [textFieldEmail resignFirstResponder];
     [textFieldPassword resignFirstResponder];
     [textFieldConfirmPass resignFirstResponder];
@@ -94,7 +98,8 @@
 
 #pragma mark - Button Actions
 
-- (IBAction)buttonRegister:(UIButton *)sender {
+- (IBAction)buttonRegister:(UIButton *)sender
+{
     NSString *emailRegex = @"[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}";
     NSPredicate *emailPredicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", emailRegex];
     NSString *messageAlert;
@@ -132,11 +137,13 @@
     }
 }
 
-- (IBAction)buttonAlreadyAccount:(UIButton *)sender {
+- (IBAction)buttonAlreadyAccount:(UIButton *)sender
+{
     [self.navigationController popViewControllerAnimated:YES];
 }
 
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
     [textFieldEmail resignFirstResponder];
     [textFieldPassword resignFirstResponder];
     [textFieldConfirmPass resignFirstResponder];
@@ -144,7 +151,8 @@
     return YES;
 }
 
-- (void)setNotifications {
+- (void)setNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailSuccess
                                                       object:nil
                                                        queue:nil
@@ -167,7 +175,8 @@
                                                   }];
 }
 
-- (void)transition {
+- (void)transition
+{
     AppDelegate *appDelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];
 
     // Check iPad and iPhone

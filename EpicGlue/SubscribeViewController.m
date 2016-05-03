@@ -13,7 +13,6 @@
 #import "SubscriptionList.h"
 #import "Service.h"
 #import "Source.h"
-#import "Constants.h"
 #import "ServiceViewCell.h"
 
 #import "Subscription.h"
@@ -24,7 +23,8 @@
 #import "UIColor+RGB.h"
 
 
-@interface SubscribeViewController () <UIAlertViewDelegate, SourcesViewCellDelegate> {
+@interface SubscribeViewController () <UIAlertViewDelegate, SourcesViewCellDelegate>
+{
     SubscriptionList *subscriptionListData;
     NSMutableDictionary *dictServiceSubscriptionList;
 
@@ -38,7 +38,8 @@
 
 @implementation SubscribeViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
     dictServiceSubscriptionList = [[NSMutableDictionary alloc] init];
 
@@ -74,18 +75,21 @@
                                                   }];
 }
 
-- (IBAction)buttonDoneAction:(id)sender {
+- (IBAction)buttonDoneAction:(id)sender
+{
     [self.navigationController dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark - Section
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
+{
     return subscriptionListData.count;
 }
 
 // HeaderView
-- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
+{
     Service *service = [subscriptionListData serviceAtIndex:section];
 
     ServiceViewCell *cell = [tableView dequeueReusableCellWithIdentifier:NSStringFromClass([ServiceViewCell class])];
@@ -105,13 +109,15 @@
     return cell;
 }
 
-- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
+{
     return 40;
 }
 
 #pragma mark - Cells
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
     Service *service = [subscriptionListData serviceAtIndex:section];
 
     NSArray *array = dictServiceSubscriptionList[@(service.serviceId)];
@@ -119,7 +125,8 @@
     return array.count;
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
     Service *service = [subscriptionListData serviceAtIndex:indexPath.section];
 
     NSArray *array = dictServiceSubscriptionList[@(service.serviceId)];
@@ -165,7 +172,8 @@
     }
 }
 
-- (void)clickedAddButton:(SourcesViewCell *)cell button:(UIButton *)addButton {
+- (void)clickedAddButton:(SourcesViewCell *)cell button:(UIButton *)addButton
+{
     Source *sourceForRow;
     Service *serviceForRow = [subscriptionListData serviceAtIndex:addButton.tag];
     NSArray *array = dictServiceSubscriptionList[@(serviceForRow.serviceId)];
@@ -208,7 +216,8 @@
     }
 }
 
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
     if (buttonIndex != [alertView cancelButtonIndex]) {
         if (doSubscribe) {
             if (currentSource.valueAllowed && [[[alertView textFieldAtIndex:0] text] length] > 0) {
@@ -223,7 +232,8 @@
     }
 }
 
-- (IBAction)buttonServiceLockUnlock:(UIButton *)sender {
+- (IBAction)buttonServiceLockUnlock:(UIButton *)sender
+{
     Service *service = [subscriptionListData serviceAtIndex:sender.tag];
 
     if (service.isLocked) {

@@ -10,7 +10,6 @@
 #import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
 #import "ECSlidingViewController.h"
-#import "Constants.h"
 #import "DDLogMacros.h"
 #import "Settings.h"
 #import "LoginByEmailRequest.h"
@@ -18,7 +17,8 @@
 #import "AppDelegate.h"
 
 
-@interface LoginViaEmailViewController () <UITextFieldDelegate> {
+@interface LoginViaEmailViewController () <UITextFieldDelegate>
+{
     IBOutlet UILabel *labelError;
 
     IBOutlet UITextField *textFieldEmail;
@@ -30,7 +30,8 @@
 
 @implementation LoginViaEmailViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
     labelError.hidden = YES;
     textFieldEmail.text = @"";
@@ -48,7 +49,8 @@
 }
 
 
-- (void)keyboardWillChangeFrame:(NSNotification *)notification {
+- (void)keyboardWillChangeFrame:(NSNotification *)notification
+{
     CGFloat height = [notification.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size.height;
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
     NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue] << 16;
@@ -64,7 +66,8 @@
     }];
 }
 
-- (void)keyboardDidChangeFrame:(NSNotification *)notification {
+- (void)keyboardDidChangeFrame:(NSNotification *)notification
+{
     CGFloat animationDuration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] floatValue];
     NSInteger animationOption = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue] << 16;
 
@@ -79,14 +82,16 @@
     }];
 }
 
-- (void)dismissKeyboard {
+- (void)dismissKeyboard
+{
     [textFieldEmail resignFirstResponder];
     [textFieldPassword resignFirstResponder];
 }
 
 #pragma mark - ButtonActions
 
-- (IBAction)buttonLogin:(UIButton *)sender {
+- (IBAction)buttonLogin:(UIButton *)sender
+{
     NSString *emailRegex = @"[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}";
     NSPredicate *emailPredicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", emailRegex];
     NSString *messageAlert;
@@ -115,19 +120,22 @@
     }
 }
 
-- (IBAction)buttonDoNotHaveAnAccount:(UIButton *)sender {
+- (IBAction)buttonDoNotHaveAnAccount:(UIButton *)sender
+{
     RegisterViewController *registerController = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([RegisterViewController class])];
     [self.navigationController pushViewController:registerController animated:YES];
 }
 
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
     [textFieldEmail resignFirstResponder];
     [textFieldPassword resignFirstResponder];
 
     return YES;
 }
 
-- (void)setNotifications {
+- (void)setNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserverForName:ENLoginByEmailSuccess
                                                       object:nil
                                                        queue:nil
@@ -150,7 +158,8 @@
                                                   }];
 }
 
-- (void)transition {
+- (void)transition
+{
     // Check iPad and iPhone
 
     AppDelegate *appDelegate = (AppDelegate *) [[UIApplication sharedApplication] delegate];

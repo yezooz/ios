@@ -22,7 +22,8 @@
 
 @implementation SubscriptionManager
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static SubscriptionManager *_instance = nil;
     static dispatch_once_t once;
 
@@ -38,7 +39,8 @@
     return _instance;
 }
 
-- (void)setNotifications {
+- (void)setNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscribeRequest
                                                       object:nil
                                                        queue:nil
@@ -112,13 +114,15 @@
 
 #pragma mark Fetch Subscriptions
 
-- (void)fetch {
+- (void)fetch
+{
     [[HUDNotification instance] displayMessage:@"Loading Subscriptions"];
 
     [[SubscriptionClient instance] getLists];
 }
 
-- (void)removeCurrentKVO {
+- (void)removeCurrentKVO
+{
     for (Service *service in self.everythingList.list) {
         @try {
             [service.counter removeObserver:[SubscriptionManager instance] forKeyPath:@"value"];
@@ -141,7 +145,8 @@
     }
 }
 
-- (void)parseSubscriptions:(JSONResponse *)json {
+- (void)parseSubscriptions:(JSONResponse *)json
+{
     // TODO: refactor, make it one filtered-on-demand list
     SubscriptionList *everythingList = [[SubscriptionList alloc] init];
     SubscriptionList *usersList = [[SubscriptionList alloc] init];
@@ -178,7 +183,8 @@
 - (void)observeValueForKeyPath:(NSString *)keyPath
                       ofObject:(id)object
                         change:(NSDictionary *)change
-                       context:(void *)context {
+                       context:(void *)context
+{
     if ([keyPath isEqualToString:@"value"]) {
         NSInteger old = 0;
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {
@@ -201,11 +207,13 @@
 
 #pragma mark Counters
 
-- (void)fetchCounters {
+- (void)fetchCounters
+{
     [[SubscriptionClient instance] getCounters];
 }
 
-- (void)parseCounters:(NSDictionary *)json {
+- (void)parseCounters:(NSDictionary *)json
+{
     BOOL hasUpdated = NO;
 
     for (NSString *key in [json allKeys]) {

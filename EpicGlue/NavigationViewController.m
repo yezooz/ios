@@ -14,7 +14,8 @@
 
 @implementation NavigationViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
 
 //    [self.navigationBar setBackgroundColor:[UIColor greenColor]];
@@ -23,7 +24,8 @@
 
 }
 
-- (void)didReceiveMemoryWarning {
+- (void)didReceiveMemoryWarning
+{
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
 }

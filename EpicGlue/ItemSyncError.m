@@ -6,7 +6,8 @@
 #import "ItemSyncError.h"
 
 
-@implementation ItemSyncError {
+@implementation ItemSyncError
+{
 
 }
 @end

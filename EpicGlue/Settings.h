@@ -15,7 +15,7 @@ static const DDLogLevel ddLogLevel =
 #ifdef DEBUG
         DDLogLevelAll;
 #else
-        DDLogLevelError;
+DDLogLevelError;
 #endif
 
 @interface Settings : NSObject

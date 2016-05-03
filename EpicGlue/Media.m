@@ -10,7 +10,8 @@
 
 @implementation Media
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
 
     NSMutableArray *images = [NSMutableArray array];
@@ -28,15 +29,18 @@
     return self;
 }
 
-- (NSInteger)numberOfImages {
+- (NSInteger)numberOfImages
+{
     return [self.images count];
 }
 
-- (NSInteger)numberOfVideos {
+- (NSInteger)numberOfVideos
+{
     return [self.videos count];
 }
 
-- (Image *)largeImage {
+- (Image *)largeImage
+{
     for (Image *img in self.images) {
         if (img.sizeName == Large) {
             return img;
@@ -46,7 +50,8 @@
     return [self mediumImage];
 }
 
-- (Image *)mediumImage {
+- (Image *)mediumImage
+{
     for (Image *img in self.images) {
         if (img.sizeName == Medium) {
             return img;
@@ -56,7 +61,8 @@
     return [self smallImage];
 }
 
-- (Image *)smallImage {
+- (Image *)smallImage
+{
     for (Image *img in self.images) {
         if (img.sizeName == Small) {
             return img;
@@ -66,7 +72,8 @@
     return nil;
 }
 
-- (Video *)largeVideo {
+- (Video *)largeVideo
+{
     for (Video *vid in self.videos) {
         if (vid.sizeName == Large) {
             return vid;
@@ -76,7 +83,8 @@
     return [self mediumVideo];
 }
 
-- (Video *)mediumVideo {
+- (Video *)mediumVideo
+{
     for (Video *vid in self.videos) {
         if (vid.sizeName == Medium) {
             return vid;
@@ -86,7 +94,8 @@
     return [self smallVideo];
 }
 
-- (Video *)smallVideo {
+- (Video *)smallVideo
+{
     for (Video *vid in self.videos) {
         if (vid.sizeName == Small) {
             return vid;

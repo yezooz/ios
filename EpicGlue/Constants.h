@@ -22,25 +22,29 @@
 #define YouTube @"yt"
 #define RSS @"rss"
 
-typedef NS_ENUM(NSInteger, SelectedTab) {
+typedef NS_ENUM(NSInteger, SelectedTab)
+{
     SelectedTabUnread,
     SelectedTabGlued
 };
 
-typedef NS_ENUM(NSInteger, MediaSize) {
+typedef NS_ENUM(NSInteger, MediaSize)
+{
     MediaSizeSmall,
     MediaSizeMedium,
     MediaSizeLarge,
     MediaSizeUnknown
 };
 
-typedef NS_ENUM(NSInteger, SelectedServiceAction) {
+typedef NS_ENUM(NSInteger, SelectedServiceAction)
+{
     SelectedServiceActionSubscribe,
     SelectedServiceActionUnsubscribe,
     SelectedServiceActionDisconnect
 };
 
-typedef NS_ENUM(NSInteger, SubscriptionListMode) {
+typedef NS_ENUM(NSInteger, SubscriptionListMode)
+{
     SubscriptionListModeUnread,
     SubscriptionListModeGlued,
     SubscriptionListModeManage,

@@ -7,7 +7,8 @@
 
 #import "PayViewController.h"
 
-@interface PayViewController () {
+@interface PayViewController ()
+{
     IBOutlet UIButton *buttonClose;
 
     IBOutlet UIView *borderView;
@@ -18,7 +19,8 @@
 
 @implementation PayViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
     // Do any additional setup after loading the view.
     buttonClose.hidden = YES;
@@ -33,7 +35,8 @@
     [buttonClose.layer setShadowOpacity:0.5];
 }
 
-- (void)didReceiveMemoryWarning {
+- (void)didReceiveMemoryWarning
+{
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
 }
@@ -50,27 +53,33 @@
 
 #pragma mark- Buttons Actions
 
-- (IBAction)buttonDismiss:(UIButton *)sender {
+- (IBAction)buttonDismiss:(UIButton *)sender
+{
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
-- (IBAction)buttonPlanA:(UIButton *)sender {
+- (IBAction)buttonPlanA:(UIButton *)sender
+{
     [self hideView];
 }
 
-- (IBAction)buttonPlanB:(UIButton *)sender {
+- (IBAction)buttonPlanB:(UIButton *)sender
+{
     [self hideView];
 }
 
-- (IBAction)buttonPlanC:(UIButton *)sender {
+- (IBAction)buttonPlanC:(UIButton *)sender
+{
     [self hideView];
 }
 
-- (IBAction)buttonClose:(UIButton *)sender {
+- (IBAction)buttonClose:(UIButton *)sender
+{
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
-- (void)hideView {
+- (void)hideView
+{
     labelMessage.text = @"Thank You";
     labelMessage.textAlignment = NSTextAlignmentCenter;
     buttonClose.hidden = NO;

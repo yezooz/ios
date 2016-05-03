@@ -9,11 +9,13 @@
 
 @implementation InstagramService
 
-+ (NSString *)name {
++ (NSString *)name
+{
     return @"Instagram";
 }
 
-- (NSURL *)authUrl {
+- (NSURL *)authUrl
+{
     NSString *baseUrl = @"https://api.instagram.com/oauth/authorize";
     NSString *url = [NSString stringWithFormat:@"%@?client_id=%@&redirect_uri=%@&response_type=code", baseUrl,
                                                [self clientId], [self callbackUrl]];
@@ -21,7 +23,8 @@
     return [NSURL URLWithString:url];
 }
 
-- (void)processResponse:(NSDictionary *)response {
+- (void)processResponse:(NSDictionary *)response
+{
     // TODO: need an object to hold these values
     // TODO: submit to server
 
@@ -36,7 +39,8 @@
     };
 }
 
-- (NSDictionary *)toPayload {
+- (NSDictionary *)toPayload
+{
     return @{
             @"service" : @"instagram",
             @"username" : self.user[@"username"],
@@ -45,11 +49,13 @@
     };
 }
 
-- (NSURL *)accessTokenUrl {
+- (NSURL *)accessTokenUrl
+{
     return [NSURL URLWithString:@"https://api.instagram.com/oauth/access_token"];
 }
 
-- (NSString *)clientId {
+- (NSString *)clientId
+{
 #ifdef DEBUG
     return @"9fb281a3fc0b4fb383c1767e0623f671";
 #else
@@ -57,7 +63,8 @@
 #endif
 }
 
-- (NSString *)clientSecret {
+- (NSString *)clientSecret
+{
 #ifdef DEBUG
     return @"269931ada8484bb39a51f961abb34ad9";
 #else
@@ -65,11 +72,13 @@
 #endif
 }
 
-- (NSString *)callbackUrl {
+- (NSString *)callbackUrl
+{
     return @"epicglue://instagram";
 }
 
-- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success {
+- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success
+{
     ServiceUserInfo *userInfo = [[ServiceUserInfo alloc] init];
     // TEMP
     userInfo.userId = self.user[@"id"];

@@ -17,7 +17,8 @@
 
 @implementation PlanListCollectionViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([PlanCollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class])];
 
@@ -26,15 +27,18 @@
 
 #pragma mark <UICollectionViewDataSource>
 
-- (NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView {
+- (NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView
+{
     return 1;
 }
 
-- (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
+- (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section
+{
     return [[[UserManager instance] getPlans] count];
 }
 
-- (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
+- (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
+{
     PlanCollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class]) forIndexPath:indexPath];
 
     Plan *plan = [[UserManager instance] getPlans][(NSUInteger) indexPath.row];
@@ -75,7 +79,8 @@
 
 #pragma mark <UICollectionViewDelegate>
 
-- (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath {
+- (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath
+{
     NSMutableString *stringMutable;
     NSDictionary *planDict = [[UserManager instance] getPlans][(NSUInteger) indexPath.row];
     NSArray *stringArray = [planDict valueForKey:@"benefits"];
@@ -86,7 +91,8 @@
     return itemCellSize;
 }
 
-- (IBAction)backButtonAction:(id)sender {
+- (IBAction)backButtonAction:(id)sender
+{
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 

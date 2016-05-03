@@ -9,11 +9,13 @@
 
 @implementation ProductHuntService
 
-+ (NSString *)name {
++ (NSString *)name
+{
     return @"product_hunt";
 }
 
-- (NSURL *)authUrl {
+- (NSURL *)authUrl
+{
     NSString *baseUrl = @"https://api.producthunt.com/v1/oauth/authorize";
     NSString *url = [NSString stringWithFormat:@"%@?client_id=%@&redirect_uri=%@&response_type=code&scope=public+private", baseUrl,
                                                [self clientId], [self callbackUrl]];
@@ -22,7 +24,8 @@
     return [NSURL URLWithString:url];
 }
 
-- (void)processResponse:(NSDictionary *)response {
+- (void)processResponse:(NSDictionary *)response
+{
 //    "access_token" = 69f97cc9f84d7678ece3a37fde028b8b3898eb6e3f6d2a20a25c81cafab4acff;
 //    "expires_in" = 5184000;
 //    "scope" = "public private";
@@ -41,7 +44,8 @@
     self.expiresIn = [f numberFromString:response[@"expires_in"]];
 }
 
-- (NSDictionary *)toPayload {
+- (NSDictionary *)toPayload
+{
     NSDate *expiryDate = [NSDate dateWithTimeIntervalSinceNow:[self.expiresIn integerValue]];
 
     // TODO: request user
@@ -74,11 +78,13 @@
     success(nil);
 }
 
-- (NSURL *)accessTokenUrl {
+- (NSURL *)accessTokenUrl
+{
     return [NSURL URLWithString:@"https://api.producthunt.com/v1/oauth/token"];
 }
 
-- (NSString *)clientId {
+- (NSString *)clientId
+{
 #ifdef DEBUG
     return @"4860891ff86ee932071e1a4c0baa6bfbcb99b377c0d4e6e7535dd02719e05de8";
 #else
@@ -86,7 +92,8 @@
 #endif
 }
 
-- (NSString *)clientSecret {
+- (NSString *)clientSecret
+{
 #ifdef DEBUG
     return @"37c646b2137ba823737eb8f1527eb59cfa5949b1cae5a686cf7bcb989df5a588";
 #else
@@ -94,7 +101,8 @@
 #endif
 }
 
-- (NSString *)callbackUrl {
+- (NSString *)callbackUrl
+{
     return @"epicglue://product_hunt";
 }
 

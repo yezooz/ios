@@ -8,7 +8,8 @@
 
 @implementation Plan
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
 
     _name = json[@"name"];
@@ -22,15 +23,18 @@
     return self;
 }
 
-- (BOOL)isFree {
+- (BOOL)isFree
+{
     return [_price isEqualToNumber:@(0.0)];
 }
 
-- (BOOL)isPurchasable {
+- (BOOL)isPurchasable
+{
     return [_productId isEqualToString:@""];
 }
 
-- (NSString *)priceString {
+- (NSString *)priceString
+{
     if (_price == nil) {
         return @"Free";
     }

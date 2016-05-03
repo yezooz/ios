@@ -7,7 +7,8 @@
 #import "SubscribeRequest.h"
 
 
-@implementation SubscribeRequest {
+@implementation SubscribeRequest
+{
 
 @private
     NSInteger _sourceId;
@@ -18,11 +19,13 @@
 @synthesize profileId = _profileId;
 @synthesize value = _value;
 
-+ (id)fromJSON:(NSDictionary *)json {
++ (id)fromJSON:(NSDictionary *)json
+{
     return [[SubscribeRequest alloc] initWithJSON:json];
 }
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _sourceId = [json[@"source_id"] integerValue];
     _profileId = [json[@"profile_id"] integerValue];
@@ -31,7 +34,8 @@
     return self;
 }
 
-- (BOOL)isValid {
+- (BOOL)isValid
+{
     return self.sourceId != 0;
 }
 

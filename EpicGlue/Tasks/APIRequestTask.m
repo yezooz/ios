@@ -6,7 +6,8 @@
 #import "APIRequestTask.h"
 
 
-@implementation APIRequestTask {
+@implementation APIRequestTask
+{
 
 }
 @end

@@ -10,7 +10,8 @@
 
 @implementation NavigationBar
 
-- (CGSize)sizeThatFits:(CGSize)size {
+- (CGSize)sizeThatFits:(CGSize)size
+{
     CGSize sizeThatFits = [super sizeThatFits:size];
 
     sizeThatFits.height = 60;
@@ -18,7 +19,8 @@
     return sizeThatFits;
 }
 
-- (void)layoutSubviews {
+- (void)layoutSubviews
+{
     [super layoutSubviews];
 
     Class UINavigationButtonClass = NSClassFromString(@"UINavigationButton");

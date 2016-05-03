@@ -8,7 +8,8 @@
 
 @implementation Helpers
 
-+ (MediaSize)mediaSizeByString:(NSString *)name {
++ (MediaSize)mediaSizeByString:(NSString *)name
+{
     if ([name isEqualToString:@"large"]) {
         return Large;
     }

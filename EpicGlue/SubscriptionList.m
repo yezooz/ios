@@ -8,14 +8,16 @@
 #import "Service.h"
 
 
-@implementation SubscriptionList {
+@implementation SubscriptionList
+{
 
 @private
     NSMutableArray *_list;
 }
 @synthesize list = _list;
 
-- (id)init {
+- (id)init
+{
     self = [super init];
     if (self) {
         self.list = [NSMutableArray array];
@@ -24,15 +26,18 @@
     return self;
 }
 
-- (Service *)serviceAtIndex:(NSInteger)index {
+- (Service *)serviceAtIndex:(NSInteger)index
+{
     return self.list[(NSUInteger) index];
 }
 
-- (void)addService:(Service *)service {
+- (void)addService:(Service *)service
+{
     [self.list addObject:service];
 }
 
-- (NSInteger)count {
+- (NSInteger)count
+{
     return [self.list count];
 }
 
