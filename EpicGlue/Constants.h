@@ -69,7 +69,7 @@ FOUNDATION_EXPORT NSString *const ENItems;
 FOUNDATION_EXPORT NSString *const ENOlderItems;
 FOUNDATION_EXPORT NSString *const ENNewerItems;
 FOUNDATION_EXPORT NSString *const ENCounters;
-FOUNDATION_EXPORT NSString *const ENSubscriptionsList;
+FOUNDATION_EXPORT NSString *const ENSubscriptionList;
 FOUNDATION_EXPORT NSString *const ENSubscribed;
 FOUNDATION_EXPORT NSString *const ENUnsubscribed;
 FOUNDATION_EXPORT NSString *const ENReadAllItems;

@@ -788,11 +788,11 @@
 #pragma mark - Notifications
 
 - (void)setNotifications {
-    [[NSNotificationCenter defaultCenter] addObserverForName:NewItemsNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENItems
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", NewItemsNotification);
+                                                      DDLogInfo(@"%@", notification.name);
 
                                                       self.viewInTransition = YES;
 
@@ -813,11 +813,11 @@
                                                       [[HUDNotification instance] hide];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:NewerItemsAvailableNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENNewerItems
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", NewerItemsAvailableNotification);
+                                                      DDLogInfo(@"%@", notification.name);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance].currentItemList prependItems:itemList];
@@ -829,11 +829,11 @@
                                                       [[HUDNotification instance] hide];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:OlderItemsAvailableNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENOlderItems
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", OlderItemsAvailableNotification);
+                                                      DDLogInfo(@"%@", notification.name);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance].currentItemList appendItems:itemList];
@@ -846,42 +846,63 @@
                                                   }];
 
     // Enter Foreground Method
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillResignActiveNotification object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIApplicationWillTerminateNotification object:nil];
-//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(syncReadItems) name:UIDeviceOrientationDidChangeNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(syncReadItems)
+                                                 name:UIApplicationWillResignActiveNotification
+                                               object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(syncReadItems)
+                                                 name:UIApplicationWillTerminateNotification
+                                               object:nil];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"UIApplicationWillEnterForegroundNotification");
+    [[NSNotificationCenter defaultCenter]
+            addObserverForName:UIApplicationWillEnterForegroundNotification
+                        object:nil
+                         queue:nil
+                    usingBlock:^(NSNotification *note) {
+                        DDLogInfo(note.name);
 
-        self.viewInTransition = NO;
-    }];
+                        self.viewInTransition = NO;
+                    }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"UIApplicationDidBecomeActiveNotification");
+    [[NSNotificationCenter defaultCenter]
+            addObserverForName:UIApplicationDidBecomeActiveNotification
+                        object:nil
+                         queue:nil
+                    usingBlock:^(NSNotification *note) {
+                        DDLogInfo(note.name);
 
-        if ([[[ItemManager instance] currentItemList] count] > 0) {
-            [self refresh];
-            [self scrollToTop];
-            [self.collectionView reloadData];
-        }
+                        if ([[[ItemManager instance] currentItemList] count] > 0) {
+                            [self refresh];
+                            [self scrollToTop];
+                            [self.collectionView reloadData];
+                        }
 
-        self.viewInTransition = NO;
-    }];
+                        self.viewInTransition = NO;
+                    }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"UIApplicationDidEnterBackgroundNotification");
+    [[NSNotificationCenter defaultCenter]
+            addObserverForName:UIApplicationDidEnterBackgroundNotification
+                        object:nil
+                         queue:nil
+                    usingBlock:^(NSNotification *note) {
+                        DDLogInfo(note.name);
 
-        self.viewInTransition = YES;
-    }];
+                        self.viewInTransition = YES;
+                    }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil usingBlock:^(NSNotification *note) {
-        DDLogInfo(@"UIApplicationWillResignActiveNotification");
+    [[NSNotificationCenter defaultCenter]
+            addObserverForName:UIApplicationWillResignActiveNotification
+                        object:nil
+                         queue:nil
+                    usingBlock:^(NSNotification *note) {
+                        DDLogInfo(note.name);
 
-        [[CurrentSession instance] setReadItemIds:[[[ItemManager instance] readItems] getList]];
+                        [[CurrentSession instance] setReadItemIds:[[[ItemManager instance] readItems] getList]];
 
-        [self syncReadItems];
-        [self.collectionView reloadData];
-    }];
+                        [self syncReadItems];
+                        [self.collectionView reloadData];
+                    }];
 }
 
 #pragma mark - Menu Button Actions
@@ -904,14 +925,14 @@
     isGlue = NO;
     isTeeth = YES;
     [self.gluedButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    // TODO: use helper
     [self.unreadButton setTitleColor:[UIColor fromIntegerRed:255 Green:229 Blue:127] forState:UIControlStateNormal];
     self.unreadButton.userInteractionEnabled = NO;
     self.gluedButton.userInteractionEnabled = YES;
 
-    [CurrentSession instance].selectedTopBarOption = Unread;
+    // TODO: Use CurrentSession in both instances? Unify!
+    [CurrentSession instance].selectedTopBarOption = SelectedTabUnread;
     [self hideSearchBar];
-    [ItemManager instance].selectedTab = Unread;
+    [ItemManager instance].selectedTab = SelectedTabUnread;
 
     [[ItemManager instance] load];
     [self scrollToTop];
@@ -930,9 +951,10 @@
     self.unreadButton.userInteractionEnabled = YES;
     self.gluedButton.userInteractionEnabled = NO;
 
-    [CurrentSession instance].selectedTopBarOption = Glued;
+    // TODO: Use CurrentSession in both instances? Unify!
+    [CurrentSession instance].selectedTopBarOption = SelectedTabGlued;
     [self hideSearchBar];
-    [ItemManager instance].selectedTab = Glued;
+    [ItemManager instance].selectedTab = SelectedTabGlued;
 
     [[ItemManager instance] load];
     [self scrollToTop];

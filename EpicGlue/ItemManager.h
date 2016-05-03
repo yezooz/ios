@@ -30,6 +30,8 @@
 
 - (void)load;
 
+- (void)loadDataSource:(DataSource *)dataSource;
+
 - (void)loadEarlier;
 
 - (void)loadLater;
