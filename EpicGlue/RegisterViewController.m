@@ -9,7 +9,6 @@
 #import "ECSlidingViewController.h"
 #import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
-#import "DDLogMacros.h"
 #import "AppDelegate.h"
 
 @interface RegisterViewController () <UITextFieldDelegate>
@@ -155,7 +154,7 @@
 //                                                      object:nil
 //                                                       queue:nil
 //                                                  usingBlock:^(NSNotification *notification) {
-//                                                      DDLogInfo(@"%@", ENRegisterByEmailSuccess);
+//                                                      DDLogVerbose(@"%@", notification.name);
 //
 //                                                      [self transition];
 //                                                  }];
@@ -164,7 +163,7 @@
 //                                                      object:nil
 //                                                       queue:nil
 //                                                  usingBlock:^(NSNotification *notification) {
-//                                                      DDLogInfo(@"%@", ENRegisterByEmailFailure);
+//                                                      DDLogVerbose(@"%@", notification.name);
 //
 //                                                      APIError *err = notification.object;
 //

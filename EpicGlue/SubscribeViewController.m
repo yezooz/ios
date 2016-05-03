@@ -67,7 +67,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       [self.tableView reloadData];
 

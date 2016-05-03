@@ -12,7 +12,6 @@
 #import "Settings.h"
 #import "CurrentSession.h"
 #import "UserClient.h"
-#import "RegisterByEmailRequest.h"
 #import "LoginByEmailResponse.h"
 #import "RefreshProfileResponse.h"
 #import "IAPHelper.h"
@@ -183,7 +182,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       if ([notification.object isKindOfClass:[RefreshProfileResponse class]]) {
                                                           RefreshProfileResponse *res = notification.object;
@@ -197,7 +196,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       if ([notification.object isKindOfClass:[RegisterByDeviceIdResponse class]]) {
                                                           RegisterByDeviceIdResponse *res = notification.object;
@@ -215,7 +214,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENPaymentsAcknowledged);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       // Because it's not directly connected with backend, there is a risk
                                                       // that backend reads different list than SKPaymentQueue. It would result
