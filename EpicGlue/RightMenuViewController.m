@@ -34,6 +34,7 @@
 #import "TwitterService.h"
 #import "ProductHuntService.h"
 #import "RedditService.h"
+#import "RefreshProfileResponse.h"
 
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
@@ -168,15 +169,25 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      self.labelUsername.text = [NSString stringWithFormat:@"%@ Plan", [[[[UserManager instance] user] plan] name]];
-                                                      self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] planDescription];
+                                                      DDLogVerbose(@"%@", notification.name);
+
+                                                      if ([notification.object isKindOfClass:[RefreshProfileResponse class]]) {
+                                                          RefreshProfileResponse *res = notification.object;
+
+                                                          self.labelUsername.text = [NSString stringWithFormat:@"%@ Plan", res.user.plan.name];
+                                                          self.labelCurrentPlan.text = res.user.plan.planDescription;
+                                                      } else if ([notification.object isKindOfClass:[NSError class]]) {
+                                                          DDLogError(@"%@ error: %@", notification.name, ((NSError *) notification.object).localizedDescription);
+                                                      } else {
+                                                          DDLogError(@"Unknown error in %@", notification.name);
+                                                      }
                                                   }];
 
     [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscriptionList
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       [self.tableView reloadData];
                                                   }];
@@ -185,6 +196,8 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
+                                                      DDLogVerbose(@"%@", notification.name);
+
                                                       dispatch_async(dispatch_get_main_queue(), ^{
                                                           NSIndexPath *path = [self.tableView indexPathForSelectedRow];
                                                           [self.tableView reloadData];
