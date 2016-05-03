@@ -7,7 +7,9 @@
 
 
 @implementation UnsubscribeResponse
+{
 
+}
 + (id)fromJSON:(JSONResponse *)json
 {
     return [[UnsubscribeResponse alloc] init];

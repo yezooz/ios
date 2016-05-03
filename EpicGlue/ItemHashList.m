@@ -7,6 +7,12 @@
 
 
 @implementation ItemHashList
+{
+
+@private
+    NSMutableArray *_array;
+}
+@synthesize array = _array;
 
 - (id)init
 {

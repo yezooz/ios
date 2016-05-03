@@ -11,6 +11,11 @@
 
 
 @implementation ItemList
+{
+@private
+    NSMutableArray *_list;
+}
+@synthesize list = _list;
 
 - (ItemList *)init
 {

@@ -11,6 +11,9 @@
 
 
 @implementation SyncItemClient
+{
+
+}
 
 + (instancetype)instance
 {

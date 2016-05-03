@@ -7,6 +7,13 @@
 
 
 @implementation Payload
+{
+
+@private
+    NSDictionary *_dict;
+}
+
+@synthesize dict = _dict;
 
 + (Payload *)withDictionary:(NSDictionary *)dict
 {

@@ -18,6 +18,9 @@
 
 
 @implementation UserClient
+{
+
+}
 
 + (instancetype)instance
 {
@@ -35,10 +38,10 @@
 {
     [self GET:[self getURLWithSuffix:@"me"]
     onSuccess:^(JSONResponse *json) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshedProfile object:[RefreshProfileResponse fromJSON:json]];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileResponse object:[RefreshProfileResponse fromJSON:json]];
     }
     onFailure:^(APIError *error) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshedProfile object:error];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileResponse object:[RefreshProfileResponse fromError:error]];
     }];
 }
 
@@ -49,10 +52,10 @@
     [self POST:[self getURLWithSuffix:@"register/device"]
    withPayload:payload
      onSuccess:^(JSONResponse *json) {
-         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisteredDevice object:[RegisterByDeviceIdResponse fromJSON:json]];
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdResponse object:[RegisterByDeviceIdResponse fromJSON:json]];
      }
      onFailure:^(APIError *error) {
-         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisteredDevice object:error];
+         [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdResponse object:[RegisterByDeviceIdResponse fromError:error]];
      }];
 }
 

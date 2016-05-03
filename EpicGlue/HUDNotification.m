@@ -39,7 +39,7 @@
 
 - (void)displayMessage:(NSString *)msg
 {
-    DDLogInfo(@"HUD inProgress=%ld (show)", (long) self.inProgress);
+    DDLogInfo(@"HUD inProgress=%d (show)", self.inProgress);
 
     if (self.inProgress == 0) {
         MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.window animated:YES];
@@ -52,7 +52,7 @@
 
 - (void)hide
 {
-    DDLogInfo(@"HUD inProgress=%ld (hide)", (long) self.inProgress);
+    DDLogInfo(@"HUD inProgress=%d (hide)", self.inProgress);
 
     self.inProgress--;
 

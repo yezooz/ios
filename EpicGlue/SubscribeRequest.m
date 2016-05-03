@@ -8,6 +8,16 @@
 
 
 @implementation SubscribeRequest
+{
+
+@private
+    NSInteger _sourceId;
+    NSInteger _profileId;
+    NSString *_value;
+}
+@synthesize sourceId = _sourceId;
+@synthesize profileId = _profileId;
+@synthesize value = _value;
 
 + (id)fromJSON:(NSDictionary *)json
 {

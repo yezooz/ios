@@ -30,7 +30,8 @@
 
 @implementation ItemManager
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static ItemManager *_instance = nil;
     static dispatch_once_t once;
 
@@ -67,18 +68,21 @@
     return _instance;
 }
 
-- (int)count {
+- (int)count
+{
     return (int) [self.currentItemList count];
 }
 
-- (void)load {
+- (void)load
+{
     [[ItemClient instance] getItems:[self.dataSource buildFilter]
                           onSuccess:nil
                           onFailure:nil
                              notify:nil];
 }
 
-- (void)loadDataSource:(DataSource *)dataSource {
+- (void)loadDataSource:(DataSource *)dataSource
+{
     [[ItemClient instance] getItems:[dataSource buildFilter]
                           onSuccess:nil
                           onFailure:nil
@@ -86,7 +90,8 @@
 }
 
 
-- (void)loadEarlier {
+- (void)loadEarlier
+{
     dispatch_async(self.itemManagerQueue, ^{
         [self.dataSource setAfter:nil];
         [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
@@ -96,7 +101,8 @@
     });
 }
 
-- (void)loadLater {
+- (void)loadLater
+{
     dispatch_async(self.itemManagerQueue, ^{
         [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
         [self.dataSource setBefore:nil];
@@ -106,7 +112,8 @@
     });
 }
 
-- (void)readAll {
+- (void)readAll
+{
     [[SyncItemClient instance] readAll:self.dataSource
                              onSuccess:^(JSONResponse *json) {
                                  [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:[[ItemList alloc] init]];
@@ -120,7 +127,8 @@
                                 notify:nil];
 }
 
-- (void)glueItem:(Item *)item {
+- (void)glueItem:(Item *)item
+{
     [[HUDNotification instance] displayMessage:@"Glue item"];
 
     [[SyncItemClient instance] glueItem:item
@@ -134,7 +142,8 @@
                               } notify:nil];
 }
 
-- (void)unglueItem:(Item *)item {
+- (void)unglueItem:(Item *)item
+{
     [[HUDNotification instance] displayMessage:@"Unglue item"];
 
     [[SyncItemClient instance] unglueItem:item
@@ -149,7 +158,8 @@
                                    notify:nil];
 }
 
-- (void)addReadItem:(Item *)item {
+- (void)addReadItem:(Item *)item
+{
     if (item == nil) {
         return;
     }
@@ -182,7 +192,8 @@
     }
 }
 
-- (void)syncReadItems {
+- (void)syncReadItems
+{
     dispatch_async(self.itemManagerQueue, ^{
         if ([self.readItems count] == 0) {
             return;
@@ -211,7 +222,8 @@
 
 // TODO: simplify 3 methods below
 
-- (void)setNewDataSource {
+- (void)setNewDataSource
+{
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -229,7 +241,8 @@
     [self setDataSource:ds];
 }
 
-- (void)setNewDataSourceWithSubscription:(Subscription *)subscription {
+- (void)setNewDataSourceWithSubscription:(Subscription *)subscription
+{
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -248,7 +261,8 @@
     [self setDataSource:ds];
 }
 
-- (void)setNewDataSourceWithService:(Service *)service {
+- (void)setNewDataSourceWithService:(Service *)service
+{
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -267,7 +281,8 @@
     [self setDataSource:ds];
 }
 
-- (void)setSelectedTab:(SelectedTab)newSelectedTab {
+- (void)setSelectedTab:(SelectedTab)newSelectedTab
+{
     _selectedTab = newSelectedTab;
 
     [self.dataSource setBefore:nil];
@@ -284,7 +299,8 @@
     [[SubscriptionManager instance] fetchCounters];
 }
 
-- (void)setCurrentItemList:(ItemList *)currentItemList {
+- (void)setCurrentItemList:(ItemList *)currentItemList
+{
     _currentItemList = currentItemList;
     // Cleared currentReadItemList
     _currentReadItemList = [[ItemHashList alloc] init];

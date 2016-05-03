@@ -34,7 +34,6 @@
 #import "TwitterService.h"
 #import "ProductHuntService.h"
 #import "RedditService.h"
-#import "RefreshProfileResponse.h"
 
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
@@ -113,7 +112,7 @@
     // TableView
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
-    [[SubscriptionManager instance] fetch];
+    [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
 }
 
 - (void)viewDidLayoutSubviews
@@ -165,43 +164,31 @@
 
 - (void)setNotifications
 {
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshedProfile
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
-
-                                                      if ([notification.object isKindOfClass:[RefreshProfileResponse class]]) {
-                                                          RefreshProfileResponse *res = notification.object;
-
-                                                          self.labelUsername.text = [NSString stringWithFormat:@"%@ Plan", res.user.plan.name];
-                                                          self.labelCurrentPlan.text = res.user.plan.planDescription;
-                                                      } else if ([notification.object isKindOfClass:[NSError class]]) {
-                                                          DDLogError(@"%@ error: %@", notification.name, ((NSError *) notification.object).localizedDescription);
-                                                      } else {
-                                                          DDLogError(@"Unknown error in %@", notification.name);
-                                                      }
+                                                      self.labelUsername.text = [NSString stringWithFormat:@"%@ Plan", [[[[UserManager instance] user] plan] name]];
+                                                      self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] planDescription];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscriptionList
+    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
+                                                      DDLogInfo(@"%@", notification.name);
 
                                                       [self.tableView reloadData];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENCounters
+    [[NSNotificationCenter defaultCenter] addObserverForName:CountersUpdatedNotification
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
-
                                                       dispatch_async(dispatch_get_main_queue(), ^{
-                                                          NSIndexPath *path = [self.tableView indexPathForSelectedRow];
+                                                          NSIndexPath *ipath = [self.tableView indexPathForSelectedRow];
                                                           [self.tableView reloadData];
-                                                          [self.tableView selectRowAtIndexPath:path animated:NO scrollPosition:UITableViewScrollPositionNone];
+                                                          [self.tableView selectRowAtIndexPath:ipath animated:NO scrollPosition:UITableViewScrollPositionNone];
                                                       });
                                                   }];
 }
@@ -254,7 +241,7 @@
         }
 
         // Disconnect service
-        _currentlySelectedServiceAction = SelectedServiceActionDisconnect;
+        _currentlySelectedServiceAction = Disconnect;
         _currentlySelectedService = [[SelectedService alloc] initWithService:service source:nil subscription:nil];
 
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Disconnect" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
@@ -575,7 +562,7 @@
             }
         } else {
             _currentlySelectedService = selectedService;
-            _currentlySelectedServiceAction = SelectedServiceActionSubscribe;
+            _currentlySelectedServiceAction = Subscribe;
 
             UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Subscribe" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
             if (selectedService.source.valueAllowed) {
@@ -588,7 +575,7 @@
         }
     } else if (self.listMode == SubscriptionListModeManage) {
         _currentlySelectedService = selectedService;
-        _currentlySelectedServiceAction = SelectedServiceActionUnsubscribe;
+        _currentlySelectedServiceAction = Unsubscribe;
 
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Unsubscribe" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
         alert.alertViewStyle = UIAlertViewStyleDefault;
@@ -635,8 +622,6 @@
         case SubscriptionListModeAdd:
             return [self listOfServicesWithList:[SubscriptionManager instance].everythingList];
     }
-
-    return nil;
 }
 
 - (NSArray *)listOfServicesWithList:(SubscriptionList *)list
@@ -811,17 +796,17 @@
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
     if (buttonIndex != [alertView cancelButtonIndex]) {
-        if (_currentlySelectedServiceAction == SelectedServiceActionSubscribe) {
+        if (_currentlySelectedServiceAction == Subscribe) {
             if ([[[alertView textFieldAtIndex:0] text] length] > 0) {
                 [self subscribeToSource:_currentlySelectedService withValue:[[alertView textFieldAtIndex:0] text]];
             } else if (!_currentlySelectedService.source.valueAllowed) {
                 [self subscribeToSource:_currentlySelectedService];
             }
         }
-        if (_currentlySelectedServiceAction == SelectedServiceActionUnsubscribe && _currentlySelectedService.subscription != nil) {
+        if (_currentlySelectedServiceAction == Unsubscribe && _currentlySelectedService.subscription != nil) {
             [self unsubscribeFromSource:_currentlySelectedService];
         }
-        if (_currentlySelectedServiceAction == SelectedServiceActionDisconnect) {
+        if (_currentlySelectedServiceAction == Disconnect) {
             [self disconnectService:_currentlySelectedService.service];
         }
     }

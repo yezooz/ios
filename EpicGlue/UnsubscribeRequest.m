@@ -7,6 +7,14 @@
 
 
 @implementation UnsubscribeRequest
+{
+
+@private
+
+    NSNumber *_userSubId;
+}
+
+@synthesize userSubId = _userSubId;
 
 + (id)fromJSON:(NSDictionary *)json
 {
