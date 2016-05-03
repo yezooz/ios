@@ -218,18 +218,27 @@
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
+    SubscribeRequest *request = nil;
+
     if (buttonIndex != [alertView cancelButtonIndex]) {
         if (doSubscribe) {
             if (currentSource.valueAllowed && [[[alertView textFieldAtIndex:0] text] length] > 0) {
-                [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId), @"value" : [[alertView textFieldAtIndex:0] text]}]];
+                request = [SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId), @"value" : [[alertView textFieldAtIndex:0] text]}]
             } else if (!currentSource.valueAllowed) {
-                [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeRequest object:[SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId)}]];
+                request = [SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId)}];
             }
         }
         if (doUnsubscribe && currentSub != nil) {
-            [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeRequest object:[UnsubscribeRequest fromJSON:@{@"id" : @(currentSub.subscriptionId)}]];
+            request = [UnsubscribeRequest fromJSON:@{@"id" : @(currentSub.subscriptionId)}];
         }
     }
+
+    if (!request) {
+        DDLogError(@"Request shouldn't be null");
+        return;
+    }
+
+    [[SubscriptionManager instance] subscribe:request];
 }
 
 - (IBAction)buttonServiceLockUnlock:(UIButton *)sender

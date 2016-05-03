@@ -12,8 +12,6 @@
 
 + (id)fromJSON:(JSONResponse *)json;
 
-+ (id)fromError:(APIError *)error;
-
 - (id)initWithJSON:(JSONResponse *)json;
 
 - (NSError *)error;

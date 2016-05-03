@@ -76,13 +76,11 @@
     if ([um isLoggedIn]) {
         NSString *userId = [NSString stringWithFormat:@"%d", um.user.userId];
         [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
-
-        [Analytics event:EVAppOpen];
     } else {
         [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude];
-
-        [Analytics event:EVAppOpenAnonymous];
     }
+
+    [Analytics event:EVAppOpen];
 
     return YES;
 }

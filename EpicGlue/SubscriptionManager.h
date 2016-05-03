@@ -8,6 +8,7 @@
 @class SubscriptionList;
 @class Counter;
 @class JSONResponse;
+@class SubscribeRequest;
 
 
 @interface SubscriptionManager : NSObject
@@ -18,6 +19,8 @@
 @property(atomic) Counter *counter;
 
 + (instancetype)instance;
+
+- (void)subscribe:(SubscribeRequest *)request;
 
 - (void)setNotifications;
 
