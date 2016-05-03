@@ -63,7 +63,7 @@
         dictServiceSubscriptionList[@(service.serviceId)] = sourcesSubscription;
     }
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscriptionList
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
@@ -223,7 +223,7 @@
     if (buttonIndex != [alertView cancelButtonIndex]) {
         if (doSubscribe) {
             if (currentSource.valueAllowed && [[[alertView textFieldAtIndex:0] text] length] > 0) {
-                request = [SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId), @"value" : [[alertView textFieldAtIndex:0] text]}]
+                request = [SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId), @"value" : [[alertView textFieldAtIndex:0] text]}];
             } else if (!currentSource.valueAllowed) {
                 request = [SubscribeRequest fromJSON:@{@"source_id" : @(currentSource.sourceId)}];
             }

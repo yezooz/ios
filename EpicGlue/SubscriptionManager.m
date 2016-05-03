@@ -111,8 +111,7 @@
     self.everythingList = everythingList;
     self.counter = counter;
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:SubscriptionsProcessedNotification object:nil];
-    [[NSNotificationCenter defaultCenter] postNotificationName:ServicesProcessedNotification object:nil];
+    [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscriptionList object:nil];
 }
 
 - (void)observeValueForKeyPath:(NSString *)keyPath

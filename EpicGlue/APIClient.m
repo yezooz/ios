@@ -9,7 +9,6 @@
 #import "Payload.h"
 #import "Notification.h"
 #import "JSONResponse.h"
-#import "Analytics.h"
 #import "Settings.h"
 #import "UserManager.h"
 #import "AMPDeviceInfo.h"
@@ -130,8 +129,6 @@
         }
 
         self.inFlight--;
-
-        [Analytics event:EVAPIFail];
     }];
 }
 
@@ -185,8 +182,6 @@
         if (notification != nil) {
             [notification hide];
         }
-
-        [Analytics event:EVAPIFail];
     }];
 }
 
@@ -242,8 +237,6 @@ withPayload:(Payload *)payload
             if (notification != nil) {
                 [notification hide];
             }
-
-            [Analytics event:EVAPIFail];
         }];
 }
 
@@ -299,8 +292,6 @@ withPayload:(Payload *)payload
         }
 
         self.inFlight--;
-
-        [Analytics event:EVAPIFail];
     }];
 }
 

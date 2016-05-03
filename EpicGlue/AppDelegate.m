@@ -114,11 +114,7 @@
     // Saves changes in the application's managed object context before the application terminates.
     [self saveContext];
 
-    if ([[UserManager instance] isLoggedIn]) {
-        [Analytics event:EVAppClose];
-    } else {
-        [Analytics event:EVAppCloseAnonymous];
-    }
+    [Analytics event:EVAppClose];
 }
 
 #pragma mark - Core Data stack

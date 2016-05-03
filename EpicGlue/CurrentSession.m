@@ -40,8 +40,8 @@
                 _instance.selectedSubscriptionId = (NSUInteger) [defaults integerForKey:kSelectedSubscription];
             }
 
-            if ([defaults integerForKey:kSelectedTopBarOption] == Unread) {
-                _instance.selectedTopBarOption = Unread;
+            if ([defaults integerForKey:kSelectedTopBarOption] == SelectedTabUnread) {
+                _instance.selectedTopBarOption = SelectedTabUnread;
             } else {
                 _instance.selectedTopBarOption = (SelectedTab) [defaults integerForKey:kSelectedTopBarOption];
             }

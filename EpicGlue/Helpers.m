@@ -11,18 +11,18 @@
 + (MediaSize)mediaSizeByString:(NSString *)name
 {
     if ([name isEqualToString:@"large"]) {
-        return Large;
+        return MediaSizeLarge;
     }
 
     if ([name isEqualToString:@"medium"]) {
-        return Medium;
+        return MediaSizeMedium;
     }
 
     if ([name isEqualToString:@"small"]) {
-        return Small;
+        return MediaSizeSmall;
     }
 
-    return Unknown;
+    return MediaSizeUnknown;
 }
 
 @end

@@ -42,7 +42,7 @@
 - (Image *)largeImage
 {
     for (Image *img in self.images) {
-        if (img.sizeName == Large) {
+        if (img.sizeName == MediaSizeLarge) {
             return img;
         }
     }
@@ -53,7 +53,7 @@
 - (Image *)mediumImage
 {
     for (Image *img in self.images) {
-        if (img.sizeName == Medium) {
+        if (img.sizeName == MediaSizeMedium) {
             return img;
         }
     }
@@ -64,7 +64,7 @@
 - (Image *)smallImage
 {
     for (Image *img in self.images) {
-        if (img.sizeName == Small) {
+        if (img.sizeName == MediaSizeSmall) {
             return img;
         }
     }
@@ -75,7 +75,7 @@
 - (Video *)largeVideo
 {
     for (Video *vid in self.videos) {
-        if (vid.sizeName == Large) {
+        if (vid.sizeName == MediaSizeLarge) {
             return vid;
         }
     }
@@ -86,7 +86,7 @@
 - (Video *)mediumVideo
 {
     for (Video *vid in self.videos) {
-        if (vid.sizeName == Medium) {
+        if (vid.sizeName == MediaSizeMedium) {
             return vid;
         }
     }
@@ -97,7 +97,7 @@
 - (Video *)smallVideo
 {
     for (Video *vid in self.videos) {
-        if (vid.sizeName == Small) {
+        if (vid.sizeName == MediaSizeSmall) {
             return vid;
         }
     }

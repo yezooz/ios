@@ -14,6 +14,4 @@
 
 - (id)initWithJSON:(JSONResponse *)json;
 
-- (NSError *)error;
-
 @end
