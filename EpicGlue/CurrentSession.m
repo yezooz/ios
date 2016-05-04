@@ -7,7 +7,8 @@
 
 @implementation CurrentSession
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static CurrentSession *_instance = nil;
     static dispatch_once_t once;
 
@@ -70,7 +71,8 @@
     return _instance;
 }
 
-- (NSDictionary *)currentUser {
+- (NSDictionary *)currentUser
+{
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     self.currentUserJSON = [defaults stringForKey:EGCurrentUser];
 
@@ -87,7 +89,8 @@
     return jsonResponse;
 }
 
-- (void)setCurrentUser:(NSDictionary *)currentUser {
+- (void)setCurrentUser:(NSDictionary *)currentUser
+{
     NSError *error = nil;
     NSData *json;
 
@@ -103,63 +106,72 @@
     }
 }
 
-- (void)setUserToken:(NSString *)userToken {
+- (void)setUserToken:(NSString *)userToken
+{
     _userToken = userToken;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setObject:userToken forKey:EGUserToken];
 }
 
-- (void)setSelectedSourceId:(NSInteger)selectedSourceId {
+- (void)setSelectedSourceId:(NSInteger)selectedSourceId
+{
     _selectedSourceId = selectedSourceId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:(NSInteger) selectedSourceId forKey:EGSelectedSource];
 }
 
-- (void)setSelectedServiceShortName:(NSString *)selectedServiceShortName {
+- (void)setSelectedServiceShortName:(NSString *)selectedServiceShortName
+{
     _selectedServiceShortName = selectedServiceShortName;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setObject:selectedServiceShortName forKey:EGSelectedService];
 }
 
-- (void)setSelectedSubscriptionId:(NSInteger)selectedSubscriptionId {
+- (void)setSelectedSubscriptionId:(NSInteger)selectedSubscriptionId
+{
     _selectedSubscriptionId = selectedSubscriptionId;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:(NSInteger) selectedSubscriptionId forKey:EGSelectedSubscription];
 }
 
-- (void)setSelectedTopBarOption:(SelectedTab)selectedTopBarOption {
+- (void)setSelectedTopBarOption:(SelectedTab)selectedTopBarOption
+{
     _selectedTopBarOption = selectedTopBarOption;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:selectedTopBarOption forKey:EGSelectedTopBarOption];
 }
 
-- (void)setSelectedSideBarOption:(NSInteger)selectedSideBarOption {
+- (void)setSelectedSideBarOption:(NSInteger)selectedSideBarOption
+{
     _selectedSideBarOption = selectedSideBarOption;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:selectedSideBarOption forKey:EGSelectedSideBarOption];
 }
 
-- (void)setReadItemIds:(NSArray *)readItemIds {
+- (void)setReadItemIds:(NSArray *)readItemIds
+{
     _readItemIds = readItemIds;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setObject:readItemIds forKey:EGReadItemIds];
 }
 
-- (void)setOnboardingComplete:(BOOL)onboardingComplete {
+- (void)setOnboardingComplete:(BOOL)onboardingComplete
+{
     _onboardingComplete = onboardingComplete;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setBool:onboardingComplete forKey:EGOnboardingComplete];
 }
 
-- (void)setSubscriptionListMode:(SubscriptionListMode)subscriptionListMode {
+- (void)setSubscriptionListMode:(SubscriptionListMode)subscriptionListMode
+{
     _subscriptionListMode = subscriptionListMode;
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];

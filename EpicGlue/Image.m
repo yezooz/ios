@@ -9,7 +9,8 @@
 
 @implementation Image
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
 
     _sizeName = [Helpers mediaSizeByString:json[@"size_name"]];
@@ -20,7 +21,8 @@
     return self;
 }
 
-- (CGFloat)ratio {
+- (CGFloat)ratio
+{
     if (_width == 0 || _height == 0) {
         return 0;
     }

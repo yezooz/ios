@@ -6,7 +6,8 @@
 #import "SearchForNewerItemsTask.h"
 
 
-@implementation SearchForNewerItemsTask {
+@implementation SearchForNewerItemsTask
+{
 
 }
 @end

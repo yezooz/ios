@@ -6,18 +6,22 @@
 #import "UnsubscribeResponse.h"
 
 
-@implementation UnsubscribeResponse {
+@implementation UnsubscribeResponse
+{
 
 }
-+ (id)fromJSON:(JSONResponse *)json {
++ (id)fromJSON:(JSONResponse *)json
+{
     return [[UnsubscribeResponse alloc] init];
 }
 
-- (id)initWithJSON:(JSONResponse *)json {
+- (id)initWithJSON:(JSONResponse *)json
+{
     return nil;
 }
 
-- (BOOL)isValid {
+- (BOOL)isValid
+{
     return YES;
 }
 

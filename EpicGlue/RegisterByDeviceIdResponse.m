@@ -9,17 +9,20 @@
 
 @implementation RegisterByDeviceIdResponse
 
-+ (instancetype)fromJSON:(JSONResponse *)json {
++ (instancetype)fromJSON:(JSONResponse *)json
+{
     return [[RegisterByDeviceIdResponse alloc] initWithJSON:json];
 }
 
-- (instancetype)initWithJSON:(JSONResponse *)json {
+- (instancetype)initWithJSON:(JSONResponse *)json
+{
     self = [super init];
     _token = json.dict[@"token"];
     return self;
 }
 
-- (BOOL)isValid {
+- (BOOL)isValid
+{
     return [self.token length] == 32;
 }
 

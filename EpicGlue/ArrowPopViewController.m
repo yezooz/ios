@@ -10,14 +10,16 @@
 #import "Constants.h"
 #import "ItemManager.h"
 
-@interface ArrowPopViewController () {
+@interface ArrowPopViewController ()
+{
     NSArray *arrayImage;
 }
 @end
 
 @implementation ArrowPopViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
 
     if ([ItemManager instance].selectedTab == Glued) {
@@ -32,11 +34,13 @@
 
 #pragma mark - Table view data source
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
     return self.arrayData.count;
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Cell" forIndexPath:indexPath];
     cell.labelArrowData.text = self.arrayData[(NSUInteger) indexPath.row];
     cell.uiImageView.image = [UIImage imageNamed:arrayImage[(NSUInteger) indexPath.row]];
@@ -45,7 +49,8 @@
     return cell;
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedSelectedIndex:)]) {
         [self.delegate clickedSelectedIndex:indexPath.row];
     }

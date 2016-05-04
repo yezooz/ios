@@ -8,11 +8,13 @@
 
 @implementation RegisterByEmailRequest
 
-+ (instancetype)fromJSON:(NSDictionary *)json {
++ (instancetype)fromJSON:(NSDictionary *)json
+{
     return [[RegisterByEmailRequest alloc] initWithJSON:json];
 }
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _email = json[@"email"];
     _password = json[@"password"];
@@ -20,7 +22,8 @@
     return self;
 }
 
-- (BOOL)isValid {
+- (BOOL)isValid
+{
     return [self.email length] > 0 && [self.password length] > 0;
 }
 

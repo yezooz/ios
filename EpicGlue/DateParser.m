@@ -9,7 +9,8 @@
 @implementation DateParser
 
 // Converting "2013-04-18T08:49:58.157+0000" to NSDate
-+ (NSDate *)dateFromString:(NSString *)dateString {
++ (NSDate *)dateFromString:(NSString *)dateString
+{
     if ([dateString isKindOfClass:[NSNull class]]) {
         return nil;
     }

@@ -10,27 +10,32 @@
 #import "ItemHashList.h"
 
 
-@implementation ItemList {
+@implementation ItemList
+{
 @private
     NSMutableArray *_list;
 }
 @synthesize list = _list;
 
-- (ItemList *)init {
+- (ItemList *)init
+{
     self = [super init];
     self.list = [NSMutableArray array];
     return self;
 }
 
-- (void)addItem:(NSDictionary *)item {
+- (void)addItem:(NSDictionary *)item
+{
     [self.list addObject:item];
 }
 
-- (void)setItems:(NSArray *)items {
+- (void)setItems:(NSArray *)items
+{
     self.list = [NSMutableArray arrayWithArray:items];
 }
 
-- (NSUInteger)findIndex:(Item *)item {
+- (NSUInteger)findIndex:(Item *)item
+{
     NSUInteger index = 0;
     for (NSDictionary *dict in self.list) {
         if ([dict[@"id"] isEqualToString:item.itemId]) {
@@ -43,11 +48,13 @@
     return 0;
 }
 
-- (void)removeItemAtIndex:(NSUInteger)index {
+- (void)removeItemAtIndex:(NSUInteger)index
+{
     [self.list removeObjectAtIndex:index];
 }
 
-- (Item *)getItemAtIndex:(NSInteger)index {
+- (Item *)getItemAtIndex:(NSInteger)index
+{
     if ([self.list count] <= index) {
         return [[Item alloc] init];
     }
@@ -60,11 +67,13 @@
     return item;
 }
 
-- (NSArray *)getList {
+- (NSArray *)getList
+{
     return self.list;
 }
 
-- (Item *)firstItem {
+- (Item *)firstItem
+{
     if ([self count] == 0) {
         return nil;
     }
@@ -72,7 +81,8 @@
     return [self getItemAtIndex:0];
 }
 
-- (Item *)lastItem {
+- (Item *)lastItem
+{
     if ([self count] == 0) {
         return nil;
     }
@@ -80,17 +90,20 @@
     return [self getItemAtIndex:[self count] - 1];
 }
 
-- (NSInteger)count {
+- (NSInteger)count
+{
     return [self.list count];
 }
 
-- (void)prependItems:(ItemList *)items {
+- (void)prependItems:(ItemList *)items
+{
     NSMutableArray *newList = items.list;
     [newList addObjectsFromArray:self.list];
     self.list = newList;
 }
 
-- (void)appendItems:(ItemList *)items {
+- (void)appendItems:(ItemList *)items
+{
     [self.list addObjectsFromArray:items.list];
 }
 

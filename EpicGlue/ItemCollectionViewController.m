@@ -32,7 +32,8 @@
 #import "UIColor+RGB.h"
 #import "PlanCollectionViewCell.h"
 
-@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate, EmptyCellDelegate, RightViewControllerDelegate> {
+@interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate, EmptyCellDelegate, RightViewControllerDelegate>
+{
     AppDelegate *appDelegate;
     WYPopoverController *popOver;
     UIPopoverController *popUpIPad;
@@ -67,7 +68,8 @@
 
 #pragma mark ItemListManager
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
     isSelectedArrow = NO;
     isFirstTimeShow = NO;
@@ -226,7 +228,8 @@
 }
 
 // new code of show crocodileTeeth and show image
-- (void)viewDidLayoutSubviews {
+- (void)viewDidLayoutSubviews
+{
     [super viewDidLayoutSubviews];
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
@@ -234,7 +237,8 @@
     }
 }
 
-- (void)viewWillAppear:(BOOL)animated {
+- (void)viewWillAppear:(BOOL)animated
+{
     [super viewWillAppear:animated];
 
     // For Orientation.
@@ -256,63 +260,76 @@
     [self.collectionView reloadData];
 }
 
-- (void)viewDidAppear:(BOOL)animated {
+- (void)viewDidAppear:(BOOL)animated
+{
     [super viewDidAppear:animated];
 
     self.viewInTransition = NO;
 }
 
-- (void)viewWillDisappear:(BOOL)animated {
+- (void)viewWillDisappear:(BOOL)animated
+{
     self.viewInTransition = YES;
 }
 
-- (void)onTimer {
+- (void)onTimer
+{
     [self syncReadItems];
 
     [[SubscriptionManager instance] fetchCounters];
 }
 
-- (void)clickedSelectedIndex:(NSInteger)index {
+- (void)clickedSelectedIndex:(NSInteger)index
+{
 
 }
 
-- (void)dealloc {
+- (void)dealloc
+{
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
-- (void)scrollToTop {
+- (void)scrollToTop
+{
     [self.collectionView scrollToItemAtIndexPath:[NSIndexPath indexPathForItem:0 inSection:0] atScrollPosition:UICollectionViewScrollPositionTop animated:NO];
 }
 
-- (void)refresh {
+- (void)refresh
+{
     [[ItemManager instance] load];
 }
 
-- (void)loadLatest {
+- (void)loadLatest
+{
     [refreshControl beginRefreshing];
     [[ItemManager instance] loadEarlier];
 }
 
-- (void)syncReadItems {
+- (void)syncReadItems
+{
     [[ItemManager instance] syncReadItems];
 }
 
 #pragma mark <UICollectionViewDataSource>
 
-- (NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView {
+- (NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView
+{
     return 1;
 }
 
-- (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
+- (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section
+{
     return MAX([[[ItemManager instance] currentItemList] count], 1);
 }
 
-- (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section {
+- (UIEdgeInsets)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout insetForSectionAtIndex:(NSInteger)section
+{
     return UIEdgeInsetsMake(20.0, 0.0, self.view.frame.size.height, 0.0);
 }
 
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
-- (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
+- (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
+{
     if ([[[ItemManager instance] currentItemList] count] > 0) {
         CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
 
@@ -380,7 +397,8 @@
     }
 }
 
-- (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath {
+- (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath
+{
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         // Load more if less then X items left
         // TODO: Fix bug first that is causing view to constantly reload itself
@@ -406,13 +424,15 @@
 
 }
 
-- (CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section {
+- (CGFloat)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout minimumLineSpacingForSectionAtIndex:(NSInteger)section
+{
     return 20;
 }
 
 #pragma mark Set pre read
 
-- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView
+{
     if (isTeeth) {
         if ([[[ItemManager instance] currentItemList] count] > 0) {
             isFirstTimeShow = YES;
@@ -422,7 +442,8 @@
 
 #pragma mark - CHTCollectionViewDelegateWaterfallLayout
 
-- (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath {
+- (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath
+{
     Item *item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
 
     CGFloat cellWidth = self.view.frame.size.width - 20;
@@ -614,7 +635,8 @@
     return itemCellSize;
 }
 
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
+{
     //    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
@@ -629,7 +651,8 @@
     [self.collectionViewLayout invalidateLayout];
 }
 
-- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
+{
     [self.collectionView reloadData];
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
@@ -647,7 +670,8 @@
 
 #pragma mark - CollectionViewDelegate Method
 
-- (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item {
+- (void)clickedVideoPlay:(CollectionViewCell *)cell item:(Item *)item
+{
     Video *vid = [item.media largeVideo];
 
     NSURL *urlVideo = [NSURL URLWithString:vid.URL];
@@ -661,7 +685,8 @@
     [self.navigationController presentViewController:navController animated:YES completion:nil];
 }
 
-- (void)clickedURLLink:(NSURL *)url title:(NSString *)title {
+- (void)clickedURLLink:(NSURL *)url title:(NSString *)title
+{
     UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"WebViewController"];
     NSArray *viewController = navController.viewControllers;
 
@@ -671,22 +696,26 @@
     [self.navigationController presentViewController:navController animated:YES completion:nil];
 }
 
-- (void)clickedHashTagAndMention:(NSString *)tagString {
+- (void)clickedHashTagAndMention:(NSString *)tagString
+{
 //    [self setShowSearchBar];
 //    searchBarNav.text = tagString;
 }
 
-- (void)clickAuthor:(NSString *)name {
+- (void)clickAuthor:(NSString *)name
+{
     [self setShowSearchBar];
     searchBarNav.text = name;
 }
 
-- (void)clickedServiceName:(NSString *)service {
+- (void)clickedServiceName:(NSString *)service
+{
     [self setShowSearchBar];
     searchBarNav.text = service;
 }
 
-- (void)clickedArrowDown:(CollectionViewCell *)cell {
+- (void)clickedArrowDown:(CollectionViewCell *)cell
+{
     _item = cell.item;
 
     ArrowPopViewController *arrowPopView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
@@ -714,14 +743,16 @@
                             options:WYPopoverAnimationOptionFadeWithScale];
 }
 
-- (void)clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen {
+- (void)clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen
+{
 //    [self.collectionView reloadData];
     [self.collectionViewLayout invalidateLayout];
 }
 
 #pragma mark - UIScrollViewDelegate
 
-- (void)scrollViewDidScroll:(UIScrollView *)scrollView {
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView
+{
     if (self.lastContentOffset < scrollView.contentOffset.y) {
         self.lastContentOffset = scrollView.contentOffset.y;
     }
@@ -729,7 +760,8 @@
 
 #pragma mark new code for glue it action
 
-- (void)gluedCodeButtonAction:(CollectionViewCell *)cell {
+- (void)gluedCodeButtonAction:(CollectionViewCell *)cell
+{
     if ([ItemManager instance].selectedTab == Glued) {
         [self.collectionView performBatchUpdates:^{
             NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
@@ -759,7 +791,8 @@
 
 #pragma mark - ShareButton Action
 
-- (void)actionForShareButton:(CollectionViewCell *)cell {
+- (void)actionForShareButton:(CollectionViewCell *)cell
+{
 
     NSArray *activityItems = @[cell.item.url];
     NSArray *excludeActivities = @[UIActivityTypeAssignToContact, UIActivityTypeCopyToPasteboard, UIActivityTypePostToWeibo, UIActivityTypePrint, UIActivityTypeMessage, UIActivityTypePostToFacebook, UIActivityTypePostToFlickr];
@@ -778,7 +811,8 @@
 
 #pragma mark - EmptyCell Actions
 
-- (void)clickedAddSubscription:(EmptyViewCell *)cell {
+- (void)clickedAddSubscription:(EmptyViewCell *)cell
+{
     DDLogInfo(@"SUBSCRIBE");
 
     UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
@@ -787,7 +821,8 @@
 
 #pragma mark - Notifications
 
-- (void)setNotifications {
+- (void)setNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserverForName:NewItemsNotification
                                                       object:nil
                                                        queue:nil
@@ -886,7 +921,8 @@
 
 #pragma mark - Menu Button Actions
 
-- (IBAction)menuButton:(UIBarButtonItem *)sender {
+- (IBAction)menuButton:(UIBarButtonItem *)sender
+{
 
     if (self.slidingViewController.currentTopViewPosition == ECSlidingViewControllerTopViewPositionCentered) {
         [self.slidingViewController anchorTopViewToLeftAnimated:YES];
@@ -898,7 +934,8 @@
 
 #pragma mark - Actions
 
-- (IBAction)unReadButtonAction:(UIButton *)sender {
+- (IBAction)unReadButtonAction:(UIButton *)sender
+{
     imageViewGlued.hidden = YES;
     imageViewCrocodileTeeth.hidden = NO;
     isGlue = NO;
@@ -919,7 +956,8 @@
 
 }
 
-- (IBAction)gluedButtonAction:(UIButton *)sender {
+- (IBAction)gluedButtonAction:(UIButton *)sender
+{
     imageViewGlued.hidden = NO;
     imageViewCrocodileTeeth.hidden = YES;
     isGlue = YES;
@@ -940,7 +978,8 @@
 }
 
 
-- (IBAction)markAllAsRead:(id)sender {
+- (IBAction)markAllAsRead:(id)sender
+{
     UIAlertController *alertController = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Confirmation", nil) message:NSLocalizedString(@"Mark all as read", nil) preferredStyle:UIAlertControllerStyleAlert];
 
     UIAlertAction *okAction = [UIAlertAction actionWithTitle:NSLocalizedString(@"OK", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
@@ -956,12 +995,14 @@
     [self presentViewController:alertController animated:YES completion:nil];
 }
 
-- (IBAction)ButtonSearch:(UIBarButtonItem *)sender {
+- (IBAction)ButtonSearch:(UIBarButtonItem *)sender
+{
     [self hideSearchBar];
     [self.collectionView reloadData];
 }
 
-- (void)setShowSearchBar {
+- (void)setShowSearchBar
+{
     [UIView animateWithDuration:0.3 animations:^{
         viewSearch.hidden = NO;
         _buttonMenu.enabled = NO;
@@ -972,7 +1013,8 @@
     self.navigationItem.leftBarButtonItem = nil;
 }
 
-- (void)hideSearchBar {
+- (void)hideSearchBar
+{
     [UIView animateWithDuration:0.3 animations:^{
         viewSearch.hidden = YES;
         _buttonMagnifying.enabled = YES;
@@ -991,27 +1033,32 @@
 
 #pragma mark - SearchBarDelegate Method
 
-- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText {
+- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText
+{
     //NSPredicate *predicate = [NSPredicate predicateWithFormat:@"Any data CONTAINS[c] %@", searchText];
     //DDLogInfo(@"STRING - %@", predicate);
 
     [self.collectionView reloadData];
 }
 
-- (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar {
+- (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar
+{
     [searchBar setShowsCancelButton:YES animated:YES];
 }
 
-- (void)searchBarTextDidEndEditing:(UISearchBar *)searchBar {
+- (void)searchBarTextDidEndEditing:(UISearchBar *)searchBar
+{
     [searchBar setShowsCancelButton:NO animated:YES];
 }
 
-- (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar {
+- (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar
+{
     [self hideSearchBar];
     [searchBar resignFirstResponder];
 }
 
-- (void)collectionViewCell:(CollectionViewCell *)cell didExpand:(BOOL)expand {
+- (void)collectionViewCell:(CollectionViewCell *)cell didExpand:(BOOL)expand
+{
     dictExpanded[cell.item.itemId] = @(expand);
 
     [self.collectionView performBatchUpdates:^{

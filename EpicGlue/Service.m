@@ -10,7 +10,8 @@
 
 @implementation Service
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _category = [ServiceCategory fromJSON:json[@"category"]];
     _serviceId = [json[@"id"] integerValue];
@@ -45,7 +46,8 @@
 - (void)observeValueForKeyPath:(NSString *)keyPath
                       ofObject:(id)object
                         change:(NSDictionary *)change
-                       context:(void *)context {
+                       context:(void *)context
+{
     if ([keyPath isEqualToString:@"value"]) {
         NSInteger old = 0;
         if (change[NSKeyValueChangeOldKey] != [NSNull null]) {

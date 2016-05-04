@@ -17,11 +17,13 @@
 #import "Analytics.h"
 
 
-@implementation UserClient {
+@implementation UserClient
+{
 
 }
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static UserClient *_instance = nil;
     static dispatch_once_t once;
 
@@ -32,7 +34,8 @@
     return _instance;
 }
 
-- (void)me {
+- (void)me
+{
     [self GET:[self getURLWithSuffix:@"me"]
     onSuccess:^(JSONResponse *json) {
         [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileSuccess object:[RefreshProfileResponse fromJSON:json]];
@@ -71,7 +74,8 @@
 //        notify:nil];
 //}
 
-- (void)registerViaDeviceId:(NSString *)deviceId {
+- (void)registerViaDeviceId:(NSString *)deviceId
+{
     Payload *payload = [Payload withDictionary:@{@"device_id" : [[NSUUID UUID] UUIDString]}];
 
     [self POST:[self getURLWithSuffix:@"register/device"]
@@ -85,7 +89,8 @@
         notify:nil];
 }
 
-- (void)payForPlan:(Plan *)plan usingTransaction:(SKPaymentTransaction *)transaction {
+- (void)payForPlan:(Plan *)plan usingTransaction:(SKPaymentTransaction *)transaction
+{
     NSData *receiptData = [NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]];
 
     [self POST:[self getURLWithSuffix:@"payment/pay"]

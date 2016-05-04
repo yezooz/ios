@@ -9,7 +9,8 @@
 
 @implementation User
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
 
     _userId = (NSInteger) json[@"id"];

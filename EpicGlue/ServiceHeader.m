@@ -10,7 +10,8 @@
 
 @implementation ServiceHeader
 
-- (void)awakeFromNib {
+- (void)awakeFromNib
+{
     [super awakeFromNib];
 
     _colorView.layer.cornerRadius = _colorView.frame.size.height / 2;

@@ -8,18 +8,21 @@
 
 @implementation RegisterByDeviceIdRequest
 
-+ (instancetype)fromJSON:(NSDictionary *)json {
++ (instancetype)fromJSON:(NSDictionary *)json
+{
     return [[RegisterByDeviceIdRequest alloc] initWithJSON:json];
 }
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _deviceId = json[@"device_id"];
 
     return self;
 }
 
-- (BOOL)isValid {
+- (BOOL)isValid
+{
     return [self.deviceId length] < 100;
 }
 

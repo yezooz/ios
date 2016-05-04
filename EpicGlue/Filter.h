@@ -5,7 +5,8 @@
 
 #import <Foundation/Foundation.h>
 
-typedef enum {
+typedef enum
+{
     FilterValueTypeString = 0,
     FilterValueTypeInteger = 1,
     FilterValueTypeBool = 2

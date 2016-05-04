@@ -6,7 +6,8 @@
 #import "ItemFetchError.h"
 
 
-@implementation ItemFetchError {
+@implementation ItemFetchError
+{
 
 }
 @end

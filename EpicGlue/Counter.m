@@ -8,7 +8,8 @@
 
 @implementation Counter
 
-- (instancetype)initWithValue:(NSInteger)value {
+- (instancetype)initWithValue:(NSInteger)value
+{
     self = [super init];
     if (self) {
         self.value = value;
@@ -17,7 +18,8 @@
     return self;
 }
 
-+ (instancetype)counterWithValue:(NSInteger)value {
++ (instancetype)counterWithValue:(NSInteger)value
+{
     return [[self alloc] initWithValue:value];
 }
 

@@ -10,7 +10,8 @@
 
 static NSString *const kTextViewKey = @"Write here.";
 
-@interface FeedbackViewController () <UITextViewDelegate, UITableViewDataSource, UITableViewDelegate> {
+@interface FeedbackViewController () <UITextViewDelegate, UITableViewDataSource, UITableViewDelegate>
+{
 
     __weak IBOutlet UIButton *buttonUpDown;
     __weak IBOutlet UITableView *tableViewText;
@@ -30,7 +31,8 @@ static NSString *const kTextViewKey = @"Write here.";
 
 @implementation FeedbackViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
 
     self.navigationController.navigationBar.titleTextAttributes = @{NSForegroundColorAttributeName : [UIColor whiteColor]};
@@ -90,7 +92,8 @@ static NSString *const kTextViewKey = @"Write here.";
 }
 
 
-- (void)viewWillAppear:(BOOL)animated {
+- (void)viewWillAppear:(BOOL)animated
+{
     [super viewWillAppear:animated];
 
     [self.view setNeedsLayout];
@@ -99,11 +102,13 @@ static NSString *const kTextViewKey = @"Write here.";
     [textViewFeedback becomeFirstResponder];
 }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
     return arrayTableData.count;
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath; {
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath;
+{
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Cell" forIndexPath:indexPath];
     cell.textLabel.text = arrayTableData[(NSUInteger) indexPath.row];
     cell.textLabel.textColor = [UIColor whiteColor];
@@ -120,12 +125,14 @@ static NSString *const kTextViewKey = @"Write here.";
 
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
     [self tableViewHidden:YES];
     labelMessage.text = arrayTableData[(NSUInteger) indexPath.row];
 }
 
-- (void)tableViewHidden:(BOOL)enable {
+- (void)tableViewHidden:(BOOL)enable
+{
 
     [UIView animateWithDuration:0.5 animations:^{
         tableViewText.hidden = enable;
@@ -143,43 +150,50 @@ static NSString *const kTextViewKey = @"Write here.";
 
 #pragma mark - Button Actions
 
-- (IBAction)buttonUpDownArrow:(UIButton *)sender {
+- (IBAction)buttonUpDownArrow:(UIButton *)sender
+{
 
     [textViewFeedback resignFirstResponder];
     [self tableViewHidden:!isTableViewHidden];
 
 }
 
-- (IBAction)buttonSubmitFeedBack:(id)sender {
+- (IBAction)buttonSubmitFeedBack:(id)sender
+{
     [textViewFeedback resignFirstResponder];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
-- (IBAction)buttonDismiss:(id)sender {
+- (IBAction)buttonDismiss:(id)sender
+{
     [textViewFeedback resignFirstResponder];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark -  TextView Delegate method
 
-- (void)textViewDidBeginEditing:(UITextView *)textView {
+- (void)textViewDidBeginEditing:(UITextView *)textView
+{
     submitButton.enabled = ![textViewFeedback.text isEqualToString:@""];
 
 }
 
-- (void)textViewDidEndEditing:(UITextView *)textView {
+- (void)textViewDidEndEditing:(UITextView *)textView
+{
     submitButton.enabled = ![textViewFeedback.text isEqualToString:@""];
     [textView resignFirstResponder];
 
 }
 
-- (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text {
+- (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text
+{
     submitButton.enabled = range.location > 0;
     return YES;
 }
 
 
-- (void)keyboardWillShow:(NSNotification *)note {
+- (void)keyboardWillShow:(NSNotification *)note
+{
     [self tableViewHidden:YES];
     NSDictionary *userInfo = [note userInfo];
     CGSize kbSize = [userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue].size;
@@ -193,7 +207,8 @@ static NSString *const kTextViewKey = @"Write here.";
     }];
 }
 
-- (void)keyboardDidHide:(NSNotification *)note {
+- (void)keyboardDidHide:(NSNotification *)note
+{
     [self tableViewHidden:YES];
     [UIView animateWithDuration:0.3 animations:^{
         bottomConstraint.constant = 30;

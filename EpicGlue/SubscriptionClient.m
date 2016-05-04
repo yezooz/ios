@@ -18,7 +18,8 @@
 
 @implementation SubscriptionClient
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static SubscriptionClient *_instance = nil;
     static dispatch_once_t once;
 
@@ -29,7 +30,8 @@
     return _instance;
 }
 
-- (void)getLists {
+- (void)getLists
+{
     [self   GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseSubscriptions:json];
 
@@ -41,7 +43,8 @@
     }];
 }
 
-- (void)getCounters {
+- (void)getCounters
+{
     NSDictionary *param = @{@"is_unread" : @(YES)};
     if ([CurrentSession instance].selectedTopBarOption == Glued) {
         param = @{@"is_glued" : @(YES)};
@@ -55,15 +58,18 @@
     }];
 }
 
-- (void)subscribeTo:(NSInteger)source {
+- (void)subscribeTo:(NSInteger)source
+{
     [self subscribeTo:source withValue:nil andProfile:0];
 }
 
-- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value {
+- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value
+{
     [self subscribeTo:source withValue:value andProfile:0];
 }
 
-- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value andProfile:(NSInteger)profile {
+- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value andProfile:(NSInteger)profile
+{
     NSMutableDictionary *payloadDict = [@{@"source_id" : @(source)} mutableCopy];
     if (value != nil) {
         payloadDict[@"value"] = value;
@@ -86,7 +92,8 @@
     }];
 }
 
-- (void)unsubscribe:(NSInteger)userSubId {
+- (void)unsubscribe:(NSInteger)userSubId
+{
     [[HUDNotification instance] displayMessage:@"Unsubscribing"];
 
     [self DELETE:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}] onSuccess:^(JSONResponse *json) {
@@ -101,7 +108,8 @@
     }];
 }
 
-- (void)connect:(id <ConnectableService>)service {
+- (void)connect:(id <ConnectableService>)service
+{
     [service getUserInfo:^(ServiceUserInfo *userInfo) {
         [self   PUT:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:[service toPayload]] onSuccess:^(JSONResponse *json) {
             NSLog(@"Connected!");
@@ -114,7 +122,8 @@
     }];
 }
 
-- (void)disconnect:(id <ConnectableService>)service {
+- (void)disconnect:(id <ConnectableService>)service
+{
     [self DELETE:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:service.user] onSuccess:^(JSONResponse *json) {
         NSLog(@"Disconnected!");
 

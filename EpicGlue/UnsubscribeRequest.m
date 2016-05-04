@@ -6,7 +6,8 @@
 #import "UnsubscribeRequest.h"
 
 
-@implementation UnsubscribeRequest {
+@implementation UnsubscribeRequest
+{
 
 @private
 
@@ -15,18 +16,21 @@
 
 @synthesize userSubId = _userSubId;
 
-+ (id)fromJSON:(NSDictionary *)json {
++ (id)fromJSON:(NSDictionary *)json
+{
     return [[UnsubscribeRequest alloc] initWithJSON:json];
 }
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _userSubId = json[@"id"];
 
     return self;
 }
 
-- (BOOL)isValid {
+- (BOOL)isValid
+{
     return YES;
 }
 

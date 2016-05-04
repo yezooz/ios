@@ -17,7 +17,8 @@
 
 @implementation APIClient
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static APIClient *_instance = nil;
     static dispatch_once_t once;
 
@@ -31,7 +32,8 @@
     return _instance;
 }
 
-- (AFHTTPRequestOperationManager *)newManager {
+- (AFHTTPRequestOperationManager *)newManager
+{
     _manager = [AFHTTPRequestOperationManager manager];
     _manager.requestSerializer = [AFJSONRequestSerializer serializer];
     _manager.requestSerializer.HTTPMethodsEncodingParametersInURI = [NSSet setWithObjects:@"GET", @"HEAD", nil];
@@ -44,11 +46,13 @@
     return _manager;
 }
 
-- (NSURL *)getURLWithSuffix:(NSString *)suffix {
+- (NSURL *)getURLWithSuffix:(NSString *)suffix
+{
     return [NSURL URLWithString:[NSString stringWithFormat:@"%@/%@/%@", ApiServer, ApiVersion, suffix]];
 }
 
-- (NSString *)buildGETQueryFromURL:(NSURL *)url {
+- (NSString *)buildGETQueryFromURL:(NSURL *)url
+{
     NSString *joinKey = @"&";
     if ([[url absoluteString] rangeOfString:@"?"].location == NSNotFound) {
         joinKey = @"?";
@@ -86,14 +90,16 @@
 
 - (void)GET:(NSURL *)url
   onSuccess:(void (^)(JSONResponse *json))success
-  onFailure:(void (^)(APIError *error))failure {
+  onFailure:(void (^)(APIError *error))failure
+{
     [self GET:url onSuccess:success onFailure:failure notify:nil];
 }
 
 - (void)GET:(NSURL *)url
   onSuccess:(void (^)(JSONResponse *json))success
   onFailure:(void (^)(APIError *error))failure
-     notify:(id <Notification>)notification {
+     notify:(id <Notification>)notification
+{
 
     if (notification != nil) {
         [notification display];
@@ -132,7 +138,8 @@
 - (void)POST:(NSURL *)url
  withPayload:(Payload *)payload
    onSuccess:(void (^)(JSONResponse *json))success
-   onFailure:(void (^)(APIError *error))failure {
+   onFailure:(void (^)(APIError *error))failure
+{
     [self POST:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
 }
 
@@ -140,7 +147,8 @@
  withPayload:(Payload *)payload
    onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
-      notify:(id <Notification>)notification {
+      notify:(id <Notification>)notification
+{
 
     if (notification != nil) {
         [notification display];
@@ -185,7 +193,8 @@
 - (void)PUT:(NSURL *)url
 withPayload:(Payload *)payload
   onSuccess:(void (^)(JSONResponse *json))success
-  onFailure:(void (^)(APIError *error))failure {
+  onFailure:(void (^)(APIError *error))failure
+{
     [self PUT:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
 }
 
@@ -193,7 +202,8 @@ withPayload:(Payload *)payload
 withPayload:(Payload *)payload
   onSuccess:(void (^)(JSONResponse *json))success
   onFailure:(void (^)(APIError *error))failure
-     notify:(id <Notification>)notification {
+     notify:(id <Notification>)notification
+{
     if (notification != nil) {
         [notification display];
     }
@@ -240,7 +250,8 @@ withPayload:(Payload *)payload
 - (void)DELETE:(NSURL *)url
    withPayload:(Payload *)payload
      onSuccess:(void (^)(JSONResponse *json))success
-     onFailure:(void (^)(APIError *error))failure {
+     onFailure:(void (^)(APIError *error))failure
+{
     [self DELETE:url withPayload:payload onSuccess:success onFailure:failure notify:nil];
 }
 
@@ -248,7 +259,8 @@ withPayload:(Payload *)payload
    withPayload:(Payload *)payload
      onSuccess:(void (^)(JSONResponse *json))success
      onFailure:(void (^)(APIError *error))failure
-        notify:(id <Notification>)notification {
+        notify:(id <Notification>)notification
+{
 
     if (notification != nil) {
         [notification display];
@@ -295,7 +307,8 @@ withPayload:(Payload *)payload
 - (void)observeValueForKeyPath:(NSString *)keyPath
                       ofObject:(id)object
                         change:(NSDictionary *)change
-                       context:(void *)context {
+                       context:(void *)context
+{
     if ([keyPath isEqualToString:@"inFlight"]) {
         [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:(int) change[NSKeyValueChangeNewKey] > 0];
     }

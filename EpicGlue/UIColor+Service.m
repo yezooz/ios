@@ -11,7 +11,8 @@
 
 @implementation UIColor (Service)
 
-+ (ItemColors *)colorForServiceName:(NSString *)name {
++ (ItemColors *)colorForServiceName:(NSString *)name
+{
     NSDictionary *colors;
     colors = @{
             Instagram : [UIColor fromIntegerRed:18 Green:86 Blue:136],
