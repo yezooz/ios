@@ -30,7 +30,8 @@
 
 @implementation ItemManager
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static ItemManager *_instance = nil;
     static dispatch_once_t once;
 
@@ -67,17 +68,20 @@
     return _instance;
 }
 
-- (int)count {
+- (int)count
+{
     return (int) [self.currentItemList count];
 }
 
-- (void)load {
+- (void)load
+{
     [[HUDNotification instance] displayMessage:@"Loading Items"];
 
     [[ItemClient instance] getItems:[self.dataSource buildFilter] onSuccess:nil onFailure:nil notify:nil];
 }
 
-- (void)loadEarlier {
+- (void)loadEarlier
+{
     dispatch_async(self.itemManagerQueue, ^{
         [self.dataSource setAfter:nil];
         [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
@@ -87,7 +91,8 @@
     });
 }
 
-- (void)loadLater {
+- (void)loadLater
+{
     dispatch_async(self.itemManagerQueue, ^{
         [self.dataSource setAfter:[[self.currentItemList lastItem] createdAt]];
         [self.dataSource setBefore:nil];
@@ -97,49 +102,61 @@
     });
 }
 
-- (void)readAll {
+- (void)readAll
+{
     [[HUDNotification instance] displayMessage:@"Mark all current items as read"];
 
-    [[SyncItemClient instance] readAll:self.dataSource onSuccess:^(JSONResponse *json) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
-        [Analytics event:EVReadAll];
-        [[HUDNotification instance] hide];
-    }                        onFailure:^(APIError *error) {
-        DDLogInfo(@"failed to sync items");
-        [[HUDNotification instance] hide];
-    }                           notify:nil];
+    [[SyncItemClient instance] readAll:self.dataSource
+                             onSuccess:^(JSONResponse *json) {
+                                 [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
+                                 [Analytics event:EVReadAll];
+                                 [[HUDNotification instance] hide];
+                             }
+                             onFailure:^(APIError *error) {
+                                 DDLogInfo(@"failed to sync items");
+                                 [[HUDNotification instance] hide];
+                             }
+                                notify:nil];
 }
 
 - (void)glueItem:(Item *)item
 {
     [[HUDNotification instance] displayMessage:@"Glue item"];
 
-    [[SyncItemClient instance] glueItem:item onSuccess:^(JSONResponse *json) {
-        [Analytics event:EVGlueItem];
-        [[HUDNotification instance] hide];
-    }                         onFailure:^(APIError *error) {
-        DDLogInfo(@"failed to glue item");
-        [[HUDNotification instance] hide];
-    }                            notify:nil];
+    [[SyncItemClient instance] glueItem:item
+                              onSuccess:^(JSONResponse *json) {
+                                  [Analytics event:EVGlueItem];
+                                  [[HUDNotification instance] hide];
+                              }
+                              onFailure:^(APIError *error) {
+                                  DDLogInfo(@"failed to glue item");
+                                  [[HUDNotification instance] hide];
+                              }
+                                 notify:nil];
 }
 
 - (void)unglueItem:(Item *)item
 {
     [[HUDNotification instance] displayMessage:@"Unglue item"];
 
-    [[SyncItemClient instance] unglueItem:item onSuccess:^(JSONResponse *json) {
-        [Analytics event:EVUnglueItem];
-        [[HUDNotification instance] hide];
-    }                           onFailure:^(APIError *error) {
-        DDLogInfo(@"failed to unglue item");
-        [[HUDNotification instance] hide];
-    }                              notify:nil];
+    [[SyncItemClient instance] unglueItem:item
+                                onSuccess:^(JSONResponse *json) {
+                                    [Analytics event:EVUnglueItem];
+                                    [[HUDNotification instance] hide];
+                                }
+                                onFailure:^(APIError *error) {
+                                    DDLogInfo(@"failed to unglue item");
+                                    [[HUDNotification instance] hide];
+                                }
+                                   notify:nil];
 }
 
-- (void)addReadItem:(Item *)item {
+- (void)addReadItem:(Item *)item
+{
     if (item == nil) {
         return;
     }
+
     [self.readItems addHash:item.itemId];
     [self.currentReadItemList addHash:item.itemId];
 
@@ -168,7 +185,8 @@
     }
 }
 
-- (void)syncReadItems {
+- (void)syncReadItems
+{
     dispatch_async(self.itemManagerQueue, ^{
         if ([self.readItems count] == 0) {
             return;
@@ -176,26 +194,30 @@
 
         NSArray *synced = [[NSMutableArray alloc] initWithArray:[self.readItems getList] copyItems:YES];
 
-        [[SyncItemClient instance] sync:self.readItems onSuccess:^(JSONResponse *json) {
-            DDLogInfo(@"synced read items");
+        [[SyncItemClient instance] sync:self.readItems
+                              onSuccess:^(JSONResponse *json) {
+                                  DDLogInfo(@"synced read items");
 
-            for (NSString *hash in synced) {
-                [self.dataSource removeItemHashFromBlacklist:hash];
+                                  for (NSString *hash in synced) {
+                                      [self.dataSource removeItemHashFromBlacklist:hash];
 
-                [self.readItems removeHash:hash];
-            }
+                                      [self.readItems removeHash:hash];
+                                  }
 
-            [Analytics event:EVReadItem];
+                                  [Analytics event:EVReadItem];
 
-        }                     onFailure:^(APIError *error) {
-            DDLogInfo(@"failed to sync items");
-        }                        notify:nil];
+                              }
+                              onFailure:^(APIError *error) {
+                                  DDLogInfo(@"failed to sync items");
+                              }
+                                 notify:nil];
     });
 }
 
 // TODO: simplify 3 methods below
 
-- (void)setNewDataSource {
+- (void)setNewDataSource
+{
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -213,7 +235,8 @@
     [self setDataSource:ds];
 }
 
-- (void)setNewDataSourceWithSubscription:(Subscription *)subscription {
+- (void)setNewDataSourceWithSubscription:(Subscription *)subscription
+{
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -232,7 +255,8 @@
     [self setDataSource:ds];
 }
 
-- (void)setNewDataSourceWithService:(Service *)service {
+- (void)setNewDataSourceWithService:(Service *)service
+{
     // Set unsynced items to blacklist
     NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
 
@@ -251,7 +275,8 @@
     [self setDataSource:ds];
 }
 
-- (void)setSelectedTab:(SelectedTab)newSelectedTab {
+- (void)setSelectedTab:(SelectedTab)newSelectedTab
+{
     _selectedTab = newSelectedTab;
 
     [self.dataSource setBefore:nil];
@@ -268,7 +293,8 @@
     [[SubscriptionManager instance] fetchCounters];
 }
 
-- (void)setCurrentItemList:(ItemList *)currentItemList {
+- (void)setCurrentItemList:(ItemList *)currentItemList
+{
     _currentItemList = currentItemList;
     // Cleared currentReadItemList
     _currentReadItemList = [[ItemHashList alloc] init];

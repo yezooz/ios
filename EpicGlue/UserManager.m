@@ -26,7 +26,8 @@
 
 @implementation UserManager
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static UserManager *_instance = nil;
     static dispatch_once_t once;
 
@@ -39,9 +40,11 @@
             if ([_instance isLoggedIn]) {
                 [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
             } else {
-                [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdRequest object:[RegisterByDeviceIdRequest fromJSON:@{
-                        @"device_id" : [[NSUUID UUID] UUIDString]
-                }]];
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdRequest
+                                                                    object:[RegisterByDeviceIdRequest
+                                                                            fromJSON:@{
+                                                                                    @"device_id" : [[NSUUID UUID] UUIDString]
+                                                                            }]];
             }
         });
     });
@@ -49,24 +52,29 @@
     return _instance;
 }
 
-- (bool)isLoggedIn {
+- (bool)isLoggedIn
+{
     return [[[CurrentSession instance].currentUser allKeys] count] > 0;
 }
 
-- (void)logout {
+- (void)logout
+{
     [[CurrentSession instance] setCurrentUser:nil];
     [[CurrentSession instance] setUserToken:nil];
 }
 
-- (BOOL)hasCompletedOnboarding {
+- (BOOL)hasCompletedOnboarding
+{
     return [[CurrentSession instance] onboardingComplete];
 }
 
-- (void)onboardingComplete {
+- (void)onboardingComplete
+{
     return [[CurrentSession instance] setOnboardingComplete:YES];
 }
 
-- (NSArray<Plan *> *)getPlans {
+- (NSArray<Plan *> *)getPlans
+{
     return @[
             [Plan fromJSON:@{
                     @"name" : NSLocalizedString(@"PRO PLAN", nil),
@@ -101,7 +109,8 @@
     ];
 }
 
-- (void)payForPlan:(Plan *)plan {
+- (void)payForPlan:(Plan *)plan
+{
     [[HUDNotification instance] displayMessage:@"Purchasing"];
 
     if (![IAPShare sharedHelper].iap) {
@@ -145,30 +154,36 @@
     }];
 }
 
-- (void)paidForPlan:(Plan *)plan withTransaction:(SKPaymentTransaction *)transaction {
+- (void)paidForPlan:(Plan *)plan withTransaction:(SKPaymentTransaction *)transaction
+{
     [[UserClient instance] payForPlan:plan usingTransaction:transaction];
 }
 
-- (void)failedToPayForPlan:(Plan *)plan {
+- (void)failedToPayForPlan:(Plan *)plan
+{
 
 }
 
-- (void)setSelectedSourceId:(NSInteger)sourceId service:(NSString *)service andSubscriptionId:(NSInteger)subscriptionId {
+- (void)setSelectedSourceId:(NSInteger)sourceId service:(NSString *)service andSubscriptionId:(NSInteger)subscriptionId
+{
     CurrentSession *session = [CurrentSession instance];
     session.selectedSourceId = sourceId;
     session.selectedServiceShortName = service;
     session.selectedSubscriptionId = subscriptionId;
 }
 
-- (User *)user {
+- (User *)user
+{
     return [User fromJSON:[CurrentSession instance].currentUser];
 }
 
-- (NSString *)token {
+- (NSString *)token
+{
     return [[CurrentSession instance] userToken];
 }
 
-- (void)setNotifications {
+- (void)setNotifications
+{
     [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileRequest
                                                       object:nil
                                                        queue:nil
