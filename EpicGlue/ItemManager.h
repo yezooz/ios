@@ -14,6 +14,7 @@
 @class Subscription;
 @class Service;
 @class Item;
+@class APIError;
 
 @interface ItemManager : NSObject
 
@@ -38,9 +39,11 @@
 
 - (void)readAll;
 
-- (void)glueItem:(Item *)item;
+- (void)glueItem:(Item *)item
+      onComplete:(void (^)(APIError *error))complete;
 
-- (void)unglueItem:(Item *)item;
+- (void)unglueItem:(Item *)item
+        onComplete:(void (^)(APIError *error))complete;
 
 - (void)addReadItem:(Item *)item;
 

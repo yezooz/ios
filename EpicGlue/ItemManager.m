@@ -23,6 +23,7 @@
 #import "Source.h"
 #import "Counter.h"
 #import "CurrentSession.h"
+#import "APIError.h"
 
 @interface ItemManager ()
 @property(nonatomic, strong) dispatch_queue_t itemManagerQueue;
@@ -127,7 +128,7 @@
                                 notify:nil];
 }
 
-- (void)glueItem:(Item *)item
+- (void)glueItem:(Item *)item onComplete:(void (^)(APIError *error))complete
 {
     [[HUDNotification instance] displayMessage:@"Glue item"];
 
@@ -135,14 +136,22 @@
                               onSuccess:^(JSONResponse *json) {
                                   [Analytics event:EVGlueItem];
                                   [[HUDNotification instance] hide];
+
+                                  if (complete) {
+                                      complete(nil);
+                                  }
                               }
                               onFailure:^(APIError *error) {
                                   DDLogInfo(@"failed to glue item");
                                   [[HUDNotification instance] hide];
+
+                                  if (complete) {
+                                      complete(error);
+                                  }
                               } notify:nil];
 }
 
-- (void)unglueItem:(Item *)item
+- (void)unglueItem:(Item *)item onComplete:(void (^)(APIError *error))complete
 {
     [[HUDNotification instance] displayMessage:@"Unglue item"];
 

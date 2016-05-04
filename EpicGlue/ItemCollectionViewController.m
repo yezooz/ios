@@ -763,29 +763,39 @@
 - (void)gluedCodeButtonAction:(CollectionViewCell *)cell
 {
     if ([ItemManager instance].selectedTab == SelectedTabGlued) {
-        [self.collectionView performBatchUpdates:^{
-            NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
+        [[ItemManager instance] unglueItem:cell.item onComplete:^(APIError *error) {
+            if (error != nil) {
+                DDLogError(@"Failed to unglue item");
+                return;
+            }
 
-            [[ItemManager instance].currentItemList removeItemAtIndex:i];
-            NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-            [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-        }                             completion:^(BOOL finished) {
+            [self.collectionView performBatchUpdates:^{
+                NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
+
+                [[ItemManager instance].currentItemList removeItemAtIndex:i];
+                NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
+                [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
+            }                             completion:^(BOOL finished) {
+            }];
         }];
-
-        [[ItemManager instance] unglueItem:cell.item];
     }
     else {
-        [self.collectionView performBatchUpdates:^{
-            NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
-
-            [[ItemManager instance].currentItemList removeItemAtIndex:i];
-            NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-            [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-        }                             completion:^(BOOL finished) {
-        }];
-
         [[ItemManager instance] addReadItem:cell.item];
-        [[ItemManager instance] glueItem:cell.item];
+        [[ItemManager instance] glueItem:cell.item onComplete:^(APIError *error) {
+            if (error != nil) {
+                DDLogError(@"Failed to glue item");
+                return;
+            }
+
+            [self.collectionView performBatchUpdates:^{
+                NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
+
+                [[ItemManager instance].currentItemList removeItemAtIndex:i];
+                NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
+                [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
+            }                             completion:^(BOOL finished) {
+            }];
+        }];
     }
 }
 
