@@ -45,10 +45,10 @@
 
         CurrentSession *session = [CurrentSession instance];
         if (session.selectedTopBarOption == 0) {
-            _instance.selectedTab = Unread;
+            _instance.selectedTab = SelectedTabUnread;
         }
         else {
-            _instance.selectedTab = Glued;
+            _instance.selectedTab = SelectedTabGlued;
         }
 
         if (session.selectedSubscriptionId != 0) {
@@ -75,10 +75,20 @@
 
 - (void)load
 {
-    [[HUDNotification instance] displayMessage:@"Loading Items"];
-
-    [[ItemClient instance] getItems:[self.dataSource buildFilter] onSuccess:nil onFailure:nil notify:nil];
+    [[ItemClient instance] getItems:[self.dataSource buildFilter]
+                          onSuccess:nil
+                          onFailure:nil
+                             notify:nil];
 }
+
+- (void)loadDataSource:(DataSource *)dataSource
+{
+    [[ItemClient instance] getItems:[dataSource buildFilter]
+                          onSuccess:nil
+                          onFailure:nil
+                             notify:nil];
+}
+
 
 - (void)loadEarlier
 {
@@ -104,11 +114,9 @@
 
 - (void)readAll
 {
-    [[HUDNotification instance] displayMessage:@"Mark all current items as read"];
-
     [[SyncItemClient instance] readAll:self.dataSource
                              onSuccess:^(JSONResponse *json) {
-                                 [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
+                                 [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:[[ItemList alloc] init]];
                                  [Analytics event:EVReadAll];
                                  [[HUDNotification instance] hide];
                              }
@@ -131,8 +139,7 @@
                               onFailure:^(APIError *error) {
                                   DDLogInfo(@"failed to glue item");
                                   [[HUDNotification instance] hide];
-                              }
-                                 notify:nil];
+                              } notify:nil];
 }
 
 - (void)unglueItem:(Item *)item
@@ -181,7 +188,7 @@
     }
 
     if (hasUpdated) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:CountersUpdatedNotification object:nil];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENCounters object:nil];
     }
 }
 
@@ -205,7 +212,6 @@
                                   }
 
                                   [Analytics event:EVReadItem];
-
                               }
                               onFailure:^(APIError *error) {
                                   DDLogInfo(@"failed to sync items");
@@ -226,9 +232,9 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if (self.selectedTab == Unread) {
+    if (self.selectedTab == SelectedTabUnread) {
         [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == Glued) {
+    } else if (self.selectedTab == SelectedTabGlued) {
         [ds setOnlyPinned:YES];
     }
 
@@ -245,9 +251,9 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if (self.selectedTab == Unread) {
+    if (self.selectedTab == SelectedTabUnread) {
         [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == Glued) {
+    } else if (self.selectedTab == SelectedTabGlued) {
         [ds setOnlyPinned:YES];
     }
     [ds addSubscription:subscription];
@@ -265,9 +271,9 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if (self.selectedTab == Unread) {
+    if (self.selectedTab == SelectedTabUnread) {
         [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == Glued) {
+    } else if (self.selectedTab == SelectedTabGlued) {
         [ds setOnlyPinned:YES];
     }
     [ds addService:service];
@@ -284,9 +290,9 @@
     [self.dataSource setOnlyNotRead:NO];
     [self.dataSource setOnlyPinned:NO];
 
-    if (_selectedTab == Unread) {
+    if (_selectedTab == SelectedTabUnread) {
         [self.dataSource setOnlyNotRead:YES];
-    } else if (_selectedTab == Glued) {
+    } else if (_selectedTab == SelectedTabGlued) {
         [self.dataSource setOnlyPinned:YES];
     }
 

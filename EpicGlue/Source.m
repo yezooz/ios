@@ -11,7 +11,8 @@
 
 @implementation Source
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _sourceId = [json[@"id"] integerValue];
     _name = json[@"name"];
@@ -42,7 +43,8 @@
 - (void)observeValueForKeyPath:(NSString *)keyPath
                       ofObject:(id)object
                         change:(NSDictionary *)change
-                       context:(void *)context {
+                       context:(void *)context
+{
     if ([keyPath isEqualToString:@"value"]) {
 //        DDLogInfo(@"source|changed to %@", change[NSKeyValueChangeNewKey]);
 

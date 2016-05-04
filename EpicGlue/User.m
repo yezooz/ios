@@ -9,10 +9,11 @@
 
 @implementation User
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
 
-    _userId = (NSInteger) json[@"id"];
+    _userId = [json[@"id"] integerValue];
     _username = json[@"username"];
     _email = json[@"email"];
     _facebookId = json[@"facebook_id"];

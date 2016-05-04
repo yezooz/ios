@@ -13,11 +13,13 @@
 
 @implementation RedditService
 
-+ (NSString *)name {
++ (NSString *)name
+{
     return Reddit;
 }
 
-- (NSURL *)authUrl {
+- (NSURL *)authUrl
+{
     NSString *baseUrl = @"https://www.reddit.com/api/v1/authorize";
     NSString *url = [NSString stringWithFormat:@"%@?client_id=%@&redirect_uri=%@&response_type=code&state=eg&duration=permanent&scope=identity+mysubreddits+history+vote", baseUrl,
                                                [self clientId], [self callbackUrl]];
@@ -25,7 +27,8 @@
     return [NSURL URLWithString:url];
 }
 
-- (void)processResponse:(NSDictionary *)response {
+- (void)processResponse:(NSDictionary *)response
+{
 //    {
 //        "access_token": Your access token,
 //        "token_type": "bearer",
@@ -43,7 +46,8 @@
     self.expiresIn = response[@"expires_in"];
 }
 
-- (NSDictionary *)toPayload {
+- (NSDictionary *)toPayload
+{
     NSDate *expiryDate = [NSDate dateWithTimeIntervalSinceNow:[self.expiresIn integerValue]];
 
     return @{
@@ -57,11 +61,13 @@
     };
 }
 
-- (NSURL *)accessTokenUrl {
+- (NSURL *)accessTokenUrl
+{
     return [NSURL URLWithString:@"https://www.reddit.com/api/v1/access_token"];
 }
 
-- (NSString *)clientId {
+- (NSString *)clientId
+{
 #ifdef DEBUG
     return @"Pmnsdh1MM6Ds7g";
 #else
@@ -69,7 +75,8 @@
 #endif
 }
 
-- (NSString *)clientSecret {
+- (NSString *)clientSecret
+{
 #ifdef DEBUG
     return @"";
 #else
@@ -77,11 +84,13 @@
 #endif
 }
 
-- (NSString *)callbackUrl {
+- (NSString *)callbackUrl
+{
     return @"epicglue://reddit";
 }
 
-- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success {
+- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success
+{
     AFHTTPRequestOperationManager *api = [AFHTTPRequestOperationManager manager];
     [api.requestSerializer setValue:[NSString stringWithFormat:@"bearer %@", self.token] forHTTPHeaderField:@"Authorization"];
     [api.requestSerializer setValue:@"EpicGlue DEV" forHTTPHeaderField:@"User-Agent"];

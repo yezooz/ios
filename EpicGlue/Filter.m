@@ -8,15 +8,18 @@
 
 @implementation Filter
 
-- (id)getValue {
+- (id)getValue
+{
     return nil;
 }
 
-- (void)setValues:(id)value {
+- (void)setValues:(id)value
+{
 
 }
 
-- (void)setValue:(id)value {
+- (void)setValue:(id)value
+{
 
 }
 

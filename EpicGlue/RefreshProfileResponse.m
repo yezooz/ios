@@ -9,15 +9,18 @@
 #import "JSONResponse.h"
 
 
-@implementation RefreshProfileResponse {
+@implementation RefreshProfileResponse
+{
 
 }
 
-+ (id)fromJSON:(JSONResponse *)json {
++ (id)fromJSON:(JSONResponse *)json
+{
     return [[RefreshProfileResponse alloc] initWithJSON:json];
 }
 
-- (id)initWithJSON:(JSONResponse *)json {
+- (id)initWithJSON:(JSONResponse *)json
+{
     self = [super init];
 
     @try {
@@ -31,7 +34,8 @@
     return self;
 }
 
-- (BOOL)isValid {
+- (BOOL)isValid
+{
     return _user != nil;
 }
 

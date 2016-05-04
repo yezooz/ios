@@ -15,7 +15,8 @@
 
 @implementation HUDNotification
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static HUDNotification *_instance = nil;
     static dispatch_once_t once;
 
@@ -28,14 +29,16 @@
     return _instance;
 }
 
-- (void)display {
+- (void)display
+{
     if (self.inProgress == 0) {
         [MBProgressHUD showHUDAddedTo:self.window animated:YES];
     }
     self.inProgress++;
 }
 
-- (void)displayMessage:(NSString *)msg {
+- (void)displayMessage:(NSString *)msg
+{
     DDLogInfo(@"HUD inProgress=%d (show)", self.inProgress);
 
     if (self.inProgress == 0) {
@@ -47,7 +50,8 @@
     self.inProgress++;
 }
 
-- (void)hide {
+- (void)hide
+{
     DDLogInfo(@"HUD inProgress=%d (hide)", self.inProgress);
 
     self.inProgress--;

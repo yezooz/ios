@@ -11,7 +11,8 @@
 
 @implementation Item
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _itemId = json[@"id"];
     _author = json[@"author"];
@@ -44,7 +45,8 @@
     return self;
 }
 
-- (NSString *)getSourceDescription {
+- (NSString *)getSourceDescription
+{
     return @"Some Source Description";
 }
 

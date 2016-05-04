@@ -12,11 +12,13 @@
 #import "HUDNotification.h"
 
 
-@implementation ItemClient {
+@implementation ItemClient
+{
 
 }
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static ItemClient *_instance = nil;
     static dispatch_once_t once;
 
@@ -30,30 +32,31 @@
 - (void)getItems:(NSString *)query
        onSuccess:(void (^)(ItemList *items))success
        onFailure:(void (^)(APIError *error))failure
-          notify:(id <Notification>)notification {
-    [self   GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]] onSuccess:^(JSONResponse *json) {
+          notify:(id <Notification>)notification
+{
+    [self GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]]
+    onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
         [items setItems:json.array];
 
-//        NSLog(@"%@", json.array);
-
         if ([query rangeOfString:@"before:"].location != NSNotFound) {
-            [[NSNotificationCenter defaultCenter] postNotificationName:NewerItemsAvailableNotification object:items];
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENNewerItems object:items];
             [Analytics event:EVGetNewerItems];
         }
         else if ([query rangeOfString:@"after:"].location != NSNotFound) {
-            [[NSNotificationCenter defaultCenter] postNotificationName:OlderItemsAvailableNotification object:items];
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENOlderItems object:items];
             [Analytics event:EVGetOlderItems];
         }
         else {
-            [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:items];
+            [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:items];
             [Analytics event:EVGetItems];
         }
 
         if (success != nil) {
             success(items);
         }
-    } onFailure:^(APIError *error) {
+    }
+    onFailure:^(APIError *error) {
         DDLogInfo(@"Failed %@", error.localizedDescription);
 
         if (failure != nil) {
@@ -61,7 +64,8 @@
         }
 
         [[HUDNotification instance] hide];
-    }    notify:notification];
+    }
+       notify:notification];
 }
 
 @end

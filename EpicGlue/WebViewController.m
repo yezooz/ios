@@ -13,7 +13,8 @@
 #import "NJKWebViewProgressView.h"
 
 
-@interface WebViewController () <WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate> {
+@interface WebViewController () <WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate>
+{
     NSString *urlStr;
     IBOutlet UIView *viewTitle;
     IBOutlet UILabel *labelTitle;
@@ -33,7 +34,8 @@
 
 @implementation WebViewController
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
 
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
@@ -82,19 +84,22 @@
 
 #pragma mark - NJKWebViewProgressDelegate
 
-- (void)webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress {
+- (void)webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress
+{
     [_progressView setProgress:progress animated:YES];
     labelTitle.text = [_webView stringByEvaluatingJavaScriptFromString:@"document.title"];
 }
 
-- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error {
+- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error
+{
     NSLog(@"Failed WebView loading Time ");
 
 }
 
 #pragma mark - PopViewDelegate
 
-- (void)popViewController {
+- (void)popViewController
+{
     [popover dismissPopoverAnimated:YES];
     [popOverView dismissViewControllerAnimated:YES completion:Nil];
     hud = [[MBProgressHUD alloc] initWithView:self.navigationController.view];
@@ -111,17 +116,20 @@
 
 #pragma mark - Orientations Method
 
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
+{
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
 }
 
-- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
+{
     self.navView.frame = CGRectMake(0, 0, self.navigationController.navigationBar.frame.size.width, self.navView.frame.size.height);
 }
 
 #pragma mark - Done Actions
 
-- (IBAction)buttonDone:(UIBarButtonItem *)sender {
+- (IBAction)buttonDone:(UIBarButtonItem *)sender
+{
     ArrowPopViewController *arrowPopView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([ArrowPopViewController class])];
     arrowPopView.delegate = self;
 
@@ -143,13 +151,15 @@
 
 }
 
-- (IBAction)buttonCancel:(UIBarButtonItem *)sender {
+- (IBAction)buttonCancel:(UIBarButtonItem *)sender
+{
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark - Label Action
 
-- (void)labelAction {
+- (void)labelAction
+{
     popOverView = [[self storyboard] instantiateViewControllerWithIdentifier:NSStringFromClass([PopViewController class])];
 
     popOverView.delegate = self;
@@ -177,7 +187,8 @@
 
 #pragma mark -  ArrowPopViewController Delegate method
 
-- (void)clickedSelectedIndex:(NSInteger)index {
+- (void)clickedSelectedIndex:(NSInteger)index
+{
     switch (index) {
         case 0:
 //            DDLogInfo(@"PIN");

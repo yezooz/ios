@@ -8,11 +8,13 @@
 
 @implementation Model
 
-+ (instancetype)fromJSON:(NSDictionary *)json {
++ (instancetype)fromJSON:(NSDictionary *)json
+{
     return [[self alloc] initWithJSON:json];
 }
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     return nil;
 }
 

@@ -24,7 +24,8 @@
 
 @end
 
-@implementation CollectionViewCell {
+@implementation CollectionViewCell
+{
     IBOutlet NSLayoutConstraint *constraintAspectRatio;
     NSLayoutConstraint *constraintImageContainerZeroHeight;
 
@@ -34,7 +35,8 @@
     IBOutlet NSLayoutConstraint *constraintDescriptionTop;
 }
 
-- (void)awakeFromNib {
+- (void)awakeFromNib
+{
     [super awakeFromNib];
 
     constraintImageContainerZeroHeight = [NSLayoutConstraint constraintWithItem:self.viewImageContentView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:0];
@@ -72,7 +74,8 @@
     self.shareView.clipsToBounds = YES;
 }
 
-- (void)setItem:(Item *)item {
+- (void)setItem:(Item *)item
+{
 //    DDLogInfo(@"setItem:%@", item.itemId);
 
     _item = item;
@@ -204,7 +207,8 @@
 
 #pragma mark - Actions Buttons
 
-- (IBAction)retryAction:(UIButton *)sender {
+- (IBAction)retryAction:(UIButton *)sender
+{
     __weak typeof(self) weakSelf = self;
 
     if ([_item.media numberOfVideos] > 0) {
@@ -237,7 +241,8 @@
     }
 }
 
-- (IBAction)videoPlayButton:(UIButton *)sender {
+- (IBAction)videoPlayButton:(UIButton *)sender
+{
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedVideoPlay:item:)]) {
         [self.delegate clickedVideoPlay:self item:self.item];
     }
@@ -245,21 +250,24 @@
 
 #pragma mark - TTTextAttributedLabelText Delegate Method
 
-- (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result {
+- (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithTextCheckingResult:(NSTextCheckingResult *)result
+{
     NSRange range = [result rangeAtIndex:0];
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedHashTagAndMention:)]) {
         [self.delegate clickedHashTagAndMention:[self.item.title substringWithRange:range]];
     }
 }
 
-- (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url {
+- (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
+{
     // by me
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)]) {
         [self.delegate clickedURLLink:url title:self.item.title];
     }
 }
 
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
+{
     if (buttonIndex != [actionSheet cancelButtonIndex]) {
         NSURL *url = [NSURL URLWithString:self.item.url];
         [[UIApplication sharedApplication] openURL:url];
@@ -268,17 +276,20 @@
 
 #pragma Buttons Action
 
-- (IBAction)buttonGlueIt:(id)sender {
+- (IBAction)buttonGlueIt:(id)sender
+{
     [self.delegate gluedCodeButtonAction:self];
 }
 
-- (IBAction)buttonShareAction:(id)sender {
+- (IBAction)buttonShareAction:(id)sender
+{
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(actionForShareButton:)]) {
         [self.delegate actionForShareButton:self];
     }
 }
 
-- (IBAction)buttonLinkAction:(id)sender {
+- (IBAction)buttonLinkAction:(id)sender
+{
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)]) {
         NSURL *url = [NSURL URLWithString:self.item.url];
 
@@ -286,14 +297,17 @@
     }
 }
 
-- (IBAction)buttonLikeAction:(id)sender {
+- (IBAction)buttonLikeAction:(id)sender
+{
 }
 
-- (IBAction)buttonCommentAction:(id)sender {
+- (IBAction)buttonCommentAction:(id)sender
+{
 
 }
 
-- (void)expand:(BOOL)shouldExpand {
+- (void)expand:(BOOL)shouldExpand
+{
     if (shouldExpand) {
         constraintHeightBottomView.constant = 80;
         [self.buttonArrow setImage:[UIImage imageNamed:@"upArrow"] forState:UIControlStateNormal];
@@ -304,7 +318,8 @@
     }
 }
 
-- (IBAction)buttonBottomAction:(id)sender {
+- (IBAction)buttonBottomAction:(id)sender
+{
     BOOL isExpand;
 
     isExpand = constraintHeightBottomView.constant == 0;
@@ -314,7 +329,8 @@
     }
 }
 
-- (IBAction)buttonAvatarName:(UIButton *)sender {
+- (IBAction)buttonAvatarName:(UIButton *)sender
+{
     //    NSString *avatarNameStr = [NSString stringWithFormat:@"@%@", self.item.author];
     //    if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickAuthor:)])
     //    {
@@ -322,39 +338,47 @@
     //    }
 }
 
-- (IBAction)buttonServiceName:(UIButton *)sender {
+- (IBAction)buttonServiceName:(UIButton *)sender
+{
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedServiceName:)]) {
         [self.delegate clickedServiceName:self.item.service];
     }
 }
 
-- (NSInteger)numberImagesForImageViewer:(MHFacebookImageViewer *)imageViewer {
+- (NSInteger)numberImagesForImageViewer:(MHFacebookImageViewer *)imageViewer
+{
     return 0;
 }
 
-- (NSURL *)imageURLAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer {
+- (NSURL *)imageURLAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer
+{
     return nil;
 }
 
-- (UIImage *)imageDefaultAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer {
+- (UIImage *)imageDefaultAtIndex:(NSInteger)index imageViewer:(MHFacebookImageViewer *)imageViewer
+{
     return nil;
 }
 
 #pragma mark - Class Method Starts
 
-+ (UIFont *)AvenirNextBold_24 {
++ (UIFont *)AvenirNextBold_24
+{
     return [UIFont fontWithName:@"AvenirNext-Bold" size:24];
 }
 
-+ (UIFont *)AvenirNext_Regular_16 {
++ (UIFont *)AvenirNext_Regular_16
+{
     return [UIFont fontWithName:@"AvenirNext-Regular" size:16];
 }
 
-+ (UIFont *)AvenirNext_Regular_12 {
++ (UIFont *)AvenirNext_Regular_12
+{
     return [UIFont fontWithName:@"AvenirNext-Regular" size:12];
 }
 
-+ (NSMutableParagraphStyle *)paragraphStyleFormat:(UIFont *)font {
++ (NSMutableParagraphStyle *)paragraphStyleFormat:(UIFont *)font
+{
     static NSMutableParagraphStyle *paragraphStyle = nil;
     if (!paragraphStyle) {
         paragraphStyle = [[NSMutableParagraphStyle alloc] init];
@@ -369,7 +393,8 @@
     return paragraphStyle;
 }
 
-+ (CGFloat)imageContentRatio:(Item *)item {
++ (CGFloat)imageContentRatio:(Item *)item
+{
     CGFloat imageContentRatio = 0;
 
     if ([item.media numberOfVideos] > 0 || [item.media numberOfImages] > 0) {
@@ -381,11 +406,13 @@
 
 // Time String
 
-+ (NSString *)timeString:(Item *)item {
++ (NSString *)timeString:(Item *)item
+{
     return [NSString stringWithFormat:@"POSTED %@ IN %@", [item.createdAt dateTimeAgo], item.service];
 }
 
-+ (NSMutableDictionary *)linkAttributedTitle:(Item *)item {
++ (NSMutableDictionary *)linkAttributedTitle:(Item *)item
+{
     NSMutableDictionary *linkAttributedTitle = [NSMutableDictionary dictionary];
     linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
     linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
@@ -398,7 +425,8 @@
 }
 
 // Title String
-+ (CGFloat)titleHeight:(NSMutableAttributedString *)titleAttributedString item:(Item *)item cellWidth:(CGFloat)width {
++ (CGFloat)titleHeight:(NSMutableAttributedString *)titleAttributedString item:(Item *)item cellWidth:(CGFloat)width
+{
     // For LabelTitle
     NSMutableAttributedString *attributedString = titleAttributedString;
     NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
@@ -427,7 +455,8 @@
     return requireTitleHeight.height;
 }
 
-+ (NSMutableDictionary *)linkAttributedDescription:(Item *)item {
++ (NSMutableDictionary *)linkAttributedDescription:(Item *)item
+{
     NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
     linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
     linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
@@ -439,7 +468,8 @@
     return linkAttributedDesc;
 }
 
-+ (CGFloat)descriptionHeight:(NSMutableAttributedString *)descriptionAttributedString item:(Item *)item cellWidth:(CGFloat)width {
++ (CGFloat)descriptionHeight:(NSMutableAttributedString *)descriptionAttributedString item:(Item *)item cellWidth:(CGFloat)width
+{
     {
         // For Description link
         NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
@@ -456,7 +486,8 @@
     return requiredDescHeight.height;
 }
 
-+ (CGSize)cellSizeWithItem:(Item *)item forCellWidth:(CGFloat)cellWidth isExpanded:(BOOL)isExpanded {
++ (CGSize)cellSizeWithItem:(Item *)item forCellWidth:(CGFloat)cellWidth isExpanded:(BOOL)isExpanded
+{
     // Getting ImageView Height
     CGFloat imageContentRatio = [self imageContentRatio:item];
 

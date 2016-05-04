@@ -10,7 +10,8 @@
 
 @implementation Subscription
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super self];
     _subscriptionId = [json[@"id"] integerValue];
     _icon = json[@"icon"];
@@ -27,7 +28,8 @@
     return self;
 }
 
-- (instancetype)initWithSubscriptionId:(NSInteger)subscriptionId {
+- (instancetype)initWithSubscriptionId:(NSInteger)subscriptionId
+{
     self = [super init];
     if (self) {
         _subscriptionId = subscriptionId;
@@ -36,7 +38,8 @@
     return self;
 }
 
-+ (instancetype)subscriptionWithSubscriptionId:(NSInteger)subscriptionId {
++ (instancetype)subscriptionWithSubscriptionId:(NSInteger)subscriptionId
+{
     return [[self alloc] initWithSubscriptionId:subscriptionId];
 }
 

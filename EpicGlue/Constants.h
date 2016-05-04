@@ -22,30 +22,33 @@
 #define YouTube @"yt"
 #define RSS @"rss"
 
-typedef NS_ENUM(NSInteger, SelectedTab) {
-    Unread,
-    Glued
+typedef NS_ENUM(NSInteger, SelectedTab)
+{
+    SelectedTabUnread,
+    SelectedTabGlued
 };
 
-typedef NS_ENUM(NSInteger, MediaSize) {
-    Small,
-    Medium,
-    Large,
-    Unknown
+typedef NS_ENUM(NSInteger, MediaSize)
+{
+    MediaSizeSmall,
+    MediaSizeMedium,
+    MediaSizeLarge,
+    MediaSizeUnknown
 };
 
-// FIGURE OUT HOW TO USE IT?
-/*
- Create abstraction class on top of NSNotificationCenter ?
- That would let me use NotificationName type
+typedef NS_ENUM(NSInteger, SelectedServiceAction)
+{
+    SelectedServiceActionSubscribe,
+    SelectedServiceActionUnsubscribe,
+    SelectedServiceActionDisconnect
+};
 
- Maybe even something cooler than that!
-*/
-typedef NS_ENUM(NSInteger, NotificationName) {
-    ReloadItemsRequest,
-    ReloadItemsSuccess,
-    ReloadItemsFailure
-    // ... etc
+typedef NS_ENUM(NSInteger, SubscriptionListMode)
+{
+    SubscriptionListModeUnread,
+    SubscriptionListModeGlued,
+    SubscriptionListModeManage,
+    SubscriptionListModeAdd
 };
 
 FOUNDATION_EXPORT NSString *const AnalyticsTokenAmplitude;
@@ -53,92 +56,40 @@ FOUNDATION_EXPORT NSString *const ApiServer;
 FOUNDATION_EXPORT NSString *const ApiVersion;
 FOUNDATION_EXPORT NSString *const UserAgent;
 
-// Epic Notifications
-// *Request takes XRequest object
-// *(Success|Failure) returns XResponse object
-FOUNDATION_EXPORT NSString *const ENReloadItemsRequest;
-FOUNDATION_EXPORT NSString *const ENReloadItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENReloadItemsFailure;
-FOUNDATION_EXPORT NSString *const ENOlderItemsRequest;
-FOUNDATION_EXPORT NSString *const ENOlderItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENOlderItemsFailure;
-FOUNDATION_EXPORT NSString *const ENNewerItemsRequest;
-FOUNDATION_EXPORT NSString *const ENNewerItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENNewerItemsFailure;
-FOUNDATION_EXPORT NSString *const ENCountersRequest;
-FOUNDATION_EXPORT NSString *const ENCountersSuccess;
-FOUNDATION_EXPORT NSString *const ENCountersFailure;
-FOUNDATION_EXPORT NSString *const ENReloadSubscriptionLists;
-FOUNDATION_EXPORT NSString *const ENSubscriptionsListRequest;
-FOUNDATION_EXPORT NSString *const ENSubscriptionsListSuccess;
-FOUNDATION_EXPORT NSString *const ENSubscriptionsListFailure;
-FOUNDATION_EXPORT NSString *const ENSubscribeRequest;
-FOUNDATION_EXPORT NSString *const ENSubscribeSuccess;
-FOUNDATION_EXPORT NSString *const ENSubscribeFailure;
-FOUNDATION_EXPORT NSString *const ENUnsubscribeRequest;
-FOUNDATION_EXPORT NSString *const ENUnsubscribeSuccess;
-FOUNDATION_EXPORT NSString *const ENUnsubscribeFailure;
-FOUNDATION_EXPORT NSString *const ENReadAllItemsRequest;
-FOUNDATION_EXPORT NSString *const ENReadAllItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENReadAllItemsFailure;
-FOUNDATION_EXPORT NSString *const ENReadItemsRequest;
-FOUNDATION_EXPORT NSString *const ENReadItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENReadItemsFailure;
-FOUNDATION_EXPORT NSString *const ENGlueItemsRequest;
-FOUNDATION_EXPORT NSString *const ENGlueItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENGlueItemsFailure;
-FOUNDATION_EXPORT NSString *const ENUnglueItemsRequest;
-FOUNDATION_EXPORT NSString *const ENUnglueItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENUnglueItemsFailure;
-FOUNDATION_EXPORT NSString *const ENSearchItemsRequest;
-FOUNDATION_EXPORT NSString *const ENSearchItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENSearchItemsFailure;
-FOUNDATION_EXPORT NSString *const ENLikeItemsRequest;
-FOUNDATION_EXPORT NSString *const ENLikeItemsSuccess;
-FOUNDATION_EXPORT NSString *const ENLikeItemsFailure;
+// Keys
+FOUNDATION_EXPORT NSString *const kCurrentUser;
+FOUNDATION_EXPORT NSString *const kUserToken;
+FOUNDATION_EXPORT NSString *const kSelectedSource;
+FOUNDATION_EXPORT NSString *const kSelectedService;
+FOUNDATION_EXPORT NSString *const kSelectedSubscription;
+FOUNDATION_EXPORT NSString *const kOnboardingComplete;
+FOUNDATION_EXPORT NSString *const kSelectedTopBarOption;
+FOUNDATION_EXPORT NSString *const kSelectedSideBarOption;
+FOUNDATION_EXPORT NSString *const kReadItemIds;
+FOUNDATION_EXPORT NSString *const kSubscriptionListMode;
 
-FOUNDATION_EXPORT NSString *const ENRegisterByEmailRequest;
-FOUNDATION_EXPORT NSString *const ENRegisterByEmailSuccess;
-FOUNDATION_EXPORT NSString *const ENRegisterByEmailFailure;
-FOUNDATION_EXPORT NSString *const ENRegisterByDeviceIdRequest;
-FOUNDATION_EXPORT NSString *const ENRegisterByDeviceIdSuccess;
-FOUNDATION_EXPORT NSString *const ENRegisterByDeviceIdFailure;
-FOUNDATION_EXPORT NSString *const ENLoginByEmailRequest;
-FOUNDATION_EXPORT NSString *const ENLoginByEmailSuccess;
-FOUNDATION_EXPORT NSString *const ENLoginByEmailFailure;
+// Epic Notifications
+FOUNDATION_EXPORT NSString *const ENItems;
+FOUNDATION_EXPORT NSString *const ENOlderItems;
+FOUNDATION_EXPORT NSString *const ENNewerItems;
+FOUNDATION_EXPORT NSString *const ENCounters;
+FOUNDATION_EXPORT NSString *const ENSubscriptionList;
+FOUNDATION_EXPORT NSString *const ENSubscribed;
+FOUNDATION_EXPORT NSString *const ENUnsubscribed;
+FOUNDATION_EXPORT NSString *const ENReadAllItems;
+FOUNDATION_EXPORT NSString *const ENRead;
+FOUNDATION_EXPORT NSString *const ENGlued;
+FOUNDATION_EXPORT NSString *const ENUnglued;
+FOUNDATION_EXPORT NSString *const ENRegisteredDevice;
 FOUNDATION_EXPORT NSString *const ENLogout;
-FOUNDATION_EXPORT NSString *const ENRefreshProfileRequest;
-FOUNDATION_EXPORT NSString *const ENRefreshProfileSuccess;
-FOUNDATION_EXPORT NSString *const ENRefreshProfileFailure;
-FOUNDATION_EXPORT NSString *const ENRefreshProfileDone;
+FOUNDATION_EXPORT NSString *const ENRefreshedProfile;
 FOUNDATION_EXPORT NSString *const ENPaymentsAcknowledged;
 
-FOUNDATION_EXPORT NSString *const NewItemsNotification;
-FOUNDATION_EXPORT NSString *const NewerItemsAvailableNotification;
-FOUNDATION_EXPORT NSString *const OlderItemsAvailableNotification;
-FOUNDATION_EXPORT NSString *const ShredItemNotification;
-FOUNDATION_EXPORT NSString *const PinItemNotification;
-FOUNDATION_EXPORT NSString *const SubscriptionsProcessedNotification;
-FOUNDATION_EXPORT NSString *const ServicesProcessedNotification;
-FOUNDATION_EXPORT NSString *const CountersUpdatedNotification;
-
-FOUNDATION_EXPORT NSString *const EVItemOpenLink;
-FOUNDATION_EXPORT NSString *const EVItemOpenNativeLink;
-FOUNDATION_EXPORT NSString *const EVItemShare;
-FOUNDATION_EXPORT NSString *const EVItemUsernameTap;
-FOUNDATION_EXPORT NSString *const EVItemMentionTap;
-FOUNDATION_EXPORT NSString *const EVItemHashTagTap;
-FOUNDATION_EXPORT NSString *const EVItemLikeTap;
-FOUNDATION_EXPORT NSString *const EVItemCommentTap;
-
+// Epic Events
 FOUNDATION_EXPORT NSString *const EVAppOpen;
-FOUNDATION_EXPORT NSString *const EVAppOpenAnonymous;
 FOUNDATION_EXPORT NSString *const EVAppClose;
-FOUNDATION_EXPORT NSString *const EVAppCloseAnonymous;
 FOUNDATION_EXPORT NSString *const EVAppReopen;
 FOUNDATION_EXPORT NSString *const EVLogin;
-FOUNDATION_EXPORT NSString *const EVAPISuccess;
-FOUNDATION_EXPORT NSString *const EVAPIFail;
 FOUNDATION_EXPORT NSString *const EVGetItems;
 FOUNDATION_EXPORT NSString *const EVGetNewerItems;
 FOUNDATION_EXPORT NSString *const EVGetOlderItems;
@@ -146,11 +97,11 @@ FOUNDATION_EXPORT NSString *const EVReadAll;
 FOUNDATION_EXPORT NSString *const EVReadItem;
 FOUNDATION_EXPORT NSString *const EVGlueItem;
 FOUNDATION_EXPORT NSString *const EVUnglueItem;
+FOUNDATION_EXPORT NSString *const EVReachedEndOfStream;
 FOUNDATION_EXPORT NSString *const EVOpenLink;
 FOUNDATION_EXPORT NSString *const EVOpenImage;
 FOUNDATION_EXPORT NSString *const EVOpenVideo;
 FOUNDATION_EXPORT NSString *const EVOpenInSystemBrowser;
-FOUNDATION_EXPORT NSString *const EVOpenInExternalApp;
 FOUNDATION_EXPORT NSString *const EVSelectAll;
 FOUNDATION_EXPORT NSString *const EVSelectService;
 FOUNDATION_EXPORT NSString *const EVSelectSubscription;
@@ -167,17 +118,5 @@ FOUNDATION_EXPORT NSString *const EVPurchaseOpen;
 FOUNDATION_EXPORT NSString *const EVPurchaseStart;
 FOUNDATION_EXPORT NSString *const EVPurchaseAcknowledged;
 FOUNDATION_EXPORT NSString *const EVPurchasesAcknowledged;
-FOUNDATION_EXPORT NSString *const EVReachedEndOfStream;
-
-FOUNDATION_EXPORT NSString *const EGCurrentUser;
-FOUNDATION_EXPORT NSString *const EGUserToken;
-FOUNDATION_EXPORT NSString *const EGSelectedSource;
-FOUNDATION_EXPORT NSString *const EGSelectedService;
-FOUNDATION_EXPORT NSString *const EGSelectedSubscription;
-FOUNDATION_EXPORT NSString *const EGOnboardingComplete;
-FOUNDATION_EXPORT NSString *const EGSelectedTopBarOption;
-FOUNDATION_EXPORT NSString *const EGSelectedSideBarOption;
-FOUNDATION_EXPORT NSString *const EGReadItemIds;
-FOUNDATION_EXPORT NSString *const EGSubscriptionListMode;
 
 @end

@@ -10,11 +10,13 @@
 #import "DataSource.h"
 
 
-@implementation SyncItemClient {
+@implementation SyncItemClient
+{
 
 }
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static SyncItemClient *_instance = nil;
     static dispatch_once_t once;
 
@@ -25,20 +27,23 @@
     return _instance;
 }
 
-- (NSURL *)getURLWithDS:(DataSource *)ds {
+- (NSURL *)getURLWithDS:(DataSource *)ds
+{
     return [self getURLWithSuffix:[NSString stringWithFormat:@"items/read?q=%@", [ds buildFilter]]];
 }
 
 - (void)sync:(ItemHashList *)items
      success:(void (^)(JSONResponse *json))success
-     failure:(void (^)(APIError *error))failure {
+     failure:(void (^)(APIError *error))failure
+{
     [self sync:items onSuccess:success onFailure:failure notify:nil];
 }
 
 - (void)sync:(ItemHashList *)items
    onSuccess:(void (^)(JSONResponse *json))success
    onFailure:(void (^)(APIError *error))failure
-      notify:(id <Notification>)notification {
+      notify:(id <Notification>)notification
+{
     DataSource *ds = [[DataSource alloc] init];
     ds.itemIDs = [NSMutableArray arrayWithArray:[items getList]];
 
@@ -48,7 +53,8 @@
 - (void)readAll:(DataSource *)ds
       onSuccess:(void (^)(JSONResponse *json))success
       onFailure:(void (^)(APIError *error))failure
-         notify:(id <Notification>)notification {
+         notify:(id <Notification>)notification
+{
     [self POST:[self getURLWithDS:ds] withPayload:nil onSuccess:success onFailure:failure notify:notification];
 }
 

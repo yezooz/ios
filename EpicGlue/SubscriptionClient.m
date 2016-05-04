@@ -14,11 +14,13 @@
 #import "HUDNotification.h"
 #import "ConnectableService.h"
 #import "CurrentSession.h"
+#import "ItemManager.h"
 
 
 @implementation SubscriptionClient
 
-+ (instancetype)instance {
++ (instancetype)instance
+{
     static SubscriptionClient *_instance = nil;
     static dispatch_once_t once;
 
@@ -29,41 +31,51 @@
     return _instance;
 }
 
-- (void)getLists {
-    [self   GET:[self getURLWithSuffix:@"subscriptions"] onSuccess:^(JSONResponse *json) {
+- (void)getLists
+{
+    [self GET:[self getURLWithSuffix:@"subscriptions"]
+    onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseSubscriptions:json];
 
         [[HUDNotification instance] hide];
-    } onFailure:^(APIError *error) {
+    }
+    onFailure:^(APIError *error) {
         DDLogInfo(@"failed %@", error.localizedDescription);
 
         [[HUDNotification instance] hide];
     }];
 }
 
-- (void)getCounters {
+- (void)getCounters
+{
     NSDictionary *param = @{@"is_unread" : @(YES)};
-    if ([CurrentSession instance].selectedTopBarOption == Glued) {
+    if ([CurrentSession instance].selectedTopBarOption == SelectedTabGlued) {
         param = @{@"is_glued" : @(YES)};
     }
     NSLog(@"%d = %@", [[CurrentSession instance] subscriptionListMode], param);
 
-    [self  POST:[self getURLWithSuffix:@"items/count"] withPayload:[Payload withDictionary:param] onSuccess:^(JSONResponse *json) {
-        [[SubscriptionManager instance] parseCounters:json.dict];
-    } onFailure:^(APIError *error) {
-        DDLogInfo(@"failed %@", error.localizedDescription);
-    }];
+    [self POST:[self getURLWithSuffix:@"items/count"]
+   withPayload:[Payload withDictionary:param]
+     onSuccess:^(JSONResponse *json) {
+         [[SubscriptionManager instance] parseCounters:json.dict];
+     }
+     onFailure:^(APIError *error) {
+         DDLogInfo(@"failed %@", error.localizedDescription);
+     }];
 }
 
-- (void)subscribeTo:(NSInteger)source {
+- (void)subscribeTo:(NSInteger)source
+{
     [self subscribeTo:source withValue:nil andProfile:0];
 }
 
-- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value {
+- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value
+{
     [self subscribeTo:source withValue:value andProfile:0];
 }
 
-- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value andProfile:(NSInteger)profile {
+- (void)subscribeTo:(NSInteger)source withValue:(NSString *)value andProfile:(NSInteger)profile
+{
     NSMutableDictionary *payloadDict = [@{@"source_id" : @(source)} mutableCopy];
     if (value != nil) {
         payloadDict[@"value"] = value;
@@ -72,57 +84,62 @@
         payloadDict[@"profile_id"] = @(profile);
     }
 
-    [[HUDNotification instance] displayMessage:@"Subscribing to ..."];
-
-    [self   PUT:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:payloadDict] onSuccess:^(JSONResponse *json) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeSuccess object:[SubscribeResponse fromJSON:json]];
-
+    [self PUT:[self getURLWithSuffix:@"subscription"]
+  withPayload:[Payload withDictionary:payloadDict]
+    onSuccess:^(JSONResponse *json) {
         [[HUDNotification instance] hide];
-    } onFailure:^(APIError *error) {
-        DDLogInfo(@"failed %@", error.localizedDescription);
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribeFailure object:error];
 
-        [[HUDNotification instance] hide];
+        [[SubscriptionManager instance] fetch];
+    }
+    onFailure:^(APIError *error) {
+        DDLogInfo(@"Subscribe failed: %@", error.localizedDescription);
+
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribed object:[SubscribeResponse fromError:error]];
     }];
 }
 
-- (void)unsubscribe:(NSInteger)userSubId {
-    [[HUDNotification instance] displayMessage:@"Unsubscribing"];
+- (void)unsubscribe:(NSInteger)userSubId
+{
+    [self DELETE:[self getURLWithSuffix:@"subscription"]
+     withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}]
+       onSuccess:^(JSONResponse *json) {
+           [[HUDNotification instance] hide];
 
-    [self DELETE:[self getURLWithSuffix:@"subscription"] withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}] onSuccess:^(JSONResponse *json) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeSuccess object:[UnsubscribeResponse fromJSON:json]];
+           [[SubscriptionManager instance] fetch];
+       }
+       onFailure:^(APIError *error) {
+           DDLogInfo(@"Unsubscribe failed: %@", error.localizedDescription);
 
-        [[HUDNotification instance] hide];
-    }  onFailure:^(APIError *error) {
-        DDLogInfo(@"failed %@", error.localizedDescription);
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribeFailure object:error];
-
-        [[HUDNotification instance] hide];
-    }];
+           [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribed object:[UnsubscribeResponse fromError:error]];
+       }];
 }
 
-- (void)connect:(id <ConnectableService>)service {
+- (void)connect:(id <ConnectableService>)service
+{
     [service getUserInfo:^(ServiceUserInfo *userInfo) {
-        [self   PUT:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:[service toPayload]] onSuccess:^(JSONResponse *json) {
-            NSLog(@"Connected!");
-
-            [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-            [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadItemsRequest object:nil];
-        } onFailure:^(APIError *error) {
+        [self PUT:[self getURLWithSuffix:@"me/service"]
+      withPayload:[Payload withDictionary:[service toPayload]]
+        onSuccess:^(JSONResponse *json) {
+            [[SubscriptionManager instance] fetch];
+            [[ItemManager instance] load];
+        }
+        onFailure:^(APIError *error) {
             NSLog(@"Connect Error %@", error.localizedDescription);
         }];
     }];
 }
 
-- (void)disconnect:(id <ConnectableService>)service {
-    [self DELETE:[self getURLWithSuffix:@"me/service"] withPayload:[Payload withDictionary:service.user] onSuccess:^(JSONResponse *json) {
-        NSLog(@"Disconnected!");
-
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadItemsRequest object:nil];
-    }  onFailure:^(APIError *error) {
-        NSLog(@"Connect Error %@", error.localizedDescription);
-    }];
+- (void)disconnect:(id <ConnectableService>)service
+{
+    [self DELETE:[self getURLWithSuffix:@"me/service"]
+     withPayload:[Payload withDictionary:service.user]
+       onSuccess:^(JSONResponse *json) {
+           [[SubscriptionManager instance] fetch];
+           [[ItemManager instance] load];
+       }
+       onFailure:^(APIError *error) {
+           NSLog(@"Connect Error %@", error.localizedDescription);
+       }];
 }
 
 @end

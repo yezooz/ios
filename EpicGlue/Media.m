@@ -10,7 +10,8 @@
 
 @implementation Media
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
 
     NSMutableArray *images = [NSMutableArray array];
@@ -28,17 +29,20 @@
     return self;
 }
 
-- (NSInteger)numberOfImages {
+- (NSInteger)numberOfImages
+{
     return [self.images count];
 }
 
-- (NSInteger)numberOfVideos {
+- (NSInteger)numberOfVideos
+{
     return [self.videos count];
 }
 
-- (Image *)largeImage {
+- (Image *)largeImage
+{
     for (Image *img in self.images) {
-        if (img.sizeName == Large) {
+        if (img.sizeName == MediaSizeLarge) {
             return img;
         }
     }
@@ -46,9 +50,10 @@
     return [self mediumImage];
 }
 
-- (Image *)mediumImage {
+- (Image *)mediumImage
+{
     for (Image *img in self.images) {
-        if (img.sizeName == Medium) {
+        if (img.sizeName == MediaSizeMedium) {
             return img;
         }
     }
@@ -56,9 +61,10 @@
     return [self smallImage];
 }
 
-- (Image *)smallImage {
+- (Image *)smallImage
+{
     for (Image *img in self.images) {
-        if (img.sizeName == Small) {
+        if (img.sizeName == MediaSizeSmall) {
             return img;
         }
     }
@@ -66,9 +72,10 @@
     return nil;
 }
 
-- (Video *)largeVideo {
+- (Video *)largeVideo
+{
     for (Video *vid in self.videos) {
-        if (vid.sizeName == Large) {
+        if (vid.sizeName == MediaSizeLarge) {
             return vid;
         }
     }
@@ -76,9 +83,10 @@
     return [self mediumVideo];
 }
 
-- (Video *)mediumVideo {
+- (Video *)mediumVideo
+{
     for (Video *vid in self.videos) {
-        if (vid.sizeName == Medium) {
+        if (vid.sizeName == MediaSizeMedium) {
             return vid;
         }
     }
@@ -86,9 +94,10 @@
     return [self smallVideo];
 }
 
-- (Video *)smallVideo {
+- (Video *)smallVideo
+{
     for (Video *vid in self.videos) {
-        if (vid.sizeName == Small) {
+        if (vid.sizeName == MediaSizeSmall) {
             return vid;
         }
     }

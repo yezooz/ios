@@ -9,11 +9,13 @@
 
 
 @implementation SelectedService
-+ (instancetype)selectedServiceWithService:(Service *)service source:(Source *)source subscription:(Subscription *)subscription {
++ (instancetype)selectedServiceWithService:(Service *)service source:(Source *)source subscription:(Subscription *)subscription
+{
     return [[self alloc] initWithService:service source:source subscription:subscription];
 }
 
-- (instancetype)initWithService:(Service *)service source:(Source *)source subscription:(Subscription *)subscription {
+- (instancetype)initWithService:(Service *)service source:(Source *)source subscription:(Subscription *)subscription
+{
     if (self = [super init]) {
         _service = service;
         _source = source;

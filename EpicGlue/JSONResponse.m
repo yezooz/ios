@@ -8,11 +8,13 @@
 #import "APIError.h"
 
 
-@implementation JSONResponse {
+@implementation JSONResponse
+{
 
 }
 
-+ (JSONResponse *)fromJSON:(id)json {
++ (JSONResponse *)fromJSON:(id)json
+{
     if ([json isKindOfClass:[NSDictionary class]] && [json objectForKey:@"data"] != nil) {
         json = [json objectForKey:@"data"];
 
@@ -38,7 +40,8 @@
     return nil;
 }
 
-- (JSONResponse *)initWithArray:(NSArray *)array {
+- (JSONResponse *)initWithArray:(NSArray *)array
+{
     self = [super init];
     if (self) {
         _array = array;
@@ -47,7 +50,8 @@
     return self;
 }
 
-- (JSONResponse *)initWithDict:(NSDictionary *)dict {
+- (JSONResponse *)initWithDict:(NSDictionary *)dict
+{
     self = [super init];
     if (self) {
         _dict = dict;
@@ -56,11 +60,13 @@
     return self;
 }
 
-- (BOOL)isError {
+- (BOOL)isError
+{
     return self.dict != nil && self.dict[@"error"] != nil;
 }
 
-- (APIError *)getError {
+- (APIError *)getError
+{
     if ([self isError]) {
         NSInteger code = 0;
         if (self.dict[@"error_code"] != nil) {

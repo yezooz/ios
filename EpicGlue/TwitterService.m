@@ -10,17 +10,20 @@
 
 @implementation TwitterService
 
-+ (NSString *)name {
++ (NSString *)name
+{
     return Twitter;
 }
 
-- (NSURL *)authUrl {
+- (NSURL *)authUrl
+{
     NSString *baseUrl = @"https://api.twitter.com/oauth/request_token";
     NSString *url = [NSString stringWithFormat:@"%@?oauth_callback=%@", baseUrl, [self callbackUrl]];
     return [NSURL URLWithString:url];
 }
 
-- (void)processResponse:(NSDictionary *)response {
+- (void)processResponse:(NSDictionary *)response
+{
     NSString *accessToken = response[@"access_token"];
 
     NSMutableDictionary *object = [NSMutableDictionary dictionary];
@@ -40,7 +43,8 @@
     NSLog(@"%@", object);
 }
 
-- (NSDictionary *)toPayload {
+- (NSDictionary *)toPayload
+{
     return @{
             @"service" : @"twitter",
             @"username" : self.user[@"username"],
@@ -50,7 +54,8 @@
     };
 }
 
-- (NSString *)clientId {
+- (NSString *)clientId
+{
 #ifdef DEBUG
     return @"eVgB2VmLwKZnGLZ4BgEH0mZta";
 #else
@@ -58,7 +63,8 @@
 #endif
 }
 
-- (NSString *)clientSecret {
+- (NSString *)clientSecret
+{
 #ifdef DEBUG
     return @"rE84LmfT3hRemy9PTaMHP1zJyAtKYrno64xpuSBhmCBvnEjzNM";
 #else
@@ -66,11 +72,13 @@
 #endif
 }
 
-- (NSString *)callbackUrl {
+- (NSString *)callbackUrl
+{
     return @"epicglue://twitter";
 }
 
-- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success {
+- (void)getUserInfo:(void (^)(ServiceUserInfo *userInfo))success
+{
     ServiceUserInfo *userInfo = [[ServiceUserInfo alloc] init];
     // TEMP
     userInfo.userId = self.user[@"id"];

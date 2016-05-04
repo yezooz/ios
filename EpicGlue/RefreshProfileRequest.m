@@ -6,19 +6,23 @@
 #import "RefreshProfileRequest.h"
 
 
-@implementation RefreshProfileRequest {
+@implementation RefreshProfileRequest
+{
 
 }
 
-+ (id)fromJSON:(NSDictionary *)json {
++ (id)fromJSON:(NSDictionary *)json
+{
     return [[RefreshProfileRequest alloc] init];
 }
 
-- (id)initWithJSON:(NSDictionary *)json {
+- (id)initWithJSON:(NSDictionary *)json
+{
     return nil;
 }
 
-- (BOOL)isValid {
+- (BOOL)isValid
+{
     return YES;
 }
 

@@ -27,14 +27,16 @@
 #import <Crashlytics/Crashlytics.h>
 
 
-@interface AppDelegate () {
+@interface AppDelegate ()
+{
     UIStoryboard *storyboard;
 }
 @end
 
 @implementation AppDelegate
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
     [DDLog addLogger:[DDASLLogger sharedInstance]];
     [DDLog addLogger:[DDTTYLogger sharedInstance]];
 
@@ -57,7 +59,7 @@
 
     if ([um hasCompletedOnboarding]) {
 //        if ([um isLoggedIn]) {
-            [self navigateToItemsScreens];
+        [self navigateToItemsScreens];
 //        }
 //        else {
 //            [self navigateToHomeScreen];
@@ -72,48 +74,47 @@
 
     // Amplitude
     if ([um isLoggedIn]) {
-        NSString *userId = [NSString stringWithFormat:@"%d", um.user.userId];
+        NSString *userId = [NSString stringWithFormat:@"%ld", (long) um.user.userId];
         [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
-
-        [Analytics event:EVAppOpen];
     } else {
         [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude];
-
-        [Analytics event:EVAppOpenAnonymous];
     }
+
+    [Analytics event:EVAppOpen];
 
     return YES;
 }
 
-- (void)applicationWillResignActive:(UIApplication *)application {
+- (void)applicationWillResignActive:(UIApplication *)application
+{
     // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
     // Use this method to pause ongoing tasks, disable timers, and throttle down OpenGL ES frame rates. Games should use this method to pause the game.
 }
 
-- (void)applicationDidEnterBackground:(UIApplication *)application {
+- (void)applicationDidEnterBackground:(UIApplication *)application
+{
     // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
     // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
 }
 
-- (void)applicationWillEnterForeground:(UIApplication *)application {
+- (void)applicationWillEnterForeground:(UIApplication *)application
+{
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
     [Analytics event:EVAppReopen];
 }
 
-- (void)applicationDidBecomeActive:(UIApplication *)application {
+- (void)applicationDidBecomeActive:(UIApplication *)application
+{
     // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
 }
 
-- (void)applicationWillTerminate:(UIApplication *)application {
+- (void)applicationWillTerminate:(UIApplication *)application
+{
     // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     // Saves changes in the application's managed object context before the application terminates.
     [self saveContext];
 
-    if ([[UserManager instance] isLoggedIn]) {
-        [Analytics event:EVAppClose];
-    } else {
-        [Analytics event:EVAppCloseAnonymous];
-    }
+    [Analytics event:EVAppClose];
 }
 
 #pragma mark - Core Data stack
@@ -122,12 +123,14 @@
 @synthesize managedObjectModel = _managedObjectModel;
 @synthesize persistentStoreCoordinator = _persistentStoreCoordinator;
 
-- (NSURL *)applicationDocumentsDirectory {
+- (NSURL *)applicationDocumentsDirectory
+{
     // The directory the application uses to store the Core Data store file. This code uses a directory named "OnlyEpicApps.EpicGlue" in the application's documents directory.
     return [[[NSFileManager defaultManager] URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask] lastObject];
 }
 
-- (NSManagedObjectModel *)managedObjectModel {
+- (NSManagedObjectModel *)managedObjectModel
+{
     // The managed object model for the application. It is a fatal error for the application not to be able to find and load its model.
     if (_managedObjectModel != nil) {
         return _managedObjectModel;
@@ -137,7 +140,8 @@
     return _managedObjectModel;
 }
 
-- (NSPersistentStoreCoordinator *)persistentStoreCoordinator {
+- (NSPersistentStoreCoordinator *)persistentStoreCoordinator
+{
     // The persistent store coordinator for the application. This implementation creates and return a coordinator, having added the store for the application to it.
     if (_persistentStoreCoordinator != nil) {
         return _persistentStoreCoordinator;
@@ -165,7 +169,8 @@
     return _persistentStoreCoordinator;
 }
 
-- (NSManagedObjectContext *)managedObjectContext {
+- (NSManagedObjectContext *)managedObjectContext
+{
     // Returns the managed object context for the application (which is already bound to the persistent store coordinator for the application.)
     if (_managedObjectContext != nil) {
         return _managedObjectContext;
@@ -182,7 +187,8 @@
 
 #pragma mark - Core Data Saving support
 
-- (void)saveContext {
+- (void)saveContext
+{
     NSManagedObjectContext *managedObjectContext = self.managedObjectContext;
     if (managedObjectContext != nil) {
         NSError *error = nil;
@@ -197,7 +203,8 @@
 
 #pragma mark - iPad and iPhone
 
-- (void)navigateToItemsScreens {
+- (void)navigateToItemsScreens
+{
     _rootViewController.view.layer.shadowOpacity = 1.0f;
     _rootViewController.view.layer.shadowRadius = 50.0f;
     _rootViewController.view.layer.shadowColor = [UIColor darkGrayColor].CGColor;
@@ -233,7 +240,8 @@
     }
 }
 
-- (void)navigateToHomeScreen {
+- (void)navigateToHomeScreen
+{
     UIStoryboard *uiStoryboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     UINavigationController *rootViewController = [uiStoryboard instantiateInitialViewController];
     self.window.rootViewController = rootViewController;
@@ -241,7 +249,8 @@
 
 #pragma mark - UserOnboard
 
-- (OnboardingViewController *)setUpNormalRootViewController {
+- (OnboardingViewController *)setUpNormalRootViewController
+{
     OnboardingContentViewController *firstPage = [OnboardingContentViewController contentWithTitle:@"Welcome ! \n Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit " body:@"" image:[UIImage imageNamed:@"onboarding"] buttonText:@"First Page" action:^{
 
         [[[UIAlertView alloc] initWithTitle:nil message:@"Here you can prompt users for various application permissions, providing them useful information about why you'd like those permissions to enhance their experience, increasing your chances they will grant those permissions." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
@@ -284,11 +293,12 @@
 
 #pragma mark - openURL
 
-- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation
+{
     if ([url.scheme isEqualToString:@"epicglue"]) {
         AFHTTPRequestOperationManager *manager = [AFHTTPRequestOperationManager manager];
 
-        id<ConnectableService> serviceToConnect = nil;
+        id <ConnectableService> serviceToConnect = nil;
         if ([url.host isEqualToString:Instagram]) {
             serviceToConnect = [[InstagramService alloc] init];
         } else if ([url.host isEqualToString:ProductHunt]) {
@@ -304,20 +314,20 @@
 
         if ([url.host isEqualToString:Reddit]) {
             params = @{
-                @"grant_type" : @"authorization_code",
-                @"redirect_uri" : [serviceToConnect callbackUrl],
-                @"code" : [self parseCode:url]
+                    @"grant_type" : @"authorization_code",
+                    @"redirect_uri" : [serviceToConnect callbackUrl],
+                    @"code" : [self parseCode:url]
             };
 
             manager.requestSerializer = [AFHTTPRequestSerializer serializer];
             [manager.requestSerializer setAuthorizationHeaderFieldWithUsername:[serviceToConnect clientId] password:[serviceToConnect clientSecret]];
         } else {
             params = @{
-                @"client_id" : [serviceToConnect clientId],
-                @"client_secret" : [serviceToConnect clientSecret],
-                @"grant_type" : @"authorization_code",
-                @"redirect_uri" : [serviceToConnect callbackUrl],
-                @"code" : [self parseCode:url]
+                    @"client_id" : [serviceToConnect clientId],
+                    @"client_secret" : [serviceToConnect clientSecret],
+                    @"grant_type" : @"authorization_code",
+                    @"redirect_uri" : [serviceToConnect callbackUrl],
+                    @"code" : [self parseCode:url]
             };
         }
 

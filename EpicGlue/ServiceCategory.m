@@ -9,7 +9,8 @@
 
 @implementation ServiceCategory
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _categoryId = (NSInteger) json[@"id"];
     _name = json[@"name"];

@@ -9,7 +9,8 @@
 
 @implementation NJKWebViewProgressView
 
-- (id)initWithFrame:(CGRect)frame {
+- (id)initWithFrame:(CGRect)frame
+{
     self = [super initWithFrame:frame];
     if (self) {
         [self configureViews];
@@ -17,12 +18,14 @@
     return self;
 }
 
-- (void)awakeFromNib {
+- (void)awakeFromNib
+{
     [super awakeFromNib];
     [self configureViews];
 }
 
-- (void)configureViews {
+- (void)configureViews
+{
     self.userInteractionEnabled = NO;
     self.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     _progressBarView = [[UIView alloc] initWithFrame:self.bounds];
@@ -40,11 +43,13 @@
     _fadeOutDelay = 0.1f;
 }
 
-- (void)setProgress:(float)progress {
+- (void)setProgress:(float)progress
+{
     [self setProgress:progress animated:NO];
 }
 
-- (void)setProgress:(float)progress animated:(BOOL)animated {
+- (void)setProgress:(float)progress animated:(BOOL)animated
+{
     BOOL isGrowing = progress > 0.0;
     [UIView animateWithDuration:(isGrowing && animated) ? _barAnimationDuration : 0.0 delay:0 options:UIViewAnimationOptionCurveEaseInOut animations:^{
         CGRect frame = _progressBarView.frame;

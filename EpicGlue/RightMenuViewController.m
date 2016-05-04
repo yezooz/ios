@@ -35,11 +35,6 @@
 #import "ProductHuntService.h"
 #import "RedditService.h"
 
-typedef NS_ENUM(NSInteger, SelectedServiceAction) {
-    Subscribe,
-    Unsubscribe,
-    Disconnect
-};
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
@@ -105,7 +100,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 #pragma mark - View
 
-- (void)viewDidLoad {
+- (void)viewDidLoad
+{
     [super viewDidLoad];
 
     [self setup];
@@ -116,10 +112,11 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     // TableView
     self.tableView.rowHeight = UITableViewAutomaticDimension;
 
-    [[NSNotificationCenter defaultCenter] postNotificationName:ENReloadSubscriptionLists object:nil];
+    [[SubscriptionManager instance] fetch];
 }
 
-- (void)viewDidLayoutSubviews {
+- (void)viewDidLayoutSubviews
+{
     [super viewDidLayoutSubviews];
 
     [self updateMenu];
@@ -127,7 +124,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 #pragma mark - Setup
 
-- (void)setup {
+- (void)setup
+{
     [self loadDefaultSettings];
     [self registerClasses];
     [self setNotifications];
@@ -136,12 +134,14 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     self.specialFooters = @[@"headerForManage", @"headerForFeedback"];
 }
 
-- (void)registerClasses {
+- (void)registerClasses
+{
     [self.tableView registerNib:[UINib nibWithNibName:@"CommonHeader" bundle:nil] forHeaderFooterViewReuseIdentifier:@"CommonHeader"];
     [self.tableView registerNib:[UINib nibWithNibName:@"ServiceHeader" bundle:nil] forHeaderFooterViewReuseIdentifier:@"ServiceHeader"];
 }
 
-- (void)loadDefaultSettings {
+- (void)loadDefaultSettings
+{
     // All/Unread
     self.segmentAllAndUnread.selectedSegmentIndex = [[CurrentSession instance] selectedSideBarOption];
     self.selectedShowAll = [[CurrentSession instance] selectedSideBarOption] == 0;
@@ -162,8 +162,9 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     self.listMode = [[CurrentSession instance] subscriptionListMode];
 }
 
-- (void)setNotifications {
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
+- (void)setNotifications
+{
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshedProfile
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
@@ -171,7 +172,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
                                                       self.labelCurrentPlan.text = [[[[UserManager instance] user] plan] planDescription];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:SubscriptionsProcessedNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENSubscriptionList
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
@@ -180,21 +181,22 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
                                                       [self.tableView reloadData];
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:CountersUpdatedNotification
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENCounters
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
                                                       dispatch_async(dispatch_get_main_queue(), ^{
-                                                          NSIndexPath *ipath = [self.tableView indexPathForSelectedRow];
+                                                          NSIndexPath *path = [self.tableView indexPathForSelectedRow];
                                                           [self.tableView reloadData];
-                                                          [self.tableView selectRowAtIndexPath:ipath animated:NO scrollPosition:UITableViewScrollPositionNone];
+                                                          [self.tableView selectRowAtIndexPath:path animated:NO scrollPosition:UITableViewScrollPositionNone];
                                                       });
                                                   }];
 }
 
 #pragma mark - Sections
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
+{
     switch (self.listMode) {
         case SubscriptionListModeManage:
         case SubscriptionListModeAdd:
@@ -204,7 +206,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     }
 }
 
-- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
+{
     switch (self.listMode) {
         case SubscriptionListModeManage:
             return [self headerForManageModeInSection:section];
@@ -215,13 +218,15 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     }
 }
 
-- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
+{
     return 50;
 }
 
 #pragma mark Sections Helpers
 
-- (void)sectionSelected:(UIGestureRecognizer *)sender {
+- (void)sectionSelected:(UIGestureRecognizer *)sender
+{
     Service *service = [self currentListOfServicesToDisplay][(NSUInteger) sender.view.tag];
 
     if (self.listMode == SubscriptionListModeAdd) {
@@ -236,7 +241,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         }
 
         // Disconnect service
-        _currentlySelectedServiceAction = Disconnect;
+        _currentlySelectedServiceAction = SelectedServiceActionDisconnect;
         _currentlySelectedService = [[SelectedService alloc] initWithService:service source:nil subscription:nil];
 
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Disconnect" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
@@ -264,7 +269,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     }];
 }
 
-- (UIView *)headerInSection:(NSInteger)section {
+- (UIView *)headerInSection:(NSInteger)section
+{
     if ([self.specialHeaders count] >= 1 && section == 0) {
         return [self performSelector:NSSelectorFromString(self.specialHeaders[0])];
     }
@@ -281,7 +287,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return [self headerForServiceAtSection:section - [self.specialHeaders count]];
 }
 
-- (UIView *)headerForManageModeInSection:(NSInteger)section {
+- (UIView *)headerForManageModeInSection:(NSInteger)section
+{
     if (section == 0) {
         return [self headerForManage];
     }
@@ -289,7 +296,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return [self headerForServiceAtSection:section - 1];
 }
 
-- (UIView *)headerForSubscribeModeInSection:(NSInteger)section {
+- (UIView *)headerForSubscribeModeInSection:(NSInteger)section
+{
     if (section == 0) {
         return [self headerForSubscribe];
     }
@@ -297,7 +305,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return [self headerForServiceAtSection:section - 1];
 }
 
-- (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section {
+- (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section
+{
     Service *service = [self currentListOfServicesToDisplay][(NSUInteger) section];
 
     ServiceHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"ServiceHeader"];
@@ -323,7 +332,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return headerView;
 }
 
-- (UITableViewHeaderFooterView *)headerForShowEverything {
+- (UITableViewHeaderFooterView *)headerForShowEverything
+{
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
     headerView.backgroundView = ({
@@ -339,7 +349,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return headerView;
 }
 
-- (UITableViewHeaderFooterView *)headerForSubscribe {
+- (UITableViewHeaderFooterView *)headerForSubscribe
+{
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
     headerView.backgroundView = ({
@@ -362,7 +373,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return headerView;
 }
 
-- (UITableViewHeaderFooterView *)headerForManage {
+- (UITableViewHeaderFooterView *)headerForManage
+{
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
     headerView.backgroundView = ({
@@ -384,7 +396,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return headerView;
 }
 
-- (UITableViewHeaderFooterView *)headerForFeedback {
+- (UITableViewHeaderFooterView *)headerForFeedback
+{
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
     headerView.delegate = self;
     headerView.backgroundView = ({
@@ -401,25 +414,30 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return headerView;
 }
 
-- (UIColor *)colorForShowEverythingHeader {
+- (UIColor *)colorForShowEverythingHeader
+{
     return [UIColor fromIntegerRed:2 Green:200 Blue:83];
 }
 
-- (UIColor *)colorForSubscribeHeader {
+- (UIColor *)colorForSubscribeHeader
+{
     return [UIColor fromIntegerRed:255 Green:229 Blue:127];
 }
 
-- (UIColor *)colorForOddCell {
+- (UIColor *)colorForOddCell
+{
     return [UIColor fromIntegerRed:255 Green:255 Blue:255];
 }
 
-- (UIColor *)colorForEvenCell {
+- (UIColor *)colorForEvenCell
+{
     return [UIColor fromIntegerRed:230 Green:233 Blue:235];
 }
 
 #pragma mark - Rows
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
     NSArray *visibleServices = [self currentListOfServicesToDisplay];
     NSInteger row = 0;
 
@@ -477,7 +495,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return count;
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
     SelectedService *selectedService = [self selectedServiceByIndexPath:indexPath];
 
     RightMenuViewCell *cell = [tableView dequeueReusableCellWithIdentifier:[self cellIdentifier]];
@@ -530,7 +549,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return cell;
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
     SelectedService *selectedService = [self selectedServiceByIndexPath:indexPath];
 
     if (self.listMode == SubscriptionListModeAdd) {
@@ -542,7 +562,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
             }
         } else {
             _currentlySelectedService = selectedService;
-            _currentlySelectedServiceAction = Subscribe;
+            _currentlySelectedServiceAction = SelectedServiceActionSubscribe;
 
             UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Subscribe" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
             if (selectedService.source.valueAllowed) {
@@ -555,7 +575,7 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         }
     } else if (self.listMode == SubscriptionListModeManage) {
         _currentlySelectedService = selectedService;
-        _currentlySelectedServiceAction = Unsubscribe;
+        _currentlySelectedServiceAction = SelectedServiceActionUnsubscribe;
 
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:@"Unsubscribe" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
         alert.alertViewStyle = UIAlertViewStyleDefault;
@@ -582,7 +602,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 #pragma mark - Row Helpers
 
-- (void)setCounterByService:(Service *)service forHeaderView:(ServiceHeader *)headerView {
+- (void)setCounterByService:(Service *)service forHeaderView:(ServiceHeader *)headerView
+{
     if (service.counter.value >= 1000) {
         headerView.labelCount.textAlignment = NSTextAlignmentLeft;
         headerView.labelCount.text = @"(999+)";
@@ -591,7 +612,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     }
 }
 
-- (NSArray *)currentListOfServicesToDisplay {
+- (NSArray *)currentListOfServicesToDisplay
+{
     switch (self.listMode) {
         case SubscriptionListModeManage:
         case SubscriptionListModeUnread:
@@ -600,9 +622,12 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
         case SubscriptionListModeAdd:
             return [self listOfServicesWithList:[SubscriptionManager instance].everythingList];
     }
+
+    return nil;
 }
 
-- (NSArray *)listOfServicesWithList:(SubscriptionList *)list {
+- (NSArray *)listOfServicesWithList:(SubscriptionList *)list
+{
     NSMutableArray *arr = [NSMutableArray array];
     for (int i = 0; i < list.count; ++i) {
         Service *s = [list serviceAtIndex:i];
@@ -620,7 +645,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return arr;
 }
 
-- (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath {
+- (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath
+{
     // TODO: refactor
     NSInteger row = 0;
     if (self.listMode == SubscriptionListModeManage || self.listMode == SubscriptionListModeAdd) {
@@ -665,7 +691,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return [SelectedService selectedServiceWithService:service source:source subscription:subscription];
 }
 
-- (NSString *)cellIdentifier {
+- (NSString *)cellIdentifier
+{
     switch (self.listMode) {
         case SubscriptionListModeUnread:
         case SubscriptionListModeGlued:
@@ -681,7 +708,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 #pragma mark - Helpers
 
-- (void)updateMenu {
+- (void)updateMenu
+{
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenWidth = screenRect.size.width;
     int widthValue = (int) screenWidth;
@@ -710,7 +738,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 #pragma mark - Actions
 
-- (IBAction)buttonUpgrade:(UIButton *)sender {
+- (IBAction)buttonUpgrade:(UIButton *)sender
+{
     DDLogInfo(@"UPGRADE");
 
     PlanListCollectionViewController *planList = [[self storyboard] instantiateViewControllerWithIdentifier:@"PlanListCollectionViewController"];
@@ -719,7 +748,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 //    [[NSNotificationCenter defaultCenter] postNotificationName:@"UpgradeNotify" object:nil];
 }
 
-- (void)showEverything:(UIGestureRecognizer *)sender {
+- (void)showEverything:(UIGestureRecognizer *)sender
+{
     DDLogInfo(@"showEverything");
 
     if (self.selected != nil) {
@@ -738,7 +768,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     [Analytics event:EVSelectAll];
 }
 
-- (void)showSubscribe:(UIGestureRecognizer *)sender {
+- (void)showSubscribe:(UIGestureRecognizer *)sender
+{
     DDLogInfo(@"showSubscribe");
 
 //    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
@@ -747,13 +778,15 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     self.listMode = self.listMode == SubscriptionListModeAdd ? SubscriptionListModeUnread : SubscriptionListModeAdd;
 }
 
-- (void)showManage:(UIGestureRecognizer *)sender {
+- (void)showManage:(UIGestureRecognizer *)sender
+{
     DDLogInfo(@"showManage");
 
     self.listMode = self.listMode == SubscriptionListModeManage ? SubscriptionListModeUnread : SubscriptionListModeManage;
 }
 
-- (void)showFeedback:(UIGestureRecognizer *)sender {
+- (void)showFeedback:(UIGestureRecognizer *)sender
+{
     DDLogInfo(@"showFeedback");
 
     FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
@@ -762,25 +795,27 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     [Analytics event:EVSelectAll];
 }
 
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
     if (buttonIndex != [alertView cancelButtonIndex]) {
-        if (_currentlySelectedServiceAction == Subscribe) {
+        if (_currentlySelectedServiceAction == SelectedServiceActionSubscribe) {
             if ([[[alertView textFieldAtIndex:0] text] length] > 0) {
                 [self subscribeToSource:_currentlySelectedService withValue:[[alertView textFieldAtIndex:0] text]];
             } else if (!_currentlySelectedService.source.valueAllowed) {
                 [self subscribeToSource:_currentlySelectedService];
             }
         }
-        if (_currentlySelectedServiceAction == Unsubscribe && _currentlySelectedService.subscription != nil) {
+        if (_currentlySelectedServiceAction == SelectedServiceActionUnsubscribe && _currentlySelectedService.subscription != nil) {
             [self unsubscribeFromSource:_currentlySelectedService];
         }
-        if (_currentlySelectedServiceAction == Disconnect) {
+        if (_currentlySelectedServiceAction == SelectedServiceActionDisconnect) {
             [self disconnectService:_currentlySelectedService.service];
         }
     }
 }
 
-- (BOOL)unsubscribeFromSource:(SelectedService *)selectedService {
+- (BOOL)unsubscribeFromSource:(SelectedService *)selectedService
+{
     DDLogInfo(@"Unsubscribe from source %@ %@", selectedService.source.name, selectedService.subscription.value);
 
     [[SubscriptionClient instance] unsubscribe:selectedService.subscription.subscriptionId];
@@ -788,13 +823,15 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return YES;
 }
 
-- (BOOL)unsubscribeFromService:(SelectedService *)selectedService {
+- (BOOL)unsubscribeFromService:(SelectedService *)selectedService
+{
     DDLogInfo(@"Unsubscribe from source %@", selectedService.source.name);
 
     return YES;
 }
 
-- (BOOL)subscribeToSource:(SelectedService *)selectedService {
+- (BOOL)subscribeToSource:(SelectedService *)selectedService
+{
     DDLogInfo(@"Subscribe to source %@", selectedService.source.name);
 
     [[SubscriptionClient instance] subscribeTo:selectedService.source.sourceId];
@@ -802,7 +839,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return YES;
 }
 
-- (BOOL)subscribeToSource:(SelectedService *)selectedService withValue:(NSString *)value {
+- (BOOL)subscribeToSource:(SelectedService *)selectedService withValue:(NSString *)value
+{
     DDLogInfo(@"Subscribe to source %@ with %@", selectedService.source.name, value);
 
     [[SubscriptionClient instance] subscribeTo:selectedService.source.sourceId withValue:value];
@@ -810,7 +848,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return YES;
 }
 
-- (BOOL)unlockService:(Service *)service {
+- (BOOL)unlockService:(Service *)service
+{
     DDLogInfo(@"Unlock %@", service.name);
 
     id <ConnectableService> connectToService = nil;
@@ -840,7 +879,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     return YES;
 }
 
-- (void)disconnectService:(Service *)service {
+- (void)disconnectService:(Service *)service
+{
     DDLogInfo(@"Disconnect %@", service.name);
 
     id <ConnectableService> connectToService = nil;
@@ -865,7 +905,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     [[SubscriptionClient instance] disconnect:connectToService];
 }
 
-- (IBAction)buttonLogout:(UIButton *)sender {
+- (IBAction)buttonLogout:(UIButton *)sender
+{
     UIAlertController *alertController = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Confirmation", nil) message:NSLocalizedString(@"Are you Sure ?", nil) preferredStyle:UIAlertControllerStyleAlert];
 
     UIAlertAction *logoutAction = [UIAlertAction actionWithTitle:NSLocalizedString(@"Logout", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
@@ -882,7 +923,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
     [self presentViewController:alertController animated:YES completion:nil];
 }
 
-- (IBAction)segmentAllAndUnread:(UISegmentedControl *)sender {
+- (IBAction)segmentAllAndUnread:(UISegmentedControl *)sender
+{
     [[CurrentSession instance] setSelectedSideBarOption:(NSUInteger) self.segmentAllAndUnread.selectedSegmentIndex];
 
     self.selectedShowAll = self.segmentAllAndUnread.selectedSegmentIndex == 0;
@@ -891,7 +933,8 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 #pragma mark Setters
 
-- (void)setListMode:(SubscriptionListMode)listMode {
+- (void)setListMode:(SubscriptionListMode)listMode
+{
     _listMode = listMode;
 
     [[CurrentSession instance] setSubscriptionListMode:listMode];
@@ -902,11 +945,13 @@ typedef NS_ENUM(NSInteger, SelectedServiceAction) {
 
 #pragma mark FHSTwitterEngineAccessTokenDelegate
 
-- (NSString *)loadAccessToken {
+- (NSString *)loadAccessToken
+{
     return nil;
 }
 
-- (void)storeAccessToken:(NSString *)accessToken {
+- (void)storeAccessToken:(NSString *)accessToken
+{
     TwitterService *service = [[TwitterService alloc] init];
     [service processResponse:@{@"access_token" : accessToken}];
     [[SubscriptionClient instance] connect:service];

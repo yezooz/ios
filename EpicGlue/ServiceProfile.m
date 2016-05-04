@@ -8,7 +8,8 @@
 
 @implementation ServiceProfile
 
-- (instancetype)initWithJSON:(NSDictionary *)json {
+- (instancetype)initWithJSON:(NSDictionary *)json
+{
     self = [super init];
     _profileId = (NSInteger) json[@"id"];
     _identifier = json[@"identifier"];

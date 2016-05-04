@@ -6,13 +6,12 @@
 #import <Foundation/Foundation.h>
 
 @class JSONResponse;
+@class APIError;
 
 @protocol Response <NSObject>
 
 + (id)fromJSON:(JSONResponse *)json;
 
 - (id)initWithJSON:(JSONResponse *)json;
-
-- (BOOL)isValid;
 
 @end

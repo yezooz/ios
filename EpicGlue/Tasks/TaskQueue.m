@@ -8,7 +8,8 @@
 
 int const MAX_CONCURRENT_TASKS = 10;
 
-@implementation TaskQueue {
+@implementation TaskQueue
+{
 
 @private
     NSMutableDictionary *_tasksInProgress;
@@ -18,7 +19,8 @@ int const MAX_CONCURRENT_TASKS = 10;
 @synthesize tasksInProgress = _tasksInProgress;
 @synthesize queue = _queue;
 
-- (NSOperationQueue *)queue {
+- (NSOperationQueue *)queue
+{
     if (!_queue) {
         NSOperationQueue *q = [[NSOperationQueue alloc] init];
         q.name = @"Task Queue";
@@ -30,11 +32,13 @@ int const MAX_CONCURRENT_TASKS = 10;
     return _queue;
 }
 
-+ (TaskQueue *)makeQueue {
++ (TaskQueue *)makeQueue
+{
     return [[TaskQueue alloc] init];
 }
 
-- (void)addTask:(Task *)task {
+- (void)addTask:(Task *)task
+{
     [_queue addOperation:task];
 }
 

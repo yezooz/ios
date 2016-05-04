@@ -15,15 +15,8 @@ static const DDLogLevel ddLogLevel =
 #ifdef DEBUG
         DDLogLevelAll;
 #else
-        DDLogLevelError;
+DDLogLevelError;
 #endif
-
-typedef NS_ENUM(NSInteger, SubscriptionListMode) {
-    SubscriptionListModeUnread,
-    SubscriptionListModeGlued,
-    SubscriptionListModeManage,
-    SubscriptionListModeAdd
-};
 
 @interface Settings : NSObject
 
