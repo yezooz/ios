@@ -27,8 +27,6 @@
     NJKWebViewProgress *_progressProxy;
 
     CGRect rectButton;
-
-
 }
 @end
 
@@ -46,6 +44,7 @@
         UITapGestureRecognizer *labelGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(labelAction)];
         [labelTitleUrl addGestureRecognizer:labelGesture];
     }
+
     // WebView
     {
         self.webView.delegate = self;
@@ -55,9 +54,9 @@
 
         [self.webView sizeToFit];
         self.webView.scalesPageToFit = YES;
+        self.automaticallyAdjustsScrollViewInsets = NO;
 
         [self.webView loadRequest:[NSURLRequest requestWithURL:_webUrl]];
-
     }
 
     //NJKWebView ProgressBar
@@ -82,18 +81,19 @@
                             options:WYPopoverAnimationOptionFadeWithScale];
 }
 
+#pragma mark - UIWebView
+
+- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error
+{
+    NSLog(@"Failed WebView loading Time ");
+}
+
 #pragma mark - NJKWebViewProgressDelegate
 
 - (void)webViewProgress:(NJKWebViewProgress *)webViewProgress updateProgress:(float)progress
 {
     [_progressView setProgress:progress animated:YES];
     labelTitle.text = [_webView stringByEvaluatingJavaScriptFromString:@"document.title"];
-}
-
-- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error
-{
-    NSLog(@"Failed WebView loading Time ");
-
 }
 
 #pragma mark - PopViewDelegate
