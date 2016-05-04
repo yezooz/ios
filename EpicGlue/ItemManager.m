@@ -220,8 +220,6 @@
     });
 }
 
-// TODO: simplify 3 methods below
-
 - (void)setNewDataSource
 {
     // Set unsynced items to blacklist
@@ -243,42 +241,14 @@
 
 - (void)setNewDataSourceWithSubscription:(Subscription *)subscription
 {
-    // Set unsynced items to blacklist
-    NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
-
-    DataSource *ds = [[DataSource alloc] init];
-    [ds setBlacklistItemIDs:currentBlacklist];
-    [ds setOnlyNotRead:NO];
-    [ds setOnlyPinned:NO];
-
-    if (self.selectedTab == SelectedTabUnread) {
-        [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == SelectedTabGlued) {
-        [ds setOnlyPinned:YES];
-    }
-    [ds addSubscription:subscription];
-
-    [self setDataSource:ds];
+    [self setNewDataSource];
+    [self.dataSource addSubscription:subscription];
 }
 
 - (void)setNewDataSourceWithService:(Service *)service
 {
-    // Set unsynced items to blacklist
-    NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
-
-    DataSource *ds = [[DataSource alloc] init];
-    [ds setBlacklistItemIDs:currentBlacklist];
-    [ds setOnlyNotRead:NO];
-    [ds setOnlyPinned:NO];
-
-    if (self.selectedTab == SelectedTabUnread) {
-        [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == SelectedTabGlued) {
-        [ds setOnlyPinned:YES];
-    }
-    [ds addService:service];
-
-    [self setDataSource:ds];
+    [self setNewDataSource];
+    [self.dataSource addService:service];
 }
 
 - (void)setSelectedTab:(SelectedTab)newSelectedTab

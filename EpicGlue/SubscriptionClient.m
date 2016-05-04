@@ -9,8 +9,6 @@
 #import "JSONResponse.h"
 #import "SubscriptionManager.h"
 #import "Payload.h"
-#import "UnsubscribeResponse.h"
-#import "SubscribeResponse.h"
 #import "HUDNotification.h"
 #import "ConnectableService.h"
 #import "CurrentSession.h"
@@ -94,7 +92,7 @@
     onFailure:^(APIError *error) {
         DDLogInfo(@"Subscribe failed: %@", error.localizedDescription);
 
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribed object:[SubscribeResponse fromError:error]];
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribed object:error];
     }];
 }
 
@@ -110,7 +108,7 @@
        onFailure:^(APIError *error) {
            DDLogInfo(@"Unsubscribe failed: %@", error.localizedDescription);
 
-           [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribed object:[UnsubscribeResponse fromError:error]];
+           [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribed object:error];
        }];
 }
 

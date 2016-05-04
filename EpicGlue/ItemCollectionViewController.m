@@ -827,7 +827,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       self.viewInTransition = YES;
 
@@ -852,7 +852,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance].currentItemList prependItems:itemList];
@@ -868,7 +868,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance].currentItemList appendItems:itemList];
@@ -880,7 +880,6 @@
                                                       [[HUDNotification instance] hide];
                                                   }];
 
-    // Enter Foreground Method
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(syncReadItems)
                                                  name:UIApplicationWillResignActiveNotification
@@ -894,8 +893,8 @@
             addObserverForName:UIApplicationWillEnterForegroundNotification
                         object:nil
                          queue:nil
-                    usingBlock:^(NSNotification *note) {
-                        DDLogInfo(note.name);
+                    usingBlock:^(NSNotification *notification) {
+                        DDLogVerbose(@"%@", notification.name);
 
                         self.viewInTransition = NO;
                     }];
@@ -904,8 +903,8 @@
             addObserverForName:UIApplicationDidBecomeActiveNotification
                         object:nil
                          queue:nil
-                    usingBlock:^(NSNotification *note) {
-                        DDLogInfo(note.name);
+                    usingBlock:^(NSNotification *notification) {
+                        DDLogVerbose(@"%@", notification.name);
 
                         if ([[[ItemManager instance] currentItemList] count] > 0) {
                             [self refresh];
@@ -920,8 +919,8 @@
             addObserverForName:UIApplicationDidEnterBackgroundNotification
                         object:nil
                          queue:nil
-                    usingBlock:^(NSNotification *note) {
-                        DDLogInfo(note.name);
+                    usingBlock:^(NSNotification *notification) {
+                        DDLogVerbose(@"%@", notification.name);
 
                         self.viewInTransition = YES;
                     }];
@@ -930,8 +929,8 @@
             addObserverForName:UIApplicationWillResignActiveNotification
                         object:nil
                          queue:nil
-                    usingBlock:^(NSNotification *note) {
-                        DDLogInfo(note.name);
+                    usingBlock:^(NSNotification *notification) {
+                        DDLogVerbose(@"%@", notification.name);
 
                         [[CurrentSession instance] setReadItemIds:[[[ItemManager instance] readItems] getList]];
 

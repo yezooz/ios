@@ -9,10 +9,6 @@
 #import "ECSlidingViewController.h"
 #import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
-#import "RegisterByEmailRequest.h"
-#import "DDLogMacros.h"
-#import "Settings.h"
-#import "APIError.h"
 #import "AppDelegate.h"
 
 @interface RegisterViewController () <UITextFieldDelegate>
@@ -119,12 +115,6 @@
     else if (![textFieldPassword.text isEqualToString:textFieldConfirmPass.text]) {
         messageAlert = @"Password not matched !";
     }
-    else {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailRequest object:[RegisterByEmailRequest fromJSON:@{
-                @"email" : textFieldEmail.text,
-                @"password" : textFieldPassword.text
-        }]];
-    }
 
     if (messageAlert) {
         UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error"
@@ -134,7 +124,14 @@
                                                   otherButtonTitles:nil,
                                                                     nil];
         [alertView show];
+    } else {
+//        [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByEmailRequest object:[RegisterByEmailRequest fromJSON:@{
+//                @"email" : textFieldEmail.text,
+//                @"password" : textFieldPassword.text
+//        }]];
     }
+
+
 }
 
 - (IBAction)buttonAlreadyAccount:(UIButton *)sender
@@ -153,26 +150,26 @@
 
 - (void)setNotifications
 {
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailSuccess
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENRegisterByEmailSuccess);
-
-                                                      [self transition];
-                                                  }];
-
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailFailure
-                                                      object:nil
-                                                       queue:nil
-                                                  usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENRegisterByEmailFailure);
-
-                                                      APIError *err = notification.object;
-
-                                                      UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:err.localizedDescription delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
-                                                      [alertView show];
-                                                  }];
+//    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailSuccess
+//                                                      object:nil
+//                                                       queue:nil
+//                                                  usingBlock:^(NSNotification *notification) {
+//                                                      DDLogVerbose(@"%@", notification.name);
+//
+//                                                      [self transition];
+//                                                  }];
+//
+//    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByEmailFailure
+//                                                      object:nil
+//                                                       queue:nil
+//                                                  usingBlock:^(NSNotification *notification) {
+//                                                      DDLogVerbose(@"%@", notification.name);
+//
+//                                                      APIError *err = notification.object;
+//
+//                                                      UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:err.localizedDescription delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil, nil];
+//                                                      [alertView show];
+//                                                  }];
 }
 
 - (void)transition

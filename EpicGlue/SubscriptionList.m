@@ -9,12 +9,6 @@
 
 
 @implementation SubscriptionList
-{
-
-@private
-    NSMutableArray *_list;
-}
-@synthesize list = _list;
 
 - (id)init
 {

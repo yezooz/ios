@@ -12,7 +12,6 @@
 #import "Settings.h"
 #import "CurrentSession.h"
 #import "UserClient.h"
-#import "RegisterByEmailRequest.h"
 #import "LoginByEmailResponse.h"
 #import "RefreshProfileResponse.h"
 #import "IAPHelper.h"
@@ -21,6 +20,7 @@
 #import "HUDNotification.h"
 #import "NSDateFormatter+Custom.h"
 #import "RegisterByDeviceIdResponse.h"
+#import "Amplitude.h"
 
 
 @implementation UserManager
@@ -183,11 +183,14 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       if ([notification.object isKindOfClass:[RefreshProfileResponse class]]) {
                                                           RefreshProfileResponse *res = notification.object;
                                                           [[CurrentSession instance] setCurrentUser:res.userJSON];
+
+                                                          NSString *userId = [NSString stringWithFormat:@"%ld", (long) res.user.userId];
+                                                          [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not RefreshProfileSuccess");
                                                       }
@@ -197,7 +200,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", notification.name);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       if ([notification.object isKindOfClass:[RegisterByDeviceIdResponse class]]) {
                                                           RegisterByDeviceIdResponse *res = notification.object;
@@ -215,7 +218,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogInfo(@"%@", ENPaymentsAcknowledged);
+                                                      DDLogVerbose(@"%@", notification.name);
 
                                                       // Because it's not directly connected with backend, there is a risk
                                                       // that backend reads different list than SKPaymentQueue. It would result
