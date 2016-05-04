@@ -61,10 +61,11 @@
     NSData *receiptData = [NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]];
 
     [self POST:[self getURLWithSuffix:@"payment/pay"]
-   withPayload:[Payload withDictionary:@{
-           @"receipt" : receiptData.base64Encode
-   }]
+   withPayload:[Payload withDictionary:@{@"receipt" : receiptData.base64Encode}]
      onSuccess:^(JSONResponse *json) {
+         // Refresh profile
+         [[UserClient instance] me];
+
          [[NSNotificationCenter defaultCenter] postNotificationName:ENPaymentsAcknowledged object:nil];
      }
      onFailure:^(APIError *error) {
