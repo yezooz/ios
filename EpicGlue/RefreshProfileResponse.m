@@ -10,9 +10,6 @@
 
 
 @implementation RefreshProfileResponse
-{
-
-}
 
 + (id)fromJSON:(JSONResponse *)json
 {

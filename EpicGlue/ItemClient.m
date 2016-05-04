@@ -13,9 +13,6 @@
 
 
 @implementation ItemClient
-{
-
-}
 
 + (instancetype)instance
 {

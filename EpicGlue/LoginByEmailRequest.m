@@ -7,9 +7,6 @@
 
 
 @implementation LoginByEmailRequest
-{
-
-}
 
 + (id)fromJSON:(NSDictionary *)json
 {

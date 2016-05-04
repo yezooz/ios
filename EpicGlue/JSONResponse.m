@@ -9,9 +9,6 @@
 
 
 @implementation JSONResponse
-{
-
-}
 
 + (JSONResponse *)fromJSON:(id)json
 {

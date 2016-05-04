@@ -9,9 +9,6 @@
 
 
 @implementation LoginByEmailResponse
-{
-
-}
 
 + (id)fromJSON:(JSONResponse *)json
 {

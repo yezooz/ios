@@ -7,9 +7,6 @@
 
 
 @implementation RefreshProfileRequest
-{
-
-}
 
 + (id)fromJSON:(NSDictionary *)json
 {

@@ -66,7 +66,6 @@
 		62DD24225B221ED525F88689 /* Subscription.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20372E7625EE80EC68AD /* Subscription.m */; };
 		62DD251801E5BA788C7C0DC8 /* SubscriptionList.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25433BE0AB650343EBF0 /* SubscriptionList.m */; };
 		62DD2546520F11CF65670AAD /* Item.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD269137479F5DC486E92B /* Item.m */; };
-		62DD259D353078FE316E95ED /* ItemFetchError.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD29A23799460CA30A50B4 /* ItemFetchError.m */; };
 		62DD2602FB436D79A593A76E /* ItemColors.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28ADDAB640CE57485E79 /* ItemColors.m */; };
 		62DD263D13672850EAF16B2A /* SubscriptionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A280E906245AFC0B591 /* SubscriptionManager.m */; };
 		62DD264F555920EF7AC2C7D2 /* CurrentSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD201DA1A4E4F939A748BF /* CurrentSession.m */; };
@@ -89,16 +88,15 @@
 		62DD29E0709B8CB5ECCCC268 /* Video.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A6C759800E0AAE03D4E /* Video.m */; };
 		62DD2A408A9819F3F56A9120 /* Media.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22AA73AD7AC021D24C0A /* Media.m */; };
 		62DD2A52CA201E85710BC5CE /* SelectedService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD290DB17CCA49DAB6D0F9 /* SelectedService.m */; };
+		62DD2A63B8F222EEE62EDE27 /* APIError.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DCBD4B806ECC9E2D49D /* APIError.m */; };
 		62DD2A80F428F21896D02AE1 /* Filter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2FD3F6CD6319686F6394 /* Filter.m */; };
 		62DD2A99C76DF5D41E203276 /* LoginByEmailRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A0F3C00A84D1D3F5628 /* LoginByEmailRequest.m */; };
-		62DD2B2347A7E6426A553533 /* ItemSyncError.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD265270AB402F6270B1B9 /* ItemSyncError.m */; };
 		62DD2B26846A915D5B6C9696 /* ItemManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F8DA7D5436F152468F6 /* ItemManager.m */; };
 		62DD2B41675970152A4E56DD /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23E86CA420DBA307D800 /* AppDelegate.m */; };
 		62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25602907F8E76100065D /* JSONResponse.m */; };
 		62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */; };
 		62DD2B9FC290A7D1A447B828 /* DateParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */; };
 		62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A045511FFC14FC2B838 /* Constants.m */; };
-		62DD2C7586454A15CE7F6264 /* APIError.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD204D356F46162D29A65D /* APIError.m */; };
 		62DD2CD291118121F4A92625 /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25B3DC9D15EBEE9C9808 /* Counter.m */; };
 		62DD2D07CFDD7CBE5586F5DE /* TwitterService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2750657C3417A06EF8A0 /* TwitterService.m */; };
 		62DD2D3ACBEA7EE70C3090A6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 62DD2C307B14E701E1AB90EB /* Localizable.strings */; };
@@ -222,7 +220,6 @@
 		62DD201FDB7C49EAA62DDDD3 /* ConnectService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectService.h; sourceTree = "<group>"; };
 		62DD20372E7625EE80EC68AD /* Subscription.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Subscription.m; sourceTree = "<group>"; };
 		62DD203974654B053A3143DD /* RegisterByEmailRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterByEmailRequest.h; sourceTree = "<group>"; };
-		62DD204D356F46162D29A65D /* APIError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = APIError.m; sourceTree = "<group>"; };
 		62DD2062F86A7E5A6E382708 /* Settings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Settings.h; sourceTree = "<group>"; };
 		62DD2080EF8A8822F313C1F9 /* UnsubscribeResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnsubscribeResponse.h; sourceTree = "<group>"; };
 		62DD209A1BC91D86D83FA9EB /* InstagramService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InstagramService.h; sourceTree = "<group>"; };
@@ -248,6 +245,7 @@
 		62DD2306F17CEEAA2D637176 /* RegisterByEmailResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterByEmailResponse.h; sourceTree = "<group>"; };
 		62DD234D84405AAFE0F872E7 /* Model.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Model.m; sourceTree = "<group>"; };
 		62DD2373DA0233FD4451DAA2 /* ItemHashList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemHashList.m; sourceTree = "<group>"; };
+		62DD2379DC35D2FCC961D275 /* APIError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIError.h; sourceTree = "<group>"; };
 		62DD2385CF5F652BE0A5C83C /* CurrentSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CurrentSession.h; sourceTree = "<group>"; };
 		62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConnectService.m; sourceTree = "<group>"; };
 		62DD23A2ADDEC786B8BFA609 /* HUDErrorNotification.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HUDErrorNotification.m; sourceTree = "<group>"; };
@@ -256,7 +254,6 @@
 		62DD242A78229827215A6914 /* TwitterService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TwitterService.h; sourceTree = "<group>"; };
 		62DD242FBF5A6415C32AD58D /* Analytics.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Analytics.m; sourceTree = "<group>"; };
 		62DD247B178D5C17161F8EA6 /* UIColor+RGB.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+RGB.h"; sourceTree = "<group>"; };
-		62DD247CCFD4DA31E102443B /* ItemSyncError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemSyncError.h; sourceTree = "<group>"; };
 		62DD250201BA86ABA6C936F2 /* Token.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Token.h; sourceTree = "<group>"; };
 		62DD2537435B719D25786EEC /* Counter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Counter.h; sourceTree = "<group>"; };
 		62DD25433BE0AB650343EBF0 /* SubscriptionList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionList.m; sourceTree = "<group>"; };
@@ -273,7 +270,6 @@
 		62DD25FD829BEAB78A13C9E8 /* ServiceUserInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceUserInfo.h; sourceTree = "<group>"; };
 		62DD26129BA8ED3C45EAE56D /* ItemClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemClient.h; sourceTree = "<group>"; };
 		62DD2639E588E04D406E1103 /* JSONResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSONResponse.h; sourceTree = "<group>"; };
-		62DD265270AB402F6270B1B9 /* ItemSyncError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemSyncError.m; sourceTree = "<group>"; };
 		62DD265489416FAA4F638620 /* ItemList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemList.h; sourceTree = "<group>"; };
 		62DD2663C1A23054229BBF98 /* Plan.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Plan.h; sourceTree = "<group>"; };
 		62DD268A74DBAC7780FE6B06 /* LoginByEmailResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginByEmailResponse.h; sourceTree = "<group>"; };
@@ -285,7 +281,6 @@
 		62DD272981E2FEFFFDF850D6 /* RegisterByDeviceIdResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByDeviceIdResponse.m; sourceTree = "<group>"; };
 		62DD274B9B19CD969EB98EDA /* Payload.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Payload.m; sourceTree = "<group>"; };
 		62DD2750657C3417A06EF8A0 /* TwitterService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TwitterService.m; sourceTree = "<group>"; };
-		62DD27536A72CAD0AE5EA5E1 /* ItemFetchError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemFetchError.h; sourceTree = "<group>"; };
 		62DD275D662F8FAB7A710562 /* LoginByEmailResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginByEmailResponse.m; sourceTree = "<group>"; };
 		62DD2791B6AA95C902EA740B /* UserSocialProfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserSocialProfile.h; sourceTree = "<group>"; };
 		62DD2794B8E351FFDE92B0C2 /* UserManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserManager.m; sourceTree = "<group>"; };
@@ -311,7 +306,6 @@
 		62DD296A8946F632B6BD605C /* Notification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Notification.h; sourceTree = "<group>"; };
 		62DD297C4313D4AEFCD258FA /* ProductHuntService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProductHuntService.h; sourceTree = "<group>"; };
 		62DD2988E60465A58B4CB58D /* UserManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserManager.h; sourceTree = "<group>"; };
-		62DD29A23799460CA30A50B4 /* ItemFetchError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemFetchError.m; sourceTree = "<group>"; };
 		62DD29B67497CCC04D752B3F /* UnsubscribeRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnsubscribeRequest.h; sourceTree = "<group>"; };
 		62DD29DFFD5D62AE7CDEAD9E /* Settings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Settings.m; sourceTree = "<group>"; };
 		62DD29E8CE1F67F2CE738516 /* Image.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Image.m; sourceTree = "<group>"; };
@@ -341,6 +335,7 @@
 		62DD2CDCC4D0D82F3E2C26BA /* ItemHashList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemHashList.h; sourceTree = "<group>"; };
 		62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SyncItemClient.m; sourceTree = "<group>"; };
 		62DD2DBDD0C41AB682298DD9 /* UIColor+Service.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+Service.h"; sourceTree = "<group>"; };
+		62DD2DCBD4B806ECC9E2D49D /* APIError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = APIError.m; sourceTree = "<group>"; };
 		62DD2DE8370C5CBF053226F4 /* UIColor+Service.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+Service.m"; sourceTree = "<group>"; };
 		62DD2E28F86B10A504E1A7E7 /* ServiceProfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceProfile.h; sourceTree = "<group>"; };
 		62DD2E35C969FEF3510C137C /* Image.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Image.h; sourceTree = "<group>"; };
@@ -352,7 +347,6 @@
 		62DD2EE9BE66BF3EFB5F969B /* RegisterByEmailResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByEmailResponse.m; sourceTree = "<group>"; };
 		62DD2EED55217CD1B6FB4170 /* ProductHuntService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProductHuntService.m; sourceTree = "<group>"; };
 		62DD2F0888605E01B9E40829 /* RefreshProfileRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RefreshProfileRequest.h; sourceTree = "<group>"; };
-		62DD2F2B270BBE33AFAF9A6B /* APIError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIError.h; sourceTree = "<group>"; };
 		62DD2F4C6D1CC1A2D498D358 /* UserClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserClient.m; sourceTree = "<group>"; };
 		62DD2F4FDB9198F6F99A43AB /* Service.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Service.m; sourceTree = "<group>"; };
 		62DD2F5F3BC6C20988E70BAA /* ConnectableService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectableService.h; sourceTree = "<group>"; };
@@ -603,11 +597,12 @@
 				62DD26129BA8ED3C45EAE56D /* ItemClient.h */,
 				62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */,
 				62DD21C1FE415BB79AAFD6CA /* SyncItemClient.h */,
-				62DD2E93B9E1A6F560076F84 /* Error */,
 				62DD22FE73C65866667E59E8 /* Notification */,
 				62DD20CADC9CBE34740C323D /* Common */,
 				62DD202F8D1E8682A34B8B72 /* UserClient */,
 				62DD2224F486AA02E750DA7A /* SubscriptionClient */,
+				62DD2379DC35D2FCC961D275 /* APIError.h */,
+				62DD2DCBD4B806ECC9E2D49D /* APIError.m */,
 			);
 			name = Client;
 			sourceTree = "<group>";
@@ -713,19 +708,6 @@
 				62DD20215DB8BA844DC2A4BB /* DataSource */,
 			);
 			name = ItemManager;
-			sourceTree = "<group>";
-		};
-		62DD2E93B9E1A6F560076F84 /* Error */ = {
-			isa = PBXGroup;
-			children = (
-				62DD204D356F46162D29A65D /* APIError.m */,
-				62DD2F2B270BBE33AFAF9A6B /* APIError.h */,
-				62DD265270AB402F6270B1B9 /* ItemSyncError.m */,
-				62DD247CCFD4DA31E102443B /* ItemSyncError.h */,
-				62DD29A23799460CA30A50B4 /* ItemFetchError.m */,
-				62DD27536A72CAD0AE5EA5E1 /* ItemFetchError.h */,
-			);
-			name = Error;
 			sourceTree = "<group>";
 		};
 		62DD2F870EAB667B17D182F2 /* Common */ = {
@@ -1566,9 +1548,6 @@
 				62DD210F203E869300FF9D85 /* APIClient.m in Sources */,
 				62DD206DC3C03D23160D52EE /* ItemClient.m in Sources */,
 				62DD236D3E1C69D9AF9CAE3F /* SyncItemClient.m in Sources */,
-				62DD2C7586454A15CE7F6264 /* APIError.m in Sources */,
-				62DD2B2347A7E6426A553533 /* ItemSyncError.m in Sources */,
-				62DD259D353078FE316E95ED /* ItemFetchError.m in Sources */,
 				1C5776B61BCF7DC7006A6D39 /* NJKWebViewProgress.m in Sources */,
 				62DD2D4D8C36AE015E819599 /* HUDNotification.m in Sources */,
 				62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */,
@@ -1624,6 +1603,7 @@
 				62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */,
 				62DD264F555920EF7AC2C7D2 /* CurrentSession.m in Sources */,
 				62DD23B9B166ACFDDAC81EB0 /* ServiceUserInfo.m in Sources */,
+				62DD2A63B8F222EEE62EDE27 /* APIError.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

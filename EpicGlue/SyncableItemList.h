@@ -7,6 +7,7 @@
 
 @class APIError;
 @class ItemHashList;
+
 @protocol Notification;
 
 @protocol SyncableItemList <NSObject>

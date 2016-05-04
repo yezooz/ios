@@ -7,9 +7,6 @@
 
 
 @implementation SubscribeResponse
-{
-
-}
 
 + (id)fromJSON:(JSONResponse *)json
 {
