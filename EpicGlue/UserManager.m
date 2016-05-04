@@ -12,6 +12,7 @@
 #import "Settings.h"
 #import "CurrentSession.h"
 #import "UserClient.h"
+#import "RegisterByEmailRequest.h"
 #import "LoginByEmailResponse.h"
 #import "RefreshProfileResponse.h"
 #import "IAPHelper.h"
@@ -20,7 +21,7 @@
 #import "HUDNotification.h"
 #import "NSDateFormatter+Custom.h"
 #import "RegisterByDeviceIdResponse.h"
-#import "Amplitude.h"
+#import "RegisterByDeviceIdRequest.h"
 
 
 @implementation UserManager
@@ -37,9 +38,13 @@
 
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
             if ([_instance isLoggedIn]) {
-                [[UserClient instance] me];
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
             } else {
-                [[UserClient instance] registerDeviceId:[[NSUUID UUID] UUIDString]];
+                [[NSNotificationCenter defaultCenter] postNotificationName:ENRegisterByDeviceIdRequest
+                                                                    object:[RegisterByDeviceIdRequest
+                                                                            fromJSON:@{
+                                                                                    @"device_id" : [[NSUUID UUID] UUIDString]
+                                                                            }]];
             }
         });
     });
@@ -179,34 +184,52 @@
 
 - (void)setNotifications
 {
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshedProfile
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileRequest
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
+                                                      DDLogInfo(@"%@", ENRefreshProfileRequest);
+                                                      [[UserClient instance] me];
+                                                  }];
 
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRefreshProfileSuccess
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENRefreshProfileSuccess);
                                                       if ([notification.object isKindOfClass:[RefreshProfileResponse class]]) {
                                                           RefreshProfileResponse *res = notification.object;
                                                           [[CurrentSession instance] setCurrentUser:res.userJSON];
 
-                                                          NSString *userId = [NSString stringWithFormat:@"%ld", (long) res.user.userId];
-                                                          [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileDone object:nil];
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not RefreshProfileSuccess");
                                                       }
                                                   }];
 
-    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisteredDevice
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByDeviceIdRequest
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
+                                                      DDLogInfo(@"%@", ENRegisterByDeviceIdRequest);
+                                                      if ([notification.object isKindOfClass:[RegisterByDeviceIdRequest class]]) {
+                                                          RegisterByDeviceIdRequest *req = notification.object;
+                                                          [[UserClient instance] registerViaDeviceId:req.deviceId];
+                                                      } else {
+                                                          DDLogError(@"%@", @"Object is not RegisterByDeviceIdRequest");
+                                                      }
+                                                  }];
 
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByDeviceIdSuccess
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENRegisterByDeviceIdSuccess);
                                                       if ([notification.object isKindOfClass:[RegisterByDeviceIdResponse class]]) {
                                                           RegisterByDeviceIdResponse *res = notification.object;
                                                           [[CurrentSession instance] setUserToken:res.token];
 
-                                                          [[UserClient instance] me];
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENRefreshProfileRequest object:nil];
 
                                                           DDLogInfo(@"User logged in");
                                                       } else {
@@ -214,11 +237,20 @@
                                                       }
                                                   }];
 
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENRegisterByDeviceIdFailure
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogInfo(@"%@", ENRegisterByDeviceIdFailure);
+
+                                                      DDLogInfo(@"User NOT logged in");
+                                                  }];
+
     [[NSNotificationCenter defaultCenter] addObserverForName:ENPaymentsAcknowledged
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
+                                                      DDLogInfo(@"%@", ENPaymentsAcknowledged);
 
                                                       // Because it's not directly connected with backend, there is a risk
                                                       // that backend reads different list than SKPaymentQueue. It would result

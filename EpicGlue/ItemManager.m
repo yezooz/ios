@@ -45,10 +45,10 @@
 
         CurrentSession *session = [CurrentSession instance];
         if (session.selectedTopBarOption == 0) {
-            _instance.selectedTab = SelectedTabUnread;
+            _instance.selectedTab = Unread;
         }
         else {
-            _instance.selectedTab = SelectedTabGlued;
+            _instance.selectedTab = Glued;
         }
 
         if (session.selectedSubscriptionId != 0) {
@@ -75,20 +75,10 @@
 
 - (void)load
 {
-    [[ItemClient instance] getItems:[self.dataSource buildFilter]
-                          onSuccess:nil
-                          onFailure:nil
-                             notify:nil];
-}
+    [[HUDNotification instance] displayMessage:@"Loading Items"];
 
-- (void)loadDataSource:(DataSource *)dataSource
-{
-    [[ItemClient instance] getItems:[dataSource buildFilter]
-                          onSuccess:nil
-                          onFailure:nil
-                             notify:nil];
+    [[ItemClient instance] getItems:[self.dataSource buildFilter] onSuccess:nil onFailure:nil notify:nil];
 }
-
 
 - (void)loadEarlier
 {
@@ -114,9 +104,11 @@
 
 - (void)readAll
 {
+    [[HUDNotification instance] displayMessage:@"Mark all current items as read"];
+
     [[SyncItemClient instance] readAll:self.dataSource
                              onSuccess:^(JSONResponse *json) {
-                                 [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:[[ItemList alloc] init]];
+                                 [[NSNotificationCenter defaultCenter] postNotificationName:NewItemsNotification object:[[ItemList alloc] init]];
                                  [Analytics event:EVReadAll];
                                  [[HUDNotification instance] hide];
                              }
@@ -139,7 +131,8 @@
                               onFailure:^(APIError *error) {
                                   DDLogInfo(@"failed to glue item");
                                   [[HUDNotification instance] hide];
-                              } notify:nil];
+                              }
+                                 notify:nil];
 }
 
 - (void)unglueItem:(Item *)item
@@ -188,7 +181,7 @@
     }
 
     if (hasUpdated) {
-        [[NSNotificationCenter defaultCenter] postNotificationName:ENCounters object:nil];
+        [[NSNotificationCenter defaultCenter] postNotificationName:CountersUpdatedNotification object:nil];
     }
 }
 
@@ -212,6 +205,7 @@
                                   }
 
                                   [Analytics event:EVReadItem];
+
                               }
                               onFailure:^(APIError *error) {
                                   DDLogInfo(@"failed to sync items");
@@ -219,6 +213,8 @@
                                  notify:nil];
     });
 }
+
+// TODO: simplify 3 methods below
 
 - (void)setNewDataSource
 {
@@ -230,9 +226,9 @@
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
-    if (self.selectedTab == SelectedTabUnread) {
+    if (self.selectedTab == Unread) {
         [ds setOnlyNotRead:YES];
-    } else if (self.selectedTab == SelectedTabGlued) {
+    } else if (self.selectedTab == Glued) {
         [ds setOnlyPinned:YES];
     }
 
@@ -241,14 +237,42 @@
 
 - (void)setNewDataSourceWithSubscription:(Subscription *)subscription
 {
-    [self setNewDataSource];
-    [self.dataSource addSubscription:subscription];
+    // Set unsynced items to blacklist
+    NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
+
+    DataSource *ds = [[DataSource alloc] init];
+    [ds setBlacklistItemIDs:currentBlacklist];
+    [ds setOnlyNotRead:NO];
+    [ds setOnlyPinned:NO];
+
+    if (self.selectedTab == Unread) {
+        [ds setOnlyNotRead:YES];
+    } else if (self.selectedTab == Glued) {
+        [ds setOnlyPinned:YES];
+    }
+    [ds addSubscription:subscription];
+
+    [self setDataSource:ds];
 }
 
 - (void)setNewDataSourceWithService:(Service *)service
 {
-    [self setNewDataSource];
-    [self.dataSource addService:service];
+    // Set unsynced items to blacklist
+    NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
+
+    DataSource *ds = [[DataSource alloc] init];
+    [ds setBlacklistItemIDs:currentBlacklist];
+    [ds setOnlyNotRead:NO];
+    [ds setOnlyPinned:NO];
+
+    if (self.selectedTab == Unread) {
+        [ds setOnlyNotRead:YES];
+    } else if (self.selectedTab == Glued) {
+        [ds setOnlyPinned:YES];
+    }
+    [ds addService:service];
+
+    [self setDataSource:ds];
 }
 
 - (void)setSelectedTab:(SelectedTab)newSelectedTab
@@ -260,9 +284,9 @@
     [self.dataSource setOnlyNotRead:NO];
     [self.dataSource setOnlyPinned:NO];
 
-    if (_selectedTab == SelectedTabUnread) {
+    if (_selectedTab == Unread) {
         [self.dataSource setOnlyNotRead:YES];
-    } else if (_selectedTab == SelectedTabGlued) {
+    } else if (_selectedTab == Glued) {
         [self.dataSource setOnlyPinned:YES];
     }
 
