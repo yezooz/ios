@@ -34,7 +34,7 @@
     [self GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]]
     onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
-        [items setItems:json.array];
+        [items setItems:json.dict[@"items"]];
 
         if ([query rangeOfString:@"before:"].location != NSNotFound) {
             [[NSNotificationCenter defaultCenter] postNotificationName:ENNewerItems object:items];
