@@ -781,6 +781,9 @@
 			isa = PBXGroup;
 			children = (
 				EA544EC11AB453A400B22EF6 /* Data */,
+				62DD21824353A74C1DD7BDCB /* Client */,
+				62DD2157D2DF4FA88A4BBBC0 /* Manager */,
+				EA544EDD1AB45ED600B22EF6 /* ViewControllers */,
 				EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */,
 				EA320A641AA8CB7C008A3F02 /* Images.xcassets */,
 				85F36EC81C84A285009BAD95 /* gluedSP@3x.png */,
@@ -792,10 +795,7 @@
 				EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */,
 				EA320A5B1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld */,
 				EA320A541AA8CB7C008A3F02 /* Supporting Files */,
-				62DD21824353A74C1DD7BDCB /* Client */,
-				EA544EDD1AB45ED600B22EF6 /* ViewControllers */,
 				62DD2C307B14E701E1AB90EB /* Localizable.strings */,
-				62DD2157D2DF4FA88A4BBBC0 /* Manager */,
 			);
 			path = EpicGlue;
 			sourceTree = "<group>";
@@ -953,7 +953,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = EA320A771AA8CB7C008A3F02 /* Build configuration list for PBXNativeTarget "EpicGlue" */;
 			buildPhases = (
-				D46C5C0938507622112B2C6F /* 📦 Check Pods Manifest.lock */,
+				D46C5C0938507622112B2C6F /* uD83DuDCE6 Check Pods Manifest.lock */,
 				5EC4A4D188CAD8B450C7FB3D /* uD83DuDCE6 Check Pods Manifest.lock */,
 				AFF1FFF91D20AD6A50876CDE /* uD83DuDCE6 Check Pods Manifest.lock */,
 				19D4C36B64013F44A09DED5D /* uD83DuDCE6 Check Pods Manifest.lock */,
@@ -967,8 +967,8 @@
 				590AB6178A462E962186D3ED /* uD83DuDCE6 Embed Pods Frameworks */,
 				582A9B5D41F4C9CBB55222E3 /* uD83DuDCE6 Copy Pods Resources */,
 				EA22947E1CC55040004A4122 /* Crashlytics */,
-				63AF7A4D8471A7D7FFAA5E85 /* 📦 Embed Pods Frameworks */,
-				04EB62E73E45122CF227C662 /* 📦 Copy Pods Resources */,
+				63AF7A4D8471A7D7FFAA5E85 /* uD83DuDCE6 Embed Pods Frameworks */,
+				04EB62E73E45122CF227C662 /* uD83DuDCE6 Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -983,7 +983,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = EA320A7A1AA8CB7C008A3F02 /* Build configuration list for PBXNativeTarget "EpicGlueTests" */;
 			buildPhases = (
-				B36F54A5CD236DB1C9975E88 /* 📦 Check Pods Manifest.lock */,
+				B36F54A5CD236DB1C9975E88 /* uD83DuDCE6 Check Pods Manifest.lock */,
 				45DB1D122C66659ADEFF9D0D /* uD83DuDCE6 Check Pods Manifest.lock */,
 				5509177E6225DA9694D7ABB4 /* uD83DuDCE6 Check Pods Manifest.lock */,
 				5BDECF61DD95E179F9CD9A3E /* uD83DuDCE6 Check Pods Manifest.lock */,
@@ -996,8 +996,8 @@
 				053E51335253BC2B18C1D728 /* uD83DuDCE6 Copy Pods Resources */,
 				5369F038B21CFE0974F4E15E /* uD83DuDCE6 Embed Pods Frameworks */,
 				6B8DBA21067782C9EEEE4FC2 /* uD83DuDCE6 Copy Pods Resources */,
-				57F72213899B405B86E94AF3 /* 📦 Embed Pods Frameworks */,
-				470591F915F8ED3EE9117A26 /* 📦 Copy Pods Resources */,
+				57F72213899B405B86E94AF3 /* uD83DuDCE6 Embed Pods Frameworks */,
+				470591F915F8ED3EE9117A26 /* uD83DuDCE6 Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1093,14 +1093,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		04EB62E73E45122CF227C662 /* 📦 Copy Pods Resources */ = {
+		04EB62E73E45122CF227C662 /* uD83DuDCE6 Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Copy Pods Resources";
+			name = "uD83DuDCE6 Copy Pods Resources";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1183,14 +1183,14 @@
 			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
 			showEnvVarsInLog = 0;
 		};
-		470591F915F8ED3EE9117A26 /* 📦 Copy Pods Resources */ = {
+		470591F915F8ED3EE9117A26 /* uD83DuDCE6 Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Copy Pods Resources";
+			name = "uD83DuDCE6 Copy Pods Resources";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1228,14 +1228,14 @@
 			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
 			showEnvVarsInLog = 0;
 		};
-		57F72213899B405B86E94AF3 /* 📦 Embed Pods Frameworks */ = {
+		57F72213899B405B86E94AF3 /* uD83DuDCE6 Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Embed Pods Frameworks";
+			name = "uD83DuDCE6 Embed Pods Frameworks";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1303,14 +1303,14 @@
 			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
 			showEnvVarsInLog = 0;
 		};
-		63AF7A4D8471A7D7FFAA5E85 /* 📦 Embed Pods Frameworks */ = {
+		63AF7A4D8471A7D7FFAA5E85 /* uD83DuDCE6 Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Embed Pods Frameworks";
+			name = "uD83DuDCE6 Embed Pods Frameworks";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1378,14 +1378,14 @@
 			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
 			showEnvVarsInLog = 0;
 		};
-		B36F54A5CD236DB1C9975E88 /* 📦 Check Pods Manifest.lock */ = {
+		B36F54A5CD236DB1C9975E88 /* uD83DuDCE6 Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Check Pods Manifest.lock";
+			name = "uD83DuDCE6 Check Pods Manifest.lock";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1408,14 +1408,14 @@
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		D46C5C0938507622112B2C6F /* 📦 Check Pods Manifest.lock */ = {
+		D46C5C0938507622112B2C6F /* uD83DuDCE6 Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Check Pods Manifest.lock";
+			name = "uD83DuDCE6 Check Pods Manifest.lock";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;

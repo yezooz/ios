@@ -2,8 +2,8 @@
 /* Localization file */
 
 
-"HI,\n" = "HI,\n";
-"ADD YOUR FIRST\nSUBSCRIPTION" = "ADD YOUR FIRST\nSUBSCRIPTION";
+"HI,\n" = "HI, THERE!";
+"ADD YOUR FIRST\nSUBSCRIPTION" = "SADLY,\nTHERE IS NOTHING TO SHOW\nUNTIL YOU ADD YOUR FIRST\nSUBSCRIPTION";
 "Unglue" = "Unglue";
 "Open in Safari" = "Open in Safari";
 "Share" = "Share";

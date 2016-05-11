@@ -156,8 +156,8 @@
 
     // Current Plan
     NSString *currentPlan = [UserManager instance].user.plan.name;
-    NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[@"You're on plan " stringByAppendingString:currentPlan]];
-    [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(14, 14 + [currentPlan length])];
+    NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"You're on %@ plan", currentPlan]];
+    [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:13.0] range:NSMakeRange(10, [currentPlan length])];
     self.labelCurrentPlan.attributedText = currentPlanString;
 
     // List display mode

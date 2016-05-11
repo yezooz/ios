@@ -823,10 +823,9 @@
 
 - (void)clickedAddSubscription:(EmptyViewCell *)cell
 {
-    DDLogInfo(@"SUBSCRIBE");
+    [self menuButton:nil];
 
-    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
-    [self presentViewController:navController animated:YES completion:nil];
+    // TODO: measure action
 }
 
 #pragma mark - Notifications
