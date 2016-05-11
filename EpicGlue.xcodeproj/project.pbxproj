@@ -606,13 +606,6 @@
 			name = SubscriptionClient;
 			sourceTree = "<group>";
 		};
-		62DD2255754EFF6E4AD9812D /* Session */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Session;
-			sourceTree = "<group>";
-		};
 		62DD22FE73C65866667E59E8 /* Notification */ = {
 			isa = PBXGroup;
 			children = (
@@ -831,7 +824,6 @@
 			children = (
 				62DD2F870EAB667B17D182F2 /* Common */,
 				EA544EC21AB453C800B22EF6 /* Model */,
-				62DD2255754EFF6E4AD9812D /* Session */,
 			);
 			name = Data;
 			sourceTree = "<group>";

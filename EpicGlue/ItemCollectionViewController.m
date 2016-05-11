@@ -330,71 +330,74 @@
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
-    if ([[[ItemManager instance] currentItemList] count] > 0) {
-        CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
-
-        cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
-        cell.delegate = self;
-        cell.tag = indexPath.item;
-        cell.buttonPlayVideo.tag = indexPath.item;
-        cell.buttonArrow.tag = indexPath.item;
-        cell.buttonAvatarName.tag = indexPath.item;
-        cell.indexPath = indexPath;
-
-        ItemColors *color = [Settings colorForServiceName:cell.item.service];
-        cell.viewInternalContentView.backgroundColor = color.background;
-        cell.colorView.backgroundColor = color.buttonNormal;
-
-        cell.shareView.backgroundColor = color.buttonNormal;
-
-        [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-
-        if (isTeeth) {
-            [cell.buttonGlueIt setTitle:NSLocalizedString(@"GLUE IT", nil) forState:UIControlStateNormal];
-            cell.unGlueButtonImage.hidden = YES;
-
-            cell.blurImageView.image = nil;
-            if (isFirstTimeShow) {
-                if (cell.item.isRead && !cell.item.isGlued) {
-                    cell.blurImageView.image = [UIImage imageNamed:@"blurImage.png"];
-                    cell.blurImageView.clipsToBounds = YES;
-                }
-            }
-        }
-        else if (isGlue) {
-            cell.unGlueButtonImage.hidden = NO;
-            [cell.buttonGlueIt setTitle:NSLocalizedString(@"UNGLUE", nil) forState:UIControlStateNormal];
-            [cell.unGlueButtonImage setTintColor:color.buttonNormal];
-
-            cell.blurImageView.image = nil;
-        }
-
-        [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-
-        [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
-                                   forState:UIControlStateSelected];
-
-        [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-
-
-        [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
-        [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
-
-        cell.bottomHideView.backgroundColor = color.background;
-
-        [cell expand:[dictExpanded[cell.item.itemId] boolValue]];
-        return cell;
-    }
-    else {
+    if ([[[ItemManager instance] currentItemList] count] == 0 && [[CurrentSession instance] neverHadSubscription]) {
         EmptyViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class]) forIndexPath:indexPath];
         cell.delegate = self;
         cell.buttonAdd.tag = indexPath.item;
         return cell;
+    } else if ([[[ItemManager instance] currentItemList] count] == 0) {
+        DDLogError(@"Empty list but had subscription?");
+
+        return nil;
     }
+
+    CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];
+
+    cell.item = [[ItemManager instance].currentItemList getItemAtIndex:indexPath.item];
+    cell.delegate = self;
+    cell.tag = indexPath.item;
+    cell.buttonPlayVideo.tag = indexPath.item;
+    cell.buttonArrow.tag = indexPath.item;
+    cell.buttonAvatarName.tag = indexPath.item;
+    cell.indexPath = indexPath;
+
+    ItemColors *color = [Settings colorForServiceName:cell.item.service];
+    cell.viewInternalContentView.backgroundColor = color.background;
+    cell.colorView.backgroundColor = color.buttonNormal;
+
+    cell.shareView.backgroundColor = color.buttonNormal;
+
+    [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+
+    if (isTeeth) {
+        [cell.buttonGlueIt setTitle:NSLocalizedString(@"GLUE IT", nil) forState:UIControlStateNormal];
+        cell.unGlueButtonImage.hidden = YES;
+
+        cell.blurImageView.image = nil;
+        if (isFirstTimeShow) {
+            if (cell.item.isRead && !cell.item.isGlued) {
+                cell.blurImageView.image = [UIImage imageNamed:@"blurImage.png"];
+                cell.blurImageView.clipsToBounds = YES;
+            }
+        }
+    }
+    else if (isGlue) {
+        cell.unGlueButtonImage.hidden = NO;
+        [cell.buttonGlueIt setTitle:NSLocalizedString(@"UNGLUE", nil) forState:UIControlStateNormal];
+        [cell.unGlueButtonImage setTintColor:color.buttonNormal];
+
+        cell.blurImageView.image = nil;
+    }
+
+    [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonLike setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+
+    [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonLink setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive]
+                               forState:UIControlStateSelected];
+
+    [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonComment setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+
+
+    [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
+    [cell.buttonArrow setBackgroundImage:[UIImage cl_imageWithColor:color.buttonActive] forState:UIControlStateSelected];
+
+    cell.bottomHideView.backgroundColor = color.background;
+
+    [cell expand:[dictExpanded[cell.item.itemId] boolValue]];
+    return cell;
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didEndDisplayingCell:(UICollectionViewCell *)cell forItemAtIndexPath:(NSIndexPath *)indexPath

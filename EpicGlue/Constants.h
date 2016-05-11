@@ -67,6 +67,7 @@ FOUNDATION_EXPORT NSString *const kSelectedTopBarOption;
 FOUNDATION_EXPORT NSString *const kSelectedSideBarOption;
 FOUNDATION_EXPORT NSString *const kReadItemIds;
 FOUNDATION_EXPORT NSString *const kSubscriptionListMode;
+FOUNDATION_EXPORT NSString *const kNeverHadSubscription;
 
 // Epic Notifications
 FOUNDATION_EXPORT NSString *const ENItems;

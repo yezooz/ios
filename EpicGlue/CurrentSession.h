@@ -20,6 +20,7 @@
 @property(nonatomic) NSInteger selectedSideBarOption;
 @property(nonatomic) NSArray *readItemIds;
 @property(nonatomic) SubscriptionListMode subscriptionListMode;
+@property(nonatomic) BOOL neverHadSubscription;
 
 + (instancetype)instance;
 

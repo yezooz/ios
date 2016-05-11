@@ -65,6 +65,12 @@
             } else {
                 _instance.subscriptionListMode = (SubscriptionListMode) [defaults integerForKey:kSubscriptionListMode];
             }
+
+            if (![defaults boolForKey:kNeverHadSubscription]) {
+                _instance.neverHadSubscription = YES;
+            } else {
+                _instance.neverHadSubscription = [defaults boolForKey:kNeverHadSubscription];
+            }
         }
     });
 
@@ -176,6 +182,14 @@
 
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setInteger:subscriptionListMode forKey:kSubscriptionListMode];
+}
+
+- (void)setNeverHadSubscription:(BOOL)neverHadSubscription
+{
+    _neverHadSubscription = neverHadSubscription;
+
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    [defaults setBool:neverHadSubscription forKey:kNeverHadSubscription];
 }
 
 @end

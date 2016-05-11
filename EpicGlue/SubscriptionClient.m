@@ -88,6 +88,12 @@
         [[HUDNotification instance] hide];
 
         [[SubscriptionManager instance] fetch];
+
+        if ([[CurrentSession instance] neverHadSubscription]) {
+            [[CurrentSession instance] setNeverHadSubscription:NO];
+
+            // TODO: analytics
+        }
     }
     onFailure:^(APIError *error) {
         DDLogInfo(@"Subscribe failed: %@", error.localizedDescription);

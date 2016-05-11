@@ -29,6 +29,7 @@ NSString *const kSelectedTopBarOption = @"kSelectedTopBarOption";
 NSString *const kSelectedSideBarOption = @"kSelectedSideBarOption";
 NSString *const kReadItemIds = @"kReadItemIds";
 NSString *const kSubscriptionListMode = @"kSubscriptionListMode";
+NSString *const kNeverHadSubscription = @"kNeverHadSubscription";
 
 // Epic Notifications
 NSString *const ENItems = @"ENItems";
