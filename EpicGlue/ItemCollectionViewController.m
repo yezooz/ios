@@ -330,15 +330,12 @@
 // The cell that is returned must be retrieved from a call to -dequeueReusableCellWithReuseIdentifier:forIndexPath:
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
-    if ([[[ItemManager instance] currentItemList] count] == 0 && [[CurrentSession instance] neverHadSubscription]) {
+    if ([[[ItemManager instance] currentItemList] count] == 0) {
         EmptyViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class]) forIndexPath:indexPath];
         cell.delegate = self;
         cell.buttonAdd.tag = indexPath.item;
+        [cell setViewLabels];
         return cell;
-    } else if ([[[ItemManager instance] currentItemList] count] == 0) {
-        DDLogError(@"Empty list but had subscription?");
-
-        return nil;
     }
 
     CollectionViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:NSStringFromClass([CollectionViewCell class]) forIndexPath:indexPath];

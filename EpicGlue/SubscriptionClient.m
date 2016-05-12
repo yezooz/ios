@@ -89,7 +89,7 @@
 
         [[SubscriptionManager instance] fetch];
 
-        if ([[CurrentSession instance] neverHadSubscription]) {
+        if ([CurrentSession instance].neverHadSubscription) {
             [[CurrentSession instance] setNeverHadSubscription:NO];
 
             // TODO: analytics

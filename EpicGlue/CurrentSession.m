@@ -66,7 +66,7 @@
                 _instance.subscriptionListMode = (SubscriptionListMode) [defaults integerForKey:kSubscriptionListMode];
             }
 
-            if (![defaults boolForKey:kNeverHadSubscription]) {
+            if (![defaults objectForKey:kNeverHadSubscription]) {
                 _instance.neverHadSubscription = YES;
             } else {
                 _instance.neverHadSubscription = [defaults boolForKey:kNeverHadSubscription];

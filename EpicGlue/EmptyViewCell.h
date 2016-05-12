@@ -19,4 +19,6 @@
 
 @property(strong, nonatomic) IBOutlet UIButton *buttonAdd;
 @property(unsafe_unretained) id <EmptyCellDelegate> delegate;
+
+- (void)setViewLabels;
 @end

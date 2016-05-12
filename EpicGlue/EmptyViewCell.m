@@ -6,6 +6,7 @@
 //
 
 #import "EmptyViewCell.h"
+#import "CurrentSession.h"
 
 @implementation EmptyViewCell
 {
@@ -17,8 +18,17 @@
 {
     self.buttonAdd.layer.cornerRadius = self.buttonAdd.frame.size.width / 2;
     self.buttonAdd.layer.masksToBounds = YES;
-    labelName.text = [NSString stringWithFormat:NSLocalizedString(@"HI,\n", @"HI,\n")];
-    labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"ADD YOUR FIRST\nSUBSCRIPTION", @"ADD YOUR FIRST\nSUBSCRIPTION")];
+}
+
+- (void)setViewLabels
+{
+    if ([[CurrentSession instance] neverHadSubscription]) {
+        labelName.text = [NSString stringWithFormat:NSLocalizedString(@"HI,\n", @"HI,\n")];
+        labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"ADD YOUR FIRST\nSUBSCRIPTION", @"ADD YOUR FIRST\nSUBSCRIPTION")];
+    } else {
+        labelName.text = [NSString stringWithFormat:NSLocalizedString(@"Waiting for items", nil)];
+        labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"ADD YOUR NEXT\nSUBSCRIPTION", nil)];
+    }
 }
 
 - (IBAction)buttonAddSubscription:(UIButton *)sender
