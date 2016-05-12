@@ -23,11 +23,17 @@
 - (void)setViewLabels
 {
     if ([[CurrentSession instance] neverHadSubscription]) {
-        labelName.text = [NSString stringWithFormat:NSLocalizedString(@"HI,\n", @"HI,\n")];
-        labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"ADD YOUR FIRST\nSUBSCRIPTION", @"ADD YOUR FIRST\nSUBSCRIPTION")];
+        labelName.text = [NSString stringWithFormat:NSLocalizedString(@"FirstSubscriptionEmptyItemViewTitle", nil)];
+        labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"FirstSubscriptionEmptyItemViewDescription", nil)];
+    } else if ([CurrentSession instance].selectedTopBarOption == SelectedTabUnread) {
+        labelName.text = [NSString stringWithFormat:NSLocalizedString(@"UnreadEmptyItemViewTitle", nil)];
+        labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"UnreadEmptyItemViewDescription", nil)];
+    } else if ([CurrentSession instance].selectedTopBarOption == SelectedTabGlued) {
+        labelName.text = [NSString stringWithFormat:NSLocalizedString(@"GluedEmptyItemViewTitle", nil)];
+        labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"GluedEmptyItemViewDescription", nil)];
     } else {
-        labelName.text = [NSString stringWithFormat:NSLocalizedString(@"Waiting for items", nil)];
-        labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"ADD YOUR NEXT\nSUBSCRIPTION", nil)];
+        labelName.text = [NSString stringWithFormat:NSLocalizedString(@"EmptyItemViewTitle", nil)];
+        labelSubscription.text = [NSString stringWithFormat:NSLocalizedString(@"EmptyItemViewDescription", nil)];
     }
 }
 

@@ -2,10 +2,14 @@
 /* Localization file */
 
 
-"HI,\n" = "HI, THERE!";
-"ADD YOUR FIRST\nSUBSCRIPTION" = "SADLY,\nTHERE IS NOTHING TO SHOW\nUNTIL YOU ADD YOUR FIRST\nSUBSCRIPTION";
-"Waiting for items" = "Waiting for new items to read";
-"ADD YOUR NEXT\nSUBSCRIPTION" = "WHILE WAITING, YOU CAN\nSUBSCRIBE TO MORE SOURCES";
+"FirstSubscriptionEmptyItemViewTitle" = "HI, THERE!";
+"FirstSubscriptionEmptyItemViewDescription" = "SADLY,\nTHERE IS NOTHING TO SHOW\nUNTIL YOU ADD YOUR FIRST\nSUBSCRIPTION";
+"UnreadEmptyItemViewTitle" = "Waiting for new items to read";
+"UnreadEmptyItemViewDescription" = "WHILE WAITING, YOU CAN\nSUBSCRIBE TO MORE SOURCES";
+"GluedEmptyItemViewTitle" = "Nothing glued";
+"GluedEmptyItemViewDescription" = "WHILE WAITING, YOU CAN\nSUBSCRIBE TO MORE SOURCES";
+"EmptyItemViewTitle" = "Nothing to show";
+"EmptyItemViewDescription" = "WHILE WAITING, YOU CAN\nSUBSCRIBE TO MORE SOURCES";
 "Unglue" = "Unglue";
 "Open in Safari" = "Open in Safari";
 "Share" = "Share";
