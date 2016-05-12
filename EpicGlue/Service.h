@@ -20,6 +20,7 @@
 @property(readonly) NSString *serviceDescription;
 @property(readonly) NSString *icon;
 @property(readonly) BOOL isLocked;
+@property(readonly) BOOL isLockedOriginally;
 @property(readonly) NSString *unlockURL;
 @property(readonly) NSString *userId;
 @property(readonly) NSString *username;

@@ -20,6 +20,7 @@
     _serviceDescription = json[@"description"];
     _icon = json[@"icon"];
     _isLocked = [json[@"is_locked"] boolValue];
+    _isLockedOriginally = [json[@"is_locked_original"] boolValue];
     _unlockURL = json[@"unlock_url"];
 
     if (json[@"user_id"] != nil) {

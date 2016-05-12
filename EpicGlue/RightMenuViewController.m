@@ -253,6 +253,11 @@
         if (service.userId == nil) {
             return;
         }
+        for (Source *source in service.sources) {
+            if ([source.subscriptions count] > 0) {
+                return;
+            }
+        }
 
         // Disconnect service
         _currentlySelectedServiceAction = SelectedServiceActionDisconnect;
@@ -629,10 +634,10 @@
 - (NSArray *)currentListOfServicesToDisplay
 {
     switch (self.listMode) {
-        case SubscriptionListModeManage:
         case SubscriptionListModeUnread:
         case SubscriptionListModeGlued:
             return [self listOfServicesWithList:[SubscriptionManager instance].usersList];
+        case SubscriptionListModeManage:
         case SubscriptionListModeAdd:
             return [self listOfServicesWithList:[SubscriptionManager instance].everythingList];
     }
@@ -646,11 +651,18 @@
     for (int i = 0; i < list.count; ++i) {
         Service *s = [list serviceAtIndex:i];
 
-        // TODO: refactor
-        if (self.selectedShowAll || self.listMode == SubscriptionListModeAdd) {
+        if (self.listMode == SubscriptionListModeAdd) {
             [arr addObject:s];
+        } else if (self.listMode == SubscriptionListModeManage) {
+            if (!s.isLocked && s.isLockedOriginally) {
+                [arr addObject:s];
+            } else if (!s.isLockedOriginally) {
+                [arr addObject:s];
+            }
         } else {
-            if (s.counter.value > 0) {
+            if (self.selectedShowAll) {
+                [arr addObject:s];
+            } else if (s.counter.value > 0) {
                 [arr addObject:s];
             }
         }
