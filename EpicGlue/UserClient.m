@@ -1,21 +1,13 @@
-#import <FHSTwitterEngine/FHSTwitterEngine.h>
 #import <StoreKit/StoreKit.h>
-#import "APIError.h"
-// Created by Marek Mikuliszyn on 19/09/15.
-// Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
-//
-
+#import <FHSTwitterEngine/FHSTwitterEngine.h>
 #import "UserClient.h"
-#import "JSONResponse.h"
-#import "Settings.h"
+#import "Constants.h"
 #import "RefreshProfileResponse.h"
-#import "Payload.h"
 #import "RegisterByDeviceIdResponse.h"
-#import "Plan.h"
-#import "AMPRevenue.h"
-#import "Amplitude.h"
+#import "Payload.h"
+#import "APIError.h"
 #import "Analytics.h"
-
+#import "Plan.h"
 
 @implementation UserClient
 
@@ -78,11 +70,11 @@
             @"productId" : plan.productId,
     }];
 
-    AMPRevenue *revenue = [[AMPRevenue revenue] setProductIdentifier:plan.productId];
-    [revenue setQuantity:1];
-    [revenue setPrice:plan.price];
-    [revenue setReceipt:receiptData];
-    [[Amplitude instance] logRevenueV2:revenue];
+//    AMPRevenue *revenue = [[AMPRevenue revenue] setProductIdentifier:plan.productId];
+//    [revenue setQuantity:1];
+//    [revenue setPrice:plan.price];
+//    [revenue setReceipt:receiptData];
+//    [[Amplitude instance] logRevenueV2:revenue];
 }
 
 @end
