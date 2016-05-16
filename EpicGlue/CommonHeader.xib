@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="9532" systemVersion="15D21" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="10116" systemVersion="15E65" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES">
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="9530"/>
-        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="10085"/>
     </dependencies>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
@@ -15,24 +14,24 @@
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Subscribe" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KY1-Ce-1E7">
                     <rect key="frame" x="23" y="11" width="202" height="18"/>
                     <constraints>
-                        <constraint firstAttribute="width" constant="202" id="SfS-Kd-Y3x"/>
+                        <constraint firstAttribute="width" constant="202" id="phV-V4-qxv"/>
                     </constraints>
                     <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="0QC-gw-WO6">
-                    <rect key="frame" x="360" y="7" width="25" height="25"/>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="addWhite" translatesAutoresizingMaskIntoConstraints="NO" id="0QC-gw-WO6">
+                    <rect key="frame" x="366" y="10" width="20" height="20"/>
                     <constraints>
-                        <constraint firstAttribute="width" constant="25" id="zoU-Dd-O9F"/>
+                        <constraint firstAttribute="width" constant="20" id="rca-ME-xaN"/>
                     </constraints>
                 </imageView>
             </subviews>
             <constraints>
-                <constraint firstItem="0QC-gw-WO6" firstAttribute="bottom" secondItem="852-23-WkE" secondAttribute="bottomMargin" id="EwR-aS-OTA"/>
-                <constraint firstAttribute="trailing" secondItem="0QC-gw-WO6" secondAttribute="trailing" constant="15" id="PbY-eA-DnF"/>
-                <constraint firstItem="KY1-Ce-1E7" firstAttribute="centerY" secondItem="852-23-WkE" secondAttribute="centerY" id="aBb-QZ-VGY"/>
-                <constraint firstItem="KY1-Ce-1E7" firstAttribute="leading" secondItem="852-23-WkE" secondAttribute="leading" constant="23" id="nbD-SQ-SRA"/>
-                <constraint firstItem="KY1-Ce-1E7" firstAttribute="centerY" secondItem="0QC-gw-WO6" secondAttribute="centerY" id="wDG-Wk-vvV"/>
+                <constraint firstItem="KY1-Ce-1E7" firstAttribute="leading" secondItem="852-23-WkE" secondAttribute="leading" constant="23" id="1Rj-gs-Bfn"/>
+                <constraint firstItem="0QC-gw-WO6" firstAttribute="top" secondItem="852-23-WkE" secondAttribute="top" constant="10" id="4dY-3d-N8n"/>
+                <constraint firstItem="KY1-Ce-1E7" firstAttribute="centerY" secondItem="852-23-WkE" secondAttribute="centerY" id="9xK-IX-ZFY"/>
+                <constraint firstAttribute="trailing" secondItem="0QC-gw-WO6" secondAttribute="trailing" constant="14" id="JIo-dc-TxD"/>
+                <constraint firstItem="KY1-Ce-1E7" firstAttribute="centerY" secondItem="0QC-gw-WO6" secondAttribute="centerY" id="lJJ-Ml-HuE"/>
             </constraints>
             <nil key="simulatedStatusBarMetrics"/>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
@@ -43,4 +42,7 @@
             <point key="canvasLocation" x="249" y="186"/>
         </view>
     </objects>
+    <resources>
+        <image name="addWhite" width="15" height="15"/>
+    </resources>
 </document>
