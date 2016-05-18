@@ -84,6 +84,10 @@
 
 - (UIColor *)colorForSubscribeHeader;
 
+- (UIColor *)colorForOddHeader;
+
+- (UIColor *)colorForEvenHeader;
+
 - (UIColor *)colorForOddCell;
 
 - (UIColor *)colorForEvenCell;
@@ -131,7 +135,7 @@
     [self registerClasses];
     [self setNotifications];
 
-    self.specialHeaders = @[@"headerForShowEverything", @"headerForSubscribe"];
+    self.specialHeaders = @[@"headerForSubscribe", @"headerForShowEverything"];
     self.specialFooters = @[@"headerForManage", @"headerForFeedback"];
 }
 
@@ -331,6 +335,11 @@
     ServiceHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"ServiceHeader"];
     headerView.delegate = self;
     headerView.labelName.text = service.name;
+    if (section % 2 == 0) {
+        headerView.innerHeaderView.backgroundColor = [self colorForEvenHeader];
+    } else {
+        headerView.innerHeaderView.backgroundColor = [self colorForOddHeader];
+    }
 
     if (self.listMode == SubscriptionListModeAdd) {
         headerView.labelCount.text = @"";
@@ -360,6 +369,7 @@
         view.backgroundColor = [self colorForShowEverythingHeader];
         view;
     });
+    headerView.labelName.textColor = [UIColor blackColor];
     headerView.labelName.text = NSLocalizedString(@"Everything", nil);
     headerView.icon.hidden = YES;
 
@@ -377,12 +387,13 @@
         view.backgroundColor = [self colorForSubscribeHeader];
         view;
     });
+    headerView.labelName.textColor = [UIColor whiteColor];
     headerView.labelName.text = NSLocalizedString(@"Subscribe", nil);
     headerView.icon.hidden = NO;
     if (self.listMode == SubscriptionListModeAdd) {
-        headerView.icon.image = [UIImage imageNamed:@"cancel"];
+        headerView.icon.image = [UIImage imageNamed:@"delete"];
     } else if (self.listMode == SubscriptionListModeManage) {
-        headerView.icon.image = [UIImage imageNamed:@"cancel"];
+        headerView.icon.image = [UIImage imageNamed:@"delete"];
     } else {
         headerView.icon.image = [UIImage imageNamed:@"addWhite"];
     }
@@ -398,14 +409,15 @@
     headerView.delegate = self;
     headerView.backgroundView = ({
         UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
-        view.backgroundColor = [self colorForSubscribeHeader];
+        view.backgroundColor = [self colorForOddHeader];
         view;
     });
+    headerView.labelName.textColor = [UIColor blackColor];
     headerView.labelName.text = NSLocalizedString(@"Manage", nil);
     headerView.icon.hidden = NO;
 
     if (self.listMode == SubscriptionListModeManage) {
-        headerView.icon.image = [UIImage imageNamed:@"cancel"];
+        headerView.icon.image = [UIImage imageNamed:@"delete"];
     } else {
         headerView.icon.image = [UIImage imageNamed:@"Setting"];
     }
@@ -421,9 +433,10 @@
     headerView.delegate = self;
     headerView.backgroundView = ({
         UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
-        view.backgroundColor = [self colorForSubscribeHeader];
+        view.backgroundColor = [self colorForEvenHeader];
         view;
     });
+    headerView.labelName.textColor = [UIColor blackColor];
     headerView.labelName.text = NSLocalizedString(@"Feedback", nil);
     headerView.icon.hidden = NO;
     headerView.icon.image = [UIImage imageNamed:@"send"];
@@ -435,20 +448,30 @@
 
 - (UIColor *)colorForShowEverythingHeader
 {
-    return [UIColor fromIntegerRed:2 Green:200 Blue:83];
+    return [UIColor fromIntegerRed:255 Green:229 Blue:127];
 }
 
 - (UIColor *)colorForSubscribeHeader
 {
-    return [UIColor fromIntegerRed:255 Green:229 Blue:127];
+    return [UIColor fromIntegerRed:2 Green:200 Blue:83];
 }
 
 - (UIColor *)colorForOddCell
 {
-    return [UIColor fromIntegerRed:255 Green:255 Blue:255];
+    return [UIColor fromIntegerRed:91 Green:105 Blue:111];
 }
 
 - (UIColor *)colorForEvenCell
+{
+    return [UIColor fromIntegerRed:74 Green:86 Blue:90];
+}
+
+- (UIColor *)colorForOddHeader
+{
+    return [UIColor fromIntegerRed:255 Green:255 Blue:255];
+}
+
+- (UIColor *)colorForEvenHeader
 {
     return [UIColor fromIntegerRed:230 Green:233 Blue:235];
 }
@@ -526,7 +549,7 @@
         cell.labelCount.text = @"";
 
         if (selectedService.source.isLocked) {
-            cell.imageIcon.image = [UIImage imageNamed:@"Lock"];
+            cell.imageIcon.image = [UIImage imageNamed:@"lock"];
         } else {
             cell.imageIcon.image = [UIImage imageNamed:@"addWhite"];
         }
@@ -539,7 +562,7 @@
 
         cell.labelDescription.text = @"";
         cell.labelCount.text = @"";
-        cell.imageIcon.image = [UIImage imageNamed:@"delete"];
+        cell.imageIcon.image = [UIImage imageNamed:@"binCanvas"];
     } else {
         if ([selectedService.subscription.value length] > 0) {
             cell.labelName.text = selectedService.subscription.value;
@@ -559,6 +582,12 @@
             self.selected = indexPath;
             [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
         }
+    }
+
+    if (indexPath.row % 2 == 0) {
+        cell.cellBackgroundView.backgroundColor = [self colorForEvenCell];
+    } else {
+        cell.cellBackgroundView.backgroundColor = [self colorForOddCell];
     }
 
     cell.colorView.backgroundColor = [Settings colorForServiceName:selectedService.service.shortName].buttonActive;
@@ -797,9 +826,6 @@
 - (void)showSubscribe:(UIGestureRecognizer *)sender
 {
     DDLogInfo(@"showSubscribe");
-
-//    UINavigationController *navController = [self.storyboard instantiateViewControllerWithIdentifier:@"SubscribeViewController"];
-//    [self presentViewController:navController animated:YES completion:nil];
 
     self.listMode = self.listMode == SubscriptionListModeAdd ? SubscriptionListModeUnread : SubscriptionListModeAdd;
 }
