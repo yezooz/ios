@@ -56,22 +56,26 @@
         self.labelTitle.linkAttributes = [[self class] linkAttributedTitle:self.item];
     }
 
-    self.linkView.layer.masksToBounds = YES;
     self.linkView.layer.cornerRadius = self.linkView.frame.size.height / 2;
+    self.linkView.clipsToBounds = YES;
+
+    self.likeView.layer.cornerRadius = self.likeView.frame.size.height / 2;
     self.likeView.layer.masksToBounds = YES;
-    self.likeView.layer.cornerRadius = self.linkView.frame.size.height / 2;
-    self.commentView.layer.masksToBounds = YES;
-    self.commentView.layer.cornerRadius = self.linkView.frame.size.height / 2;
     self.likeImageView.tintColor = [UIColor whiteColor];
-    self.colorView.layer.cornerRadius = self.colorView.frame.size.height / 2;
-    self.buttonGlueIt.layer.cornerRadius = self.buttonGlueIt.frame.size.height / 2;
-    self.buttonGlueIt.layer.masksToBounds = YES;
+
+    self.commentView.layer.cornerRadius = self.commentView.frame.size.height / 2;
+    self.commentView.layer.masksToBounds = YES;
 
     self.buttonComment.layer.cornerRadius = self.buttonComment.frame.size.height / 2;
     self.buttonComment.clipsToBounds = YES;
 
     self.shareView.layer.cornerRadius = self.shareView.frame.size.height / 2;
     self.shareView.clipsToBounds = YES;
+
+    self.colorView.layer.cornerRadius = self.colorView.frame.size.height / 2;
+
+    self.buttonGlueIt.layer.cornerRadius = self.buttonGlueIt.frame.size.height / 2;
+    self.buttonGlueIt.layer.masksToBounds = YES;
 }
 
 - (void)setItem:(Item *)item

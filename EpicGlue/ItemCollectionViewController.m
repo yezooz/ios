@@ -351,7 +351,7 @@
     ItemColors *color = [Settings colorForServiceName:cell.item.service];
     cell.viewInternalContentView.backgroundColor = color.background;
     cell.colorView.backgroundColor = color.buttonNormal;
-
+    cell.linkView.backgroundColor = color.buttonNormal;
     cell.shareView.backgroundColor = color.buttonNormal;
 
     [cell.buttonGlueIt setBackgroundImage:[UIImage cl_imageWithColor:color.buttonNormal] forState:UIControlStateNormal];
