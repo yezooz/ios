@@ -105,7 +105,7 @@
                                 </mask>
                             </variation>
                         </view>
-                        <barButtonItem key="rightBarButtonItem" image="hamBerger" id="0SN-Ao-9aZ">
+                        <barButtonItem key="rightBarButtonItem" image="hamburger" id="0SN-Ao-9aZ">
                             <color key="tintColor" red="1" green="0.94117647059999998" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                             <connections>
                                 <action selector="menuButton:" destination="oZD-CW-XSU" id="LIw-hR-cJL"/>
@@ -220,13 +220,13 @@
                                 <rect key="frame" x="0.0" y="20" width="250" height="630"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" horizontalHuggingPriority="252" verticalHuggingPriority="249" horizontalCompressionResistancePriority="752" verticalCompressionResistancePriority="749" translatesAutoresizingMaskIntoConstraints="NO" id="bn3-NH-3bV" userLabel="ViewUser">
-                                        <rect key="frame" x="0.0" y="0.0" width="250" height="80"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="250" height="83"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZUk-lp-1yq" userLabel="ViewImage">
-                                                <rect key="frame" x="0.0" y="0.0" width="250" height="80"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="250" height="83"/>
                                                 <subviews>
                                                     <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="logo" translatesAutoresizingMaskIntoConstraints="NO" id="woU-9M-2EO">
-                                                        <rect key="frame" x="23" y="18" width="204" height="44"/>
+                                                        <rect key="frame" x="16" y="18" width="218" height="47"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                                     </imageView>
                                                 </subviews>
@@ -247,7 +247,7 @@
                                         </constraints>
                                     </view>
                                     <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="38" sectionHeaderHeight="22" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="tac-KO-mb7">
-                                        <rect key="frame" x="0.0" y="88" width="250" height="542"/>
+                                        <rect key="frame" x="0.0" y="91" width="250" height="539"/>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                         <prototypes>
                                             <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="HeaderCell" rowHeight="50" id="iKD-xa-B07" customClass="RightMenuViewCell">
@@ -320,7 +320,7 @@
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" misplaced="YES" text="123" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ho5-sT-eSQ">
                                                                     <rect key="frame" x="103" y="5" width="143" height="16"/>
                                                                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
-                                                                    <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                                                                    <color key="textColor" red="0.59999999999999998" green="0.59999999999999998" blue="0.59999999999999998" alpha="1" colorSpace="calibratedRGB"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Yd-jE-BgJ">
@@ -409,7 +409,7 @@
                                                                         <constraint firstAttribute="width" constant="40" id="j7C-qg-b08"/>
                                                                     </constraints>
                                                                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
-                                                                    <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                                                                    <color key="textColor" red="0.59999999999999998" green="0.59999999999999998" blue="0.59999999999999998" alpha="1" colorSpace="calibratedRGB"/>
                                                                     <nil key="highlightedColor"/>
                                                                     <variation key="default">
                                                                         <mask key="constraints">
@@ -483,7 +483,7 @@
                                                                         <constraint firstAttribute="width" constant="40" id="1hX-Ra-FiR"/>
                                                                     </constraints>
                                                                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
-                                                                    <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                                                                    <color key="textColor" red="0.59999999999999998" green="0.59999999999999998" blue="0.59999999999999998" alpha="1" colorSpace="calibratedRGB"/>
                                                                     <nil key="highlightedColor"/>
                                                                     <variation key="default">
                                                                         <mask key="constraints">
@@ -2052,8 +2052,8 @@
         <image name="check" width="20" height="20"/>
         <image name="delete" width="30" height="30"/>
         <image name="downArrow" width="15" height="15"/>
-        <image name="hamBerger" width="20" height="20"/>
-        <image name="logo" width="204" height="44"/>
-        <image name="send" width="20" height="20"/>
+        <image name="hamburger" width="20" height="20"/>
+        <image name="logo" width="218" height="47"/>
+        <image name="send" width="14" height="12"/>
     </resources>
 </document>

@@ -28,13 +28,13 @@
 #import "SelectedService.h"
 #import "ServiceHeader.h"
 #import "CommonHeader.h"
-#import "UIColor+RGB.h"
 #import "SubscriptionClient.h"
 #import "InstagramService.h"
 #import "TwitterService.h"
 #import "ProductHuntService.h"
 #import "RedditService.h"
 #import "RefreshProfileResponse.h"
+#import "UIColor+EG.h"
 
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
@@ -79,18 +79,6 @@
 - (UITableViewHeaderFooterView *)headerForManage;
 
 - (UITableViewHeaderFooterView *)headerForFeedback;
-
-- (UIColor *)colorForShowEverythingHeader;
-
-- (UIColor *)colorForSubscribeHeader;
-
-- (UIColor *)colorForOddHeader;
-
-- (UIColor *)colorForEvenHeader;
-
-- (UIColor *)colorForOddCell;
-
-- (UIColor *)colorForEvenCell;
 
 - (void)setCounterByService:(Service *)service forHeaderView:(ServiceHeader *)headerView;
 
@@ -336,9 +324,9 @@
     headerView.delegate = self;
     headerView.labelName.text = service.name;
     if (section % 2 == 0) {
-        headerView.innerHeaderView.backgroundColor = [self colorForEvenHeader];
+        headerView.innerHeaderView.backgroundColor = [UIColor evenHeader];
     } else {
-        headerView.innerHeaderView.backgroundColor = [self colorForOddHeader];
+        headerView.innerHeaderView.backgroundColor = [UIColor oddHeader];
     }
 
     if (self.listMode == SubscriptionListModeAdd) {
@@ -366,10 +354,10 @@
     headerView.delegate = self;
     headerView.backgroundView = ({
         UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
-        view.backgroundColor = [self colorForShowEverythingHeader];
+        view.backgroundColor = [UIColor showEverythingHeader];
         view;
     });
-    headerView.labelName.textColor = [UIColor blackColor];
+    headerView.labelName.textColor = [UIColor menuDarkFont];
     headerView.labelName.text = NSLocalizedString(@"Everything", nil);
     headerView.icon.hidden = YES;
 
@@ -384,18 +372,18 @@
     headerView.delegate = self;
     headerView.backgroundView = ({
         UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
-        view.backgroundColor = [self colorForSubscribeHeader];
+        view.backgroundColor = [UIColor subscribeHeader];
         view;
     });
     headerView.labelName.textColor = [UIColor whiteColor];
     headerView.labelName.text = NSLocalizedString(@"Subscribe", nil);
     headerView.icon.hidden = NO;
     if (self.listMode == SubscriptionListModeAdd) {
-        headerView.icon.image = [UIImage imageNamed:@"delete"];
+        headerView.icon.image = [UIImage imageNamed:@"cancel"];
     } else if (self.listMode == SubscriptionListModeManage) {
-        headerView.icon.image = [UIImage imageNamed:@"delete"];
+        headerView.icon.image = [UIImage imageNamed:@"cancel"];
     } else {
-        headerView.icon.image = [UIImage imageNamed:@"addWhite"];
+        headerView.icon.image = [UIImage imageNamed:@"add"];
     }
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showSubscribe:)]];
@@ -409,15 +397,15 @@
     headerView.delegate = self;
     headerView.backgroundView = ({
         UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
-        view.backgroundColor = [self colorForOddHeader];
+        view.backgroundColor = [UIColor oddHeader];
         view;
     });
-    headerView.labelName.textColor = [UIColor blackColor];
+    headerView.labelName.textColor = [UIColor menuDarkFont];
     headerView.labelName.text = NSLocalizedString(@"Manage", nil);
     headerView.icon.hidden = NO;
 
     if (self.listMode == SubscriptionListModeManage) {
-        headerView.icon.image = [UIImage imageNamed:@"delete"];
+        headerView.icon.image = [UIImage imageNamed:@"bin"];
     } else {
         headerView.icon.image = [UIImage imageNamed:@"Setting"];
     }
@@ -433,10 +421,10 @@
     headerView.delegate = self;
     headerView.backgroundView = ({
         UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
-        view.backgroundColor = [self colorForEvenHeader];
+        view.backgroundColor = [UIColor evenHeader];
         view;
     });
-    headerView.labelName.textColor = [UIColor blackColor];
+    headerView.labelName.textColor = [UIColor menuDarkFont];
     headerView.labelName.text = NSLocalizedString(@"Feedback", nil);
     headerView.icon.hidden = NO;
     headerView.icon.image = [UIImage imageNamed:@"send"];
@@ -444,36 +432,6 @@
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showFeedback:)]];
 
     return headerView;
-}
-
-- (UIColor *)colorForShowEverythingHeader
-{
-    return [UIColor fromIntegerRed:255 Green:229 Blue:127];
-}
-
-- (UIColor *)colorForSubscribeHeader
-{
-    return [UIColor fromIntegerRed:2 Green:200 Blue:83];
-}
-
-- (UIColor *)colorForOddCell
-{
-    return [UIColor fromIntegerRed:91 Green:105 Blue:111];
-}
-
-- (UIColor *)colorForEvenCell
-{
-    return [UIColor fromIntegerRed:74 Green:86 Blue:90];
-}
-
-- (UIColor *)colorForOddHeader
-{
-    return [UIColor fromIntegerRed:255 Green:255 Blue:255];
-}
-
-- (UIColor *)colorForEvenHeader
-{
-    return [UIColor fromIntegerRed:230 Green:233 Blue:235];
 }
 
 #pragma mark - Rows
@@ -551,7 +509,7 @@
         if (selectedService.source.isLocked) {
             cell.imageIcon.image = [UIImage imageNamed:@"lock"];
         } else {
-            cell.imageIcon.image = [UIImage imageNamed:@"addWhite"];
+            cell.imageIcon.image = [UIImage imageNamed:@"add"];
         }
     } else if (self.listMode == SubscriptionListModeManage) {
         if ([selectedService.subscription.value length] > 0) {
@@ -562,7 +520,7 @@
 
         cell.labelDescription.text = @"";
         cell.labelCount.text = @"";
-        cell.imageIcon.image = [UIImage imageNamed:@"binCanvas"];
+        cell.imageIcon.image = [UIImage imageNamed:@"bin"];
     } else {
         if ([selectedService.subscription.value length] > 0) {
             cell.labelName.text = selectedService.subscription.value;
@@ -585,9 +543,9 @@
     }
 
     if (indexPath.row % 2 == 0) {
-        cell.cellBackgroundView.backgroundColor = [self colorForEvenCell];
+        cell.cellBackgroundView.backgroundColor = [UIColor evenCell];
     } else {
-        cell.cellBackgroundView.backgroundColor = [self colorForOddCell];
+        cell.cellBackgroundView.backgroundColor = [UIColor oddCell];
     }
 
     cell.colorView.backgroundColor = [Settings colorForServiceName:selectedService.service.shortName].buttonActive;
