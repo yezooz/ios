@@ -7,7 +7,6 @@
 
 #import "LoginViaEmailViewController.h"
 #import "RegisterViewController.h"
-#import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
 #import "ECSlidingViewController.h"
 #import "AppDelegate.h"
@@ -164,11 +163,6 @@
 
     UIStoryboard *storyboard = [UIStoryboard storyboardWithName:@"Main" bundle:nil];
     UINavigationController *rootViewController = [storyboard instantiateViewControllerWithIdentifier:@"ItemCollectionViewController"];
-    NSArray *viewControllers = rootViewController.viewControllers;
-
-    ItemCollectionViewController *itemVewController = [viewControllers firstObject];
-    CGRect screenRect = [[UIScreen mainScreen] bounds];
-    CGFloat screenWidth = screenRect.size.width;
 
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
         // For iPad Only...
