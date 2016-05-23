@@ -91,9 +91,9 @@
 
             NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlued attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
 
-            if (!([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)) {
+//            if (!([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)) {
                 [self.navigationController.navigationBar addConstraints:@[constraintLeading, constraintTop]];
-            }
+//            }
         }
 
         {
@@ -118,9 +118,9 @@
                 NSLayoutConstraint *constraintHeight = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1.0 constant:10];
 
                 [crocodileTeethContainerView addConstraint:constraintHeight];
-                if (!([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)) {
+//                if (!([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)) {
                     [self.navigationController.navigationBar addConstraints:@[constraintLeading, constraintTrailing, constraintTop]];
-                }
+//                }
             }
 
             //imageViewCrocodileTeeth
