@@ -50,7 +50,6 @@
     if ([CurrentSession instance].selectedTopBarOption == SelectedTabGlued) {
         param = @{@"is_glued" : @(YES)};
     }
-    NSLog(@"%d = %@", [[CurrentSession instance] subscriptionListMode], param);
 
     [self POST:[self getURLWithSuffix:@"items/count"]
    withPayload:[Payload withDictionary:param]

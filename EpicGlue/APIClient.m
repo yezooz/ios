@@ -162,27 +162,30 @@
 
     self.inFlight++;
 
-    [self.manager POST:[url absoluteString] parameters:dictPayload success:^(AFHTTPRequestOperation *operation, id json) {
-        if (success != nil) {
-            success([JSONResponse fromJSON:json]);
-        }
+    [self.manager POST:[url absoluteString]
+            parameters:dictPayload
+               success:^(AFHTTPRequestOperation *operation, id json) {
+                   if (success != nil) {
+                       success([JSONResponse fromJSON:json]);
+                   }
 
-        if (notification != nil) {
-            [notification hide];
-        }
-    }          failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-        if (failure != nil && operation.responseObject != nil) {
-            APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
-            failure(err);
-        }
-        else if (failure != nil) {
-            failure((APIError *) error);
-        }
+                   if (notification != nil) {
+                       [notification hide];
+                   }
+               }
+               failure:^(AFHTTPRequestOperation *operation, NSError *error) {
+                   if (failure != nil && operation.responseObject != nil) {
+                       APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
+                       failure(err);
+                   }
+                   else if (failure != nil) {
+                       failure((APIError *) error);
+                   }
 
-        if (notification != nil) {
-            [notification hide];
-        }
-    }];
+                   if (notification != nil) {
+                       [notification hide];
+                   }
+               }];
 }
 
 - (void)PUT:(NSURL *)url
