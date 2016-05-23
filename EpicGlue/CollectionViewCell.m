@@ -14,6 +14,7 @@
 #import "Media.h"
 #import "Image.h"
 #import "ItemColors.h"
+#import "UIColor+EG.h"
 
 
 @interface CollectionViewCell () <TTTAttributedLabelDelegate, UIActionSheetDelegate, MHFacebookImageViewerDatasource, UIGestureRecognizerDelegate>
@@ -418,7 +419,7 @@
 + (NSMutableDictionary *)linkAttributedTitle:(Item *)item
 {
     NSMutableDictionary *linkAttributedTitle = [NSMutableDictionary dictionary];
-    linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
+    linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor menuDarkFont];
     linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 
     ItemColors *colors = [Settings colorForServiceName:item.service];
@@ -462,7 +463,7 @@
 + (NSMutableDictionary *)linkAttributedDescription:(Item *)item
 {
     NSMutableDictionary *linkAttributedDesc = [NSMutableDictionary dictionary];
-    linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor blackColor];
+    linkAttributedDesc[(NSString *) kCTForegroundColorAttributeName] = [UIColor menuDarkFont];
     linkAttributedDesc[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 
     ItemColors *colors = [Settings colorForServiceName:item.service];

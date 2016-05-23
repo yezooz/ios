@@ -23,6 +23,7 @@
 #import "ProductHuntService.h"
 #import "RedditService.h"
 #import "SubscriptionClient.h"
+#import "UIColor+EG.h"
 #import <Fabric/Fabric.h>
 #import <Crashlytics/Crashlytics.h>
 
@@ -224,7 +225,7 @@
 
         _rootViewController.view.layer.shadowOpacity = 1.0f;
         _rootViewController.view.layer.shadowRadius = 10.0f;
-        _rootViewController.view.layer.shadowColor = [UIColor blackColor].CGColor;
+        _rootViewController.view.layer.shadowColor = [UIColor menuDarkFont].CGColor;
 
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {

@@ -73,7 +73,7 @@ static NSString *const kTextViewKey = @"Write here.";
 
 //    [buttonSubmit.layer setShadowOffset:CGSizeMake(5, 5)];
 //    [buttonSubmit.layer setShadowOpacity:0.5];
-//    [buttonSubmit.layer setShadowColor:[UIColor blackColor].CGColor];
+//    [buttonSubmit.layer setShadowColor:[UIColor menuDarkFont].CGColor];
 
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(keyboardWillShow:)

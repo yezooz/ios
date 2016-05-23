@@ -10,6 +10,7 @@
 #import "ItemCollectionViewController.h"
 #import "RightMenuViewController.h"
 #import "AppDelegate.h"
+#import "UIColor+EG.h"
 
 @interface RegisterViewController () <UITextFieldDelegate>
 {
@@ -219,7 +220,7 @@
 
         rootViewController.view.layer.shadowOpacity = 1.0f;
         rootViewController.view.layer.shadowRadius = 10.0f;
-        rootViewController.view.layer.shadowColor = [UIColor blackColor].CGColor;
+        rootViewController.view.layer.shadowColor = [UIColor menuDarkFont].CGColor;
 
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
