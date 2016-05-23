@@ -407,7 +407,7 @@
     if (self.listMode == SubscriptionListModeManage) {
         headerView.icon.image = [UIImage imageNamed:@"bin"];
     } else {
-        headerView.icon.image = [UIImage imageNamed:@"Setting"];
+        headerView.icon.image = [UIImage imageNamed:@"manage"];
     }
 
     [headerView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(showManage:)]];
@@ -507,7 +507,7 @@
         cell.labelCount.text = @"";
 
         if (selectedService.source.isLocked) {
-            cell.imageIcon.image = [UIImage imageNamed:@"lock"];
+            cell.imageIcon.image = [UIImage imageNamed:@"lockWhite"];
         } else {
             cell.imageIcon.image = [UIImage imageNamed:@"add"];
         }
@@ -520,7 +520,7 @@
 
         cell.labelDescription.text = @"";
         cell.labelCount.text = @"";
-        cell.imageIcon.image = [UIImage imageNamed:@"bin"];
+        cell.imageIcon.image = [UIImage imageNamed:@"binWhite"];
     } else {
         if ([selectedService.subscription.value length] > 0) {
             cell.labelName.text = selectedService.subscription.value;

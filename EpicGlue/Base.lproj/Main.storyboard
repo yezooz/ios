@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="10116" systemVersion="15F34" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" initialViewController="DQk-c3-Hwn">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="10117" systemVersion="15F34" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" initialViewController="DQk-c3-Hwn">
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="10085"/>
@@ -228,12 +228,14 @@
                                                     <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="logo" translatesAutoresizingMaskIntoConstraints="NO" id="woU-9M-2EO">
                                                         <rect key="frame" x="16" y="18" width="218" height="47"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                                        <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                     </imageView>
                                                 </subviews>
                                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                 <constraints>
                                                     <constraint firstItem="woU-9M-2EO" firstAttribute="top" secondItem="ZUk-lp-1yq" secondAttribute="top" constant="18" id="MWG-lh-kWu"/>
                                                     <constraint firstItem="woU-9M-2EO" firstAttribute="centerX" secondItem="ZUk-lp-1yq" secondAttribute="centerX" id="WFS-pg-Ik8"/>
+                                                    <constraint firstItem="woU-9M-2EO" firstAttribute="leading" secondItem="ZUk-lp-1yq" secondAttribute="leading" constant="16" id="YjJ-Vi-Pld"/>
                                                     <constraint firstItem="woU-9M-2EO" firstAttribute="centerY" secondItem="ZUk-lp-1yq" secondAttribute="centerY" id="bVT-MY-owY"/>
                                                 </constraints>
                                             </view>
@@ -260,14 +262,22 @@
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="B5Q-lN-DbZ">
                                                             <rect key="frame" x="0.0" y="0.0" width="250" height="50"/>
                                                             <subviews>
-                                                                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Lock" translatesAutoresizingMaskIntoConstraints="NO" id="5iW-FK-VrT">
-                                                                    <rect key="frame" x="214" y="17" width="16" height="15"/>
+                                                                <imageView userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="254" verticalHuggingPriority="254" translatesAutoresizingMaskIntoConstraints="NO" id="5iW-FK-VrT">
+                                                                    <rect key="frame" x="219" y="14" width="15" height="15"/>
+                                                                    <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                                     <constraints>
-                                                                        <constraint firstAttribute="width" constant="16" id="ZzB-NF-Fci"/>
+                                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="16" id="ANl-ep-ysR"/>
+                                                                        <constraint firstAttribute="width" constant="15" id="ZzB-NF-Fci"/>
+                                                                        <constraint firstAttribute="height" constant="15" id="z6M-Zb-KAp"/>
                                                                     </constraints>
+                                                                    <variation key="default">
+                                                                        <mask key="constraints">
+                                                                            <exclude reference="ANl-ep-ysR"/>
+                                                                        </mask>
+                                                                    </variation>
                                                                 </imageView>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MKi-lI-hoi">
-                                                                    <rect key="frame" x="38" y="0.0" width="158" height="49"/>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MKi-lI-hoi">
+                                                                    <rect key="frame" x="38" y="0.0" width="159" height="49"/>
                                                                     <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="13"/>
                                                                     <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                                     <nil key="highlightedColor"/>
@@ -275,14 +285,20 @@
                                                             </subviews>
                                                             <color key="backgroundColor" red="0.35686274509999999" green="0.41176470590000003" blue="0.43529411759999997" alpha="1" colorSpace="calibratedRGB"/>
                                                             <constraints>
-                                                                <constraint firstAttribute="trailing" secondItem="5iW-FK-VrT" secondAttribute="trailing" constant="20" id="4II-EC-9yB"/>
+                                                                <constraint firstAttribute="trailing" secondItem="5iW-FK-VrT" secondAttribute="trailing" constant="16" id="4II-EC-9yB"/>
                                                                 <constraint firstItem="MKi-lI-hoi" firstAttribute="centerY" secondItem="B5Q-lN-DbZ" secondAttribute="centerY" id="7no-cg-hW0"/>
                                                                 <constraint firstItem="MKi-lI-hoi" firstAttribute="top" secondItem="B5Q-lN-DbZ" secondAttribute="top" id="PnN-fU-f2M"/>
                                                                 <constraint firstItem="MKi-lI-hoi" firstAttribute="leading" secondItem="B5Q-lN-DbZ" secondAttribute="leading" constant="38" id="T64-Po-pOS"/>
-                                                                <constraint firstItem="5iW-FK-VrT" firstAttribute="top" secondItem="B5Q-lN-DbZ" secondAttribute="top" constant="17" id="Tl3-hc-0RI"/>
+                                                                <constraint firstItem="5iW-FK-VrT" firstAttribute="top" secondItem="B5Q-lN-DbZ" secondAttribute="top" constant="14" id="Tl3-hc-0RI"/>
                                                                 <constraint firstItem="MKi-lI-hoi" firstAttribute="centerY" secondItem="5iW-FK-VrT" secondAttribute="centerY" id="acB-yf-eqx"/>
                                                                 <constraint firstItem="5iW-FK-VrT" firstAttribute="leading" secondItem="MKi-lI-hoi" secondAttribute="trailing" constant="18" id="zXs-vn-O2C"/>
                                                             </constraints>
+                                                            <variation key="default">
+                                                                <mask key="constraints">
+                                                                    <exclude reference="acB-yf-eqx"/>
+                                                                    <exclude reference="zXs-vn-O2C"/>
+                                                                </mask>
+                                                            </variation>
                                                         </view>
                                                     </subviews>
                                                     <constraints>
@@ -359,6 +375,8 @@
                                                                     <exclude reference="Qd6-G5-aki"/>
                                                                     <exclude reference="fcV-tp-fHP"/>
                                                                     <exclude reference="FcC-y0-H8v"/>
+                                                                    <exclude reference="W80-2R-EFg"/>
+                                                                    <exclude reference="j9r-33-lrF"/>
                                                                     <exclude reference="oTu-MZ-B6U"/>
                                                                 </mask>
                                                             </variation>
@@ -434,6 +452,8 @@
                                                             <variation key="default">
                                                                 <mask key="constraints">
                                                                     <exclude reference="JB0-4l-SpG"/>
+                                                                    <exclude reference="mN6-OE-H5n"/>
+                                                                    <exclude reference="vqk-eY-1Bj"/>
                                                                 </mask>
                                                             </variation>
                                                         </view>
@@ -491,35 +511,47 @@
                                                                         </mask>
                                                                     </variation>
                                                                 </label>
-                                                                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Lock" translatesAutoresizingMaskIntoConstraints="NO" id="tsd-yj-714">
-                                                                    <rect key="frame" x="214" y="15" width="20" height="20"/>
+                                                                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="254" verticalHuggingPriority="254" translatesAutoresizingMaskIntoConstraints="NO" id="tsd-yj-714">
+                                                                    <rect key="frame" x="219" y="14" width="15" height="15"/>
                                                                     <constraints>
-                                                                        <constraint firstAttribute="width" constant="20" id="afn-hd-5Tv"/>
+                                                                        <constraint firstAttribute="width" constant="15" id="8qr-Rz-gFN"/>
+                                                                        <constraint firstAttribute="height" constant="15" id="S5J-Rd-BsY"/>
+                                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="15" id="f0N-cR-IUL"/>
+                                                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="15" id="fGK-ai-sF1"/>
                                                                     </constraints>
+                                                                    <variation key="default">
+                                                                        <mask key="constraints">
+                                                                            <exclude reference="f0N-cR-IUL"/>
+                                                                            <exclude reference="fGK-ai-sF1"/>
+                                                                        </mask>
+                                                                    </variation>
                                                                 </imageView>
                                                             </subviews>
                                                             <color key="backgroundColor" red="0.35686274509999999" green="0.41176470590000003" blue="0.43529411759999997" alpha="1" colorSpace="calibratedRGB"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="bottom" secondItem="ga0-OB-VrF" secondAttribute="bottom" constant="1" id="0zm-nK-w4a"/>
                                                                 <constraint firstItem="MeB-Xp-hUW" firstAttribute="leading" secondItem="ga0-OB-VrF" secondAttribute="trailing" constant="7" id="EwW-bH-Mu5"/>
+                                                                <constraint firstAttribute="trailing" secondItem="tsd-yj-714" secondAttribute="trailing" constant="16" id="F2r-2n-o3G"/>
                                                                 <constraint firstItem="ga0-OB-VrF" firstAttribute="leading" secondItem="20d-Yc-VRt" secondAttribute="trailing" constant="8" id="FAs-il-Fea"/>
+                                                                <constraint firstAttribute="bottom" secondItem="tsd-yj-714" secondAttribute="bottom" constant="18" id="FeQ-cI-q1J"/>
                                                                 <constraint firstItem="20d-Yc-VRt" firstAttribute="leading" secondItem="u98-9O-r7i" secondAttribute="leading" constant="40" id="JNW-Jz-DlS"/>
                                                                 <constraint firstItem="ga0-OB-VrF" firstAttribute="top" secondItem="u98-9O-r7i" secondAttribute="top" id="KVD-6X-ktO"/>
-                                                                <constraint firstAttribute="trailing" secondItem="tsd-yj-714" secondAttribute="trailing" constant="16" id="MiA-sv-PGW"/>
-                                                                <constraint firstItem="tsd-yj-714" firstAttribute="top" secondItem="MeB-Xp-hUW" secondAttribute="top" constant="-2" id="NKd-5Q-SAB"/>
-                                                                <constraint firstItem="tsd-yj-714" firstAttribute="centerY" secondItem="u98-9O-r7i" secondAttribute="centerY" id="ULb-GZ-P9Z"/>
+                                                                <constraint firstAttribute="trailing" secondItem="tsd-yj-714" secondAttribute="trailing" constant="16" id="N9g-Oy-zIN"/>
+                                                                <constraint firstItem="tsd-yj-714" firstAttribute="centerY" secondItem="MeB-Xp-hUW" secondAttribute="centerY" id="Tov-3E-jrw"/>
                                                                 <constraint firstItem="MeB-Xp-hUW" firstAttribute="centerY" secondItem="ga0-OB-VrF" secondAttribute="centerY" id="WwB-vh-mSi"/>
-                                                                <constraint firstItem="tsd-yj-714" firstAttribute="top" secondItem="u98-9O-r7i" secondAttribute="top" constant="15" id="Zzd-c0-6ep"/>
-                                                                <constraint firstItem="tsd-yj-714" firstAttribute="centerY" secondItem="ga0-OB-VrF" secondAttribute="centerY" id="d8x-Ib-yFw"/>
-                                                                <constraint firstItem="tsd-yj-714" firstAttribute="leading" secondItem="MeB-Xp-hUW" secondAttribute="trailing" constant="8" symbolic="YES" id="ipY-hZ-WQN"/>
+                                                                <constraint firstItem="tsd-yj-714" firstAttribute="leading" secondItem="MeB-Xp-hUW" secondAttribute="trailing" constant="8" symbolic="YES" id="fOj-KC-aUs"/>
                                                                 <constraint firstItem="MeB-Xp-hUW" firstAttribute="centerY" secondItem="u98-9O-r7i" secondAttribute="centerY" id="lb1-s1-ejX"/>
+                                                                <constraint firstItem="tsd-yj-714" firstAttribute="top" secondItem="u98-9O-r7i" secondAttribute="top" constant="14" id="nR6-hY-Zz3"/>
                                                                 <constraint firstItem="20d-Yc-VRt" firstAttribute="centerY" secondItem="u98-9O-r7i" secondAttribute="centerY" id="qob-fn-rYg"/>
-                                                                <constraint firstItem="tsd-yj-714" firstAttribute="centerY" secondItem="20d-Yc-VRt" secondAttribute="centerY" id="vG4-ON-6P3"/>
                                                                 <constraint firstAttribute="trailing" secondItem="MeB-Xp-hUW" secondAttribute="trailing" constant="44" id="xkc-hp-r0i"/>
                                                             </constraints>
                                                             <variation key="default">
                                                                 <mask key="constraints">
                                                                     <exclude reference="WwB-vh-mSi"/>
+                                                                    <exclude reference="F2r-2n-o3G"/>
+                                                                    <exclude reference="FeQ-cI-q1J"/>
+                                                                    <exclude reference="Tov-3E-jrw"/>
+                                                                    <exclude reference="fOj-KC-aUs"/>
                                                                 </mask>
                                                             </variation>
                                                         </view>
@@ -2047,7 +2079,6 @@
     </scenes>
     <resources>
         <image name="AuthorImage" width="139" height="139"/>
-        <image name="Lock" width="30" height="30"/>
         <image name="cancel" width="15" height="15"/>
         <image name="check" width="20" height="20"/>
         <image name="delete" width="30" height="30"/>

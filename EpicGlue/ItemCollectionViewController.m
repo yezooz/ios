@@ -102,7 +102,7 @@
             crocodileTeethContainerView.layer.masksToBounds = YES;
             [self.navigationController.navigationBar addSubview:crocodileTeethContainerView];
 
-            UIImage *image = [[UIImage imageNamed:@"tooth-img"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
+            UIImage *image = [[UIImage imageNamed:@"tooth"] resizableImageWithCapInsets:UIEdgeInsetsZero resizingMode:UIImageResizingModeTile];
             imageViewCrocodileTeeth = [[UIImageView alloc] initWithImage:image];
             imageViewCrocodileTeeth.translatesAutoresizingMaskIntoConstraints = NO;
 
