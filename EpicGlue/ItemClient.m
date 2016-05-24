@@ -31,6 +31,8 @@
        onFailure:(void (^)(APIError *error))failure
           notify:(id <Notification>)notification
 {
+    [[HUDNotification instance] displayMessage:@"Get Items"];
+
     [self GET:[self getURLWithSuffix:[NSString stringWithFormat:@"items?q=%@", query]]
     onSuccess:^(JSONResponse *json) {
         ItemList *items = [[ItemList alloc] init];
@@ -52,6 +54,8 @@
         if (success != nil) {
             success(items);
         }
+
+        [[HUDNotification instance] hide];
     }
     onFailure:^(APIError *error) {
         DDLogInfo(@"Failed %@", error.localizedDescription);

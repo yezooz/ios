@@ -115,10 +115,13 @@
 
 - (void)readAll
 {
+    [[HUDNotification instance] displayMessage:@"Marking all as read"];
+
     [[SyncItemClient instance] readAll:self.dataSource
                              onSuccess:^(JSONResponse *json) {
                                  [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:[[ItemList alloc] init]];
                                  [Analytics event:EVReadAll];
+
                                  [[HUDNotification instance] hide];
                              }
                              onFailure:^(APIError *error) {
@@ -130,7 +133,7 @@
 
 - (void)glueItem:(Item *)item onComplete:(void (^)(APIError *error))complete
 {
-    [[HUDNotification instance] displayMessage:@"Glue item"];
+    [[HUDNotification instance] displayMessage:@"Glue Item"];
 
     [[SyncItemClient instance] glueItem:item
                               onSuccess:^(JSONResponse *json) {

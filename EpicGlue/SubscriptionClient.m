@@ -31,6 +31,8 @@
 
 - (void)getLists
 {
+    [[HUDNotification instance] displayMessage:@"Get list of subscriptions"];
+
     [self GET:[self getURLWithSuffix:@"subscriptions"]
     onSuccess:^(JSONResponse *json) {
         [[SubscriptionManager instance] parseSubscriptions:json];
@@ -73,6 +75,8 @@
 
 - (void)subscribeTo:(NSInteger)source withValue:(NSString *)value andProfile:(NSInteger)profile
 {
+    [[HUDNotification instance] displayMessage:@"Subscribing"];
+
     NSMutableDictionary *payloadDict = [@{@"source_id" : @(source)} mutableCopy];
     if (value != nil) {
         payloadDict[@"value"] = value;
@@ -97,12 +101,16 @@
     onFailure:^(APIError *error) {
         DDLogInfo(@"Subscribe failed: %@", error.localizedDescription);
 
+        [[HUDNotification instance] hide];
+
         [[NSNotificationCenter defaultCenter] postNotificationName:ENSubscribed object:error];
     }];
 }
 
 - (void)unsubscribe:(NSInteger)userSubId
 {
+    [[HUDNotification instance] displayMessage:@"Unsubscribing"];
+
     [self DELETE:[self getURLWithSuffix:@"subscription"]
      withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}]
        onSuccess:^(JSONResponse *json) {
@@ -113,35 +121,49 @@
        onFailure:^(APIError *error) {
            DDLogInfo(@"Unsubscribe failed: %@", error.localizedDescription);
 
+           [[HUDNotification instance] hide];
+
            [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribed object:error];
        }];
 }
 
 - (void)connect:(id <ConnectableService>)service
 {
+    [[HUDNotification instance] displayMessage:@"Registering service"];
+
     [service getUserInfo:^(ServiceUserInfo *userInfo) {
         [self PUT:[self getURLWithSuffix:@"me/service"]
       withPayload:[Payload withDictionary:[service toPayload]]
         onSuccess:^(JSONResponse *json) {
+            [[HUDNotification instance] hide];
+
             [[SubscriptionManager instance] fetch];
             [[ItemManager instance] load];
         }
         onFailure:^(APIError *error) {
             NSLog(@"Connect Error %@", error.localizedDescription);
+
+            [[HUDNotification instance] hide];
         }];
     }];
 }
 
 - (void)disconnect:(id <ConnectableService>)service
 {
+    [[HUDNotification instance] displayMessage:@"Deregistering service"];
+
     [self DELETE:[self getURLWithSuffix:@"me/service"]
      withPayload:[Payload withDictionary:service.user]
        onSuccess:^(JSONResponse *json) {
+           [[HUDNotification instance] hide];
+
            [[SubscriptionManager instance] fetch];
            [[ItemManager instance] load];
        }
        onFailure:^(APIError *error) {
            NSLog(@"Connect Error %@", error.localizedDescription);
+
+           [[HUDNotification instance] hide];
        }];
 }
 
