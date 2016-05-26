@@ -162,10 +162,18 @@
                                 onSuccess:^(JSONResponse *json) {
                                     [Analytics event:EVUnglueItem];
                                     [[HUDNotification instance] hide];
+
+                                    if (complete) {
+                                        complete(nil);
+                                    }
                                 }
                                 onFailure:^(APIError *error) {
                                     DDLogInfo(@"failed to unglue item");
                                     [[HUDNotification instance] hide];
+
+                                    if (complete) {
+                                        complete(error);
+                                    }
                                 }
                                    notify:nil];
 }

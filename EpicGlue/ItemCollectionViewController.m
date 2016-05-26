@@ -92,7 +92,7 @@
             NSLayoutConstraint *constraintTop = [NSLayoutConstraint constraintWithItem:imageViewGlued attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeBottom multiplier:1.0 constant:0];
 
 //            if (!([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)) {
-                [self.navigationController.navigationBar addConstraints:@[constraintLeading, constraintTop]];
+            [self.navigationController.navigationBar addConstraints:@[constraintLeading, constraintTop]];
 //            }
         }
 
@@ -119,7 +119,7 @@
 
                 [crocodileTeethContainerView addConstraint:constraintHeight];
 //                if (!([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad)) {
-                    [self.navigationController.navigationBar addConstraints:@[constraintLeading, constraintTrailing, constraintTop]];
+                [self.navigationController.navigationBar addConstraints:@[constraintLeading, constraintTrailing, constraintTop]];
 //                }
             }
 
@@ -765,36 +765,31 @@
     if ([ItemManager instance].selectedTab == SelectedTabGlued) {
         [[ItemManager instance] unglueItem:cell.item onComplete:^(APIError *error) {
             if (error != nil) {
-                DDLogError(@"Failed to unglue item");
                 return;
             }
 
-            [self.collectionView performBatchUpdates:^{
-                NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
+            NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
 
-                [[ItemManager instance].currentItemList removeItemAtIndex:i];
-                NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-                [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-            }                             completion:^(BOOL finished) {
-            }];
+            [[ItemManager instance].currentItemList removeItemAtIndex:i];
+
+            if ([[ItemManager instance].currentItemList count] > 0) {
+                [self.collectionView deleteItemsAtIndexPaths:@[[NSIndexPath indexPathForRow:i inSection:0]]];
+            } else {
+                [self.collectionView reloadData];
+            }
         }];
-    }
-    else {
+    } else {
         [[ItemManager instance] addReadItem:cell.item];
         [[ItemManager instance] glueItem:cell.item onComplete:^(APIError *error) {
             if (error != nil) {
-                DDLogError(@"Failed to glue item");
                 return;
             }
 
-            [self.collectionView performBatchUpdates:^{
-                NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
-
-                [[ItemManager instance].currentItemList removeItemAtIndex:i];
-                NSIndexPath *indexPath = [NSIndexPath indexPathForRow:i inSection:0];
-                [self.collectionView deleteItemsAtIndexPaths:@[indexPath]];
-            }                             completion:^(BOOL finished) {
-            }];
+            if ([[ItemManager instance].currentItemList count] > 0) {
+                [self.collectionView deleteItemsAtIndexPaths:@[[NSIndexPath indexPathForRow:i inSection:0]]];
+            } else {
+                [self.collectionView reloadData];
+            }
         }];
     }
 }
@@ -950,7 +945,9 @@
 
 #pragma mark - Menu Button Actions
 
-- (IBAction)menuButton:(UIBarButtonItem *)sender
+- (IBAction)
+menuButton:
+        (UIBarButtonItem *)sender
 {
 
     if (self.slidingViewController.currentTopViewPosition == ECSlidingViewControllerTopViewPositionCentered) {
@@ -963,7 +960,9 @@
 
 #pragma mark - Actions
 
-- (IBAction)unReadButtonAction:(UIButton *)sender
+- (IBAction)
+unReadButtonAction:
+        (UIButton *)sender
 {
     imageViewGlued.hidden = YES;
     imageViewCrocodileTeeth.hidden = NO;
@@ -985,7 +984,9 @@
 
 }
 
-- (IBAction)gluedButtonAction:(UIButton *)sender
+- (IBAction)
+gluedButtonAction:
+        (UIButton *)sender
 {
     imageViewGlued.hidden = NO;
     imageViewCrocodileTeeth.hidden = YES;
@@ -1008,7 +1009,9 @@
 }
 
 
-- (IBAction)markAllAsRead:(id)sender
+- (IBAction)
+markAllAsRead:
+        (id)sender
 {
     UIAlertController *alertController = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Confirmation", nil) message:NSLocalizedString(@"Mark all as read", nil) preferredStyle:UIAlertControllerStyleAlert];
 
@@ -1025,7 +1028,9 @@
     [self presentViewController:alertController animated:YES completion:nil];
 }
 
-- (IBAction)ButtonSearch:(UIBarButtonItem *)sender
+- (IBAction)
+ButtonSearch:
+        (UIBarButtonItem *)sender
 {
     [self hideSearchBar];
     [self.collectionView reloadData];
@@ -1063,7 +1068,9 @@
 
 #pragma mark - SearchBarDelegate Method
 
-- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText
+- (void)searchBar:(UISearchBar *)searchBar
+    textDidChange:
+            (NSString *)searchText
 {
     //NSPredicate *predicate = [NSPredicate predicateWithFormat:@"Any data CONTAINS[c] %@", searchText];
     //DDLogInfo(@"STRING - %@", predicate);
@@ -1087,7 +1094,9 @@
     [searchBar resignFirstResponder];
 }
 
-- (void)collectionViewCell:(CollectionViewCell *)cell didExpand:(BOOL)expand
+- (void)collectionViewCell:(CollectionViewCell *)cell
+                 didExpand:
+                         (BOOL)expand
 {
     dictExpanded[cell.item.itemId] = @(expand);
 
