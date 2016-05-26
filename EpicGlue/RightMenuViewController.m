@@ -639,12 +639,16 @@
         Service *s = [list serviceAtIndex:i];
 
         if (self.listMode == SubscriptionListModeAdd) {
-            [arr addObject:s];
+            // TODO: don't if has nothing to subscribe to
+            if (![self hasNothingToSubscribeTo:s]) {
+                [arr addObject:s];
+            }
         } else if (self.listMode == SubscriptionListModeManage) {
-            if (!s.isLocked && s.isLockedOriginally) {
-                [arr addObject:s];
-            } else if (!s.isLockedOriginally) {
-                [arr addObject:s];
+            if ((!s.isLocked && s.isLockedOriginally) || !s.isLockedOriginally) {
+                // TODO: don't if has no subscriptions
+                if (![self hasNoSubscriptions:s]) {
+                    [arr addObject:s];
+                }
             }
         } else {
             if (self.selectedShowAll) {
@@ -656,6 +660,30 @@
     }
 
     return arr;
+}
+
+// ??? check if works
+- (BOOL)hasNothingToSubscribeTo:(Service *)service
+{
+    for (Source *source in service.sources) {
+        if ([source.subscriptions count] == 0) {
+            return NO;
+        }
+    }
+
+    return YES;
+}
+
+// ??? check if works
+- (BOOL)hasNoSubscriptions:(Service *)service
+{
+    for (Source *source in service.sources) {
+        if ([source.subscriptions count] > 0) {
+            return NO;
+        }
+    }
+
+    return YES;
 }
 
 - (SelectedService *)selectedServiceByIndexPath:(NSIndexPath *)indexPath
