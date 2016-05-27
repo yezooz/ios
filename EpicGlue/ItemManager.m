@@ -39,7 +39,6 @@
     dispatch_once(&once, ^{
         _instance = [[self alloc] init];
         _instance.readItems = [[ItemHashList alloc] init];
-        _instance.currentReadItemList = [[ItemHashList alloc] init];
         _instance.currentItemList = [[ItemList alloc] init];
 
         _instance.itemManagerQueue = dispatch_queue_create("com.epicglue.item_manager", DISPATCH_QUEUE_SERIAL);
@@ -185,7 +184,6 @@
     }
 
     [self.readItems addHash:item.itemId];
-    [self.currentReadItemList addHash:item.itemId];
 
     [self.dataSource addItemHashToBlacklist:item.itemId];
 
@@ -285,15 +283,11 @@
     } else if (_selectedTab == SelectedTabGlued) {
         [self.dataSource setOnlyPinned:YES];
     }
-
-    [[SubscriptionManager instance] fetchCounters];
 }
 
 - (void)setCurrentItemList:(ItemList *)currentItemList
 {
     _currentItemList = currentItemList;
-    // Cleared currentReadItemList
-    _currentReadItemList = [[ItemHashList alloc] init];
 }
 
 @end

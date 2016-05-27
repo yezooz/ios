@@ -13,6 +13,7 @@
 #import "ConnectableService.h"
 #import "CurrentSession.h"
 #import "ItemManager.h"
+#import "ItemHashList.h"
 
 
 @implementation SubscriptionClient
@@ -48,13 +49,19 @@
 
 - (void)getCounters
 {
-    NSDictionary *param = @{@"is_unread" : @(YES)};
+    NSMutableDictionary *params = [NSMutableDictionary dictionary];
     if ([CurrentSession instance].selectedTopBarOption == SelectedTabGlued) {
-        param = @{@"is_glued" : @(YES)};
+        params[@"is_glued"] = @(YES);
+    } else {
+        params[@"is_unread"] = @(YES);
+    }
+
+    if ([[[ItemManager instance].readItems getList] count] > 0) {
+        params[@"blacklist"] = [[[ItemManager instance].readItems getList] componentsJoinedByString:@","];
     }
 
     [self POST:[self getURLWithSuffix:@"items/count"]
-   withPayload:[Payload withDictionary:param]
+   withPayload:[Payload withDictionary:params]
      onSuccess:^(JSONResponse *json) {
          [[SubscriptionManager instance] parseCounters:json.dict];
      }

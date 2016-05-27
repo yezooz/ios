@@ -55,7 +55,7 @@
     }
 
     Item *item = [Item fromJSON:self.list[(NSUInteger) index]];
-    item.isRead = [[[ItemManager instance] currentReadItemList] hasHash:item.itemId];
+    item.isRead = [[[ItemManager instance] readItems] hasHash:item.itemId];
 
     return item;
 }

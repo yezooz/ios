@@ -212,6 +212,8 @@
 
     [self setNotifications];
 
+    [self onTimer];
+
     self.timer = [NSTimer scheduledTimerWithTimeInterval:15
                                                   target:self
                                                 selector:@selector(onTimer)
