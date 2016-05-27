@@ -785,6 +785,10 @@
                 return;
             }
 
+            NSUInteger i = [[ItemManager instance].currentItemList findIndex:cell.item];
+
+            [[ItemManager instance].currentItemList removeItemAtIndex:i];
+
             if ([[ItemManager instance].currentItemList count] > 0) {
                 [self.collectionView deleteItemsAtIndexPaths:@[[NSIndexPath indexPathForRow:i inSection:0]]];
             } else {
