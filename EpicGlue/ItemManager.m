@@ -39,6 +39,7 @@
         _instance = [[self alloc] init];
         _instance.readItems = [[ItemHashList alloc] init];
         _instance.currentItemList = [[ItemList alloc] init];
+        _instance.dataSource = [[DataSource alloc] init];
 
         _instance.itemManagerQueue = dispatch_queue_create("com.epicglue.item_manager", DISPATCH_QUEUE_SERIAL);
 
@@ -59,7 +60,6 @@
             [_instance setNewDataSourceWithService:s];
         }
         else {
-            _instance.dataSource = [[DataSource alloc] init];
             [_instance.dataSource setOnlyNotRead:YES];
         }
     });
@@ -184,13 +184,13 @@
 
 - (void)addReadItem:(Item *)item
 {
-    if (item == nil) {
+    if (item == nil || item.itemId == nil) {
         return;
     }
 
     [self.readItems addHash:item.itemId];
 
-    [self.dataSource addItemHashToBlacklist:item.itemId];
+    [self.dataSource addItemToBlacklist:item];
 
     // Decrement counters
     BOOL hasUpdated = NO;

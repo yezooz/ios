@@ -110,7 +110,7 @@
 
             [crocodileTeethContainerView addSubview:imageViewCrocodileTeeth];
 
-            //crocodileTeethContainerView
+            // CrocodileTeethContainerView
             {
                 NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeLeading multiplier:1.0 constant:0];
                 NSLayoutConstraint *constraintTrailing = [NSLayoutConstraint constraintWithItem:crocodileTeethContainerView attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:self.navigationController.navigationBar attribute:NSLayoutAttributeTrailing multiplier:1.0 constant:0];
@@ -123,7 +123,7 @@
 //                }
             }
 
-            //imageViewCrocodileTeeth
+            // ImageViewCrocodileTeeth
             {
                 NSLayoutConstraint *constraintLeading = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeLeading multiplier:1.0 constant:-20];
                 NSLayoutConstraint *constraintTrailing = [NSLayoutConstraint constraintWithItem:imageViewCrocodileTeeth attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:crocodileTeethContainerView attribute:NSLayoutAttributeTrailing multiplier:1.0 constant:20];
@@ -134,7 +134,7 @@
             }
         }
 
-        //Initial selection
+        // Initial selection
         {
             if ([CurrentSession instance].selectedTopBarOption == SelectedTabUnread) {
                 imageViewGlued.hidden = YES;
@@ -745,7 +745,6 @@
 
 - (void)clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen
 {
-//    [self.collectionView reloadData];
     [self.collectionViewLayout invalidateLayout];
 }
 
@@ -950,9 +949,7 @@
 
 #pragma mark - Menu Button Actions
 
-- (IBAction)
-menuButton:
-        (UIBarButtonItem *)sender
+- (IBAction)menuButton:(UIBarButtonItem *)sender
 {
 
     if (self.slidingViewController.currentTopViewPosition == ECSlidingViewControllerTopViewPositionCentered) {
@@ -965,9 +962,7 @@ menuButton:
 
 #pragma mark - Actions
 
-- (IBAction)
-unReadButtonAction:
-        (UIButton *)sender
+- (IBAction)unReadButtonAction:(UIButton *)sender
 {
     imageViewGlued.hidden = YES;
     imageViewCrocodileTeeth.hidden = NO;
@@ -982,16 +977,12 @@ unReadButtonAction:
     [CurrentSession instance].selectedTopBarOption = SelectedTabUnread;
     [self hideSearchBar];
     [ItemManager instance].selectedTab = SelectedTabUnread;
-
+    [[ItemManager instance] setNewDataSource];
     [[ItemManager instance] load];
     [self scrollToTop];
-    [self.collectionView reloadData];
-
 }
 
-- (IBAction)
-gluedButtonAction:
-        (UIButton *)sender
+- (IBAction)gluedButtonAction:(UIButton *)sender
 {
     imageViewGlued.hidden = NO;
     imageViewCrocodileTeeth.hidden = YES;
@@ -1007,16 +998,13 @@ gluedButtonAction:
     [CurrentSession instance].selectedTopBarOption = SelectedTabGlued;
     [self hideSearchBar];
     [ItemManager instance].selectedTab = SelectedTabGlued;
-
+    [[ItemManager instance] setNewDataSource];
     [[ItemManager instance] load];
     [self scrollToTop];
-    [self.collectionView reloadData];
 }
 
 
-- (IBAction)
-markAllAsRead:
-        (id)sender
+- (IBAction)markAllAsRead:(id)sender
 {
     UIAlertController *alertController = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Confirmation", nil) message:NSLocalizedString(@"Mark all as read", nil) preferredStyle:UIAlertControllerStyleAlert];
 
@@ -1031,14 +1019,6 @@ markAllAsRead:
     [alertController addAction:okAction];
     [alertController addAction:cancelAction];
     [self presentViewController:alertController animated:YES completion:nil];
-}
-
-- (IBAction)
-ButtonSearch:
-        (UIBarButtonItem *)sender
-{
-    [self hideSearchBar];
-    [self.collectionView reloadData];
 }
 
 - (void)setShowSearchBar
@@ -1074,8 +1054,7 @@ ButtonSearch:
 #pragma mark - SearchBarDelegate Method
 
 - (void)searchBar:(UISearchBar *)searchBar
-    textDidChange:
-            (NSString *)searchText
+    textDidChange:(NSString *)searchText
 {
     //NSPredicate *predicate = [NSPredicate predicateWithFormat:@"Any data CONTAINS[c] %@", searchText];
     //DDLogInfo(@"STRING - %@", predicate);
@@ -1100,8 +1079,7 @@ ButtonSearch:
 }
 
 - (void)collectionViewCell:(CollectionViewCell *)cell
-                 didExpand:
-                         (BOOL)expand
+                 didExpand:(BOOL)expand
 {
     dictExpanded[cell.item.itemId] = @(expand);
 
