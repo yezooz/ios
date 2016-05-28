@@ -18,7 +18,8 @@
 
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 
-            // user_id = 3
+            // Force different token
+            // User: 3
 //            [defaults setObject:@"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjN9.vadcNxZayE24VrIigrGFGSQR-QtznGnvRHjR2Kxkiv4" forKey:kUserToken];
 
             _instance.currentUser = [defaults objectForKey:kCurrentUser];
