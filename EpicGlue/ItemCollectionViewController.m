@@ -977,7 +977,6 @@
     [CurrentSession instance].selectedTopBarOption = SelectedTabUnread;
     [self hideSearchBar];
     [ItemManager instance].selectedTab = SelectedTabUnread;
-    [[ItemManager instance] setNewDataSource];
     [[ItemManager instance] load];
     [self scrollToTop];
 }
@@ -998,7 +997,6 @@
     [CurrentSession instance].selectedTopBarOption = SelectedTabGlued;
     [self hideSearchBar];
     [ItemManager instance].selectedTab = SelectedTabGlued;
-    [[ItemManager instance] setNewDataSource];
     [[ItemManager instance] load];
     [self scrollToTop];
 }
