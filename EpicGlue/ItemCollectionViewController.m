@@ -862,6 +862,7 @@
                                                   usingBlock:^(NSNotification *notification) {
                                                       DDLogVerbose(@"%@", notification.name);
 
+                                                      // Check object type and send errors if connection failed
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance].currentItemList prependItems:itemList];
 

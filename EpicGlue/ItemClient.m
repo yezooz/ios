@@ -58,13 +58,17 @@
         [[HUDNotification instance] hide];
     }
     onFailure:^(APIError *error) {
-        DDLogInfo(@"Failed %@", error.localizedDescription);
+        DDLogError(@"Failed %@", error.localizedDescription);
+
+        [[HUDNotification instance] hide];
+        [[HUDNotification instance] displayErrorMessage:@"Request Failed"];
+
+        // Empty list
+        [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:[[ItemList alloc] init]];
 
         if (failure != nil) {
             failure(error);
         }
-
-        [[HUDNotification instance] hide];
     }
        notify:notification];
 }

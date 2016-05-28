@@ -61,18 +61,17 @@
     }
 
     if (self.inProgress == 0) {
-        [UIView animateWithDuration:1.0 animations:^{
+//        [UIView animateWithDuration:1.0 animations:^{
             [MBProgressHUD hideHUDForView:self.window animated:YES];
-        }];
+//        }];
     }
 }
 
 - (void)displayErrorMessage:(NSString *)msg
 {
     MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.window animated:YES];
+    hud.mode = MBProgressHUDModeCustomView;
     hud.labelText = msg;
-    UIImage *image = [[UIImage imageNamed:@"cancel"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
-    hud.customView = [[UIImageView alloc] initWithImage:image];
 
     [hud show:YES];
     [hud hide:YES afterDelay:2.f];

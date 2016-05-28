@@ -129,6 +129,7 @@
            DDLogInfo(@"Unsubscribe failed: %@", error.localizedDescription);
 
            [[HUDNotification instance] hide];
+           [[HUDNotification instance] displayErrorMessage:@"Request Failed"];
 
            [[NSNotificationCenter defaultCenter] postNotificationName:ENUnsubscribed object:error];
        }];

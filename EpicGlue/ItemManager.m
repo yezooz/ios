@@ -14,7 +14,6 @@
 #import "ItemClient.h"
 #import "ItemHashList.h"
 #import "SyncItemClient.h"
-#import "Notification.h"
 #import "Subscription.h"
 #import "Service.h"
 #import "HUDNotification.h"
@@ -124,8 +123,10 @@
                                  [[HUDNotification instance] hide];
                              }
                              onFailure:^(APIError *error) {
-                                 DDLogInfo(@"failed to sync items");
+                                 DDLogError(@"failed to sync items");
+
                                  [[HUDNotification instance] hide];
+                                 [[HUDNotification instance] displayErrorMessage:@"Request Failed"];
                              }
                                 notify:nil];
 }
@@ -144,8 +145,10 @@
                                   }
                               }
                               onFailure:^(APIError *error) {
-                                  DDLogInfo(@"failed to glue item");
+                                  DDLogError(@"Failed to glue item");
+
                                   [[HUDNotification instance] hide];
+                                  [[HUDNotification instance] displayErrorMessage:@"Request Failed"];
 
                                   if (complete) {
                                       complete(error);
@@ -167,8 +170,10 @@
                                     }
                                 }
                                 onFailure:^(APIError *error) {
-                                    DDLogInfo(@"failed to unglue item");
+                                    DDLogError(@"Failed to unglue item");
+
                                     [[HUDNotification instance] hide];
+                                    [[HUDNotification instance] displayErrorMessage:@"Request Failed"];
 
                                     if (complete) {
                                         complete(error);
