@@ -21,4 +21,5 @@
 
 - (void)hide;
 
+- (void)displayErrorMessage:(NSString *)msg;
 @end

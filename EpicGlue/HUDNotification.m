@@ -39,7 +39,7 @@
 
 - (void)displayMessage:(NSString *)msg
 {
-    DDLogInfo(@"HUD inProgress=%ld (show)", (long) self.inProgress);
+//    DDLogInfo(@"HUD inProgress=%ld (show)", (long) self.inProgress);
 
     if (self.inProgress == 0) {
         MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.window animated:YES];
@@ -52,7 +52,7 @@
 
 - (void)hide
 {
-    DDLogInfo(@"HUD inProgress=%ld (hide)", (long) self.inProgress);
+//    DDLogInfo(@"HUD inProgress=%ld (hide)", (long) self.inProgress);
 
     self.inProgress--;
 
@@ -65,6 +65,17 @@
             [MBProgressHUD hideHUDForView:self.window animated:YES];
         }];
     }
+}
+
+- (void)displayErrorMessage:(NSString *)msg
+{
+    MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.window animated:YES];
+    hud.labelText = msg;
+    UIImage *image = [[UIImage imageNamed:@"cancel"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    hud.customView = [[UIImageView alloc] initWithImage:image];
+
+    [hud show:YES];
+    [hud hide:YES afterDelay:2.f];
 }
 
 @end

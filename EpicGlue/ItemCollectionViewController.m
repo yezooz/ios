@@ -419,8 +419,6 @@
 
         Item *item = [[ItemManager instance].currentItemList getItemAtIndex:(int) indexPath.row];
 
-        DDLogInfo(@"Read %@", item.itemId);
-
         [[ItemManager instance] addReadItem:item];
     });
 
