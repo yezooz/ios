@@ -639,13 +639,11 @@
         Service *s = [list serviceAtIndex:i];
 
         if (self.listMode == SubscriptionListModeAdd) {
-            // TODO: don't if has nothing to subscribe to
             if (![self hasNothingToSubscribeTo:s]) {
                 [arr addObject:s];
             }
         } else if (self.listMode == SubscriptionListModeManage) {
             if ((!s.isLocked && s.isLockedOriginally) || !s.isLockedOriginally) {
-                // TODO: don't if has no subscriptions
                 if (![self hasNoSubscriptions:s]) {
                     [arr addObject:s];
                 }
@@ -665,13 +663,14 @@
 // ??? check if works
 - (BOOL)hasNothingToSubscribeTo:(Service *)service
 {
+    NSInteger nothing = 0;
     for (Source *source in service.sources) {
-        if ([source.subscriptions count] == 0) {
-            return NO;
+        if (!source.valueAllowed && [source.subscriptions count] > 0) {
+            nothing++;
         }
     }
 
-    return YES;
+    return nothing == [service.sources count];
 }
 
 // ??? check if works
