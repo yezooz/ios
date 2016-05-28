@@ -77,6 +77,12 @@
 
     self.buttonGlueIt.layer.cornerRadius = self.buttonGlueIt.frame.size.height / 2;
     self.buttonGlueIt.layer.masksToBounds = YES;
+
+    UITapGestureRecognizer *linkTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(buttonLinkAction:)];
+    [self.linkView addGestureRecognizer:linkTap];
+
+    UITapGestureRecognizer *shareTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(buttonShareAction:)];
+    [self.shareView addGestureRecognizer:shareTap];
 }
 
 - (void)setItem:(Item *)item
@@ -304,6 +310,7 @@
 
 - (IBAction)buttonLikeAction:(id)sender
 {
+
 }
 
 - (IBAction)buttonCommentAction:(id)sender
