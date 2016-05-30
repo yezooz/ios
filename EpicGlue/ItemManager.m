@@ -113,7 +113,7 @@
 
 - (void)readAll
 {
-    [[HUDNotification instance] displayMessage:@"Marking all as read"];
+    [[HUDNotification instance] displayMessage:@"Marking all items as read"];
 
     [[SyncItemClient instance] readAll:self.dataSource
                              onSuccess:^(JSONResponse *json) {
@@ -133,7 +133,7 @@
 
 - (void)glueItem:(Item *)item onComplete:(void (^)(APIError *error))complete
 {
-    [[HUDNotification instance] displayMessage:@"Glue Item"];
+    [[HUDNotification instance] displayMessage:@"Gluing Item"];
 
     [[SyncItemClient instance] glueItem:item
                               onSuccess:^(JSONResponse *json) {
@@ -158,7 +158,7 @@
 
 - (void)unglueItem:(Item *)item onComplete:(void (^)(APIError *error))complete
 {
-    [[HUDNotification instance] displayMessage:@"Unglue item"];
+    [[HUDNotification instance] displayMessage:@"Ungluing item"];
 
     [[SyncItemClient instance] unglueItem:item
                                 onSuccess:^(JSONResponse *json) {
@@ -191,8 +191,6 @@
     [self.readItems addHash:item.itemId];
 
     DDLogDebug(@"Read %@", item.itemId);
-
-    [self.dataSource addItemToBlacklist:item];
 
     // Decrement counters
     BOOL hasUpdated = NO;
@@ -247,18 +245,16 @@
 
 - (void)setNewDataSource
 {
-    // Set unsynced items to blacklist
-    NSMutableArray *currentBlacklist = [self.dataSource.blacklistItemIDs mutableCopy];
-
     DataSource *ds = [[DataSource alloc] init];
-    [ds setBlacklistItemIDs:currentBlacklist];
     [ds setOnlyNotRead:NO];
     [ds setOnlyPinned:NO];
 
     if (self.selectedTab == SelectedTabUnread) {
         [ds setOnlyNotRead:YES];
+        [ds setBlacklistItemIDs:[[self.readItems getList] mutableCopy]];
     } else if (self.selectedTab == SelectedTabGlued) {
         [ds setOnlyPinned:YES];
+        [ds setBlacklistItemIDs:[@[] mutableCopy]];
     }
 
     [self setDataSource:ds];
@@ -280,16 +276,7 @@
 {
     _selectedTab = newSelectedTab;
 
-    [self.dataSource setBefore:nil];
-    [self.dataSource setAfter:nil];
-    [self.dataSource setOnlyNotRead:NO];
-    [self.dataSource setOnlyPinned:NO];
-
-    if (_selectedTab == SelectedTabUnread) {
-        [self.dataSource setOnlyNotRead:YES];
-    } else if (_selectedTab == SelectedTabGlued) {
-        [self.dataSource setOnlyPinned:YES];
-    }
+    [self setNewDataSource];
 }
 
 - (void)setCurrentItemList:(ItemList *)currentItemList
