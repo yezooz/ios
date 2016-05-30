@@ -22,8 +22,6 @@
 		1CB75AC51B57B8E80064A651 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1CB75AC41B57B8E80064A651 /* CoreGraphics.framework */; };
 		1CB827FE1BC50F8E006FE157 /* OnboardingContentViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB827FB1BC50F8E006FE157 /* OnboardingContentViewController.m */; };
 		1CB827FF1BC50F8E006FE157 /* OnboardingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB827FD1BC50F8E006FE157 /* OnboardingViewController.m */; };
-		1CB828011BC51510006FE157 /* street.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CB828001BC51510006FE157 /* street.png */; };
-		1CB828031BC51A7D006FE157 /* onboarding.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CB828021BC51A7D006FE157 /* onboarding.png */; };
 		1CB828061BC531D1006FE157 /* PayViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CB828051BC531D1006FE157 /* PayViewController.m */; };
 		1CBA217E1B678694004BB32B /* MHFacebookImageViewer.m in Sources */ = {isa = PBXBuildFile; fileRef = 1CBA21781B678694004BB32B /* MHFacebookImageViewer.m */; };
 		1CBA217F1B678694004BB32B /* Done.png in Resources */ = {isa = PBXBuildFile; fileRef = 1CBA217A1B678694004BB32B /* Done.png */; };
@@ -114,9 +112,6 @@
 		85ED82381C688191002D2A9E /* NavigationBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 85ED82371C688191002D2A9E /* NavigationBar.m */; };
 		85F10E501C86F043003C6B88 /* PlanCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 85F10E4E1C86F043003C6B88 /* PlanCollectionViewCell.m */; };
 		85F10E511C86F043003C6B88 /* PlanCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 85F10E4F1C86F043003C6B88 /* PlanCollectionViewCell.xib */; };
-		85F36ECB1C84A285009BAD95 /* gluedSP@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC81C84A285009BAD95 /* gluedSP@3x.png */; };
-		85F36ECC1C84A285009BAD95 /* gluedSP@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36EC91C84A285009BAD95 /* gluedSP@2x.png */; };
-		85F36ECD1C84A285009BAD95 /* gluedSP.png in Resources */ = {isa = PBXBuildFile; fileRef = 85F36ECA1C84A285009BAD95 /* gluedSP.png */; };
 		85F6C9AC1C8DBFD700990A21 /* PlanListCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85F6C9AB1C8DBFD600990A21 /* PlanListCollectionViewController.m */; };
 		9A11E9C30D37CC260481746E /* libPods-EpicGlueTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6A310D7A4739346D4CE4F9BF /* libPods-EpicGlueTests.a */; };
 		C0E0B8581B4CCD2F00279581 /* CollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */; };
@@ -173,8 +168,6 @@
 		1CB827FB1BC50F8E006FE157 /* OnboardingContentViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OnboardingContentViewController.m; sourceTree = "<group>"; };
 		1CB827FC1BC50F8E006FE157 /* OnboardingViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OnboardingViewController.h; sourceTree = "<group>"; };
 		1CB827FD1BC50F8E006FE157 /* OnboardingViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OnboardingViewController.m; sourceTree = "<group>"; };
-		1CB828001BC51510006FE157 /* street.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = street.png; sourceTree = "<group>"; };
-		1CB828021BC51A7D006FE157 /* onboarding.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = onboarding.png; sourceTree = "<group>"; };
 		1CB828041BC531D1006FE157 /* PayViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PayViewController.h; sourceTree = "<group>"; };
 		1CB828051BC531D1006FE157 /* PayViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PayViewController.m; sourceTree = "<group>"; };
 		1CBA21771B678694004BB32B /* MHFacebookImageViewer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MHFacebookImageViewer.h; sourceTree = "<group>"; };
@@ -353,9 +346,6 @@
 		85F10E4D1C86F043003C6B88 /* PlanCollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlanCollectionViewCell.h; sourceTree = "<group>"; };
 		85F10E4E1C86F043003C6B88 /* PlanCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlanCollectionViewCell.m; sourceTree = "<group>"; };
 		85F10E4F1C86F043003C6B88 /* PlanCollectionViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PlanCollectionViewCell.xib; sourceTree = "<group>"; };
-		85F36EC81C84A285009BAD95 /* gluedSP@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@3x.png"; sourceTree = "<group>"; };
-		85F36EC91C84A285009BAD95 /* gluedSP@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gluedSP@2x.png"; sourceTree = "<group>"; };
-		85F36ECA1C84A285009BAD95 /* gluedSP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = gluedSP.png; sourceTree = "<group>"; };
 		85F6C9AA1C8DBFD600990A21 /* PlanListCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlanListCollectionViewController.h; sourceTree = "<group>"; };
 		85F6C9AB1C8DBFD600990A21 /* PlanListCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlanListCollectionViewController.m; sourceTree = "<group>"; };
 		B9EFAAFDCD150AD4F07040FF /* Pods-EpicGlue.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlue.debug.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig"; sourceTree = "<group>"; };
@@ -791,11 +781,6 @@
 				EA544EDD1AB45ED600B22EF6 /* ViewControllers */,
 				EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */,
 				EA320A641AA8CB7C008A3F02 /* Images.xcassets */,
-				85F36EC81C84A285009BAD95 /* gluedSP@3x.png */,
-				85F36EC91C84A285009BAD95 /* gluedSP@2x.png */,
-				85F36ECA1C84A285009BAD95 /* gluedSP.png */,
-				1CB828001BC51510006FE157 /* street.png */,
-				1CB828021BC51A7D006FE157 /* onboarding.png */,
 				1CB75A771B5799110064A651 /* Main.storyboard */,
 				EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */,
 				EA320A5B1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld */,
@@ -958,7 +943,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = EA320A771AA8CB7C008A3F02 /* Build configuration list for PBXNativeTarget "EpicGlue" */;
 			buildPhases = (
-				39782D22455534521919C528 /* 📦 Check Pods Manifest.lock */,
+				39782D22455534521919C528 /* uD83DuDCE6 Check Pods Manifest.lock */,
 				D46C5C0938507622112B2C6F /* uD83DuDCE6 Check Pods Manifest.lock */,
 				5EC4A4D188CAD8B450C7FB3D /* uD83DuDCE6 Check Pods Manifest.lock */,
 				AFF1FFF91D20AD6A50876CDE /* uD83DuDCE6 Check Pods Manifest.lock */,
@@ -975,8 +960,8 @@
 				EA22947E1CC55040004A4122 /* Crashlytics */,
 				63AF7A4D8471A7D7FFAA5E85 /* uD83DuDCE6 Embed Pods Frameworks */,
 				04EB62E73E45122CF227C662 /* uD83DuDCE6 Copy Pods Resources */,
-				D7A731F5ACF3D1DC61E842AC /* 📦 Embed Pods Frameworks */,
-				9B07AE664AA4F5B975F78680 /* 📦 Copy Pods Resources */,
+				D7A731F5ACF3D1DC61E842AC /* uD83DuDCE6 Embed Pods Frameworks */,
+				9B07AE664AA4F5B975F78680 /* uD83DuDCE6 Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -991,7 +976,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = EA320A7A1AA8CB7C008A3F02 /* Build configuration list for PBXNativeTarget "EpicGlueTests" */;
 			buildPhases = (
-				7082137115A8DC089F8433C6 /* 📦 Check Pods Manifest.lock */,
+				7082137115A8DC089F8433C6 /* uD83DuDCE6 Check Pods Manifest.lock */,
 				B36F54A5CD236DB1C9975E88 /* uD83DuDCE6 Check Pods Manifest.lock */,
 				45DB1D122C66659ADEFF9D0D /* uD83DuDCE6 Check Pods Manifest.lock */,
 				5509177E6225DA9694D7ABB4 /* uD83DuDCE6 Check Pods Manifest.lock */,
@@ -1007,8 +992,8 @@
 				6B8DBA21067782C9EEEE4FC2 /* uD83DuDCE6 Copy Pods Resources */,
 				57F72213899B405B86E94AF3 /* uD83DuDCE6 Embed Pods Frameworks */,
 				470591F915F8ED3EE9117A26 /* uD83DuDCE6 Copy Pods Resources */,
-				71C758A2269FFF7A3C723B95 /* 📦 Embed Pods Frameworks */,
-				AD2B9170DC82FCA0CFF08D75 /* 📦 Copy Pods Resources */,
+				71C758A2269FFF7A3C723B95 /* uD83DuDCE6 Embed Pods Frameworks */,
+				AD2B9170DC82FCA0CFF08D75 /* uD83DuDCE6 Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1077,18 +1062,13 @@
 			files = (
 				4C1355A21BC69F4300E334FF /* Main.storyboard in Resources */,
 				85F10E511C86F043003C6B88 /* PlanCollectionViewCell.xib in Resources */,
-				1CB828031BC51A7D006FE157 /* onboarding.png in Resources */,
 				1CBA21801B678694004BB32B /* Done@2x.png in Resources */,
-				85F36ECC1C84A285009BAD95 /* gluedSP@2x.png in Resources */,
 				EADBA3241C944FBF00319185 /* ServiceHeader.xib in Resources */,
 				1CBA217F1B678694004BB32B /* Done.png in Resources */,
-				85F36ECD1C84A285009BAD95 /* gluedSP.png in Resources */,
 				1CF4E19C1C82C81E002262B2 /* EmptyViewCell.xib in Resources */,
 				EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */,
 				EA320A651AA8CB7C008A3F02 /* Images.xcassets in Resources */,
-				1CB828011BC51510006FE157 /* street.png in Resources */,
 				C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */,
-				85F36ECB1C84A285009BAD95 /* gluedSP@3x.png in Resources */,
 				EADBA31F1C944F9E00319185 /* CommonHeader.xib in Resources */,
 				62DD2D3ACBEA7EE70C3090A6 /* Localizable.strings in Resources */,
 			);
@@ -1179,14 +1159,14 @@
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		39782D22455534521919C528 /* 📦 Check Pods Manifest.lock */ = {
+		39782D22455534521919C528 /* uD83DuDCE6 Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Check Pods Manifest.lock";
+			name = "uD83DuDCE6 Check Pods Manifest.lock";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1389,14 +1369,14 @@
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		7082137115A8DC089F8433C6 /* 📦 Check Pods Manifest.lock */ = {
+		7082137115A8DC089F8433C6 /* uD83DuDCE6 Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Check Pods Manifest.lock";
+			name = "uD83DuDCE6 Check Pods Manifest.lock";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1404,14 +1384,14 @@
 			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
 			showEnvVarsInLog = 0;
 		};
-		71C758A2269FFF7A3C723B95 /* 📦 Embed Pods Frameworks */ = {
+		71C758A2269FFF7A3C723B95 /* uD83DuDCE6 Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Embed Pods Frameworks";
+			name = "uD83DuDCE6 Embed Pods Frameworks";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1419,14 +1399,14 @@
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		9B07AE664AA4F5B975F78680 /* 📦 Copy Pods Resources */ = {
+		9B07AE664AA4F5B975F78680 /* uD83DuDCE6 Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Copy Pods Resources";
+			name = "uD83DuDCE6 Copy Pods Resources";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1434,14 +1414,14 @@
 			shellScript = "\"${SRCROOT}/Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		AD2B9170DC82FCA0CFF08D75 /* 📦 Copy Pods Resources */ = {
+		AD2B9170DC82FCA0CFF08D75 /* uD83DuDCE6 Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Copy Pods Resources";
+			name = "uD83DuDCE6 Copy Pods Resources";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1509,14 +1489,14 @@
 			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
 			showEnvVarsInLog = 0;
 		};
-		D7A731F5ACF3D1DC61E842AC /* 📦 Embed Pods Frameworks */ = {
+		D7A731F5ACF3D1DC61E842AC /* uD83DuDCE6 Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
-			name = "\uD83D\uDCE6 Embed Pods Frameworks";
+			name = "uD83DuDCE6 Embed Pods Frameworks";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
