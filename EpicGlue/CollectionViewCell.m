@@ -420,7 +420,7 @@
 
 + (NSString *)timeString:(Item *)item
 {
-    return [NSString stringWithFormat:@"POSTED %@ IN %@", [item.createdAt dateTimeAgo], item.service];
+    return [NSString stringWithFormat:@"Posted %@ on %@", [[item.createdAt dateTimeAgo] lowercaseString], [[item.service stringByReplacingOccurrencesOfString:@"_" withString:@" "] capitalizedString]];
 }
 
 + (NSMutableDictionary *)linkAttributedTitle:(Item *)item
