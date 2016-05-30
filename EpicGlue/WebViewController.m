@@ -11,6 +11,7 @@
 #import "MBProgressHUD.h"
 #import "ArrowPopViewController.h"
 #import "NJKWebViewProgressView.h"
+#import "Settings.h"
 
 
 @interface WebViewController () <WYPopoverControllerDelegate, PopViewControllerDelegate, MBProgressHUDDelegate, ArrowPopViewDelegate>
@@ -85,7 +86,7 @@
 
 - (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error
 {
-    NSLog(@"Failed WebView loading Time ");
+    DDLogInfo(@"Failed WebView loading Time ");
 }
 
 #pragma mark - NJKWebViewProgressDelegate

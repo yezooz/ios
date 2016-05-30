@@ -6,6 +6,7 @@
 #import "TwitterService.h"
 #import "Constants.h"
 #import "ServiceUserInfo.h"
+#import "Settings.h"
 
 
 @implementation TwitterService
@@ -40,7 +41,7 @@
             @"username" : object[@"screen_name"]
     };
 
-    NSLog(@"%@", object);
+    DDLogDebug(@"%@", object);
 }
 
 - (NSDictionary *)toPayload

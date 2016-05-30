@@ -63,7 +63,7 @@
          [[NSNotificationCenter defaultCenter] postNotificationName:ENPaymentsAcknowledged object:nil];
      }
      onFailure:^(APIError *error) {
-         NSLog(@"Payment failed %@", error.localizedDescription);
+         DDLogError(@"Payment failed %@", error.localizedDescription);
      }];
 
     // Analytics

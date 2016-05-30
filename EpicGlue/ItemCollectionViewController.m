@@ -1016,7 +1016,7 @@
     }];
 
     UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:NSLocalizedString(@"Cancel", nil) style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
-        NSLog(@"Cancel");
+        DDLogDebug(@"Cancel");
     }];
 
     [alertController addAction:okAction];

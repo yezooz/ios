@@ -307,7 +307,7 @@
         } else if ([url.host isEqualToString:Reddit]) {
             serviceToConnect = [[RedditService alloc] init];
         } else {
-            NSLog(@"%@ is not supported yet", url.host);
+            DDLogError(@"%@ is not supported yet", url.host);
             return NO;
         }
 
@@ -333,14 +333,14 @@
         }
 
         [manager POST:[[serviceToConnect accessTokenUrl] absoluteString] parameters:params success:^(AFHTTPRequestOperation *operation, id responseObject) {
-            NSLog(@"JSON: %@", responseObject);
+            DDLogDebug(@"JSON: %@", responseObject);
 
             [serviceToConnect processResponse:responseObject];
 
             [[SubscriptionClient instance] connect:serviceToConnect];
         }     failure:^(AFHTTPRequestOperation *operation, NSError *error) {
-            NSLog(@"%@", params);
-            NSLog(@"Error: %@ %@", error.localizedDescription, error.localizedFailureReason);
+            DDLogDebug(@"%@", params);
+            DDLogError(@"%@ %@", error.localizedDescription, error.localizedFailureReason);
         }];
 
         return YES;
@@ -356,7 +356,6 @@
     NSString *codeQuery = codeParam[0];
     NSString *code = [codeQuery stringByReplacingOccurrencesOfString:@"code=" withString:@""];
 
-//    NSLog(@"My code is %@", code);
     return code;
 }
 

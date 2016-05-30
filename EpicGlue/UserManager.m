@@ -122,7 +122,7 @@
 
     [[IAPShare sharedHelper].iap requestProductsWithCompletion:^(SKProductsRequest *request, SKProductsResponse *response) {
 //        for (SKProduct *product in response.products) {
-//            NSLog(@"Product %@ = %.2f", product.productIdentifier, [product.price floatValue]);
+//            DDLogInfo(@"Product %@ = %.2f", product.productIdentifier, [product.price floatValue]);
 //        }
 
         [[IAPShare sharedHelper].iap buyProduct:response.products[0] onCompletion:^(SKPaymentTransaction *trans) {
@@ -130,18 +130,18 @@
                 case SKPaymentTransactionStatePurchased:
                     [self paidForPlan:plan withTransaction:trans];
 
-                    NSLog(@"PAID");
+                    DDLogInfo(@"PAID");
                     break;
                 case SKPaymentTransactionStateFailed:
                     [self failedToPayForPlan:plan];
                     [Analytics event:EVPurchaseCancel];
 
-                    NSLog(@"FAILED");
+                    DDLogInfo(@"FAILED");
                     break;
                 case SKPaymentTransactionStateRestored:
                     [Analytics event:EVPurchaseRestore];
 
-                    NSLog(@"RESTORED");
+                    DDLogInfo(@"RESTORED");
                     break;
                 case SKPaymentTransactionStatePurchasing:
                 case SKPaymentTransactionStateDeferred:

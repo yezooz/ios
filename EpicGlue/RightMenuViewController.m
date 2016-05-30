@@ -907,7 +907,7 @@
 
         return YES;
     } else {
-        NSLog(@"%@ is not supported yet", service.shortName);
+        DDLogWarn(@"%@ is not supported yet", service.shortName);
         return NO;
     }
 
@@ -930,7 +930,7 @@
     } else if ([service.shortName isEqualToString:Twitter]) {
         connectToService = [[TwitterService alloc] init];
     } else {
-        NSLog(@"%@ is not supported yet", service.shortName);
+        DDLogWarn(@"%@ is not supported yet", service.shortName);
         return;
     }
 
@@ -952,7 +952,7 @@
     }];
 
     UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:NSLocalizedString(@"Cancel", nil) style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
-        NSLog(@"Cancel");
+        DDLogDebug(@"Cancel");
     }];
 
     [alertController addAction:logoutAction];

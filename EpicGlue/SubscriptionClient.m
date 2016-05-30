@@ -149,7 +149,7 @@
             [[ItemManager instance] load];
         }
         onFailure:^(APIError *error) {
-            NSLog(@"Connect Error %@", error.localizedDescription);
+            DDLogError(@"Connect Error %@", error.localizedDescription);
 
             [[HUDNotification instance] hide];
         }];
@@ -169,7 +169,7 @@
            [[ItemManager instance] load];
        }
        onFailure:^(APIError *error) {
-           NSLog(@"Connect Error %@", error.localizedDescription);
+           DDLogError(@"Connect Error %@", error.localizedDescription);
 
            [[HUDNotification instance] hide];
        }];

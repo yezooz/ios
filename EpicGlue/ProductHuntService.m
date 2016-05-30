@@ -5,6 +5,7 @@
 
 #import "ProductHuntService.h"
 #import "NSDateFormatter+Custom.h"
+#import "Settings.h"
 
 
 @implementation ProductHuntService
@@ -20,7 +21,7 @@
     NSString *url = [NSString stringWithFormat:@"%@?client_id=%@&redirect_uri=%@&response_type=code&scope=public+private", baseUrl,
                                                [self clientId], [self callbackUrl]];
 
-    NSLog(@"%@", url);
+    DDLogDebug(@"%@", url);
     return [NSURL URLWithString:url];
 }
 

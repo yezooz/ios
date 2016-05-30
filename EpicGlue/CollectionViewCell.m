@@ -137,7 +137,7 @@
         [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
             weakSelf.buttonPlayVideo.hidden = NO;
         }                                           failure:^(NSError *error) {
-            NSLog(@"Fail: %@\nError: %@", urlImage, error);
+            DDLogError(@"Fail: %@\nError: %@", urlImage, error);
 
             weakSelf.buttonRetry.hidden = NO;
             weakSelf.buttonPlayVideo.hidden = YES;
@@ -173,7 +173,7 @@
             }                                           failure:^(NSError *error) {
                 weakSelf.buttonRetry.hidden = NO;
 
-                NSLog(@"Fail: %@\nError: %@", urlImage, error);
+                DDLogError(@"Fail: %@\nError: %@", urlImage, error);
             }];
 
             [self.imageView setUserInteractionEnabled:YES];

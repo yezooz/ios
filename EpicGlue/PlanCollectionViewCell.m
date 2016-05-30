@@ -11,6 +11,7 @@
 #import "Plan.h"
 #import "Constants.h"
 #import "Analytics.h"
+#import "Settings.h"
 
 @implementation PlanCollectionViewCell
 
@@ -28,7 +29,7 @@
     Plan *plan = [[UserManager instance] getPlans][(NSUInteger) self.buttonChoose.tag];
 
     [Analytics event:EVPurchaseStart];
-    NSLog(@"Pay for plan %@", plan.name);
+    DDLogInfo(@"Pay for plan %@", plan.name);
 
     [[UserManager instance] payForPlan:plan];
 }
