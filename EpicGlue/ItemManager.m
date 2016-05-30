@@ -276,7 +276,18 @@
 {
     _selectedTab = newSelectedTab;
 
-    [self setNewDataSource];
+    [self.dataSource setBefore:nil];
+    [self.dataSource setAfter:nil];
+    [self.dataSource setOnlyNotRead:NO];
+    [self.dataSource setOnlyPinned:NO];
+
+    if (_selectedTab == SelectedTabUnread) {
+        [self.dataSource setOnlyNotRead:YES];
+        [self.dataSource setBlacklistItemIDs:[[self.readItems getList] mutableCopy]];
+    } else if (_selectedTab == SelectedTabGlued) {
+        [self.dataSource setOnlyPinned:YES];
+        [self.dataSource setBlacklistItemIDs:[@[] mutableCopy]];
+    }
 }
 
 - (void)setCurrentItemList:(ItemList *)currentItemList
