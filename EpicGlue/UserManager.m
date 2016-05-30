@@ -58,6 +58,8 @@
     [[CurrentSession instance] setUserToken:nil];
 }
 
+#pragma mark Onboarding
+
 - (BOOL)hasCompletedOnboarding
 {
     return [[CurrentSession instance] onboardingComplete];
@@ -67,6 +69,8 @@
 {
     return [[CurrentSession instance] setOnboardingComplete:YES];
 }
+
+#pragma mark Payments
 
 - (NSArray<Plan *> *)getPlans
 {
@@ -151,13 +155,15 @@
 
 - (void)paidForPlan:(Plan *)plan withTransaction:(SKPaymentTransaction *)transaction
 {
-    [[UserClient instance] payForPlan:plan usingTransaction:transaction];
+//    [[UserClient instance] payForPlan:plan usingTransaction:transaction];
 }
 
 - (void)failedToPayForPlan:(Plan *)plan
 {
 
 }
+
+#pragma mark Others
 
 - (void)setSelectedSourceId:(NSInteger)sourceId service:(NSString *)service andSubscriptionId:(NSInteger)subscriptionId
 {

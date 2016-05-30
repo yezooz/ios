@@ -589,6 +589,8 @@
 			children = (
 				62DD2298C3E89958A77EC3A9 /* APIClient.m */,
 				62DD2277D802D11ADA4BB330 /* APIClient.h */,
+				62DD2379DC35D2FCC961D275 /* APIError.h */,
+				62DD2DCBD4B806ECC9E2D49D /* APIError.m */,
 				62DD27F506CEC1AC0E889C9B /* ItemClient.m */,
 				62DD26129BA8ED3C45EAE56D /* ItemClient.h */,
 				62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */,
@@ -597,8 +599,6 @@
 				62DD20CADC9CBE34740C323D /* Common */,
 				62DD202F8D1E8682A34B8B72 /* UserClient */,
 				62DD2224F486AA02E750DA7A /* SubscriptionClient */,
-				62DD2379DC35D2FCC961D275 /* APIError.h */,
-				62DD2DCBD4B806ECC9E2D49D /* APIError.m */,
 			);
 			name = Client;
 			sourceTree = "<group>";

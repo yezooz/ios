@@ -67,6 +67,16 @@
     }
 }
 
+- (void)displayNotificationMessage:(NSString *)msg
+{
+    MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.window animated:YES];
+    hud.mode = MBProgressHUDModeCustomView;
+    hud.labelText = msg;
+
+    [hud show:YES];
+    [hud hide:YES afterDelay:2.f];
+}
+
 - (void)displayErrorMessage:(NSString *)msg
 {
     MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:self.window animated:YES];

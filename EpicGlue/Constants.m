@@ -6,8 +6,8 @@
 #import "Constants.h"
 
 #ifdef DEBUG
-//NSString *const ApiServer = @"http://192.168.1.103:7000";
-NSString *const ApiServer = @"https://api.epicglue.com";
+NSString *const ApiServer = @"http://192.168.1.103:7000";
+//NSString *const ApiServer = @"https://api.epicglue.com";
 NSString *const ApiVersion = @"v1";
 NSString *const AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
 NSString *const UserAgent = @"Epic Glue App [DEV]";
@@ -64,6 +64,7 @@ NSString *const EVReachedEndOfStream = @"eos.items";
 NSString *const EVOpenImage = @"image.click.items";
 NSString *const EVOpenVideo = @"video.click.items";
 NSString *const EVOpenLink = @"link.click.items";
+NSString *const EVFeedback = @"feedback";
 NSString *const EVOpenInSystemBrowser = @"system.link.click.items";
 NSString *const EVSelectAll = @"all.select";
 NSString *const EVSelectService = @"service.select";

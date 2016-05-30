@@ -8,6 +8,8 @@
 #import "APIError.h"
 #import "Analytics.h"
 #import "Plan.h"
+#import "Settings.h"
+#import "HUDNotification.h"
 
 @implementation UserClient
 
@@ -75,6 +77,24 @@
 //    [revenue setPrice:plan.price];
 //    [revenue setReceipt:receiptData];
 //    [[Amplitude instance] logRevenueV2:revenue];
+}
+
+- (void)submitFeedback:(NSString *)message
+{
+    Payload *payload = [Payload withDictionary:@{@"feedback" : message}];
+
+    [self POST:[self getURLWithSuffix:@"feedback"]
+   withPayload:payload
+     onSuccess:^(JSONResponse *json) {
+         [Analytics event:EVFeedback];
+
+         DDLogInfo(@"Feedback sent: %@", message);
+
+         [[HUDNotification instance] displayNotificationMessage:@"Thank you!"];
+     }
+     onFailure:^(APIError *error) {
+         DDLogError(@"Failed to send feedback: %@", message);
+     }];
 }
 
 @end

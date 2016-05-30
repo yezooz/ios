@@ -17,6 +17,8 @@
 
 - (void)registerDeviceId:(NSString *)deviceId;
 
-- (void)payForPlan:(Plan *)plan usingTransaction:(SKPaymentTransaction *)transaction;
+//- (void)payForPlan:(Plan *)plan usingTransaction:(SKPaymentTransaction *)transaction;
+
+- (void)submitFeedback:(NSString *)message;
 
 @end

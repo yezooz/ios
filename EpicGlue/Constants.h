@@ -85,6 +85,7 @@ FOUNDATION_EXPORT NSString *const ENRegisteredDevice;
 FOUNDATION_EXPORT NSString *const ENLogout;
 FOUNDATION_EXPORT NSString *const ENRefreshedProfile;
 FOUNDATION_EXPORT NSString *const ENPaymentsAcknowledged;
+FOUNDATION_EXPORT NSString *const ENFeedback;
 
 // Epic Events
 FOUNDATION_EXPORT NSString *const EVAppOpen;
@@ -119,5 +120,6 @@ FOUNDATION_EXPORT NSString *const EVPurchaseOpen;
 FOUNDATION_EXPORT NSString *const EVPurchaseStart;
 FOUNDATION_EXPORT NSString *const EVPurchaseAcknowledged;
 FOUNDATION_EXPORT NSString *const EVPurchasesAcknowledged;
+FOUNDATION_EXPORT NSString *const EVFeedback;
 
 @end

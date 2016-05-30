@@ -7,6 +7,7 @@
 
 #import "FeedbackViewController.h"
 #import "UIColor+RGB.h"
+#import "UserClient.h"
 
 static NSString *const kTextViewKey = @"Write here.";
 
@@ -43,37 +44,12 @@ static NSString *const kTextViewKey = @"Write here.";
     tableViewText.layer.cornerRadius = 5;
     tableViewText.layer.masksToBounds = YES;
     self.navigationItem.titleView.tintColor = [UIColor whiteColor];
-    arrayTableData = @[NSLocalizedString(@"Suggest changes", nil), NSLocalizedString(@"Business Proposal", nil), NSLocalizedString(@"Just say 'hi'", nil)];
+    arrayTableData = @[NSLocalizedString(@"Suggest changes", nil), NSLocalizedString(@"Business Proposal", nil), NSLocalizedString(@"Just say Hi!", nil)];
 
-    // Do any additional setup after loading the view.
-
-    // BorderView Layer
-//    borderView.layer.cornerRadius = 5;
-//    borderView.layer.masksToBounds = YES;
-//    borderView.layer.borderWidth = 2;
-//    borderView.layer.borderColor = [UIColor darkGrayColor].CGColor;
-
-    // TextView layer
     borderView.layer.cornerRadius = 10;
     borderView.layer.masksToBounds = YES;
 
-//    textViewFeedback.layer.borderWidth = 2;
-//    textViewFeedback.layer.borderColor = [UIColor darkGrayColor].CGColor;
-    if ([textViewFeedback.text isEqualToString:@""]) {
-//        buttonSubmit.enabled = NO;
-        submitButton.enabled = NO;
-
-
-    } else {
-//        buttonSubmit.enabled = YES;
-        submitButton.enabled = YES;
-    }
-
-    // Button layer
-
-//    [buttonSubmit.layer setShadowOffset:CGSizeMake(5, 5)];
-//    [buttonSubmit.layer setShadowOpacity:0.5];
-//    [buttonSubmit.layer setShadowColor:[UIColor menuDarkFont].CGColor];
+    submitButton.enabled = ![textViewFeedback.text isEqualToString:@""];
 
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(keyboardWillShow:)
@@ -90,7 +66,6 @@ static NSString *const kTextViewKey = @"Write here.";
                                                  name:UIKeyboardWillChangeFrameNotification
                                                object:nil];  // end //
 }
-
 
 - (void)viewWillAppear:(BOOL)animated
 {
@@ -122,7 +97,6 @@ static NSString *const kTextViewKey = @"Write here.";
     }
 
     return cell;
-
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -133,7 +107,6 @@ static NSString *const kTextViewKey = @"Write here.";
 
 - (void)tableViewHidden:(BOOL)enable
 {
-
     [UIView animateWithDuration:0.5 animations:^{
         tableViewText.hidden = enable;
         isTableViewHidden = enable;
@@ -152,16 +125,16 @@ static NSString *const kTextViewKey = @"Write here.";
 
 - (IBAction)buttonUpDownArrow:(UIButton *)sender
 {
-
     [textViewFeedback resignFirstResponder];
     [self tableViewHidden:!isTableViewHidden];
-
 }
 
 - (IBAction)buttonSubmitFeedBack:(id)sender
 {
     [textViewFeedback resignFirstResponder];
     [self dismissViewControllerAnimated:YES completion:nil];
+
+    [[UserClient instance] submitFeedback:[NSString stringWithFormat:@"%@\n\n%@", labelMessage.text, textViewFeedback.text]];
 }
 
 - (IBAction)buttonDismiss:(id)sender
@@ -175,14 +148,12 @@ static NSString *const kTextViewKey = @"Write here.";
 - (void)textViewDidBeginEditing:(UITextView *)textView
 {
     submitButton.enabled = ![textViewFeedback.text isEqualToString:@""];
-
 }
 
 - (void)textViewDidEndEditing:(UITextView *)textView
 {
     submitButton.enabled = ![textViewFeedback.text isEqualToString:@""];
     [textView resignFirstResponder];
-
 }
 
 - (BOOL)textView:(UITextView *)textView shouldChangeTextInRange:(NSRange)range replacementText:(NSString *)text
@@ -190,7 +161,6 @@ static NSString *const kTextViewKey = @"Write here.";
     submitButton.enabled = range.location > 0;
     return YES;
 }
-
 
 - (void)keyboardWillShow:(NSNotification *)note
 {
