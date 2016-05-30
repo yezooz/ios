@@ -12,4 +12,9 @@
 
 @interface ItemCollectionViewController : UICollectionViewController <UICollectionViewDataSource, UICollectionViewDelegateFlowLayout, UISearchBarDelegate>
 
+- (BOOL)isViewInTransition;
+
+- (void)viewIsInTransition;
+
+- (void)viewIsNotInTransition;
 @end

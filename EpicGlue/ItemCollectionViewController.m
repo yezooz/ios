@@ -36,15 +36,12 @@
 {
     AppDelegate *appDelegate;
     WYPopoverController *popOver;
-    UIPopoverController *popUpIPad;
     UISearchBar *searchBarNav;
     UIView *viewSearch;
     UIRefreshControl *refreshControl;
+    Item *_item;
     CGRect rectButton;
     CGRect rectButtonPopUPIPad;
-    Item *_item;
-    NSUInteger _index;
-    BOOL isSelectedArrow;
     BOOL isGlue, isTeeth, isFirstTimeShow;
 
     UIImageView *imageViewCrocodileTeeth, *imageViewGlued;
@@ -60,7 +57,6 @@
 @property(nonatomic) NSTimer *timer;
 @property(nonatomic) BOOL viewInTransition;
 @property(nonatomic) CGFloat lastContentOffset;
-@property(nonatomic) HUDNotification *hudNotification;
 
 @end
 
@@ -71,7 +67,6 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    isSelectedArrow = NO;
     isFirstTimeShow = NO;
 
     dictExpanded = [NSMutableDictionary dictionary];
@@ -266,12 +261,18 @@
 {
     [super viewDidAppear:animated];
 
-    self.viewInTransition = NO;
+    DDLogDebug(@"viewDidAppear");
+
+    [self viewIsNotInTransition];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-    self.viewInTransition = YES;
+    [super viewWillDisappear:animated];
+
+    DDLogDebug(@"viewWillDisappear");
+
+    [self viewIsInTransition];
 }
 
 - (void)onTimer
@@ -413,7 +414,7 @@
         }
 
         // Shredding
-        if (self.viewInTransition) {
+        if ([self isViewInTransition]) {
             return;
         }
 
@@ -834,9 +835,9 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
+                                                      DDLogDebug(@"%@", notification.name);
 
-                                                      self.viewInTransition = YES;
+                                                      [self viewIsInTransition];
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance] setCurrentItemList:itemList];
@@ -850,7 +851,7 @@
                                                       }
 
                                                       self.lastContentOffset = 0;
-                                                      self.viewInTransition = NO;
+                                                      [self viewIsNotInTransition];
 
                                                       [[HUDNotification instance] hide];
                                                   }];
@@ -859,7 +860,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
+                                                      DDLogDebug(@"%@", notification.name);
 
                                                       // Check object type and send errors if connection failed
                                                       ItemList *itemList = [notification object];
@@ -876,7 +877,7 @@
                                                       object:nil
                                                        queue:nil
                                                   usingBlock:^(NSNotification *notification) {
-                                                      DDLogVerbose(@"%@", notification.name);
+                                                      DDLogDebug(@"%@", notification.name);
 
                                                       ItemList *itemList = [notification object];
                                                       [[ItemManager instance].currentItemList appendItems:itemList];
@@ -897,30 +898,32 @@
                                                  name:UIApplicationWillTerminateNotification
                                                object:nil];
 
-    [[NSNotificationCenter defaultCenter]
-            addObserverForName:UIApplicationWillEnterForegroundNotification
-                        object:nil
-                         queue:nil
-                    usingBlock:^(NSNotification *notification) {
-                        DDLogVerbose(@"%@", notification.name);
-
-                        self.viewInTransition = NO;
-                    }];
+//    [[NSNotificationCenter defaultCenter]
+//            addObserverForName:UIApplicationWillEnterForegroundNotification
+//                        object:nil
+//                         queue:nil
+//                    usingBlock:^(NSNotification *notification) {
+//                        DDLogVerbose(@"%@", notification.name);
+//
+//                        [self viewIsNotInTransition];
+//                    }];
 
     [[NSNotificationCenter defaultCenter]
             addObserverForName:UIApplicationDidBecomeActiveNotification
                         object:nil
                          queue:nil
                     usingBlock:^(NSNotification *notification) {
-                        DDLogVerbose(@"%@", notification.name);
+                        DDLogDebug(@"%@", notification.name);
+
+                        [self viewIsInTransition];
 
                         if ([[[ItemManager instance] currentItemList] count] > 0) {
                             [self refresh];
                             [self scrollToTop];
-                            [self.collectionView reloadData];
+//                            [self.collectionView reloadData];
                         }
 
-                        self.viewInTransition = NO;
+                        [self viewIsNotInTransition];
                     }];
 
     [[NSNotificationCenter defaultCenter]
@@ -928,9 +931,9 @@
                         object:nil
                          queue:nil
                     usingBlock:^(NSNotification *notification) {
-                        DDLogVerbose(@"%@", notification.name);
+                        DDLogDebug(@"%@", notification.name);
 
-                        self.viewInTransition = YES;
+                        [self viewIsInTransition];
                     }];
 
     [[NSNotificationCenter defaultCenter]
@@ -938,7 +941,9 @@
                         object:nil
                          queue:nil
                     usingBlock:^(NSNotification *notification) {
-                        DDLogVerbose(@"%@", notification.name);
+                        DDLogDebug(@"%@", notification.name);
+
+                        [self viewIsInTransition];
 
                         [[CurrentSession instance] setReadItemIds:[[[ItemManager instance] readItems] getList]];
 
@@ -1092,6 +1097,23 @@
         [cell.viewInternalContentView setNeedsLayout];
         [cell.viewInternalContentView layoutIfNeeded];
     }];
+}
+
+#pragma mark ViewInTransition
+
+- (BOOL)isViewInTransition
+{
+    return self.viewInTransition;
+}
+
+- (void)viewIsInTransition
+{
+    self.viewInTransition = YES;
+}
+
+- (void)viewIsNotInTransition
+{
+    self.viewInTransition = NO;
 }
 
 @end

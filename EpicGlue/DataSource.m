@@ -143,7 +143,7 @@
         [filters addObject:@"no_glue"];
     }
 
-    DDLogInfo(@"%@", [filters componentsJoinedByString:@"|"]);
+    DDLogInfo(@"DataSource: %@", [filters componentsJoinedByString:@"|"]);
 
     return [filters componentsJoinedByString:@"%7C"];
 }

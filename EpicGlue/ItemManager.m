@@ -190,6 +190,8 @@
 
     [self.readItems addHash:item.itemId];
 
+    DDLogDebug(@"Read %@", item.itemId);
+
     [self.dataSource addItemToBlacklist:item];
 
     // Decrement counters
@@ -226,7 +228,7 @@
 
         [[SyncItemClient instance] sync:self.readItems
                               onSuccess:^(JSONResponse *json) {
-                                  DDLogInfo(@"synced read items");
+                                  DDLogDebug(@"Synced read items");
 
                                   for (NSString *hash in synced) {
                                       [self.dataSource removeItemHashFromBlacklist:hash];
@@ -237,7 +239,7 @@
                                   [Analytics event:EVReadItem];
                               }
                               onFailure:^(APIError *error) {
-                                  DDLogInfo(@"failed to sync items");
+                                  DDLogWarn(@"Failed to sync read items");
                               }
                                  notify:nil];
     });
