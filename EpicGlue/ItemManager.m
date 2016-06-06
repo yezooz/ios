@@ -91,13 +91,11 @@
 
 - (void)loadEarlier
 {
-    dispatch_async(self.itemManagerQueue, ^{
-        [self.dataSource setAfter:nil];
-        [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
-        [self load];
+    [self.dataSource setAfter:nil];
+    [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
+    [self load];
 
-        [Analytics event:EVGetNewerItems];
-    });
+    [Analytics event:EVGetNewerItems];
 }
 
 - (void)loadLater
