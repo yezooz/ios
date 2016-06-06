@@ -6,7 +6,6 @@
 //  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-
 #import <ECSlidingViewController/ECSlidingViewController.h>
 #import "AppDelegate.h"
 #import <CocoaLumberjack/CocoaLumberjack.h>
@@ -58,17 +57,18 @@
 
 //    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToItemsScreens) name:ENRegisterByEmailSuccess object:nil];
 
-    if ([um hasCompletedOnboarding]) {
+    [self navigateToItemsScreens];
+
+//    if ([um hasCompletedOnboarding]) {
 //        if ([um isLoggedIn]) {
-        [self navigateToItemsScreens];
+//        [self navigateToItemsScreens];
 //        }
 //        else {
 //            [self navigateToHomeScreen];
 //        }
-
-    } else {
-        self.window.rootViewController = [self setUpNormalRootViewController];
-    }
+//    } else {
+//        self.window.rootViewController = [self setUpNormalRootViewController];
+//    }
 
     // Logout
 //    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToHomeScreen) name:ENLogout object:nil];
