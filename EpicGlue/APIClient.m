@@ -36,7 +36,7 @@
     _manager = [AFHTTPRequestOperationManager manager];
     _manager.requestSerializer = [AFJSONRequestSerializer serializer];
     _manager.requestSerializer.HTTPMethodsEncodingParametersInURI = [NSSet setWithObjects:@"GET", @"HEAD", nil];
-    _manager.requestSerializer.timeoutInterval = 5;
+    _manager.requestSerializer.timeoutInterval = 30;
     _manager.responseSerializer.acceptableContentTypes = [NSSet setWithObjects:@"application/json", @"text/plain", nil];
     if ([[UserManager instance] token] != nil) {
         [_manager.requestSerializer setValue:[[UserManager instance] token] forHTTPHeaderField:@"Token"];
