@@ -87,9 +87,8 @@
 
 - (void)setItem:(Item *)item
 {
-//    DDLogInfo(@"setItem:%@", item.itemId);
-
     _item = item;
+
     [self.labelComment setText:[NSString stringWithFormat:@"(%ld)", (long) item.comments]];
     [self.labelLike setText:[NSString stringWithFormat:@"(%ld)", (long) item.points]];
 
@@ -134,14 +133,16 @@
 
         self.buttonRetry.hidden = YES;
 
-        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
-            weakSelf.buttonPlayVideo.hidden = NO;
-        }                                           failure:^(NSError *error) {
-            DDLogError(@"Fail: %@\nError: %@", urlImage, error);
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage
+                                                    success:^(UIImage *image) {
+                                                        weakSelf.buttonPlayVideo.hidden = NO;
+                                                    }
+                                                    failure:^(NSError *error) {
+                                                        DDLogError(@"Fail: %@\nError: %@", urlImage, error);
 
-            weakSelf.buttonRetry.hidden = NO;
-            weakSelf.buttonPlayVideo.hidden = YES;
-        }];
+                                                        weakSelf.buttonRetry.hidden = NO;
+                                                        weakSelf.buttonPlayVideo.hidden = YES;
+                                                    }];
 
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
         [self.imageView setUserInteractionEnabled:NO];
@@ -168,13 +169,15 @@
             NSURL *urlImage = [NSURL URLWithString:img.URL];
 
             self.buttonRetry.hidden = YES;
-            [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
+            [self.imageView setImageWithProgressIndicatorAndURL:urlImage
+                                                        success:^(UIImage *image) {
 
-            }                                           failure:^(NSError *error) {
-                weakSelf.buttonRetry.hidden = NO;
+                                                        }
+                                                        failure:^(NSError *error) {
+                                                            weakSelf.buttonRetry.hidden = NO;
 
-                DDLogError(@"Fail: %@\nError: %@", urlImage, error);
-            }];
+                                                            DDLogError(@"Fail: %@\nError: %@", urlImage, error);
+                                                        }];
 
             [self.imageView setUserInteractionEnabled:YES];
 
@@ -227,13 +230,15 @@
         NSURL *urlImage = [NSURL URLWithString:img.URL];
 
         self.buttonRetry.hidden = YES;
-        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
-            weakSelf.buttonRetry.hidden = YES;
-            weakSelf.buttonPlayVideo.hidden = NO;
-        }                                           failure:^(NSError *error) {
-            weakSelf.buttonRetry.hidden = NO;
-            weakSelf.buttonPlayVideo.hidden = YES;
-        }];
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage
+                                                    success:^(UIImage *image) {
+                                                        weakSelf.buttonRetry.hidden = YES;
+                                                        weakSelf.buttonPlayVideo.hidden = NO;
+                                                    }
+                                                    failure:^(NSError *error) {
+                                                        weakSelf.buttonRetry.hidden = NO;
+                                                        weakSelf.buttonPlayVideo.hidden = YES;
+                                                    }];
 
     } else if ([_item.media numberOfImages] > 0) {
         Image *img = [_item.media largeImage];
@@ -241,11 +246,13 @@
         NSURL *urlImage = [NSURL URLWithString:img.URL];
 
         self.buttonRetry.hidden = YES;
-        [self.imageView setImageWithProgressIndicatorAndURL:urlImage success:^(UIImage *image) {
-            weakSelf.buttonRetry.hidden = YES;
-        }                                           failure:^(NSError *error) {
-            weakSelf.buttonRetry.hidden = NO;
-        }];
+        [self.imageView setImageWithProgressIndicatorAndURL:urlImage
+                                                    success:^(UIImage *image) {
+                                                        weakSelf.buttonRetry.hidden = YES;
+                                                    }
+                                                    failure:^(NSError *error) {
+                                                        weakSelf.buttonRetry.hidden = NO;
+                                                    }];
     }
     else {
         self.buttonRetry.hidden = YES;
@@ -271,7 +278,6 @@
 
 - (void)attributedLabel:(TTTAttributedLabel *)label didSelectLinkWithURL:(NSURL *)url
 {
-    // by me
     if (self.delegate != nil && [self.delegate respondsToSelector:@selector(clickedURLLink:title:)]) {
         [self.delegate clickedURLLink:url title:self.item.title];
     }
@@ -482,8 +488,7 @@
 
 + (CGFloat)descriptionHeight:(NSMutableAttributedString *)descriptionAttributedString item:(Item *)item cellWidth:(CGFloat)width
 {
-    {
-        // For Description link
+    {   // For Description link
         NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
         NSArray *results = [linkDetector matchesInString:item.itemDescription options:0 range:NSMakeRange(0, [item.itemDescription length])];
 
@@ -494,6 +499,7 @@
             }
         }
     }
+
     CGSize requiredDescHeight = [TTTAttributedLabel sizeThatFitsAttributedString:descriptionAttributedString withConstraints:CGSizeMake(width - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
     return requiredDescHeight.height;
 }
@@ -514,7 +520,6 @@
     /************************************/
     CGFloat titleLabelTop = 0;          // TitleLabel Top Constraint
 
-    // Title Height...
     CGFloat titleHeight = 0;
 
     NSMutableAttributedString *titleAttributedString = nil;
@@ -530,6 +535,7 @@
             titleLabelTop = 5;
         }
     }
+
     /************************************/
     CGFloat timeLabelTop = 5;           // TimeLabel Bottom Constraint
 
@@ -540,7 +546,6 @@
     /************************************/
     CGFloat descriptionLabelTop = 0;        // descriptionLabelTop Top  Constraint
 
-    // Description height...
     CGFloat descriptionHeight = 0;
 
     NSMutableAttributedString *descAttributedString = nil;

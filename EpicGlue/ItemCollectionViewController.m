@@ -956,7 +956,6 @@
 
 - (IBAction)menuButton:(UIBarButtonItem *)sender
 {
-
     if (self.slidingViewController.currentTopViewPosition == ECSlidingViewControllerTopViewPositionCentered) {
         [self.slidingViewController anchorTopViewToLeftAnimated:YES];
     }
@@ -1005,7 +1004,6 @@
     [[ItemManager instance] load];
     [self scrollToTop];
 }
-
 
 - (IBAction)markAllAsRead:(id)sender
 {
@@ -1087,10 +1085,11 @@
     dictExpanded[cell.item.itemId] = @(expand);
 
     [self.collectionView performBatchUpdates:^{
-        [self.collectionView.collectionViewLayout invalidateLayout];
-    }                             completion:^(BOOL finished) {
+                [self.collectionView.collectionViewLayout invalidateLayout];
+            }
+                                  completion:^(BOOL finished) {
 
-    }];
+                                  }];
 
     [UIView animateWithDuration:0.3 animations:^{
         [cell expand:expand];
