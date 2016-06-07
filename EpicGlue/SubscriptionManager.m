@@ -44,7 +44,14 @@
 
 - (void)setNotifications
 {
+    [[NSNotificationCenter defaultCenter] addObserverForName:ENLoggedIn
+                                                      object:nil
+                                                       queue:nil
+                                                  usingBlock:^(NSNotification *notification) {
+                                                      DDLogVerbose(@"%@", notification.name);
 
+                                                      [self fetch];
+                                                  }];
 }
 
 #pragma mark - Fetch Subscriptions

@@ -55,8 +55,6 @@
     [SubscriptionManager instance];
     UserManager *um = [UserManager instance];
 
-//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToItemsScreens) name:ENRegisterByEmailSuccess object:nil];
-
     [self navigateToItemsScreens];
 
 //    if ([um hasCompletedOnboarding]) {
@@ -72,6 +70,11 @@
 
     // Logout
 //    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(navigateToHomeScreen) name:ENLogout object:nil];
+
+    // If logged in
+    if ([um isLoggedIn]) {
+        [[SubscriptionManager instance] fetch];
+    }
 
     // Amplitude
     if ([um isLoggedIn]) {

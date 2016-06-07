@@ -31,6 +31,8 @@
 #import "EmptyViewCell.h"
 #import "UIColor+RGB.h"
 #import "PlanCollectionViewCell.h"
+#import "UserManager.h"
+#import "SubscriptionList.h"
 
 @interface ItemCollectionViewController () <CollectionViewCellDelegate, UISplitViewControllerDelegate, WYPopoverControllerDelegate, ArrowPopViewDelegate, EmptyCellDelegate, RightViewControllerDelegate>
 {
@@ -67,6 +69,7 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+
     isFirstTimeShow = NO;
 
     dictExpanded = [NSMutableDictionary dictionary];
@@ -144,7 +147,7 @@
 
                 [ItemManager instance].selectedTab = SelectedTabUnread;
 
-                [[ItemManager instance] load];
+                [self refresh];
             }
             else {
                 imageViewGlued.hidden = NO;
@@ -160,7 +163,7 @@
 
                 [ItemManager instance].selectedTab = SelectedTabGlued;
 
-                [[ItemManager instance] load];
+                [self refresh];
             }
         }
     }
@@ -277,6 +280,14 @@
 
 - (void)onTimer
 {
+    if (![[UserManager instance] isLoggedIn]) {
+        return;
+    }
+
+    if ([[[SubscriptionManager instance].usersList list] count] == 0) {
+        return;
+    }
+
     [self syncReadItems];
 
     [[SubscriptionManager instance] fetchCounters];
@@ -299,12 +310,21 @@
 
 - (void)refresh
 {
+    if (![[UserManager instance] isLoggedIn]) {
+        return;
+    }
+
+    if ([[[SubscriptionManager instance].usersList list] count] == 0) {
+        return;
+    }
+
     [[ItemManager instance] load];
 }
 
 - (void)loadLatest
 {
     [refreshControl beginRefreshing];
+
     [[ItemManager instance] loadEarlier];
 }
 
@@ -981,7 +1001,7 @@
     [CurrentSession instance].selectedTopBarOption = SelectedTabUnread;
     [self hideSearchBar];
     [ItemManager instance].selectedTab = SelectedTabUnread;
-    [[ItemManager instance] load];
+    [self refresh];
     [self scrollToTop];
 }
 
@@ -1001,7 +1021,7 @@
     [CurrentSession instance].selectedTopBarOption = SelectedTabGlued;
     [self hideSearchBar];
     [ItemManager instance].selectedTab = SelectedTabGlued;
-    [[ItemManager instance] load];
+    [self refresh];
     [self scrollToTop];
 }
 

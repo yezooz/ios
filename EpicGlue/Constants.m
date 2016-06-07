@@ -44,6 +44,7 @@ NSString *const ENRead = @"ENRead";
 NSString *const ENGlued = @"ENGlued";
 NSString *const ENUnglued = @"ENUnglued";
 NSString *const ENRegisteredDevice = @"ENRegisteredDevice";
+NSString *const ENLoggedIn = @"ENLoggedIn";
 NSString *const ENLogout = @"ENLogout";
 NSString *const ENRefreshedProfile = @"ENRefreshedProfile";
 NSString *const ENPaymentsAcknowledged = @"ENPaymentsAcknowledged";

@@ -99,13 +99,8 @@
 
     [self setup];
 
-    // Hide logout Button
     self.buttonLogout.hidden = YES;
-
-    // TableView
     self.tableView.rowHeight = UITableViewAutomaticDimension;
-
-    [[SubscriptionManager instance] fetch];
 }
 
 - (void)viewDidLayoutSubviews

@@ -214,6 +214,8 @@
 
                                                           [[UserClient instance] me];
 
+                                                          [[NSNotificationCenter defaultCenter] postNotificationName:ENLoggedIn object:nil];
+
                                                           DDLogInfo(@"User logged in");
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not RegisterByDeviceIdResponse");

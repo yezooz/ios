@@ -82,6 +82,7 @@ FOUNDATION_EXPORT NSString *const ENRead;
 FOUNDATION_EXPORT NSString *const ENGlued;
 FOUNDATION_EXPORT NSString *const ENUnglued;
 FOUNDATION_EXPORT NSString *const ENRegisteredDevice;
+FOUNDATION_EXPORT NSString *const ENLoggedIn;
 FOUNDATION_EXPORT NSString *const ENLogout;
 FOUNDATION_EXPORT NSString *const ENRefreshedProfile;
 FOUNDATION_EXPORT NSString *const ENPaymentsAcknowledged;
