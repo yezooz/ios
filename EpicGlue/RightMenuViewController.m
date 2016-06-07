@@ -805,21 +805,21 @@
 
 - (void)showSubscribe:(UIGestureRecognizer *)sender
 {
-    DDLogInfo(@"showSubscribe");
+    DDLogDebug(@"showSubscribe");
 
     self.listMode = self.listMode == SubscriptionListModeAdd ? SubscriptionListModeUnread : SubscriptionListModeAdd;
 }
 
 - (void)showManage:(UIGestureRecognizer *)sender
 {
-    DDLogInfo(@"showManage");
+    DDLogDebug(@"showManage");
 
     self.listMode = self.listMode == SubscriptionListModeManage ? SubscriptionListModeUnread : SubscriptionListModeManage;
 }
 
 - (void)showFeedback:(UIGestureRecognizer *)sender
 {
-    DDLogInfo(@"showFeedback");
+    DDLogDebug(@"showFeedback");
 
     FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     [self presentViewController:feedController animated:YES completion:nil];
