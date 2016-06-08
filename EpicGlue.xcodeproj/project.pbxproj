@@ -120,7 +120,6 @@
 		EA320A5D1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = EA320A5B1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld */; };
 		EA320A651AA8CB7C008A3F02 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EA320A641AA8CB7C008A3F02 /* Images.xcassets */; };
 		EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */; };
-		EA320A7F1AA8D5C7008A3F02 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA320A7E1AA8D5C7008A3F02 /* StoreKit.framework */; };
 		EA544EE01AB45F0600B22EF6 /* ItemCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */; };
 		EAD3ACE21B7EFB95007AF0AD /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */; };
 		EADBA31E1C944F9E00319185 /* CommonHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = EADBA31C1C944F9E00319185 /* CommonHeader.m */; };
@@ -362,7 +361,6 @@
 		EA320A6D1AA8CB7C008A3F02 /* EpicGlueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EpicGlueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA320A721AA8CB7C008A3F02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = EpicGlue.entitlements; sourceTree = "<group>"; };
-		EA320A7E1AA8D5C7008A3F02 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemCollectionViewController.h; sourceTree = "<group>"; };
 		EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemCollectionViewController.m; sourceTree = "<group>"; };
 		EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
@@ -385,7 +383,6 @@
 				1C1674211B6A52E900C56305 /* UIKit.framework in Frameworks */,
 				1CB75AC51B57B8E80064A651 /* CoreGraphics.framework in Frameworks */,
 				EAD3ACE21B7EFB95007AF0AD /* MapKit.framework in Frameworks */,
-				EA320A7F1AA8D5C7008A3F02 /* StoreKit.framework in Frameworks */,
 				037C0A0B9DE43A1A83AE6471 /* libPods-EpicGlue.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -740,7 +737,6 @@
 				1C1674221B6A52F000C56305 /* Foundation.framework */,
 				1C1674201B6A52E900C56305 /* UIKit.framework */,
 				1CB75AC41B57B8E80064A651 /* CoreGraphics.framework */,
-				EA320A7E1AA8D5C7008A3F02 /* StoreKit.framework */,
 				042FD058230B4D81F052002B /* libPods-EpicGlue.a */,
 				6A310D7A4739346D4CE4F9BF /* libPods-EpicGlueTests.a */,
 			);
@@ -1025,10 +1021,10 @@
 						DevelopmentTeam = J7L8NRR4XP;
 						SystemCapabilities = {
 							com.apple.InAppPurchase = {
-								enabled = 1;
+								enabled = 0;
 							};
 							com.apple.Maps.iOS = {
-								enabled = 1;
+								enabled = 0;
 							};
 							com.apple.iCloud = {
 								enabled = 1;
