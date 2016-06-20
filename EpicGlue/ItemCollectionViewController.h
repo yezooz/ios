@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "EpicGlue-Swift.h"
 
 @class ItemManager;
 

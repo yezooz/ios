@@ -5,22 +5,16 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <CocoaLumberjack/CocoaLumberjack.h>
 
+static const DDLogLevel ddLogLevel =
+#ifdef DEBUG
+        DDLogLevelAll;
+#else
+DDLogLevelError;
+#endif
 
 @interface Constants : NSObject
-
-#define LoadMoreWhenLessThan 30
-
-#define Instagram @"instagram"
-#define Twitter @"twitter"
-#define ProductHunt @"product_hunt"
-#define Kickstarter @"kickstarter"
-#define HackerNews @"hacker_news"
-#define Reddit @"reddit"
-#define Tumblr @"tumblr"
-#define Facebook @"fb"
-#define YouTube @"yt"
-#define RSS @"rss"
 
 typedef NS_ENUM(NSInteger, SelectedTab)
 {

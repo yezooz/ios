@@ -11,7 +11,6 @@
 #import "ItemList.h"
 #import "ItemManager.h"
 #import "CollectionViewCell.h"
-#import "Settings.h"
 #import "WebViewController.h"
 #import "ECSlidingViewController.h"
 #import "UIViewController+ECSlidingViewController.h"
@@ -371,7 +370,7 @@
     cell.buttonAvatarName.tag = indexPath.item;
     cell.indexPath = indexPath;
 
-    ItemColors *color = [Settings colorForServiceName:cell.item.service];
+    ItemColors *color = [Settings colorsForService:cell.item.service];
     cell.viewInternalContentView.backgroundColor = color.background;
     cell.colorView.backgroundColor = color.buttonNormal;
     cell.linkView.backgroundColor = color.buttonNormal;
@@ -586,7 +585,7 @@
 
             NSMutableAttributedString *descAttributedString = nil;
 
-            if (![item.itemDescription isEqual:[NSNull null]]) {
+            if (![item.desc isEqual:[NSNull null]]) {
                 UIFont *font = [UIFont fontWithName:@"AvenirNext-Regular" size:16];
 
                 NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
@@ -605,7 +604,7 @@
                 paragraphStyle.hyphenationFactor = 0;
                 paragraphStyle.defaultTabInterval = 0;
 
-                descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.itemDescription attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+                descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.desc attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
 
                 CGSize requiredDescHeight = [TTTAttributedLabel sizeThatFitsAttributedString:descAttributedString withConstraints:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
                 descriptionHeight = requiredDescHeight.height;
@@ -619,7 +618,7 @@
                     linkAttributedDesc[(NSString *) kCTFontAttributeName] = [UIFont boldSystemFontOfSize:12];
 
                     NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
-                    NSArray *results = [linkDetector matchesInString:item.itemDescription options:0 range:NSMakeRange(0, [item.itemDescription length])];
+                    NSArray *results = [linkDetector matchesInString:item.desc options:0 range:NSMakeRange(0, [item.desc length])];
 
                     for (NSTextCheckingResult *result in results) {
 
@@ -629,7 +628,7 @@
                     }
                 }
 
-                if ([item.itemDescription length]) {
+                if ([item.desc length]) {
                     descriptionLabelTop = 5;
                 }
             }
@@ -729,7 +728,7 @@
     searchBarNav.text = name;
 }
 
-- (void)clickedServiceName:(NSString *)service
+- (void)clickedServiceName:(Service)service
 {
     [self setShowSearchBar];
     searchBarNav.text = service;

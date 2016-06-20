@@ -4,7 +4,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "Settings.h"
 #import "Notification.h"
 
 @class UIView;

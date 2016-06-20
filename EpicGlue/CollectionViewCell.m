@@ -10,7 +10,6 @@
 #import "MHFacebookImageViewer.h"
 #import "UIImageView+MHFacebookImageViewer.h"
 #import "UIImageView+XLProgressIndicator.h"
-#import "Settings.h"
 #import "Media.h"
 #import "Image.h"
 #import "ItemColors.h"
@@ -98,8 +97,8 @@
         [self.labelTitle setText:@""];
     }
 
-    if (![item.itemDescription isEqual:[NSNull null]]) {
-        [self.labelDescription setText:item.itemDescription];
+    if (![item.desc isEqual:[NSNull null]]) {
+        [self.labelDescription setText:item.desc];
     } else {
         [self.labelDescription setText:@""];
     }
@@ -435,7 +434,7 @@
     linkAttributedTitle[(NSString *) kCTForegroundColorAttributeName] = [UIColor menuDarkFont];
     linkAttributedTitle[(NSString *) kCTUnderlineStyleAttributeName] = @YES;
 
-    ItemColors *colors = [Settings colorForServiceName:item.service];
+    ItemColors *colors = [Settings colorsForService:item.service];
     linkAttributedTitle[NSUnderlineColorAttributeName] = colors.buttonNormal;
     linkAttributedTitle[NSUnderlineStyleAttributeName] = @3;
 
@@ -490,7 +489,7 @@
 {
     {   // For Description link
         NSDataDetector *linkDetector = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
-        NSArray *results = [linkDetector matchesInString:item.itemDescription options:0 range:NSMakeRange(0, [item.itemDescription length])];
+        NSArray *results = [linkDetector matchesInString:item.desc options:0 range:NSMakeRange(0, [item.desc length])];
 
         for (NSTextCheckingResult *result in results) {
 
@@ -550,14 +549,14 @@
 
     NSMutableAttributedString *descAttributedString = nil;
 
-    if (![item.itemDescription isEqual:[NSNull null]]) {
+    if (![item.desc isEqual:[NSNull null]]) {
         UIFont *font = [self AvenirNext_Regular_16];
         NSMutableParagraphStyle *paragraphStyle = [self paragraphStyleFormat:font];
 
-        descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.itemDescription attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+        descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.desc attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
         descriptionHeight = [self descriptionHeight:descAttributedString item:item cellWidth:cellWidth];
 
-        if ([item.itemDescription length]) {
+        if ([item.desc length]) {
             descriptionLabelTop = 5;
         }
     }

@@ -5,9 +5,11 @@
 //  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
+
 #import <UIKit/UIKit.h>
-#import "Item.h"
 #import "TTTAttributedLabel.h"
+#import "EpicGlue-Swift.h"
+
 
 @class CollectionViewCell;
 
@@ -23,7 +25,7 @@
 
 - (void)clickAuthor:(NSString *)name;
 
-- (void)clickedServiceName:(NSString *)service;
+- (void)clickedServiceName:(Service)service;
 
 - (void)clickedAtBottomMenu:(CollectionViewCell *)cell isOpen:(BOOL)isOpen;
 

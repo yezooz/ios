@@ -5,7 +5,8 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "Settings.h"
+#import "EpicGlue-Swift.h"
+#import "Constants.h"
 
 @interface CurrentSession : NSObject
 

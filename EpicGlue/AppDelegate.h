@@ -10,6 +10,7 @@
 #import <CoreData/CoreData.h>
 #import <ECSlidingViewController/ECSlidingViewController.h>
 #import "RightMenuViewController.h"
+#import "EpicGlue-Swift.h"
 
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate, UISplitViewControllerDelegate>
