@@ -6,8 +6,6 @@
 //  Copyright © 2016 Only Epic Apps. All rights reserved.
 //
 
-@import Media
-
 import Foundation
 
 class Item {
@@ -18,34 +16,27 @@ class Item {
     let itemType: ItemType
     let mediaType: MediaType
     let service: Service
+    let title: String?
+    let description: String?
+    let url: String
+    let urlIn: String?
+    let urlExt: String?
+    let tags: [String]?
+    let isRead: Bool
+    let isGlued: Bool
+    let location: Location?
+    let points: Int?
+    let comments: Int?
+    let subs: [Int]
+    let createdAt: Date
+    let updatedAt: Date
     
     init(json: [String : AnyObject]) {
         self.itemId = json["id"] as! String
-        
+        self.author = json["author"] as! String
+    }
+
+    func getSourceDescription() -> String {
+        return ""
     }
 }
-
-//@property(readonly) NSString *itemId;
-//@property(readonly) NSString *author;
-//@property(readonly) Media *authorMedia;
-//@property(readonly) Media *media;
-//@property(readonly) NSString *itemType;
-//@property(readonly) NSString *mediaType;
-//@property(readonly) NSString *service;
-//@property(readonly) NSString *title;
-//@property(readonly) NSString *itemDescription;
-//@property(readonly) NSString *url;
-//@property(readonly) NSString *urlIn;
-//@property(readonly) NSString *urlExt;
-//@property(readonly) NSArray *tags;
-//@property(nonatomic) BOOL isRead;
-//@property(nonatomic) BOOL isGlued;
-//@property(readonly) Location *location;
-//@property(readonly) NSInteger points;
-//@property(readonly) NSInteger comments;
-//@property(readonly) NSArray *subs;
-//@property(readonly) NSDate *contentCreatedAt;
-//@property(readonly) NSDate *createdAt;
-//@property(readonly) NSDate *updatedAt;
-//
-//- (NSString *)getSourceDescription;

@@ -304,6 +304,7 @@
 		62DD2A941123347616850412 /* Item.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Item.h; sourceTree = "<group>"; };
 		62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DateParser.m; sourceTree = "<group>"; };
 		62DD2AA7C439FAC75862C447 /* UserSocialProfile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserSocialProfile.m; sourceTree = "<group>"; };
+		62DD2AB9F250879E29A5D310 /* EpicGlue-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "EpicGlue-Bridging-Header.h"; sourceTree = "<group>"; };
 		62DD2AE012C54907895F5E0C /* ServiceUserInfo.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceUserInfo.m; sourceTree = "<group>"; };
 		62DD2B048D032FCF6A706E4A /* NSDateFormatter+Custom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDateFormatter+Custom.h"; sourceTree = "<group>"; };
 		62DD2B1EEE9B88EF9A5D4D0E /* Video.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Video.h; sourceTree = "<group>"; };
@@ -364,7 +365,6 @@
 		EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = EpicGlue.entitlements; sourceTree = "<group>"; };
 		EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemCollectionViewController.h; sourceTree = "<group>"; };
 		EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemCollectionViewController.m; sourceTree = "<group>"; };
-		EA9863B51D17BDA60019008A /* EpicGlue-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "EpicGlue-Bridging-Header.h"; sourceTree = "<group>"; };
 		EA9863B61D17BDA60019008A /* Item.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Item.swift; sourceTree = "<group>"; };
 		EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		EADBA31B1C944F9E00319185 /* CommonHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommonHeader.h; sourceTree = "<group>"; };
@@ -786,6 +786,7 @@
 				EA320A541AA8CB7C008A3F02 /* Supporting Files */,
 				62DD2C307B14E701E1AB90EB /* Localizable.strings */,
 				62DD20E1BF00C03C6BF1C9C0 /* Common */,
+				62DD2AB9F250879E29A5D310 /* EpicGlue-Bridging-Header.h */,
 			);
 			path = EpicGlue;
 			sourceTree = "<group>";
@@ -862,7 +863,6 @@
 				62DD234D84405AAFE0F872E7 /* Model.m */,
 				62DD25A95D0E2B3F8538AFAB /* Model.h */,
 				62DD2091E3695603F4782373 /* Services */,
-				EA9863B51D17BDA60019008A /* EpicGlue-Bridging-Header.h */,
 			);
 			name = Model;
 			sourceTree = "<group>";
