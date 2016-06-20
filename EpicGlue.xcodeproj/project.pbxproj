@@ -121,6 +121,7 @@
 		EA320A651AA8CB7C008A3F02 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EA320A641AA8CB7C008A3F02 /* Images.xcassets */; };
 		EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */; };
 		EA544EE01AB45F0600B22EF6 /* ItemCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */; };
+		EA9863B71D17BDA60019008A /* Item.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9863B61D17BDA60019008A /* Item.swift */; };
 		EAD3ACE21B7EFB95007AF0AD /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */; };
 		EADBA31E1C944F9E00319185 /* CommonHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = EADBA31C1C944F9E00319185 /* CommonHeader.m */; };
 		EADBA31F1C944F9E00319185 /* CommonHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = EADBA31D1C944F9E00319185 /* CommonHeader.xib */; };
@@ -363,6 +364,8 @@
 		EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = EpicGlue.entitlements; sourceTree = "<group>"; };
 		EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemCollectionViewController.h; sourceTree = "<group>"; };
 		EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemCollectionViewController.m; sourceTree = "<group>"; };
+		EA9863B51D17BDA60019008A /* EpicGlue-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "EpicGlue-Bridging-Header.h"; sourceTree = "<group>"; };
+		EA9863B61D17BDA60019008A /* Item.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Item.swift; sourceTree = "<group>"; };
 		EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		EADBA31B1C944F9E00319185 /* CommonHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommonHeader.h; sourceTree = "<group>"; };
 		EADBA31C1C944F9E00319185 /* CommonHeader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CommonHeader.m; sourceTree = "<group>"; };
@@ -827,6 +830,7 @@
 			children = (
 				62DD2A941123347616850412 /* Item.h */,
 				62DD269137479F5DC486E92B /* Item.m */,
+				EA9863B61D17BDA60019008A /* Item.swift */,
 				62DD25D44366DB7E88594E3B /* Source.m */,
 				62DD2C3F449B3B4E49E9DFB3 /* Source.h */,
 				62DD20372E7625EE80EC68AD /* Subscription.m */,
@@ -858,6 +862,7 @@
 				62DD234D84405AAFE0F872E7 /* Model.m */,
 				62DD25A95D0E2B3F8538AFAB /* Model.h */,
 				62DD2091E3695603F4782373 /* Services */,
+				EA9863B51D17BDA60019008A /* EpicGlue-Bridging-Header.h */,
 			);
 			name = Model;
 			sourceTree = "<group>";
@@ -1013,6 +1018,7 @@
 		EA320A491AA8CB7C008A3F02 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				LastSwiftUpdateCheck = 0730;
 				LastUpgradeCheck = 0720;
 				ORGANIZATIONNAME = "Only Epic Apps";
 				TargetAttributes = {
@@ -1727,6 +1733,7 @@
 				62DD2D4CCB4DB3227FFC7680 /* ItemHashList.m in Sources */,
 				62DD202CCA0335EC45D7D8FD /* ItemList.m in Sources */,
 				62DD2B26846A915D5B6C9696 /* ItemManager.m in Sources */,
+				EA9863B71D17BDA60019008A /* Item.swift in Sources */,
 				62DD268F6CA6BD9930722C26 /* DataSource.m in Sources */,
 				62DD2A80F428F21896D02AE1 /* Filter.m in Sources */,
 				62DD28B30D469E30851EECBB /* UserManager.m in Sources */,
@@ -1875,6 +1882,7 @@
 			baseConfigurationReference = B9EFAAFDCD150AD4F07040FF /* Pods-EpicGlue.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = EpicGlue/EpicGlue.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -1885,6 +1893,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.onlyepicapps.epicglue;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "EpicGlue/EpicGlue-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				USER_HEADER_SEARCH_PATHS = "\"${PROJECT_DIR}/Pods\"/**";
 			};
 			name = Debug;
@@ -1894,6 +1904,7 @@
 			baseConfigurationReference = CF4FD39A12E24FC76A65EA6F /* Pods-EpicGlue.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = EpicGlue/EpicGlue.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -1904,6 +1915,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.onlyepicapps.epicglue;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "EpicGlue/EpicGlue-Bridging-Header.h";
 				USER_HEADER_SEARCH_PATHS = "\"${PROJECT_DIR}/Pods\"/**";
 				VALID_ARCHS = "arm64 armv7 armv7s";
 			};
