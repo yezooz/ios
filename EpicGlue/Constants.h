@@ -16,35 +16,6 @@ DDLogLevelError;
 
 @interface Constants : NSObject
 
-typedef NS_ENUM(NSInteger, SelectedTab)
-{
-    SelectedTabUnread,
-    SelectedTabGlued
-};
-
-typedef NS_ENUM(NSInteger, MediaSize)
-{
-    MediaSizeSmall,
-    MediaSizeMedium,
-    MediaSizeLarge,
-    MediaSizeUnknown
-};
-
-typedef NS_ENUM(NSInteger, SelectedServiceAction)
-{
-    SelectedServiceActionSubscribe,
-    SelectedServiceActionUnsubscribe,
-    SelectedServiceActionDisconnect
-};
-
-typedef NS_ENUM(NSInteger, SubscriptionListMode)
-{
-    SubscriptionListModeUnread,
-    SubscriptionListModeGlued,
-    SubscriptionListModeManage,
-    SubscriptionListModeAdd
-};
-
 FOUNDATION_EXPORT NSString *const AnalyticsTokenAmplitude;
 FOUNDATION_EXPORT NSString *const ApiServer;
 FOUNDATION_EXPORT NSString *const ApiVersion;

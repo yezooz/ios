@@ -6,7 +6,7 @@
 import Foundation
 import UIKit
 
-class Settings {
+struct Settings {
     static func colorsForService(service: Service) -> ItemColors {
         let baseColor = Settings.baseColorForService(service)
 

@@ -56,7 +56,6 @@
 		62DD2344908DEA64643E7C33 /* ProductHuntService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2EED55217CD1B6FB4170 /* ProductHuntService.m */; };
 		62DD23646EFD645E42DDB395 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23CA17372D1D7275FB2D /* Settings.swift */; };
 		62DD236D3E1C69D9AF9CAE3F /* SyncItemClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */; };
-		62DD2370AC549113C78B4AB7 /* Helpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2165778231B42572A560 /* Helpers.m */; };
 		62DD239273058875F1EBC399 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23CA17372D1D7275FB2D /* Settings.swift */; };
 		62DD23B9B166ACFDDAC81EB0 /* ServiceUserInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AE012C54907895F5E0C /* ServiceUserInfo.m */; };
 		62DD23EB86A5CADD236A0968 /* ItemType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2ED9BA0B3C066ACC9315 /* ItemType.swift */; };
@@ -64,7 +63,6 @@
 		62DD23FB19B52A39A9F4FC99 /* ItemType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2ED9BA0B3C066ACC9315 /* ItemType.swift */; };
 		62DD24225B221ED525F88689 /* Subscription.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20372E7625EE80EC68AD /* Subscription.m */; };
 		62DD251801E5BA788C7C0DC8 /* SubscriptionList.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25433BE0AB650343EBF0 /* SubscriptionList.m */; };
-		62DD2602FB436D79A593A76E /* ItemColors.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28ADDAB640CE57485E79 /* ItemColors.m */; };
 		62DD263D13672850EAF16B2A /* SubscriptionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A280E906245AFC0B591 /* SubscriptionManager.m */; };
 		62DD264F555920EF7AC2C7D2 /* CurrentSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD201DA1A4E4F939A748BF /* CurrentSession.m */; };
 		62DD2664127FC8B59314F70B /* Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD268A606A84267E4A266B /* Service.swift */; };
@@ -85,7 +83,6 @@
 		62DD299633436992AD043E16 /* Token.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2B9E52F412AD9D750395 /* Token.m */; };
 		62DD29E0709B8CB5ECCCC268 /* Video.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A6C759800E0AAE03D4E /* Video.m */; };
 		62DD2A408A9819F3F56A9120 /* Media.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22AA73AD7AC021D24C0A /* Media.m */; };
-		62DD2A52CA201E85710BC5CE /* SelectedService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD290DB17CCA49DAB6D0F9 /* SelectedService.m */; };
 		62DD2A63B8F222EEE62EDE27 /* APIError.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DCBD4B806ECC9E2D49D /* APIError.m */; };
 		62DD2A80F428F21896D02AE1 /* Filter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2FD3F6CD6319686F6394 /* Filter.m */; };
 		62DD2A99C76DF5D41E203276 /* LoginByEmailRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A0F3C00A84D1D3F5628 /* LoginByEmailRequest.m */; };
@@ -95,7 +92,6 @@
 		62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25602907F8E76100065D /* JSONResponse.m */; };
 		62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */; };
 		62DD2B9E62EEB8BDAD31EB46 /* UIColor+EG.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21330248DD2B77389534 /* UIColor+EG.m */; };
-		62DD2B9FC290A7D1A447B828 /* DateParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */; };
 		62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A045511FFC14FC2B838 /* Constants.m */; };
 		62DD2CD291118121F4A92625 /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25B3DC9D15EBEE9C9808 /* Counter.m */; };
 		62DD2D07CFDD7CBE5586F5DE /* TwitterService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2750657C3417A06EF8A0 /* TwitterService.m */; };
@@ -126,6 +122,16 @@
 		EA320A651AA8CB7C008A3F02 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EA320A641AA8CB7C008A3F02 /* Images.xcassets */; };
 		EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */; };
 		EA544EE01AB45F0600B22EF6 /* ItemCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */; };
+		EA82F3911D193BFA00EF1328 /* DateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F3901D193BFA00EF1328 /* DateParser.swift */; };
+		EA82F3921D193BFA00EF1328 /* DateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F3901D193BFA00EF1328 /* DateParser.swift */; };
+		EA82F3941D193E3F00EF1328 /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F3931D193E3F00EF1328 /* Helpers.swift */; };
+		EA82F3951D193E3F00EF1328 /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F3931D193E3F00EF1328 /* Helpers.swift */; };
+		EA82F3971D193F1B00EF1328 /* Common.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F3961D193F1B00EF1328 /* Common.swift */; };
+		EA82F3981D193F1B00EF1328 /* Common.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F3961D193F1B00EF1328 /* Common.swift */; };
+		EA82F39A1D19418000EF1328 /* ItemColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F3991D19418000EF1328 /* ItemColors.swift */; };
+		EA82F39B1D19418000EF1328 /* ItemColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F3991D19418000EF1328 /* ItemColors.swift */; };
+		EA82F39D1D19423F00EF1328 /* SelectedService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F39C1D19423F00EF1328 /* SelectedService.swift */; };
+		EA82F39E1D19423F00EF1328 /* SelectedService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA82F39C1D19423F00EF1328 /* SelectedService.swift */; };
 		EA9863B71D17BDA60019008A /* Item.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9863B61D17BDA60019008A /* Item.swift */; };
 		EAD3ACE21B7EFB95007AF0AD /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */; };
 		EADBA31E1C944F9E00319185 /* CommonHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = EADBA31C1C944F9E00319185 /* CommonHeader.m */; };
@@ -216,7 +222,6 @@
 		62DD21035E6AEEC8C0C9C1C0 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = EpicGlue/AppDelegate.h; sourceTree = "<group>"; };
 		62DD21330248DD2B77389534 /* UIColor+EG.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+EG.m"; sourceTree = "<group>"; };
 		62DD2153CC135B6F5A0964A5 /* Payload.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Payload.h; sourceTree = "<group>"; };
-		62DD2165778231B42572A560 /* Helpers.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Helpers.m; sourceTree = "<group>"; };
 		62DD21C1FE415BB79AAFD6CA /* SyncItemClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SyncItemClient.h; sourceTree = "<group>"; };
 		62DD21C72287A4C5286C4FFA /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
 		62DD21C7EAE444584048BD82 /* RegisterByDeviceIdRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterByDeviceIdRequest.h; sourceTree = "<group>"; };
@@ -253,7 +258,6 @@
 		62DD25A95D0E2B3F8538AFAB /* Model.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Model.h; sourceTree = "<group>"; };
 		62DD25B3DC9D15EBEE9C9808 /* Counter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Counter.m; sourceTree = "<group>"; };
 		62DD25D44366DB7E88594E3B /* Source.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Source.m; sourceTree = "<group>"; };
-		62DD25DF3F1254F03AEAA102 /* Helpers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Helpers.h; sourceTree = "<group>"; };
 		62DD25FD829BEAB78A13C9E8 /* ServiceUserInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceUserInfo.h; sourceTree = "<group>"; };
 		62DD26129BA8ED3C45EAE56D /* ItemClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemClient.h; sourceTree = "<group>"; };
 		62DD2639E588E04D406E1103 /* JSONResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSONResponse.h; sourceTree = "<group>"; };
@@ -284,10 +288,8 @@
 		62DD2890D451889A18F92AA5 /* ServiceCategory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceCategory.m; sourceTree = "<group>"; };
 		62DD289E4D48A7DEC3276E00 /* ConnectResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectResponse.h; sourceTree = "<group>"; };
 		62DD28A56E1396D74E001EE4 /* UnsubscribeResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UnsubscribeResponse.m; sourceTree = "<group>"; };
-		62DD28ADDAB640CE57485E79 /* ItemColors.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemColors.m; sourceTree = "<group>"; };
 		62DD28D856792FB2E320C9E7 /* Request.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Request.h; sourceTree = "<group>"; };
 		62DD28FCB80C31FAA1E6450F /* UserStat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserStat.h; sourceTree = "<group>"; };
-		62DD290DB17CCA49DAB6D0F9 /* SelectedService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SelectedService.m; sourceTree = "<group>"; };
 		62DD291B51271B323D108703 /* Subscription.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Subscription.h; sourceTree = "<group>"; };
 		62DD291F44CEE426944C013A /* ServiceCategory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceCategory.h; sourceTree = "<group>"; };
 		62DD296A8946F632B6BD605C /* Notification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Notification.h; sourceTree = "<group>"; };
@@ -303,14 +305,12 @@
 		62DD2A487DC8E500B68C29F7 /* SubscribeRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscribeRequest.h; sourceTree = "<group>"; };
 		62DD2A6C759800E0AAE03D4E /* Video.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Video.m; sourceTree = "<group>"; };
 		62DD2A848C59D16F17EA77C6 /* SubscribeRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscribeRequest.m; sourceTree = "<group>"; };
-		62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DateParser.m; sourceTree = "<group>"; };
 		62DD2AA7C439FAC75862C447 /* UserSocialProfile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserSocialProfile.m; sourceTree = "<group>"; };
 		62DD2AB9F250879E29A5D310 /* EpicGlue-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "EpicGlue-Bridging-Header.h"; sourceTree = "<group>"; };
 		62DD2AE012C54907895F5E0C /* ServiceUserInfo.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceUserInfo.m; sourceTree = "<group>"; };
 		62DD2B048D032FCF6A706E4A /* NSDateFormatter+Custom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDateFormatter+Custom.h"; sourceTree = "<group>"; };
 		62DD2B1EEE9B88EF9A5D4D0E /* Video.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Video.h; sourceTree = "<group>"; };
 		62DD2B36737E6AF3A7361B5B /* RefreshProfileRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RefreshProfileRequest.m; sourceTree = "<group>"; };
-		62DD2B598B68099D3CCBEE35 /* ItemColors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemColors.h; sourceTree = "<group>"; };
 		62DD2B9E52F412AD9D750395 /* Token.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Token.m; sourceTree = "<group>"; };
 		62DD2BCBBD9A2C65C24A14B4 /* HUDErrorNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HUDErrorNotification.h; sourceTree = "<group>"; };
 		62DD2BD9A1D317D50975D84E /* ItemList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemList.m; sourceTree = "<group>"; };
@@ -338,8 +338,6 @@
 		62DD2F4C6D1CC1A2D498D358 /* UserClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserClient.m; sourceTree = "<group>"; };
 		62DD2F4FDB9198F6F99A43AB /* Service.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Service.m; sourceTree = "<group>"; };
 		62DD2F5F3BC6C20988E70BAA /* ConnectableService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectableService.h; sourceTree = "<group>"; };
-		62DD2F87EF4F01C5DBF59DAA /* SelectedService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelectedService.h; sourceTree = "<group>"; };
-		62DD2F8C788136BA6CD2FA0A /* DateParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DateParser.h; sourceTree = "<group>"; };
 		62DD2F8DA7D5436F152468F6 /* ItemManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemManager.m; sourceTree = "<group>"; };
 		62DD2FD3F6CD6319686F6394 /* Filter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Filter.m; sourceTree = "<group>"; };
 		6A310D7A4739346D4CE4F9BF /* libPods-EpicGlueTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-EpicGlueTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -368,6 +366,11 @@
 		EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = EpicGlue.entitlements; sourceTree = "<group>"; };
 		EA544EDE1AB45F0600B22EF6 /* ItemCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemCollectionViewController.h; sourceTree = "<group>"; };
 		EA544EDF1AB45F0600B22EF6 /* ItemCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemCollectionViewController.m; sourceTree = "<group>"; };
+		EA82F3901D193BFA00EF1328 /* DateParser.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DateParser.swift; sourceTree = "<group>"; };
+		EA82F3931D193E3F00EF1328 /* Helpers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
+		EA82F3961D193F1B00EF1328 /* Common.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Common.swift; sourceTree = "<group>"; };
+		EA82F3991D19418000EF1328 /* ItemColors.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ItemColors.swift; sourceTree = "<group>"; };
+		EA82F39C1D19423F00EF1328 /* SelectedService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SelectedService.swift; sourceTree = "<group>"; };
 		EA9863B61D17BDA60019008A /* Item.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Item.swift; sourceTree = "<group>"; };
 		EAD3ACE11B7EFB95007AF0AD /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		EADBA31B1C944F9E00319185 /* CommonHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommonHeader.h; sourceTree = "<group>"; };
@@ -703,22 +706,19 @@
 		62DD2F870EAB667B17D182F2 /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				62DD2F8C788136BA6CD2FA0A /* DateParser.h */,
-				62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */,
 				62DD242FBF5A6415C32AD58D /* Analytics.m */,
 				62DD26BB4C881F47DD8FBDC8 /* Analytics.h */,
 				62DD2A045511FFC14FC2B838 /* Constants.m */,
 				62DD21C72287A4C5286C4FFA /* Constants.h */,
-				62DD2165778231B42572A560 /* Helpers.m */,
-				62DD25DF3F1254F03AEAA102 /* Helpers.h */,
-				62DD28ADDAB640CE57485E79 /* ItemColors.m */,
-				62DD2B598B68099D3CCBEE35 /* ItemColors.h */,
-				62DD290DB17CCA49DAB6D0F9 /* SelectedService.m */,
-				62DD2F87EF4F01C5DBF59DAA /* SelectedService.h */,
+				EA82F3991D19418000EF1328 /* ItemColors.swift */,
 				62DD2EA30278A21BC3D9A79A /* MediaType.swift */,
 				62DD268A606A84267E4A266B /* Service.swift */,
 				62DD2ED9BA0B3C066ACC9315 /* ItemType.swift */,
 				62DD23CA17372D1D7275FB2D /* Settings.swift */,
+				EA82F3901D193BFA00EF1328 /* DateParser.swift */,
+				EA82F3931D193E3F00EF1328 /* Helpers.swift */,
+				EA82F3961D193F1B00EF1328 /* Common.swift */,
+				EA82F39C1D19423F00EF1328 /* SelectedService.swift */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -1682,13 +1682,13 @@
 				1CBA217E1B678694004BB32B /* MHFacebookImageViewer.m in Sources */,
 				1CBD54CE1B6B51AB008B95EB /* PopViewController.m in Sources */,
 				1CC0889F1B58C4CC004EE41A /* RightMenuViewCell.m in Sources */,
-				62DD2B9FC290A7D1A447B828 /* DateParser.m in Sources */,
 				62DD2B41675970152A4E56DD /* AppDelegate.m in Sources */,
 				1CC000071B6A156000EADF09 /* UIImageView+XLProgressIndicator.m in Sources */,
 				1CB75A731B578D4E0064A651 /* WebViewController.m in Sources */,
 				1CB828061BC531D1006FE157 /* PayViewController.m in Sources */,
 				EADBA31E1C944F9E00319185 /* CommonHeader.m in Sources */,
 				62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */,
+				EA82F3971D193F1B00EF1328 /* Common.swift in Sources */,
 				62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */,
 				62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */,
 				85F10E501C86F043003C6B88 /* PlanCollectionViewCell.m in Sources */,
@@ -1696,6 +1696,7 @@
 				62DD210F203E869300FF9D85 /* APIClient.m in Sources */,
 				62DD206DC3C03D23160D52EE /* ItemClient.m in Sources */,
 				62DD236D3E1C69D9AF9CAE3F /* SyncItemClient.m in Sources */,
+				EA82F39D1D19423F00EF1328 /* SelectedService.swift in Sources */,
 				1C5776B61BCF7DC7006A6D39 /* NJKWebViewProgress.m in Sources */,
 				62DD2D4D8C36AE015E819599 /* HUDNotification.m in Sources */,
 				62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */,
@@ -1716,6 +1717,7 @@
 				62DD298985DD134041FCB7FC /* UnsubscribeResponse.m in Sources */,
 				62DD22483B21267D84744C33 /* UnsubscribeRequest.m in Sources */,
 				62DD2DDB24A7BF4E9EF655FE /* SubscribeResponse.m in Sources */,
+				EA82F3941D193E3F00EF1328 /* Helpers.swift in Sources */,
 				62DD2E6FEA494987254F4782 /* SubscribeRequest.m in Sources */,
 				85ED82381C688191002D2A9E /* NavigationBar.m in Sources */,
 				62DD2ED95D70A8B94D0556C0 /* RegisterByEmailRequest.m in Sources */,
@@ -1726,9 +1728,8 @@
 				62DD21EE823703245641A999 /* LoginByEmailResponse.m in Sources */,
 				62DD2A99C76DF5D41E203276 /* LoginByEmailRequest.m in Sources */,
 				62DD231A21390321CA131BD4 /* RegisterByDeviceIdRequest.m in Sources */,
+				EA82F3911D193BFA00EF1328 /* DateParser.swift in Sources */,
 				62DD23128BBF0B7BC29E2F39 /* RegisterByDeviceIdResponse.m in Sources */,
-				62DD2370AC549113C78B4AB7 /* Helpers.m in Sources */,
-				62DD2602FB436D79A593A76E /* ItemColors.m in Sources */,
 				62DD2D4CCB4DB3227FFC7680 /* ItemHashList.m in Sources */,
 				62DD202CCA0335EC45D7D8FD /* ItemList.m in Sources */,
 				62DD2B26846A915D5B6C9696 /* ItemManager.m in Sources */,
@@ -1739,7 +1740,7 @@
 				62DD263D13672850EAF16B2A /* SubscriptionManager.m in Sources */,
 				62DD251801E5BA788C7C0DC8 /* SubscriptionList.m in Sources */,
 				62DD2CD291118121F4A92625 /* Counter.m in Sources */,
-				62DD2A52CA201E85710BC5CE /* SelectedService.m in Sources */,
+				EA82F39A1D19418000EF1328 /* ItemColors.swift in Sources */,
 				62DD2EE6BA892ADC3CCCA3C4 /* InstagramService.m in Sources */,
 				62DD2D6AC21083DA1050E725 /* RedditService.m in Sources */,
 				62DD2D07CFDD7CBE5586F5DE /* TwitterService.m in Sources */,
@@ -1762,6 +1763,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EA82F3981D193F1B00EF1328 /* Common.swift in Sources */,
+				EA82F3921D193BFA00EF1328 /* DateParser.swift in Sources */,
+				EA82F3951D193E3F00EF1328 /* Helpers.swift in Sources */,
+				EA82F39B1D19418000EF1328 /* ItemColors.swift in Sources */,
+				EA82F39E1D19423F00EF1328 /* SelectedService.swift in Sources */,
 				62DD2700456C85A8F0C51500 /* TestUserManager.m in Sources */,
 				62DD210837BE1D444EFC28DA /* MediaType.swift in Sources */,
 				62DD2664127FC8B59314F70B /* Service.swift in Sources */,
