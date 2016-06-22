@@ -18,6 +18,7 @@ target 'EpicGlue' do
   pod 'Fabric'
   pod 'Crashlytics'
   pod 'IAPHelper'
+  pod 'ARAnalytics', :subspecs => ['GoogleAnalytics', 'Amplitude']
 end
 
 target 'EpicGlueTests' do

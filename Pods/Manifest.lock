@@ -21,6 +21,13 @@ PODS:
     - AFNetworking/NSURLConnection
     - AFNetworking/NSURLSession
   - Amplitude-iOS (3.7.0)
+  - ARAnalytics/Amplitude (3.9.1):
+    - Amplitude-iOS
+    - ARAnalytics/CoreIOS
+  - ARAnalytics/CoreIOS (3.9.1)
+  - ARAnalytics/GoogleAnalytics (3.9.1):
+    - ARAnalytics/CoreIOS
+    - GoogleAnalytics
   - BlocksKit (2.2.5):
     - BlocksKit/All (= 2.2.5)
   - BlocksKit/All (2.2.5):
@@ -50,6 +57,7 @@ PODS:
   - ECSlidingViewController (2.0.3)
   - Fabric (1.6.7)
   - FHSTwitterEngine (2.0.2)
+  - GoogleAnalytics (3.14.0)
   - IAPHelper (1.0.8.1)
   - Kiwi (2.4.0)
   - MBProgressHUD (0.9.2)
@@ -67,6 +75,8 @@ PODS:
 DEPENDENCIES:
   - AFNetworking (~> 2.5.4)
   - Amplitude-iOS
+  - ARAnalytics/Amplitude
+  - ARAnalytics/GoogleAnalytics
   - BlocksKit (~> 2.2.5)
   - CocoaLumberjack (~> 2.2.0)
   - Crashlytics
@@ -96,6 +106,7 @@ CHECKOUT OPTIONS:
 SPEC CHECKSUMS:
   AFNetworking: 05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
   Amplitude-iOS: 8bc8b9dc9c1898dbe5da541e21e8941ec085644f
+  ARAnalytics: c23edc9467fd1830d5d54d763e11655b3b7041da
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
   CocoaLumberjack: 17fe8581f84914d5d7e6360f7c70022b173c3ae0
   Crashlytics: c3a2333dea9e2733d2777f730910321fc9e25c0d
@@ -103,6 +114,7 @@ SPEC CHECKSUMS:
   ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
   Fabric: caf7580c725e64db144f610ac65cd60956911dc7
   FHSTwitterEngine: f431cd4057e74336d3869023987b2136d9322061
+  GoogleAnalytics: 9be1afdb8deeac4bb5f13ca7f7d3b9db2a1f43dc
   IAPHelper: fbed593436838c3d40753ded319062b68c00cc38
   Kiwi: f49c9d54b28917df5928fe44968a39ed198cb8a8
   MBProgressHUD: 1569cf7ace17a8bac47aabfbb8580a49690386d1
@@ -113,6 +125,6 @@ SPEC CHECKSUMS:
   UIImage-Color: 29d79c2acdd1836eae9815836a14fddfcd2db38f
   WYPopoverController: a9db25ac2841a686acdc0f3a99bdb21545db32f4
 
-PODFILE CHECKSUM: 74666b38b399c6c9bb42226fbedd526d455103c1
+PODFILE CHECKSUM: addb9c362d82c69f97c62aa5f517d194900ee401
 
-COCOAPODS: 1.0.0.beta.6
+COCOAPODS: 1.0.1
