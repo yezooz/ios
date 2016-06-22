@@ -20,7 +20,7 @@ PODS:
   - AFNetworking/UIKit (2.5.4):
     - AFNetworking/NSURLConnection
     - AFNetworking/NSURLSession
-  - Amplitude-iOS (3.7.0)
+  - Amplitude-iOS (3.8.1)
   - ARAnalytics/Amplitude (3.9.1):
     - Amplitude-iOS
     - ARAnalytics/CoreIOS
@@ -51,7 +51,7 @@ PODS:
     - CocoaLumberjack/Core
   - CocoaLumberjack/Extensions (2.2.0):
     - CocoaLumberjack/Default
-  - Crashlytics (3.7.0):
+  - Crashlytics (3.7.1):
     - Fabric (~> 1.6.3)
   - DateTools (1.7.0)
   - ECSlidingViewController (2.0.3)
@@ -105,11 +105,11 @@ CHECKOUT OPTIONS:
 
 SPEC CHECKSUMS:
   AFNetworking: 05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
-  Amplitude-iOS: 8bc8b9dc9c1898dbe5da541e21e8941ec085644f
+  Amplitude-iOS: 153d280ce87ab715af56ed6e91739b4d885afd43
   ARAnalytics: c23edc9467fd1830d5d54d763e11655b3b7041da
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
   CocoaLumberjack: 17fe8581f84914d5d7e6360f7c70022b173c3ae0
-  Crashlytics: c3a2333dea9e2733d2777f730910321fc9e25c0d
+  Crashlytics: 3cdd4c9655be68032a0cf0379e0fb5ef6af22cad
   DateTools: 53288ee8b905fdc75897a1e6b5cc0144b14cba60
   ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
   Fabric: caf7580c725e64db144f610ac65cd60956911dc7
