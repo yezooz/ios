@@ -73,7 +73,6 @@
 		62DD27583F1009B0CB03C1F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22428AFDA4B5F2094370 /* User.m */; };
 		62DD2790701A295D1638561B /* MediaType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2EA30278A21BC3D9A79A /* MediaType.swift */; };
 		62DD27FDE1942867A3029AA8 /* Plan.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2826B0898CE6981C6E82 /* Plan.m */; };
-		62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD242FBF5A6415C32AD58D /* Analytics.m */; };
 		62DD288B02B7DB13CB7332F1 /* UserStat.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2CD1E5D3E8286B7CD19B /* UserStat.m */; };
 		62DD28B30D469E30851EECBB /* UserManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2794B8E351FFDE92B0C2 /* UserManager.m */; };
 		62DD28DFFBB11D596D1C699F /* RefreshProfileResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20BC1ED3B8DED06E3DDC /* RefreshProfileResponse.m */; };
@@ -92,7 +91,6 @@
 		62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25602907F8E76100065D /* JSONResponse.m */; };
 		62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */; };
 		62DD2B9E62EEB8BDAD31EB46 /* UIColor+EG.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21330248DD2B77389534 /* UIColor+EG.m */; };
-		62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A045511FFC14FC2B838 /* Constants.m */; };
 		62DD2CD291118121F4A92625 /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25B3DC9D15EBEE9C9808 /* Counter.m */; };
 		62DD2D07CFDD7CBE5586F5DE /* TwitterService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2750657C3417A06EF8A0 /* TwitterService.m */; };
 		62DD2D3ACBEA7EE70C3090A6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 62DD2C307B14E701E1AB90EB /* Localizable.strings */; };
@@ -138,6 +136,7 @@
 		EADBA31F1C944F9E00319185 /* CommonHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = EADBA31D1C944F9E00319185 /* CommonHeader.xib */; };
 		EADBA3231C944FBF00319185 /* ServiceHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = EADBA3211C944FBF00319185 /* ServiceHeader.m */; };
 		EADBA3241C944FBF00319185 /* ServiceHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = EADBA3221C944FBF00319185 /* ServiceHeader.xib */; };
+		EADE595B1D1AC6D50049CA09 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = EADE595A1D1AC6D50049CA09 /* Constants.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -244,7 +243,6 @@
 		62DD23CA17372D1D7275FB2D /* Settings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		62DD23E86CA420DBA307D800 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = EpicGlue/AppDelegate.m; sourceTree = "<group>"; };
 		62DD242A78229827215A6914 /* TwitterService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TwitterService.h; sourceTree = "<group>"; };
-		62DD242FBF5A6415C32AD58D /* Analytics.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Analytics.m; sourceTree = "<group>"; };
 		62DD24CA49D9E2847CD73618 /* NSDateFormatter+Custom.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDateFormatter+Custom.m"; sourceTree = "<group>"; };
 		62DD250201BA86ABA6C936F2 /* Token.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Token.h; sourceTree = "<group>"; };
 		62DD2537435B719D25786EEC /* Counter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Counter.h; sourceTree = "<group>"; };
@@ -265,7 +263,6 @@
 		62DD2663C1A23054229BBF98 /* Plan.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Plan.h; sourceTree = "<group>"; };
 		62DD268A606A84267E4A266B /* Service.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Service.swift; sourceTree = "<group>"; };
 		62DD268A74DBAC7780FE6B06 /* LoginByEmailResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginByEmailResponse.h; sourceTree = "<group>"; };
-		62DD26BB4C881F47DD8FBDC8 /* Analytics.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Analytics.h; sourceTree = "<group>"; };
 		62DD27173FDCEA6E3782AC8F /* Location.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Location.m; sourceTree = "<group>"; };
 		62DD271FEAE2D3C669208866 /* TestUserManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestUserManager.m; sourceTree = "<group>"; };
 		62DD2728222B4F114B52E5BE /* DataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DataSource.m; sourceTree = "<group>"; };
@@ -298,7 +295,6 @@
 		62DD29B67497CCC04D752B3F /* UnsubscribeRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnsubscribeRequest.h; sourceTree = "<group>"; };
 		62DD29CF6E45D75805A88DC5 /* UIColor+RGB.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+RGB.h"; sourceTree = "<group>"; };
 		62DD29E8CE1F67F2CE738516 /* Image.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Image.m; sourceTree = "<group>"; };
-		62DD2A045511FFC14FC2B838 /* Constants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Constants.m; sourceTree = "<group>"; };
 		62DD2A0F3C00A84D1D3F5628 /* LoginByEmailRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginByEmailRequest.m; sourceTree = "<group>"; };
 		62DD2A280E906245AFC0B591 /* SubscriptionManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionManager.m; sourceTree = "<group>"; };
 		62DD2A308739808767E1A800 /* ItemManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemManager.h; sourceTree = "<group>"; };
@@ -379,6 +375,7 @@
 		EADBA3201C944FBF00319185 /* ServiceHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceHeader.h; sourceTree = "<group>"; };
 		EADBA3211C944FBF00319185 /* ServiceHeader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceHeader.m; sourceTree = "<group>"; };
 		EADBA3221C944FBF00319185 /* ServiceHeader.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ServiceHeader.xib; sourceTree = "<group>"; };
+		EADE595A1D1AC6D50049CA09 /* Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -706,9 +703,6 @@
 		62DD2F870EAB667B17D182F2 /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				62DD242FBF5A6415C32AD58D /* Analytics.m */,
-				62DD26BB4C881F47DD8FBDC8 /* Analytics.h */,
-				62DD2A045511FFC14FC2B838 /* Constants.m */,
 				62DD21C72287A4C5286C4FFA /* Constants.h */,
 				EA82F3991D19418000EF1328 /* ItemColors.swift */,
 				62DD2EA30278A21BC3D9A79A /* MediaType.swift */,
@@ -719,6 +713,7 @@
 				EA82F3931D193E3F00EF1328 /* Helpers.swift */,
 				EA82F3961D193F1B00EF1328 /* Common.swift */,
 				EA82F39C1D19423F00EF1328 /* SelectedService.swift */,
+				EADE595A1D1AC6D50049CA09 /* Constants.swift */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -1689,8 +1684,6 @@
 				EADBA31E1C944F9E00319185 /* CommonHeader.m in Sources */,
 				62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */,
 				EA82F3971D193F1B00EF1328 /* Common.swift in Sources */,
-				62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */,
-				62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */,
 				85F10E501C86F043003C6B88 /* PlanCollectionViewCell.m in Sources */,
 				62DD2ED7514B513691B64BDA /* Location.m in Sources */,
 				62DD210F203E869300FF9D85 /* APIClient.m in Sources */,
@@ -1752,6 +1745,7 @@
 				62DD2B9E62EEB8BDAD31EB46 /* UIColor+EG.m in Sources */,
 				62DD2F29D6DE86AFCBB0AA84 /* UIColor+RGB.m in Sources */,
 				62DD22D672F1A543A4F77002 /* NSDateFormatter+Custom.m in Sources */,
+				EADE595B1D1AC6D50049CA09 /* Constants.swift in Sources */,
 				62DD2790701A295D1638561B /* MediaType.swift in Sources */,
 				62DD2AF3536720354B51BF9D /* Service.swift in Sources */,
 				62DD23EB86A5CADD236A0968 /* ItemType.swift in Sources */,

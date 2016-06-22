@@ -10,11 +10,12 @@ struct Settings {
     static func colorsForService(service: Service) -> ItemColors {
         let baseColor = Settings.baseColorForService(service)
 
-        let itemColors = ItemColors()
-        itemColors.background = baseColor.colorWithAlphaComponent(0.1)
-        itemColors.detailsBackground = baseColor.colorWithAlphaComponent(0.75);
-        itemColors.buttonNormal = baseColor.colorWithAlphaComponent(1.0);
-        itemColors.buttonActive = baseColor.colorWithAlphaComponent(1.0);
+        let itemColors = ItemColors(
+            background: baseColor.colorWithAlphaComponent(0.1),
+            detailsBackground: baseColor.colorWithAlphaComponent(0.75),
+            buttonNormal: baseColor.colorWithAlphaComponent(1.0),
+            buttonActive: baseColor.colorWithAlphaComponent(1.0)
+        )
 
         return itemColors
     }

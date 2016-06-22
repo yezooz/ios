@@ -8,25 +8,25 @@
 
 import Foundation
 
-enum SelectedTab {
+@objc enum SelectedTab: Int {
     case SelectedTabUnread
     case SelectedTabGlued
 }
 
-enum MediaSize {
+@objc enum MediaSize: Int {
     case MediaSizeSmall
     case MediaSizeMedium
     case MediaSizeLarge
     case MediaSizeUnknown
 }
 
-enum SelectedServiceAction {
+@objc enum SelectedServiceAction: Int {
     case SelectedServiceActionSubscribe
     case SelectedServiceActionUnsubscribe
     case SelectedServiceActionDisconnect
 }
 
-enum SubscriptionListMode {
+@objc enum SubscriptionListMode: Int {
     case SubscriptionListModeUnread
     case SubscriptionListModeGlued
     case SubscriptionListModeManage

@@ -7,6 +7,7 @@
 
 #import "EmptyViewCell.h"
 #import "CurrentSession.h"
+#import "EpicGlue-Swift.h"
 
 @implementation EmptyViewCell
 {
