@@ -9,7 +9,7 @@ struct Source {
     let id: Int
     let subscriptions: [Int]
     let name: String
-    let description: String
+    let desc: String
     let icon: String?
     let valueAllowed: Bool
     let valueHint: String?
@@ -20,7 +20,7 @@ struct Source {
     init(json: [String:AnyObject]) {
         self.id = json["id"] as! Int
         self.name = json["name"] as! String
-        self.description = json["description"] as! String
+        self.desc = json["description"] as! String
         self.icon = json["icon"] as? String
         self.value = json["value"] as? String
         self.valueHint = json["value_hint"] as? String

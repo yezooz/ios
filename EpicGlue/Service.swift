@@ -11,7 +11,7 @@ struct Service {
     let sources: [Source]
     let shortName: String
     let name: String
-    let description: String
+    let desc: String
     let icon: String?
     let isLocked: Bool
     let isLockedOriginally: Bool
@@ -25,7 +25,7 @@ struct Service {
         self.category = ServiceCategory(json: json["category"] as! [String:AnyObject])
         self.shortName = json["short_name"] as! String
         self.name = json["name"] as! String
-        self.description = json["description"] as! String
+        self.desc = json["description"] as! String
         self.icon = json["icon"] as? String
         self.isLocked = json["is_locked"] as! Bool
         self.isLockedOriginally = json["is_locked_originally"] as! Bool
