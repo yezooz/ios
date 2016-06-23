@@ -9,7 +9,7 @@
 import Foundation
 
 class Item: NSObject {
-    let itemId: String
+    let id: String
     let author: String
     let authorMedia: Media?
     let media: Media?
@@ -17,7 +17,7 @@ class Item: NSObject {
     let mediaType: MediaType
     let service: Service
     let title: String?
-    let desc: String?
+    let description: String?
     let url: String?
     let urlIn: String?
     let urlExt: String?
@@ -32,13 +32,13 @@ class Item: NSObject {
     let updatedAt: NSDate
     
     init(json: [String : AnyObject]) {
-        self.itemId = json["id"] as! String
+        self.id = json["id"] as! String
         self.author = json["author"] as! String
         self.itemType = ItemType(rawValue: json["item_type"] as! String)!
         self.mediaType = MediaType(rawValue: json["media_type"] as! String)!
         self.service = Service(rawValue: json["service"]!["short_name"] as! String)!
         self.title = json["title"] as? String
-        self.desc = json["description"] as? String
+        self.description = json["description"] as? String
         self.url = json["url"] as? String
         self.urlIn = json["url_in"] as? String
         self.urlExt = json["url_ext"] as? String

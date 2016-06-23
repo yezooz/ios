@@ -7,7 +7,7 @@ import Foundation
 
 class Plan {
     let name: String
-    let planDescription: String
+    let description: String
     let productId: String
     let benefits: String
     let price: Double
@@ -16,7 +16,7 @@ class Plan {
 
     init(json JSON: [String:AnyObject]) {
         self.name = json["name"] as! String
-        self.planDescription = json["description"] as! String
+        self.description = json["description"] as! String
         self.productId = json["product_id"] as! String
         self.benefits = json["benefits"] as! String
         self.ttl = json["ttl"] as! Int

@@ -6,12 +6,12 @@
 import Foundation
 
 struct ServiceProfile {
-    let profileId: Int
+    let id: Int
     let identifier: String
     let friendlyName: String?
 
     init(json JSON: [String:AnyObject]) {
-        self.profileId = json["profile_id"] as! Int
+        self.id = json["profile_id"] as! Int
         self.identifier = json["identifier"] as! String
         self.friendlyName = json["friendly_name"] as? String
     }

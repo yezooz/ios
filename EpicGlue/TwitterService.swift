@@ -6,12 +6,11 @@
 import Foundation
 
 struct TwitterService: ConnectableService {
-    let service: Service = Service.Twitter
+    let service: Service = ServiceType.Twitter
     let token: String
     let tokenSecret: String
     let xAuthExpires: String?
     let user: [String:String]
-
 
     func processResponse(response: [String:String]) {
         let accessToken = response["access_token"] as! String
