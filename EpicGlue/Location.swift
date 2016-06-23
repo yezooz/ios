@@ -6,13 +6,13 @@
 import Foundation
 
 struct Location {
-    let lat: CGFloat
-    let lon: CGFloat
+    let lat: Double
+    let lon: Double
     let name: String
 
-    init(json JSON: [String : AnyObject]) {
-        self.lat = json["lat"] as! Float
-        self.lon = json["lon"] as! Float
+    init(json: [String:AnyObject]) {
+        self.lat = json["lat"] as! Double
+        self.lon = json["lon"] as! Double
         self.name = json["location_name"] as! String
     }
 }

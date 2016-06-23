@@ -6,12 +6,12 @@
 import Foundation
 
 struct InstagramService: ConnectableService {
-    let service: Service = ServiceType.Instagram
-    let token: String
-    let user: [String:String]
+    let service: ServiceType = ServiceType.Instagram
+    var token: String
+    var user: [String:String]
 
     func processResponse(response: [String:String]) {
-        let accessToken = response["access_token"] as! String
+        let accessToken = response["access_token"]
 
         var object = [String: String]
         for group: [String] in accessToken.componentsSeparatedByString("&") {
@@ -71,7 +71,7 @@ struct InstagramService: ConnectableService {
     }
 
     func getUserInfo(success: (ServiceUserInfo) -> Void) {
-        let userInfo: ServiceUserInfo = ServiceUserInfo()
+        let userInfo = ServiceUserInfo()
         userInfo.userId = self.user["id"]
         userInfo.username = self.user["username"]
 

@@ -5,7 +5,7 @@
 
 import Foundation
 
-extension EG: UIColor {
+extension UIColor {
     func menuDarkFont() -> UIColor {
         return UIColor(red: 38, green: 38, blue: 38)
     }

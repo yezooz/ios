@@ -7,7 +7,7 @@ import Foundation
 
 // TODO: That entire Services module seems off, not really thought-through
 protocol ConnectableService {
-    var token: String { set }
+    var token: String { get set }
     var user: User { get set }
     optional var clientId: String { get }
     optional var clientSecret: String { get }
@@ -16,12 +16,14 @@ protocol ConnectableService {
     optional var expiresIn: Int { get }
     optional var callbackUrl: NSURL { get }
     optional var accessTokenUrl: NSURL { get }
-    optional var refreshToken: NSURL { set }
+    optional var refreshToken: NSURL { get set }
 
     func name() -> String
     func authUrl() -> NSURL
-    func processResponse(response: Dictionary)
-    func toPayload() -> Dictionary
+
+    func processResponse(response: [String:AnyObject])
+
+    func toPayload() -> [String:AnyObject]
     func getUserInfo(success: (ServiceUserInfo) -> Void)
 
     // ???

@@ -9,22 +9,22 @@ struct Media {
     let images: [Image]
     let videos: [Video]
 
-    init(json JSON: [String:AnyObject]) {
+    init(json: [String:AnyObject]) {
         for image in json["images"] as! [String:AnyObject] {
-            self.images.append(Image(JSON: image))
+            self.images.append(Image(json: image))
         }
 
         for video in json["videos"] as! [String:AnyObject] {
-            self.videos.append(Video(JSON: video))
+            self.videos.append(Video(json: video))
         }
     }
 
     func numberOfImages() -> Int {
-        return self.images.count()
+        return self.images.count
     }
 
     func numberOfVideos() -> Int {
-        return self.videos.count()
+        return self.videos.count
     }
 
     func largeImage() -> Image? {

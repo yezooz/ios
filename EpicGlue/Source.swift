@@ -7,7 +7,7 @@ import Foundation
 
 struct Source {
     let id: Int
-    let subscriptions: Array // TODO: of what?
+    let subscriptions: [Int]
     let name: String
     let description: String
     let icon: String?
@@ -17,7 +17,7 @@ struct Source {
     let isLocked: Bool
     let counter: Counter
 
-    init(json JSON: [String: AnyObject]) {
+    init(json: [String:AnyObject]) {
         self.id = json["id"] as! Int
         self.name = json["name"] as! String
         self.description = json["description"] as! String

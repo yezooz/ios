@@ -6,16 +6,16 @@
 import Foundation
 
 struct TwitterService: ConnectableService {
-    let service: Service = ServiceType.Twitter
-    let token: String
-    let tokenSecret: String
-    let xAuthExpires: String?
-    let user: [String:String]
+    let service: ServiceType = ServiceType.Twitter
+    var token: String
+    var tokenSecret: String
+    var xAuthExpires: String?
+    var user: [String:String]
 
     func processResponse(response: [String:String]) {
-        let accessToken = response["access_token"] as! String
+        let accessToken = response["access_token"]
 
-        var object = [String: String]
+        var object: [String:String]
         for group: [String] in accessToken.componentsSeparatedByString("&") {
             let keyValue: [String] = group.componentsSeparatedByString("=")
             object[keyValue[0]] = keyValue[1]
@@ -33,8 +33,7 @@ struct TwitterService: ConnectableService {
     }
 
     func authUrl() -> NSURL {
-        let url = "https://api.twitter.com/oauth/request_token?oauth_callback=\(self.callbackUrl())"
-        return NSURL(string: url)
+        return NSURL(string: "https://api.twitter.com/oauth/request_token?oauth_callback=\(self.callbackUrl())")!
     }
 
     func toPayload() -> [String:String] {

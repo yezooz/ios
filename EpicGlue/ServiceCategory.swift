@@ -10,7 +10,7 @@ struct ServiceCategory {
     let name: String
     let icon: String?
 
-    init(json JSON: [String:AnyObject]) {
+    init(json: [String:AnyObject]) {
         self.categoryId = json["id"] as! Int
         self.name = json["name"] as! String
         self.icon = json["icon"] as? String

@@ -7,7 +7,7 @@ import Foundation
 import UIKit
 
 struct Settings {
-    static func colorsForService(service: Service) -> ItemColors {
+    static func colorsForService(service: ServiceType) -> ItemColors {
         let baseColor = Settings.baseColorForService(service)
 
         let itemColors = ItemColors(
@@ -20,8 +20,8 @@ struct Settings {
         return itemColors
     }
 
-    static func baseColorForService(service: Service) -> UIColor {
-        var RGB: [Float] = [0, 0, 0]
+    static func baseColorForService(service: ServiceType) -> UIColor {
+        var RGB: [Int] = [0, 0, 0]
 
         switch service {
         case .Instagram:
@@ -56,7 +56,7 @@ struct Settings {
             break
         }
 
-        return UIColor(colorLiteralRed: RGB[0], green: RGB[1], blue: RGB[2], alpha: 1)
+        return UIColor(red: RGB[0], green: RGB[1], blue: RGB[2])
     }
 
 }

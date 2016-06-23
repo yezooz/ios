@@ -6,6 +6,6 @@
 import Foundation
 
 struct ServiceUserInfo {
-    let userId: String
-    let username: String
+    var userId: String
+    var username: String
 }

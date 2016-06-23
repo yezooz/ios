@@ -5,7 +5,7 @@
 
 import Foundation
 
-extension ISO8601: NSDateFormatter {
+extension NSDateFormatter {
     static func ISO8601() -> NSDateFormatter {
         let dateFormatter = NSDateFormatter()
         dateFormatter.locale = NSLocale(localeIdentifier: "en_US_POSIX")

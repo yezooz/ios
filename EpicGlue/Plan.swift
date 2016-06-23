@@ -7,18 +7,19 @@ import Foundation
 
 class Plan {
     let name: String
-    let description: String
+    let desc: String
     let productId: String
     let benefits: String
     let price: Double
     let ttl: Int
     let ttlDescription: String
 
-    init(json JSON: [String:AnyObject]) {
+    init(json: [String:AnyObject]) {
         self.name = json["name"] as! String
-        self.description = json["description"] as! String
+        self.desc = json["description"] as! String
         self.productId = json["product_id"] as! String
         self.benefits = json["benefits"] as! String
+        self.price = json["price"] as! Double
         self.ttl = json["ttl"] as! Int
         self.ttlDescription = json["ttl_description"] as! String
     }
@@ -31,7 +32,7 @@ class Plan {
         return self.productId != ""
     }
 
-    func price() -> String {
+    func priceFormatted() -> String {
         if self.price == 0 {
             return "Free"
         }

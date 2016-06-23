@@ -7,18 +7,18 @@ import Foundation
 
 struct Image {
     let sizeName: MediaSize
-    let url: NSURL
+    let url: NSURL?
     let width: Int
     let height: Int
 
-    init(json JSON: [String: AnyObject]) {
-        self.sizeName = ItemType(rawValue: json["size_name"] as! String)!
-        self.url = json["url"] as! String
+    init(json: [String:AnyObject]) {
+        self.sizeName = MediaSize(name: json["size_name"] as! String)
+        self.url = NSURL(string: json["url"] as! String)
         self.width = json["width"] as! Int
         self.height = json["height"] as! Int
     }
 
     func ratio() -> CGFloat {
-        return height / width
+        return CGFloat(height) / CGFloat(width)
     }
 }

@@ -20,17 +20,12 @@ import Foundation
     case MediaSizeUnknown
 
     init(name: String) {
-        if name == "large" {
-            return .MediaSizeLarge
+        switch name {
+        case "large": self = .MediaSizeLarge
+        case "medium": self = .MediaSizeMedium
+        case "small": self = .MediaSizeSmall
+        default: self = .MediaSizeUnknown
         }
-        if name == "medium" {
-            return .MediaSizeMedium
-        }
-        if name == "small" {
-            return .MediaSizeSmall
-        }
-
-        return .MediaSizeUnknown
     }
 }
 

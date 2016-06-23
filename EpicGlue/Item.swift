@@ -17,7 +17,7 @@ class Item: NSObject {
     let mediaType: MediaType
     let service: Service
     let title: String?
-    let description: String?
+    let desc: String?
     let url: String?
     let urlIn: String?
     let urlExt: String?
@@ -36,9 +36,9 @@ class Item: NSObject {
         self.author = json["author"] as! String
         self.itemType = ItemType(rawValue: json["item_type"] as! String)!
         self.mediaType = MediaType(rawValue: json["media_type"] as! String)!
-        self.service = Service(rawValue: json["service"]!["short_name"] as! String)!
+        self.service = Service(json: json["service"] as! [String:AnyObject])
         self.title = json["title"] as? String
-        self.description = json["description"] as? String
+        self.desc = json["description"] as? String
         self.url = json["url"] as? String
         self.urlIn = json["url_in"] as? String
         self.urlExt = json["url_ext"] as? String
@@ -52,19 +52,19 @@ class Item: NSObject {
         self.updatedAt = json["updated_at"] as! NSDate
 
         if let location = json["location"] as? [String:AnyObject] {
-            self.location = Location(JSON: location)
+            self.location = Location(json: location)
         } else {
             self.location = nil
         }
 
         if let media = json["media"] as? [String:AnyObject] {
-            self.media = Media(JSON: media)
+            self.media = Media(json: media)
         } else {
             self.media = nil
         }
 
         if let authorMedia = json["author_media"] as? [String:AnyObject] {
-            self.authorMedia = Media(JSON: authorMedia)
+            self.authorMedia = Media(json: authorMedia)
         } else {
             self.authorMedia = nil
         }

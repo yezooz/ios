@@ -11,10 +11,10 @@ class User {
     let email: String
     let plan: Plan
 
-    init(json JSON: [String:AnyObject]) {
+    init(json: [String:AnyObject]) {
         self.id = json["id"] as! Int
         self.username = json["username"] as! String
         self.email = json["email"] as! String
-        self.plan = Plan(JSON: json["plan"] as! String)
+        self.plan = Plan(json: json["plan"] as! [String:AnyObject])
     }
 }

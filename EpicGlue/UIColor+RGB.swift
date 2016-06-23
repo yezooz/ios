@@ -5,12 +5,12 @@
 
 import Foundation
 
-extension RGB: UIColor {
-    init(red: Int, green: Int, blue: Int) {
+extension UIColor {
+    convenience init(red: Int, green: Int, blue: Int) {
         UIColor(colorLiteralRed: Float(red), green: Float(green), blue: Float(blue), alpha: 1.0)
     }
 
-    init(red: Int, green: Int, blue: Int, alpha: Float) {
+    convenience init(red: Int, green: Int, blue: Int, alpha: Float) {
         UIColor(colorLiteralRed: Float(red), green: Float(green), blue: Float(blue), alpha: alpha)
     }
 }
