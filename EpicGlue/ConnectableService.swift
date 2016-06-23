@@ -5,6 +5,7 @@
 
 import Foundation
 
+// TODO: That entire Services module seems off, not really thought-through
 protocol ConnectableService {
     var token: String { set }
     var user: User { get set }
@@ -23,13 +24,16 @@ protocol ConnectableService {
     func toPayload() -> Dictionary
     func getUserInfo(success: (ServiceUserInfo) -> Void)
 
+    // ???
     func getLists()
     func getCounters()
 
+    // ???
     func subscribeTo(source: Source)
     func subscribeTo(source: Source, value: String)
     func subscribeTo(source: Source, value: String, profile: UserServiceProfile)
 
+    // ???
     func connect(service: ConnectableService)
     func disconnect(service: ConnectableService)
 }
