@@ -21,13 +21,6 @@ PODS:
     - AFNetworking/NSURLConnection
     - AFNetworking/NSURLSession
   - Amplitude-iOS (3.8.1)
-  - ARAnalytics/Amplitude (3.9.1):
-    - Amplitude-iOS
-    - ARAnalytics/CoreIOS
-  - ARAnalytics/CoreIOS (3.9.1)
-  - ARAnalytics/GoogleAnalytics (3.9.1):
-    - ARAnalytics/CoreIOS
-    - GoogleAnalytics
   - BlocksKit (2.2.5):
     - BlocksKit/All (= 2.2.5)
   - BlocksKit/All (2.2.5):
@@ -51,13 +44,29 @@ PODS:
     - CocoaLumberjack/Core
   - CocoaLumberjack/Extensions (2.2.0):
     - CocoaLumberjack/Default
-  - Crashlytics (3.7.1):
+  - Crashlytics (3.7.2):
     - Fabric (~> 1.6.3)
   - DateTools (1.7.0)
   - ECSlidingViewController (2.0.3)
   - Fabric (1.6.7)
   - FHSTwitterEngine (2.0.2)
+  - FirebaseAnalytics (3.2.0):
+    - FirebaseInstanceID (~> 1.0)
+    - GoogleInterchangeUtilities (~> 1.2)
+    - GoogleSymbolUtilities (~> 1.1)
+    - GoogleUtilities (~> 1.3)
+  - FirebaseInstanceID (1.0.6)
+  - Google/Analytics (3.0.3):
+    - Google/Core
+    - GoogleAnalytics (~> 3.12)
+  - Google/Core (3.0.3):
+    - FirebaseAnalytics (~> 3.2)
   - GoogleAnalytics (3.14.0)
+  - GoogleInterchangeUtilities (1.2.1):
+    - GoogleSymbolUtilities (~> 1.0)
+  - GoogleSymbolUtilities (1.1.1)
+  - GoogleUtilities (1.3.1):
+    - GoogleSymbolUtilities (~> 1.0)
   - IAPHelper (1.0.8.1)
   - Kiwi (2.4.0)
   - MBProgressHUD (0.9.2)
@@ -68,15 +77,14 @@ PODS:
   - SDWebImage (3.7.6):
     - SDWebImage/Core (= 3.7.6)
   - SDWebImage/Core (3.7.6)
-  - TTTAttributedLabel (1.13.4)
+  - SwiftyJSON (2.3.2)
+  - TTTAttributedLabel (2.0.0)
   - UIImage-Color (1.1.1)
   - WYPopoverController (0.3.9)
 
 DEPENDENCIES:
   - AFNetworking (~> 2.5.4)
   - Amplitude-iOS
-  - ARAnalytics/Amplitude
-  - ARAnalytics/GoogleAnalytics
   - BlocksKit (~> 2.2.5)
   - CocoaLumberjack (~> 2.2.0)
   - Crashlytics
@@ -84,12 +92,14 @@ DEPENDENCIES:
   - ECSlidingViewController (~> 2.0.3)
   - Fabric
   - FHSTwitterEngine (~> 2.0)
+  - Google/Analytics
   - IAPHelper
   - Kiwi
   - MBProgressHUD (~> 0.9)
   - NSDate+TimeAgo
   - RMStore (~> 0.7)
   - SDWebImage (~> 3.7.2)
+  - SwiftyJSON
   - TTTAttributedLabel
   - UIImage-Color (~> 1.1.1)
   - WYPopoverController (from `https://github.com/sammcewan/WYPopoverController.git`)
@@ -106,25 +116,31 @@ CHECKOUT OPTIONS:
 SPEC CHECKSUMS:
   AFNetworking: 05edc0ac4c4c8cf57bcf4b84be5b0744b6d8e71e
   Amplitude-iOS: 153d280ce87ab715af56ed6e91739b4d885afd43
-  ARAnalytics: c23edc9467fd1830d5d54d763e11655b3b7041da
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
   CocoaLumberjack: 17fe8581f84914d5d7e6360f7c70022b173c3ae0
-  Crashlytics: 3cdd4c9655be68032a0cf0379e0fb5ef6af22cad
+  Crashlytics: 130ab943f8c78cda7a814b434f270b2e2c8a3cba
   DateTools: 53288ee8b905fdc75897a1e6b5cc0144b14cba60
   ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
   Fabric: caf7580c725e64db144f610ac65cd60956911dc7
   FHSTwitterEngine: f431cd4057e74336d3869023987b2136d9322061
+  FirebaseAnalytics: 6f75b04e6bfb8e0b6e9ef298e04c24eea3b13863
+  FirebaseInstanceID: d014d574053a2fe84478f12f7bae96979e7051bb
+  Google: 813c467362eabc11385f5a5cc9ad0cb651a58f4e
   GoogleAnalytics: 9be1afdb8deeac4bb5f13ca7f7d3b9db2a1f43dc
+  GoogleInterchangeUtilities: def8415a862effc67d549d5b5b0b9c7a2f97d4de
+  GoogleSymbolUtilities: 33117db1b5f290c6fbf259585e4885b4c84b98d7
+  GoogleUtilities: 56c5ac05b7aa5dc417a1bb85221a9516e04d7032
   IAPHelper: fbed593436838c3d40753ded319062b68c00cc38
   Kiwi: f49c9d54b28917df5928fe44968a39ed198cb8a8
   MBProgressHUD: 1569cf7ace17a8bac47aabfbb8580a49690386d1
   NSDate+TimeAgo: 35601c619b2d59290055e4fe76e61d97677a2360
   RMStore: 64ba13a9c040e3b7572765d169f77175cd3243e5
   SDWebImage: c325cf02c30337336b95beff20a13df489ec0ec9
-  TTTAttributedLabel: 0a2ac7b2dd726d32a070dafb01446026b11e624f
+  SwiftyJSON: 04ccea08915aa0109039157c7974cf0298da292a
+  TTTAttributedLabel: 8cffe8e127e4e82ff3af1e5386d4cd0ad000b656
   UIImage-Color: 29d79c2acdd1836eae9815836a14fddfcd2db38f
   WYPopoverController: a9db25ac2841a686acdc0f3a99bdb21545db32f4
 
-PODFILE CHECKSUM: addb9c362d82c69f97c62aa5f517d194900ee401
+PODFILE CHECKSUM: 336c98415355779b0f7a669967dedd3bbd07ecd0
 
 COCOAPODS: 1.0.1

@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		037C0A0B9DE43A1A83AE6471 /* libPods-EpicGlue.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 042FD058230B4D81F052002B /* libPods-EpicGlue.a */; };
 		1C12CBD21BC2BD89005EECB0 /* HomeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */; };
 		1C12CBD51BC2C075005EECB0 /* LoginViaEmailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD41BC2C075005EECB0 /* LoginViaEmailViewController.m */; };
 		1C12CBD81BC2C8E1005EECB0 /* RegisterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1C12CBD71BC2C8E1005EECB0 /* RegisterViewController.m */; };
@@ -52,6 +51,7 @@
 		62DD22203B8EF40374076A12 /* UserClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F4C6D1CC1A2D498D358 /* UserClient.m */; };
 		62DD22483B21267D84744C33 /* UnsubscribeRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD254FC700638D9488B449 /* UnsubscribeRequest.m */; };
 		62DD224A17510831D861F49B /* Media.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD289B92411B1C09F617C4 /* Media.swift */; };
+		62DD225A42F9EF64B444E23C /* Payload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD243092B7DFDB014E60A8 /* Payload.swift */; };
 		62DD22D03D6ED0DE63F26D76 /* Source.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21BC4C836697299A93B7 /* Source.swift */; };
 		62DD23128BBF0B7BC29E2F39 /* RegisterByDeviceIdResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD272981E2FEFFFDF850D6 /* RegisterByDeviceIdResponse.m */; };
 		62DD231A21390321CA131BD4 /* RegisterByDeviceIdRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2E7A41F6FE62F660F7F2 /* RegisterByDeviceIdRequest.m */; };
@@ -102,7 +102,6 @@
 		62DD2B26846A915D5B6C9696 /* ItemManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F8DA7D5436F152468F6 /* ItemManager.m */; };
 		62DD2B29F007C93629EF2854 /* ServiceUserInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD233AF57C297A65D5DA59 /* ServiceUserInfo.swift */; };
 		62DD2B41675970152A4E56DD /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23E86CA420DBA307D800 /* AppDelegate.m */; };
-		62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25602907F8E76100065D /* JSONResponse.m */; };
 		62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */; };
 		62DD2BB7484551A4B402EB4B /* ConnectableService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DF3DC380633D1067E60 /* ConnectableService.swift */; };
 		62DD2BD7C652186E4FDAAC91 /* TwitterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F2EB80FD01C9734F184 /* TwitterService.swift */; };
@@ -126,14 +125,15 @@
 		62DD2E66F6473F3C0E91EF3A /* Subscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F52FBF322E8DED9404B /* Subscription.swift */; };
 		62DD2E6FEA494987254F4782 /* SubscribeRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A848C59D16F17EA77C6 /* SubscribeRequest.m */; };
 		62DD2ED95D70A8B94D0556C0 /* RegisterByEmailRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20F24C00F2DD73E7BD02 /* RegisterByEmailRequest.m */; };
-		62DD2F55702756CD4BBD30F3 /* Payload.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD274B9B19CD969EB98EDA /* Payload.m */; };
 		62DD2FCF5F6A7309A52D5430 /* Video.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25AE68472273DB5E9F56 /* Video.swift */; };
+		62DD2FFF85B16E8EA52FB695 /* Payload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD243092B7DFDB014E60A8 /* Payload.swift */; };
 		85E84E9C1C85DBCA00857EF1 /* PlanViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85E84E9B1C85DBCA00857EF1 /* PlanViewController.m */; };
 		85ED82381C688191002D2A9E /* NavigationBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 85ED82371C688191002D2A9E /* NavigationBar.m */; };
 		85F10E501C86F043003C6B88 /* PlanCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 85F10E4E1C86F043003C6B88 /* PlanCollectionViewCell.m */; };
 		85F10E511C86F043003C6B88 /* PlanCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 85F10E4F1C86F043003C6B88 /* PlanCollectionViewCell.xib */; };
 		85F6C9AC1C8DBFD700990A21 /* PlanListCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85F6C9AB1C8DBFD600990A21 /* PlanListCollectionViewController.m */; };
-		9A11E9C30D37CC260481746E /* libPods-EpicGlueTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6A310D7A4739346D4CE4F9BF /* libPods-EpicGlueTests.a */; };
+		AF3E2E6FC2D4155EB6D954F0 /* Pods_EpicGlue.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D356A537211EAB99EBECBDBB /* Pods_EpicGlue.framework */; };
+		BD9E78318FF1A581E128212A /* Pods_EpicGlueTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 696EBE065FF4F1CB7A329311 /* Pods_EpicGlueTests.framework */; };
 		C0E0B8581B4CCD2F00279581 /* CollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */; };
 		C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = C0E0B8571B4CCD2F00279581 /* CollectionViewCell.xib */; };
 		EA320A571AA8CB7C008A3F02 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = EA320A561AA8CB7C008A3F02 /* main.m */; };
@@ -171,7 +171,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		042FD058230B4D81F052002B /* libPods-EpicGlue.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-EpicGlue.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		16FBD5F083206F1730D80011 /* Pods-EpicGlueTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlueTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlueTests/Pods-EpicGlueTests.debug.xcconfig"; sourceTree = "<group>"; };
 		1C12CBD01BC2BD89005EECB0 /* HomeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HomeViewController.h; sourceTree = "<group>"; };
 		1C12CBD11BC2BD89005EECB0 /* HomeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HomeViewController.m; sourceTree = "<group>"; };
@@ -238,7 +237,6 @@
 		62DD20F24C00F2DD73E7BD02 /* RegisterByEmailRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByEmailRequest.m; sourceTree = "<group>"; };
 		62DD21035E6AEEC8C0C9C1C0 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = EpicGlue/AppDelegate.h; sourceTree = "<group>"; };
 		62DD214304F84F0033C95EB2 /* Image.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Image.swift; sourceTree = "<group>"; };
-		62DD2153CC135B6F5A0964A5 /* Payload.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Payload.h; sourceTree = "<group>"; };
 		62DD21B2D86AE3B4066C9DAB /* UIColor+RGB.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIColor+RGB.swift"; sourceTree = "<group>"; };
 		62DD21BC4C836697299A93B7 /* Source.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Source.swift; sourceTree = "<group>"; };
 		62DD21C1FE415BB79AAFD6CA /* SyncItemClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SyncItemClient.h; sourceTree = "<group>"; };
@@ -256,13 +254,13 @@
 		62DD23A6D353B6B9C2F74006 /* ServiceProfile.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ServiceProfile.swift; sourceTree = "<group>"; };
 		62DD23CA17372D1D7275FB2D /* Settings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		62DD23E86CA420DBA307D800 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = EpicGlue/AppDelegate.m; sourceTree = "<group>"; };
+		62DD243092B7DFDB014E60A8 /* Payload.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Payload.swift; sourceTree = "<group>"; };
 		62DD2432799997D7E999CD74 /* InstagramService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InstagramService.swift; sourceTree = "<group>"; };
 		62DD25327FDDCB8DBEA8380E /* Token.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Token.swift; sourceTree = "<group>"; };
 		62DD2537435B719D25786EEC /* Counter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Counter.h; sourceTree = "<group>"; };
 		62DD25433BE0AB650343EBF0 /* SubscriptionList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionList.m; sourceTree = "<group>"; };
 		62DD254FC700638D9488B449 /* UnsubscribeRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UnsubscribeRequest.m; sourceTree = "<group>"; };
 		62DD255AE23BF01111577D7F /* Response.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Response.h; sourceTree = "<group>"; };
-		62DD25602907F8E76100065D /* JSONResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JSONResponse.m; sourceTree = "<group>"; };
 		62DD25652E9850191F33F491 /* SubscribeResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscribeResponse.h; sourceTree = "<group>"; };
 		62DD256E5B367E9BBF94A7B3 /* Location.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Location.swift; sourceTree = "<group>"; };
 		62DD259295B27048CC1CAF6A /* HUDNotification.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HUDNotification.m; sourceTree = "<group>"; };
@@ -270,7 +268,6 @@
 		62DD25AE68472273DB5E9F56 /* Video.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Video.swift; sourceTree = "<group>"; };
 		62DD25B3DC9D15EBEE9C9808 /* Counter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Counter.m; sourceTree = "<group>"; };
 		62DD26129BA8ED3C45EAE56D /* ItemClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemClient.h; sourceTree = "<group>"; };
-		62DD2639E588E04D406E1103 /* JSONResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSONResponse.h; sourceTree = "<group>"; };
 		62DD265489416FAA4F638620 /* ItemList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemList.h; sourceTree = "<group>"; };
 		62DD268A606A84267E4A266B /* ServiceType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ServiceType.swift; sourceTree = "<group>"; };
 		62DD268A74DBAC7780FE6B06 /* LoginByEmailResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginByEmailResponse.h; sourceTree = "<group>"; };
@@ -279,7 +276,6 @@
 		62DD271FEAE2D3C669208866 /* TestUserManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestUserManager.m; sourceTree = "<group>"; };
 		62DD2728222B4F114B52E5BE /* DataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DataSource.m; sourceTree = "<group>"; };
 		62DD272981E2FEFFFDF850D6 /* RegisterByDeviceIdResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByDeviceIdResponse.m; sourceTree = "<group>"; };
-		62DD274B9B19CD969EB98EDA /* Payload.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Payload.m; sourceTree = "<group>"; };
 		62DD275D662F8FAB7A710562 /* LoginByEmailResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginByEmailResponse.m; sourceTree = "<group>"; };
 		62DD2794B8E351FFDE92B0C2 /* UserManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserManager.m; sourceTree = "<group>"; };
 		62DD27C3325A6673EC549F43 /* SubscriptionClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionClient.m; sourceTree = "<group>"; };
@@ -332,7 +328,7 @@
 		62DD2F8DA7D5436F152468F6 /* ItemManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemManager.m; sourceTree = "<group>"; };
 		62DD2F90AFA690A679FC71C1 /* Service.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Service.swift; sourceTree = "<group>"; };
 		62DD2FD3F6CD6319686F6394 /* Filter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Filter.m; sourceTree = "<group>"; };
-		6A310D7A4739346D4CE4F9BF /* libPods-EpicGlueTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-EpicGlueTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		696EBE065FF4F1CB7A329311 /* Pods_EpicGlueTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_EpicGlueTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		85E84E9A1C85DBCA00857EF1 /* PlanViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlanViewController.h; sourceTree = "<group>"; };
 		85E84E9B1C85DBCA00857EF1 /* PlanViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlanViewController.m; sourceTree = "<group>"; };
 		85ED82361C688191002D2A9E /* NavigationBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NavigationBar.h; sourceTree = "<group>"; };
@@ -347,6 +343,7 @@
 		C0E0B8561B4CCD2F00279581 /* CollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CollectionViewCell.m; sourceTree = "<group>"; };
 		C0E0B8571B4CCD2F00279581 /* CollectionViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CollectionViewCell.xib; sourceTree = "<group>"; };
 		CF4FD39A12E24FC76A65EA6F /* Pods-EpicGlue.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlue.release.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig"; sourceTree = "<group>"; };
+		D356A537211EAB99EBECBDBB /* Pods_EpicGlue.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_EpicGlue.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA320A511AA8CB7C008A3F02 /* EpicGlue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EpicGlue.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA320A551AA8CB7C008A3F02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EA320A561AA8CB7C008A3F02 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
@@ -385,7 +382,7 @@
 				1C1674211B6A52E900C56305 /* UIKit.framework in Frameworks */,
 				1CB75AC51B57B8E80064A651 /* CoreGraphics.framework in Frameworks */,
 				EAD3ACE21B7EFB95007AF0AD /* MapKit.framework in Frameworks */,
-				037C0A0B9DE43A1A83AE6471 /* libPods-EpicGlue.a in Frameworks */,
+				AF3E2E6FC2D4155EB6D954F0 /* Pods_EpicGlue.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -393,7 +390,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9A11E9C30D37CC260481746E /* libPods-EpicGlueTests.a in Frameworks */,
+				BD9E78318FF1A581E128212A /* Pods_EpicGlueTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -541,13 +538,10 @@
 		62DD20CADC9CBE34740C323D /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				62DD2153CC135B6F5A0964A5 /* Payload.h */,
 				62DD28378184FB327E8E856F /* SyncableItemList.h */,
-				62DD274B9B19CD969EB98EDA /* Payload.m */,
-				62DD2639E588E04D406E1103 /* JSONResponse.h */,
 				62DD255AE23BF01111577D7F /* Response.h */,
-				62DD25602907F8E76100065D /* JSONResponse.m */,
 				62DD28D856792FB2E320C9E7 /* Request.h */,
+				62DD243092B7DFDB014E60A8 /* Payload.swift */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -724,8 +718,8 @@
 				1C1674221B6A52F000C56305 /* Foundation.framework */,
 				1C1674201B6A52E900C56305 /* UIKit.framework */,
 				1CB75AC41B57B8E80064A651 /* CoreGraphics.framework */,
-				042FD058230B4D81F052002B /* libPods-EpicGlue.a */,
-				6A310D7A4739346D4CE4F9BF /* libPods-EpicGlueTests.a */,
+				D356A537211EAB99EBECBDBB /* Pods_EpicGlue.framework */,
+				696EBE065FF4F1CB7A329311 /* Pods_EpicGlueTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1653,8 +1647,6 @@
 				1C5776B61BCF7DC7006A6D39 /* NJKWebViewProgress.m in Sources */,
 				62DD2D4D8C36AE015E819599 /* HUDNotification.m in Sources */,
 				62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */,
-				62DD2F55702756CD4BBD30F3 /* Payload.m in Sources */,
-				62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */,
 				1C12CBD21BC2BD89005EECB0 /* HomeViewController.m in Sources */,
 				1C12CBD51BC2C075005EECB0 /* LoginViaEmailViewController.m in Sources */,
 				1C12CBD81BC2C8E1005EECB0 /* RegisterViewController.m in Sources */,
@@ -1721,6 +1713,7 @@
 				62DD26A01A943A09A4F809C2 /* UIColor+RGB.swift in Sources */,
 				62DD2C4E72FB1E401755BE93 /* UIColor+EG.swift in Sources */,
 				62DD2E1E3DB4EA4EE4DA6BCD /* NSDateFormatter+ISO8601.swift in Sources */,
+				62DD2FFF85B16E8EA52FB695 /* Payload.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1759,6 +1752,7 @@
 				62DD25243C7FC502D248AF10 /* UIColor+RGB.swift in Sources */,
 				62DD2C164A304EF1BAAF4B6E /* UIColor+EG.swift in Sources */,
 				62DD29BFA6BE9CEE4A53205D /* NSDateFormatter+ISO8601.swift in Sources */,
+				62DD225A42F9EF64B444E23C /* Payload.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

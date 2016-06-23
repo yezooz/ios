@@ -1,4 +1,5 @@
-platform :ios, '7.0'
+platform :ios, '8.0'
+use_frameworks!
 
 target 'EpicGlue' do
   pod 'AFNetworking', '~> 2.5.4'
@@ -18,7 +19,10 @@ target 'EpicGlue' do
   pod 'Fabric'
   pod 'Crashlytics'
   pod 'IAPHelper'
-  pod 'ARAnalytics', :subspecs => ['GoogleAnalytics', 'Amplitude']
+  pod 'Amplitude-iOS'
+  pod 'Google/Analytics'
+  # pod 'ARAnalytics', :subspecs => ['GoogleAnalytics', 'Amplitude']
+  pod 'SwiftyJSON'
 end
 
 target 'EpicGlueTests' do
