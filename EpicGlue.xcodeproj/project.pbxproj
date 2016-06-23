@@ -53,7 +53,6 @@
 		62DD22483B21267D84744C33 /* UnsubscribeRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD254FC700638D9488B449 /* UnsubscribeRequest.m */; };
 		62DD224A17510831D861F49B /* Media.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD289B92411B1C09F617C4 /* Media.swift */; };
 		62DD22D03D6ED0DE63F26D76 /* Source.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21BC4C836697299A93B7 /* Source.swift */; };
-		62DD22D672F1A543A4F77002 /* NSDateFormatter+Custom.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD24CA49D9E2847CD73618 /* NSDateFormatter+Custom.m */; };
 		62DD23128BBF0B7BC29E2F39 /* RegisterByDeviceIdResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD272981E2FEFFFDF850D6 /* RegisterByDeviceIdResponse.m */; };
 		62DD231A21390321CA131BD4 /* RegisterByDeviceIdRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2E7A41F6FE62F660F7F2 /* RegisterByDeviceIdRequest.m */; };
 		62DD232E48CFCE5EFE115E3F /* TwitterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F2EB80FD01C9734F184 /* TwitterService.swift */; };
@@ -69,6 +68,7 @@
 		62DD24509F238F0086E32757 /* InstagramService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2432799997D7E999CD74 /* InstagramService.swift */; };
 		62DD24DF287466A4AC64D160 /* Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F90AFA690A679FC71C1 /* Service.swift */; };
 		62DD251801E5BA788C7C0DC8 /* SubscriptionList.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25433BE0AB650343EBF0 /* SubscriptionList.m */; };
+		62DD25243C7FC502D248AF10 /* UIColor+RGB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21B2D86AE3B4066C9DAB /* UIColor+RGB.swift */; };
 		62DD263231E2AB9308DE5EB4 /* ServiceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2E429972AC6E3DB1CEF2 /* ServiceCategory.swift */; };
 		62DD263D13672850EAF16B2A /* SubscriptionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A280E906245AFC0B591 /* SubscriptionManager.m */; };
 		62DD263EF119B596CDB9A0F7 /* ServiceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A6D353B6B9C2F74006 /* ServiceProfile.swift */; };
@@ -77,6 +77,7 @@
 		62DD26808E63830BA9B62A90 /* ConnectableService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DF3DC380633D1067E60 /* ConnectableService.swift */; };
 		62DD268E63B8D8ED804FA976 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25931651037DCE4FCD58 /* User.swift */; };
 		62DD268F6CA6BD9930722C26 /* DataSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2728222B4F114B52E5BE /* DataSource.m */; };
+		62DD26A01A943A09A4F809C2 /* UIColor+RGB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21B2D86AE3B4066C9DAB /* UIColor+RGB.swift */; };
 		62DD2700456C85A8F0C51500 /* TestUserManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD271FEAE2D3C669208866 /* TestUserManager.m */; };
 		62DD2730D1017F661C17B527 /* Subscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F52FBF322E8DED9404B /* Subscription.swift */; };
 		62DD278940202AC484B3BB59 /* RedditService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD26EFB49B511A81B666E6 /* RedditService.swift */; };
@@ -88,6 +89,7 @@
 		62DD29222445D88784322C30 /* ServiceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A6D353B6B9C2F74006 /* ServiceProfile.swift */; };
 		62DD29766551952CCE740CA8 /* RegisterByEmailResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2EE9BE66BF3EFB5F969B /* RegisterByEmailResponse.m */; };
 		62DD298985DD134041FCB7FC /* UnsubscribeResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD28A56E1396D74E001EE4 /* UnsubscribeResponse.m */; };
+		62DD29BFA6BE9CEE4A53205D /* NSDateFormatter+ISO8601.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD29DB1921F8C539C0C0FA /* NSDateFormatter+ISO8601.swift */; };
 		62DD29E91B1CEE7A77A2AEEC /* InstagramService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2432799997D7E999CD74 /* InstagramService.swift */; };
 		62DD29F1531E2B3780CE1498 /* RedditService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD26EFB49B511A81B666E6 /* RedditService.swift */; };
 		62DD2A4454B4D903D2CDFAEF /* Media.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD289B92411B1C09F617C4 /* Media.swift */; };
@@ -102,11 +104,12 @@
 		62DD2B41675970152A4E56DD /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23E86CA420DBA307D800 /* AppDelegate.m */; };
 		62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25602907F8E76100065D /* JSONResponse.m */; };
 		62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */; };
-		62DD2B9E62EEB8BDAD31EB46 /* UIColor+EG.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21330248DD2B77389534 /* UIColor+EG.m */; };
 		62DD2BB7484551A4B402EB4B /* ConnectableService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2DF3DC380633D1067E60 /* ConnectableService.swift */; };
 		62DD2BD7C652186E4FDAAC91 /* TwitterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F2EB80FD01C9734F184 /* TwitterService.swift */; };
+		62DD2C164A304EF1BAAF4B6E /* UIColor+EG.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2891C74B6127FFCE89AF /* UIColor+EG.swift */; };
 		62DD2C16956BC24FBA5DDE7A /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2E42B431DB5BDCE8A5BF /* Plan.swift */; };
 		62DD2C1AFA288E6E48E9BD03 /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2E42B431DB5BDCE8A5BF /* Plan.swift */; };
+		62DD2C4E72FB1E401755BE93 /* UIColor+EG.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2891C74B6127FFCE89AF /* UIColor+EG.swift */; };
 		62DD2C7ACC0F4197A550502C /* ServiceUserInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD233AF57C297A65D5DA59 /* ServiceUserInfo.swift */; };
 		62DD2CD291118121F4A92625 /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25B3DC9D15EBEE9C9808 /* Counter.m */; };
 		62DD2CF869D09873F6D90CC7 /* ProductHuntService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2C79C0FF2969C33CE7ED /* ProductHuntService.swift */; };
@@ -119,10 +122,10 @@
 		62DD2DA3478FCF747DEB7EBD /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD214304F84F0033C95EB2 /* Image.swift */; };
 		62DD2DC7C7A582C31E3E3D3C /* UserStat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2B6C047EBFA94FFE9508 /* UserStat.swift */; };
 		62DD2DDB24A7BF4E9EF655FE /* SubscribeResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD286DB3AB5CE510DE1D3D /* SubscribeResponse.m */; };
+		62DD2E1E3DB4EA4EE4DA6BCD /* NSDateFormatter+ISO8601.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD29DB1921F8C539C0C0FA /* NSDateFormatter+ISO8601.swift */; };
 		62DD2E66F6473F3C0E91EF3A /* Subscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F52FBF322E8DED9404B /* Subscription.swift */; };
 		62DD2E6FEA494987254F4782 /* SubscribeRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A848C59D16F17EA77C6 /* SubscribeRequest.m */; };
 		62DD2ED95D70A8B94D0556C0 /* RegisterByEmailRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20F24C00F2DD73E7BD02 /* RegisterByEmailRequest.m */; };
-		62DD2F29D6DE86AFCBB0AA84 /* UIColor+RGB.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2888BD1D0530BD3C4B37 /* UIColor+RGB.m */; };
 		62DD2F55702756CD4BBD30F3 /* Payload.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD274B9B19CD969EB98EDA /* Payload.m */; };
 		62DD2FCF5F6A7309A52D5430 /* Video.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25AE68472273DB5E9F56 /* Video.swift */; };
 		85E84E9C1C85DBCA00857EF1 /* PlanViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85E84E9B1C85DBCA00857EF1 /* PlanViewController.m */; };
@@ -234,12 +237,11 @@
 		62DD20D3C2B98CC79B3C39D9 /* UserClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserClient.h; sourceTree = "<group>"; };
 		62DD20F24C00F2DD73E7BD02 /* RegisterByEmailRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RegisterByEmailRequest.m; sourceTree = "<group>"; };
 		62DD21035E6AEEC8C0C9C1C0 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = EpicGlue/AppDelegate.h; sourceTree = "<group>"; };
-		62DD21330248DD2B77389534 /* UIColor+EG.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+EG.m"; sourceTree = "<group>"; };
 		62DD214304F84F0033C95EB2 /* Image.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Image.swift; sourceTree = "<group>"; };
 		62DD2153CC135B6F5A0964A5 /* Payload.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Payload.h; sourceTree = "<group>"; };
+		62DD21B2D86AE3B4066C9DAB /* UIColor+RGB.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIColor+RGB.swift"; sourceTree = "<group>"; };
 		62DD21BC4C836697299A93B7 /* Source.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Source.swift; sourceTree = "<group>"; };
 		62DD21C1FE415BB79AAFD6CA /* SyncItemClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SyncItemClient.h; sourceTree = "<group>"; };
-		62DD21C72287A4C5286C4FFA /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
 		62DD21C7EAE444584048BD82 /* RegisterByDeviceIdRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterByDeviceIdRequest.h; sourceTree = "<group>"; };
 		62DD22312840B8366D47DA4E /* RegisterByDeviceIdResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterByDeviceIdResponse.h; sourceTree = "<group>"; };
 		62DD2277D802D11ADA4BB330 /* APIClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIClient.h; sourceTree = "<group>"; };
@@ -255,7 +257,6 @@
 		62DD23CA17372D1D7275FB2D /* Settings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		62DD23E86CA420DBA307D800 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = EpicGlue/AppDelegate.m; sourceTree = "<group>"; };
 		62DD2432799997D7E999CD74 /* InstagramService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InstagramService.swift; sourceTree = "<group>"; };
-		62DD24CA49D9E2847CD73618 /* NSDateFormatter+Custom.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDateFormatter+Custom.m"; sourceTree = "<group>"; };
 		62DD25327FDDCB8DBEA8380E /* Token.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Token.swift; sourceTree = "<group>"; };
 		62DD2537435B719D25786EEC /* Counter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Counter.h; sourceTree = "<group>"; };
 		62DD25433BE0AB650343EBF0 /* SubscriptionList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionList.m; sourceTree = "<group>"; };
@@ -284,25 +285,23 @@
 		62DD27C3325A6673EC549F43 /* SubscriptionClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionClient.m; sourceTree = "<group>"; };
 		62DD27F506CEC1AC0E889C9B /* ItemClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemClient.m; sourceTree = "<group>"; };
 		62DD27FD39939079AA50F571 /* SubscriptionClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscriptionClient.h; sourceTree = "<group>"; };
-		62DD28017507AD811A38DBAD /* UIColor+EG.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+EG.h"; sourceTree = "<group>"; };
 		62DD282078A77B1C64F1E5F8 /* HUDNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HUDNotification.h; sourceTree = "<group>"; };
 		62DD28378184FB327E8E856F /* SyncableItemList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SyncableItemList.h; sourceTree = "<group>"; };
 		62DD286DB3AB5CE510DE1D3D /* SubscribeResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscribeResponse.m; sourceTree = "<group>"; };
-		62DD2888BD1D0530BD3C4B37 /* UIColor+RGB.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+RGB.m"; sourceTree = "<group>"; };
+		62DD2891C74B6127FFCE89AF /* UIColor+EG.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIColor+EG.swift"; sourceTree = "<group>"; };
 		62DD289B92411B1C09F617C4 /* Media.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Media.swift; sourceTree = "<group>"; };
 		62DD28A56E1396D74E001EE4 /* UnsubscribeResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UnsubscribeResponse.m; sourceTree = "<group>"; };
 		62DD28D856792FB2E320C9E7 /* Request.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Request.h; sourceTree = "<group>"; };
 		62DD296A8946F632B6BD605C /* Notification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Notification.h; sourceTree = "<group>"; };
 		62DD2988E60465A58B4CB58D /* UserManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserManager.h; sourceTree = "<group>"; };
 		62DD29B67497CCC04D752B3F /* UnsubscribeRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnsubscribeRequest.h; sourceTree = "<group>"; };
-		62DD29CF6E45D75805A88DC5 /* UIColor+RGB.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+RGB.h"; sourceTree = "<group>"; };
+		62DD29DB1921F8C539C0C0FA /* NSDateFormatter+ISO8601.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "NSDateFormatter+ISO8601.swift"; sourceTree = "<group>"; };
 		62DD2A0F3C00A84D1D3F5628 /* LoginByEmailRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoginByEmailRequest.m; sourceTree = "<group>"; };
 		62DD2A280E906245AFC0B591 /* SubscriptionManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscriptionManager.m; sourceTree = "<group>"; };
 		62DD2A308739808767E1A800 /* ItemManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemManager.h; sourceTree = "<group>"; };
 		62DD2A487DC8E500B68C29F7 /* SubscribeRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubscribeRequest.h; sourceTree = "<group>"; };
 		62DD2A848C59D16F17EA77C6 /* SubscribeRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubscribeRequest.m; sourceTree = "<group>"; };
 		62DD2AB9F250879E29A5D310 /* EpicGlue-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "EpicGlue-Bridging-Header.h"; sourceTree = "<group>"; };
-		62DD2B048D032FCF6A706E4A /* NSDateFormatter+Custom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDateFormatter+Custom.h"; sourceTree = "<group>"; };
 		62DD2B36737E6AF3A7361B5B /* RefreshProfileRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RefreshProfileRequest.m; sourceTree = "<group>"; };
 		62DD2B6C047EBFA94FFE9508 /* UserStat.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserStat.swift; sourceTree = "<group>"; };
 		62DD2BCBBD9A2C65C24A14B4 /* HUDErrorNotification.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HUDErrorNotification.h; sourceTree = "<group>"; };
@@ -312,6 +311,7 @@
 		62DD2C5FA04E6D23A8117868 /* DataSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DataSource.h; sourceTree = "<group>"; };
 		62DD2C79C0FF2969C33CE7ED /* ProductHuntService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProductHuntService.swift; sourceTree = "<group>"; };
 		62DD2CDCC4D0D82F3E2C26BA /* ItemHashList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ItemHashList.h; sourceTree = "<group>"; };
+		62DD2D351D8A28BF22B784DB /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
 		62DD2DB18A7076CF301C7EA4 /* SyncItemClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SyncItemClient.m; sourceTree = "<group>"; };
 		62DD2DCBD4B806ECC9E2D49D /* APIError.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = APIError.m; sourceTree = "<group>"; };
 		62DD2DF3DC380633D1067E60 /* ConnectableService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConnectableService.swift; sourceTree = "<group>"; };
@@ -555,12 +555,9 @@
 		62DD20E1BF00C03C6BF1C9C0 /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				62DD21330248DD2B77389534 /* UIColor+EG.m */,
-				62DD28017507AD811A38DBAD /* UIColor+EG.h */,
-				62DD29CF6E45D75805A88DC5 /* UIColor+RGB.h */,
-				62DD2888BD1D0530BD3C4B37 /* UIColor+RGB.m */,
-				62DD2B048D032FCF6A706E4A /* NSDateFormatter+Custom.h */,
-				62DD24CA49D9E2847CD73618 /* NSDateFormatter+Custom.m */,
+				62DD21B2D86AE3B4066C9DAB /* UIColor+RGB.swift */,
+				62DD2891C74B6127FFCE89AF /* UIColor+EG.swift */,
+				62DD29DB1921F8C539C0C0FA /* NSDateFormatter+ISO8601.swift */,
 			);
 			name = Common;
 			sourceTree = "<group>";
@@ -693,7 +690,6 @@
 		62DD2F870EAB667B17D182F2 /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				62DD21C72287A4C5286C4FFA /* Constants.h */,
 				EA82F3991D19418000EF1328 /* ItemColors.swift */,
 				62DD2EA30278A21BC3D9A79A /* MediaType.swift */,
 				62DD268A606A84267E4A266B /* ServiceType.swift */,
@@ -775,6 +771,7 @@
 				62DD2C307B14E701E1AB90EB /* Localizable.strings */,
 				62DD20E1BF00C03C6BF1C9C0 /* Common */,
 				62DD2AB9F250879E29A5D310 /* EpicGlue-Bridging-Header.h */,
+				62DD2D351D8A28BF22B784DB /* Constants.h */,
 			);
 			path = EpicGlue;
 			sourceTree = "<group>";
@@ -1696,9 +1693,6 @@
 				62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */,
 				62DD264F555920EF7AC2C7D2 /* CurrentSession.m in Sources */,
 				62DD2A63B8F222EEE62EDE27 /* APIError.m in Sources */,
-				62DD2B9E62EEB8BDAD31EB46 /* UIColor+EG.m in Sources */,
-				62DD2F29D6DE86AFCBB0AA84 /* UIColor+RGB.m in Sources */,
-				62DD22D672F1A543A4F77002 /* NSDateFormatter+Custom.m in Sources */,
 				EADE595B1D1AC6D50049CA09 /* Constants.swift in Sources */,
 				62DD2790701A295D1638561B /* MediaType.swift in Sources */,
 				62DD2AF3536720354B51BF9D /* ServiceType.swift in Sources */,
@@ -1724,6 +1718,9 @@
 				62DD2730D1017F661C17B527 /* Subscription.swift in Sources */,
 				62DD2CF869D09873F6D90CC7 /* ProductHuntService.swift in Sources */,
 				62DD29F1531E2B3780CE1498 /* RedditService.swift in Sources */,
+				62DD26A01A943A09A4F809C2 /* UIColor+RGB.swift in Sources */,
+				62DD2C4E72FB1E401755BE93 /* UIColor+EG.swift in Sources */,
+				62DD2E1E3DB4EA4EE4DA6BCD /* NSDateFormatter+ISO8601.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1759,6 +1756,9 @@
 				62DD2E66F6473F3C0E91EF3A /* Subscription.swift in Sources */,
 				62DD21809B1083D05A19D2D2 /* ProductHuntService.swift in Sources */,
 				62DD278940202AC484B3BB59 /* RedditService.swift in Sources */,
+				62DD25243C7FC502D248AF10 /* UIColor+RGB.swift in Sources */,
+				62DD2C164A304EF1BAAF4B6E /* UIColor+EG.swift in Sources */,
+				62DD29BFA6BE9CEE4A53205D /* NSDateFormatter+ISO8601.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

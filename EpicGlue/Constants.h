@@ -5,7 +5,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <CocoaLumberjack/CocoaLumberjack.h>
+#import "CocoaLumberjack.h"
 
 static const DDLogLevel ddLogLevel =
 #ifdef DEBUG

@@ -18,6 +18,20 @@ import Foundation
     case MediaSizeMedium
     case MediaSizeLarge
     case MediaSizeUnknown
+
+    init(name: String) {
+        if name == "large" {
+            return .MediaSizeLarge
+        }
+        if name == "medium" {
+            return .MediaSizeMedium
+        }
+        if name == "small" {
+            return .MediaSizeSmall
+        }
+
+        return .MediaSizeUnknown
+    }
 }
 
 @objc enum SelectedServiceAction: Int {
