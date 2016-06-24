@@ -21,9 +21,9 @@ protocol ConnectableService {
     func name() -> String
     func authUrl() -> NSURL
 
-    func processResponse(response: [String:AnyObject])
+    func processResponse(response: [String:Hashable])
 
-    func toPayload() -> [String:AnyObject]
+    func toPayload() -> [String:Hashable]
     func getUserInfo(success: (ServiceUserInfo) -> Void)
 
     // ???

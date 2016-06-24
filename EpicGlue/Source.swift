@@ -17,7 +17,7 @@ struct Source {
     let isLocked: Bool
     let counter: Counter
 
-    init(json: [String:AnyObject]) {
+    init(json: [String:Hashable]) {
         self.id = json["id"] as! Int
         self.name = json["name"] as! String
         self.desc = json["description"] as! String

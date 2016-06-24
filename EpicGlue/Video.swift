@@ -11,7 +11,7 @@ struct Video {
     let width: Int
     let height: Int
 
-    init(json: [String:AnyObject]) {
+    init(json: [String:Hashable]) {
         self.sizeName = MediaSize(name: json["size_name"] as! String)
         self.url = NSURL(string: json["url"] as! String)
         self.width = json["width"] as! Int

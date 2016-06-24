@@ -20,9 +20,9 @@ struct Service {
     let username: String?
     let counter: Counter
 
-    init(json: [String:AnyObject]) {
+    init(json: [String:Hashable]) {
         self.serviceId = json["id"] as! Int
-        self.category = ServiceCategory(json: json["category"] as! [String:AnyObject])
+        self.category = ServiceCategory(json: json["category"] as! [String:Hashable])
         self.shortName = json["short_name"] as! String
         self.name = json["name"] as! String
         self.desc = json["description"] as! String

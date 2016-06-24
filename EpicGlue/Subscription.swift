@@ -14,7 +14,7 @@ struct Subscription {
     let hasSubscribed: Bool
     let counter: Counter
 
-    init(json JSON: [String: AnyObject]) {
+    init(json JSON: [String:Hashable]) {
         self.id = json["id"] as! Int
         self.icon = json["icon"] as? String
         self.value = json["value"] as? String

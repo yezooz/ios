@@ -8,7 +8,7 @@ import Foundation
 struct UserServiceProfile {
     let user: User
     let service: Service
-    let jsonProfile: [String:AnyObject]
+    let jsonProfile: [String:Hashable]
     let isActive: Bool
     let createdAt: NSDate?
     let updatedAt: NSDate?

@@ -14,7 +14,7 @@ class Plan {
     let ttl: Int
     let ttlDescription: String
 
-    init(json: [String:AnyObject]) {
+    init(json: [String:Hashable]) {
         self.name = json["name"] as! String
         self.desc = json["description"] as! String
         self.productId = json["product_id"] as! String

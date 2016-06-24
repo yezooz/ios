@@ -9,12 +9,12 @@ struct Media {
     let images: [Image]
     let videos: [Video]
 
-    init(json: [String:AnyObject]) {
-        for image in json["images"] as! [String:AnyObject] {
+    init(json: [String:Hashable]) {
+        for image in json["images"] as! [String:Hashable] {
             self.images.append(Image(json: image))
         }
 
-        for video in json["videos"] as! [String:AnyObject] {
+        for video in json["videos"] as! [String:Hashable] {
             self.videos.append(Video(json: video))
         }
     }

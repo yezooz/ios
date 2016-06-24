@@ -10,7 +10,7 @@ struct Location {
     let lon: Double
     let name: String
 
-    init(json: [String:AnyObject]) {
+    init(json: [String:Hashable]) {
         self.lat = json["lat"] as! Double
         self.lon = json["lon"] as! Double
         self.name = json["location_name"] as! String

@@ -10,7 +10,7 @@ struct ServiceProfile {
     let identifier: String
     let friendlyName: String?
 
-    init(json: [String:AnyObject]) {
+    init(json: [String:Hashable]) {
         self.id = json["profile_id"] as! Int
         self.identifier = json["identifier"] as! String
         self.friendlyName = json["friendly_name"] as? String

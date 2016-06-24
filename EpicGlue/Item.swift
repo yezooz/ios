@@ -30,13 +30,13 @@ class Item: NSObject {
     let subs: [Int]
     let createdAt: NSDate
     let updatedAt: NSDate
-    
-    init(json: [String : AnyObject]) {
+
+    init(json: [String:Hashable]) {
         self.id = json["id"] as! String
         self.author = json["author"] as! String
         self.itemType = ItemType(rawValue: json["item_type"] as! String)!
         self.mediaType = MediaType(rawValue: json["media_type"] as! String)!
-        self.service = Service(json: json["service"] as! [String:AnyObject])
+        self.service = Service(json: json["service"] as! [String:Hashable])
         self.title = json["title"] as? String
         self.desc = json["description"] as? String
         self.url = json["url"] as? String
@@ -51,19 +51,19 @@ class Item: NSObject {
         self.createdAt = json["created_at"] as! NSDate
         self.updatedAt = json["updated_at"] as! NSDate
 
-        if let location = json["location"] as? [String:AnyObject] {
+        if let location = json["location"] as? [String:Hashable] {
             self.location = Location(json: location)
         } else {
             self.location = nil
         }
 
-        if let media = json["media"] as? [String:AnyObject] {
+        if let media = json["media"] as? [String:Hashable] {
             self.media = Media(json: media)
         } else {
             self.media = nil
         }
 
-        if let authorMedia = json["author_media"] as? [String:AnyObject] {
+        if let authorMedia = json["author_media"] as? [String:Hashable] {
             self.authorMedia = Media(json: authorMedia)
         } else {
             self.authorMedia = nil
