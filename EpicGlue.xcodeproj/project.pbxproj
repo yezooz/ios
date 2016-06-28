@@ -87,7 +87,6 @@
 		62DD2B26846A915D5B6C9696 /* ItemManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2F8DA7D5436F152468F6 /* ItemManager.m */; };
 		62DD2B41675970152A4E56DD /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23E86CA420DBA307D800 /* AppDelegate.m */; };
 		62DD2B933338EAA9956D71E8 /* JSONResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD25602907F8E76100065D /* JSONResponse.m */; };
-		62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */; };
 		62DD2B9E62EEB8BDAD31EB46 /* UIColor+EG.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD21330248DD2B77389534 /* UIColor+EG.m */; };
 		62DD2B9FC290A7D1A447B828 /* DateParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */; };
 		62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2A045511FFC14FC2B838 /* Constants.m */; };
@@ -197,7 +196,6 @@
 		4C9E06381BC7B2B100BFAA24 /* NavigationViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NavigationViewController.h; sourceTree = "<group>"; };
 		4C9E06391BC7B2B100BFAA24 /* NavigationViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NavigationViewController.m; sourceTree = "<group>"; };
 		62DD201DA1A4E4F939A748BF /* CurrentSession.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CurrentSession.m; sourceTree = "<group>"; };
-		62DD201FDB7C49EAA62DDDD3 /* ConnectService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConnectService.h; sourceTree = "<group>"; };
 		62DD20372E7625EE80EC68AD /* Subscription.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Subscription.m; sourceTree = "<group>"; };
 		62DD203974654B053A3143DD /* RegisterByEmailRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RegisterByEmailRequest.h; sourceTree = "<group>"; };
 		62DD2062F86A7E5A6E382708 /* Settings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Settings.h; sourceTree = "<group>"; };
@@ -227,7 +225,6 @@
 		62DD2373DA0233FD4451DAA2 /* ItemHashList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ItemHashList.m; sourceTree = "<group>"; };
 		62DD2379DC35D2FCC961D275 /* APIError.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = APIError.h; sourceTree = "<group>"; };
 		62DD2385CF5F652BE0A5C83C /* CurrentSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CurrentSession.h; sourceTree = "<group>"; };
-		62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConnectService.m; sourceTree = "<group>"; };
 		62DD239E8CCF09296B61E1A0 /* UIColor+Service.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+Service.h"; sourceTree = "<group>"; };
 		62DD23A2ADDEC786B8BFA609 /* HUDErrorNotification.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HUDErrorNotification.m; sourceTree = "<group>"; };
 		62DD23BD03AD3C7E4C135ADF /* Service.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Service.h; sourceTree = "<group>"; };
@@ -662,8 +659,6 @@
 				62DD2E708753DBBD8BAFB05D /* SubscriptionList.h */,
 				62DD2537435B719D25786EEC /* Counter.h */,
 				62DD25B3DC9D15EBEE9C9808 /* Counter.m */,
-				62DD239779A6BE1AA8CAE5C5 /* ConnectService.m */,
-				62DD201FDB7C49EAA62DDDD3 /* ConnectService.h */,
 			);
 			name = SubscriptionManager;
 			sourceTree = "<group>";
@@ -1732,7 +1727,6 @@
 				62DD2D6AC21083DA1050E725 /* RedditService.m in Sources */,
 				62DD2D07CFDD7CBE5586F5DE /* TwitterService.m in Sources */,
 				62DD2344908DEA64643E7C33 /* ProductHuntService.m in Sources */,
-				62DD2B9AA013E916BD89A573 /* ConnectService.m in Sources */,
 				62DD264F555920EF7AC2C7D2 /* CurrentSession.m in Sources */,
 				62DD23B9B166ACFDDAC81EB0 /* ServiceUserInfo.m in Sources */,
 				62DD2A63B8F222EEE62EDE27 /* APIError.m in Sources */,
