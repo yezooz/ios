@@ -7,8 +7,9 @@
 //
 
 import Foundation
+import SwiftyJSON
 
-class Item: NSObject {
+struct Item {
     let id: String
     let author: String
     let authorMedia: Media?
@@ -31,7 +32,7 @@ class Item: NSObject {
     let createdAt: NSDate
     let updatedAt: NSDate
 
-    init(json: [String:Hashable]) {
+    init(json: JSON) {
         self.id = json["id"] as! String
         self.author = json["author"] as! String
         self.itemType = ItemType(rawValue: json["item_type"] as! String)!

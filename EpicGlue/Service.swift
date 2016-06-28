@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import SwiftyJSON
 
 struct Service {
     let serviceId: Int
@@ -20,7 +21,7 @@ struct Service {
     let username: String?
     let counter: Counter
 
-    init(json: [String:Hashable]) {
+    init(json: JSON) {
         self.serviceId = json["id"] as! Int
         self.category = ServiceCategory(json: json["category"] as! [String:Hashable])
         self.shortName = json["short_name"] as! String

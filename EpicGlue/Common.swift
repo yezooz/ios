@@ -8,36 +8,20 @@
 
 import Foundation
 
-@objc enum SelectedTab: Int {
-    case SelectedTabUnread
-    case SelectedTabGlued
+enum SelectedTab {
+    case Unread, Glued
 }
 
-@objc enum MediaSize: Int {
-    case MediaSizeSmall
-    case MediaSizeMedium
-    case MediaSizeLarge
-    case MediaSizeUnknown
-
-    init(name: String) {
-        switch name {
-        case "large": self = .MediaSizeLarge
-        case "medium": self = .MediaSizeMedium
-        case "small": self = .MediaSizeSmall
-        default: self = .MediaSizeUnknown
-        }
-    }
+enum MediaSize: String {
+    case Small = "small"
+    case Medium = "medium"
+    case Large = "large"
 }
 
-@objc enum SelectedServiceAction: Int {
-    case SelectedServiceActionSubscribe
-    case SelectedServiceActionUnsubscribe
-    case SelectedServiceActionDisconnect
+enum SelectedServiceAction {
+    case Subscribe, Unsubscribe, Disconnect
 }
 
-@objc enum SubscriptionListMode: Int {
-    case SubscriptionListModeUnread
-    case SubscriptionListModeGlued
-    case SubscriptionListModeManage
-    case SubscriptionListModeAdd
+enum SubscriptionListMode {
+    case Unread, Glued, Manage, Add
 }

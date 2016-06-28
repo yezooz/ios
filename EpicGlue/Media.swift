@@ -4,12 +4,13 @@
 //
 
 import Foundation
+import SwiftyJSON
 
 struct Media {
     let images: [Image]
     let videos: [Video]
 
-    init(json: [String:Hashable]) {
+    init(json: JSON) {
         for image in json["images"] as! [String:Hashable] {
             self.images.append(Image(json: image))
         }

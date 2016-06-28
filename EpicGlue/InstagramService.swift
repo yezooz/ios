@@ -67,7 +67,7 @@ struct InstagramService: ConnectableService {
     }
 
     func callbackUrl() -> String {
-        return "epicglue://instagram"
+        return "epicglue://" + service.rawValue
     }
 
     func getUserInfo(success: (ServiceUserInfo) -> Void) {
