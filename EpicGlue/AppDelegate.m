@@ -22,8 +22,6 @@
 #import "SubscriptionClient.h"
 #import "UIColor+EG.h"
 #import "ARAnalytics.h"
-#import <Fabric/Fabric.h>
-#import <Crashlytics/Crashlytics.h>
 
 
 @interface AppDelegate ()
@@ -38,8 +36,6 @@
 {
     [DDLog addLogger:[DDASLLogger sharedInstance]];
     [DDLog addLogger:[DDTTYLogger sharedInstance]];
-
-    [Fabric with:@[[Crashlytics class]]];
 
     // TODO: use helper
     [[UINavigationBar appearance] setTintColor:[UIColor colorWithRed:0.137 green:0.347 blue:0.559 alpha:1.000]];
