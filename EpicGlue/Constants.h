@@ -51,7 +51,6 @@ typedef NS_ENUM(NSInteger, SubscriptionListMode)
     SubscriptionListModeAdd
 };
 
-FOUNDATION_EXPORT NSString *const AnalyticsTokenAmplitude;
 FOUNDATION_EXPORT NSString *const ApiServer;
 FOUNDATION_EXPORT NSString *const ApiVersion;
 FOUNDATION_EXPORT NSString *const UserAgent;

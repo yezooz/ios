@@ -9,7 +9,6 @@
 #import "ItemList.h"
 #import "Item.h"
 #import "Settings.h"
-#import "Analytics.h"
 #import "DataSource.h"
 #import "ItemClient.h"
 #import "ItemHashList.h"
@@ -23,6 +22,7 @@
 #import "Counter.h"
 #import "CurrentSession.h"
 #import "APIError.h"
+#import "ARAnalytics.h"
 
 @interface ItemManager ()
 @property(nonatomic, strong) dispatch_queue_t itemManagerQueue;
@@ -95,7 +95,7 @@
     [self.dataSource setBefore:[[self.currentItemList firstItem] createdAt]];
     [self load];
 
-    [Analytics event:EVGetNewerItems];
+    [ARAnalytics event:EVGetNewerItems];
 }
 
 - (void)loadLater
@@ -105,7 +105,7 @@
         [self.dataSource setBefore:nil];
         [self load];
 
-        [Analytics event:EVGetOlderItems];
+        [ARAnalytics event:EVGetOlderItems];
     });
 }
 
@@ -116,7 +116,7 @@
     [[SyncItemClient instance] readAll:self.dataSource
                              onSuccess:^(JSONResponse *json) {
                                  [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:[[ItemList alloc] init]];
-                                 [Analytics event:EVReadAll];
+                                 [ARAnalytics event:EVReadAll];
 
                                  [[HUDNotification instance] hide];
                              }
@@ -135,7 +135,7 @@
 
     [[SyncItemClient instance] glueItem:item
                               onSuccess:^(JSONResponse *json) {
-                                  [Analytics event:EVGlueItem];
+                                  [ARAnalytics event:EVGlueItem];
                                   [[HUDNotification instance] hide];
 
                                   if (complete) {
@@ -160,7 +160,7 @@
 
     [[SyncItemClient instance] unglueItem:item
                                 onSuccess:^(JSONResponse *json) {
-                                    [Analytics event:EVUnglueItem];
+                                    [ARAnalytics event:EVUnglueItem];
                                     [[HUDNotification instance] hide];
 
                                     if (complete) {
@@ -232,7 +232,7 @@
                                       [self.readItems removeHash:hash];
                                   }
 
-                                  [Analytics event:EVReadItem];
+                                  [ARAnalytics event:EVReadItem];
                               }
                               onFailure:^(APIError *error) {
                                   DDLogWarn(@"Failed to sync read items");
