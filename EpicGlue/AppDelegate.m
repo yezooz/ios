@@ -77,14 +77,10 @@
 
     [ARAnalytics setupWithAnalytics:@{
 #ifdef DEBUG
-            ARGoogleAnalyticsID : @"KEY",
-            ARCrashlyticsAPIKey : @"KEY",
-            ARFabricKits : @"KEY",
+            ARGoogleAnalyticsID : @"UA-50201363-4",
             ARAmplitudeAPIKey : @"ae40177224be872b49cd30a3736f28f5",
 #else
-    ARGoogleAnalyticsID : @"KEY",
-    ARCrashlyticsAPIKey : @"KEY",
-    ARFabricKits : @"KEY",
+    ARGoogleAnalyticsID : @"UA-50201363-5",
     ARAmplitudeAPIKey : @"7edf37d3065bbbc0a7710ec312dbcde0",
 #endif
     }];

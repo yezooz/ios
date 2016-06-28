@@ -25,13 +25,6 @@ PODS:
     - Amplitude-iOS
     - ARAnalytics/CoreIOS
   - ARAnalytics/CoreIOS (3.10.1)
-  - ARAnalytics/Crashlytics (3.10.1):
-    - ARAnalytics/CoreIOS
-    - Crashlytics
-  - ARAnalytics/Fabric (3.10.1):
-    - ARAnalytics/CoreIOS
-    - Crashlytics
-    - Fabric
   - ARAnalytics/GoogleAnalytics (3.10.1):
     - ARAnalytics/CoreIOS
     - GoogleAnalytics
@@ -58,11 +51,8 @@ PODS:
     - CocoaLumberjack/Core
   - CocoaLumberjack/Extensions (2.2.0):
     - CocoaLumberjack/Default
-  - Crashlytics (3.7.2):
-    - Fabric (~> 1.6.3)
   - DateTools (1.7.0)
   - ECSlidingViewController (2.0.3)
-  - Fabric (1.6.7)
   - FHSTwitterEngine (2.0.2)
   - GoogleAnalytics (3.14.0)
   - IAPHelper (1.0.8.1)
@@ -82,8 +72,6 @@ PODS:
 DEPENDENCIES:
   - AFNetworking (~> 2.5.4)
   - ARAnalytics/Amplitude
-  - ARAnalytics/Crashlytics
-  - ARAnalytics/Fabric
   - ARAnalytics/GoogleAnalytics
   - BlocksKit (~> 2.2.5)
   - CocoaLumberjack (~> 2.2.0)
@@ -115,10 +103,8 @@ SPEC CHECKSUMS:
   ARAnalytics: 13b82a0ce5f177bcfa3c6ebb7a57cc506d9c2669
   BlocksKit: 7f422b971407001178d181a43b99014ea2591fe6
   CocoaLumberjack: 17fe8581f84914d5d7e6360f7c70022b173c3ae0
-  Crashlytics: 130ab943f8c78cda7a814b434f270b2e2c8a3cba
   DateTools: 53288ee8b905fdc75897a1e6b5cc0144b14cba60
   ECSlidingViewController: 6485c14f23b4487e9946535421ca8f111f86cc53
-  Fabric: caf7580c725e64db144f610ac65cd60956911dc7
   FHSTwitterEngine: f431cd4057e74336d3869023987b2136d9322061
   GoogleAnalytics: 9be1afdb8deeac4bb5f13ca7f7d3b9db2a1f43dc
   IAPHelper: fbed593436838c3d40753ded319062b68c00cc38
@@ -131,6 +117,6 @@ SPEC CHECKSUMS:
   UIImage-Color: 29d79c2acdd1836eae9815836a14fddfcd2db38f
   WYPopoverController: a9db25ac2841a686acdc0f3a99bdb21545db32f4
 
-PODFILE CHECKSUM: cbbfe28c77e6ee22ed1b7ffd8925d447f3396e6f
+PODFILE CHECKSUM: a84252f669af0afa7859cc92d26de1094de04328
 
 COCOAPODS: 1.0.1

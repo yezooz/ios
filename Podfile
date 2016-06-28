@@ -15,7 +15,7 @@ target 'EpicGlue' do
   pod 'RMStore', '~> 0.7'
   pod 'UIImage-Color', '~> 1.1.1'
   pod 'IAPHelper'
-  pod "ARAnalytics", :subspecs => ['GoogleAnalytics', 'Amplitude', 'Fabric', 'Crashlytics']
+  pod "ARAnalytics", :subspecs => ['GoogleAnalytics', 'Amplitude']
 end
 
 target 'EpicGlueTests' do
