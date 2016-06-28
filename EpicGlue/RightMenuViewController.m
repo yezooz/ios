@@ -17,7 +17,6 @@
 #import "Subscription.h"
 #import "ItemManager.h"
 #import "Counter.h"
-#import "Analytics.h"
 #import "UserManager.h"
 #import "User.h"
 #import "Plan.h"
@@ -35,6 +34,7 @@
 #import "RedditService.h"
 #import "RefreshProfileResponse.h"
 #import "UIColor+EG.h"
+#import "ARAnalytics.h"
 
 
 @interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
@@ -270,7 +270,7 @@
                                         service:service.shortName
                               andSubscriptionId:0];
 
-    [Analytics event:EVSelectService withProperties:@{
+    [ARAnalytics event:EVSelectService withProperties:@{
             @"service" : service.name,
     }];
 }
@@ -593,7 +593,7 @@
                                             service:selectedService.service.shortName
                                   andSubscriptionId:selectedService.subscription.subscriptionId];
 
-        [Analytics event:EVSelectSubscription withProperties:@{
+        [ARAnalytics event:EVSelectSubscription withProperties:@{
                 @"service" : selectedService.service.name,
                 @"source" : selectedService.source.name,
                 @"subscription" : @(selectedService.subscription.subscriptionId)
@@ -800,7 +800,7 @@
                                         service:nil
                               andSubscriptionId:0];
 
-    [Analytics event:EVSelectAll];
+    [ARAnalytics event:EVSelectAll];
 }
 
 - (void)showSubscribe:(UIGestureRecognizer *)sender
@@ -824,7 +824,7 @@
     FeedbackViewController *feedController = [[self storyboard] instantiateViewControllerWithIdentifier:@"FeedbackViewController"];
     [self presentViewController:feedController animated:YES completion:nil];
 
-    [Analytics event:EVSelectAll];
+    [ARAnalytics event:EVSelectAll];
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex

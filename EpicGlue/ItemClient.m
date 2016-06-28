@@ -3,13 +3,14 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
+#import <UIKit/UIKit.h>
 #import "ItemClient.h"
 #import "ItemList.h"
 #import "APIError.h"
 #import "Settings.h"
 #import "JSONResponse.h"
-#import "Analytics.h"
 #import "HUDNotification.h"
+#import "ARAnalytics.h"
 
 
 @implementation ItemClient
@@ -40,15 +41,15 @@
 
         if ([query rangeOfString:@"before:"].location != NSNotFound) {
             [[NSNotificationCenter defaultCenter] postNotificationName:ENNewerItems object:items];
-            [Analytics event:EVGetNewerItems];
+            [ARAnalytics event:EVGetNewerItems];
         }
         else if ([query rangeOfString:@"after:"].location != NSNotFound) {
             [[NSNotificationCenter defaultCenter] postNotificationName:ENOlderItems object:items];
-            [Analytics event:EVGetOlderItems];
+            [ARAnalytics event:EVGetOlderItems];
         }
         else {
             [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:items];
-            [Analytics event:EVGetItems];
+            [ARAnalytics event:EVGetItems];
         }
 
         if (success != nil) {

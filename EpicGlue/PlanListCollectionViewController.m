@@ -12,7 +12,7 @@
 #import "UserManager.h"
 #import "Plan.h"
 #import "Constants.h"
-#import "Analytics.h"
+#import "ARAnalytics.h"
 
 
 @implementation PlanListCollectionViewController
@@ -22,7 +22,7 @@
     [super viewDidLoad];
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([PlanCollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class])];
 
-    [Analytics event:EVPurchaseOpen];
+    [ARAnalytics event:EVPurchaseOpen];
 }
 
 #pragma mark <UICollectionViewDataSource>

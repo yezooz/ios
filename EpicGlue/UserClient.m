@@ -6,10 +6,10 @@
 #import "RegisterByDeviceIdResponse.h"
 #import "Payload.h"
 #import "APIError.h"
-#import "Analytics.h"
 #import "Plan.h"
 #import "Settings.h"
 #import "HUDNotification.h"
+#import "ARAnalytics.h"
 
 @implementation UserClient
 
@@ -67,7 +67,7 @@
      }];
 
     // Analytics
-    [Analytics event:EVPurchase withProperties:@{
+    [ARAnalytics event:EVPurchase withProperties:@{
             @"value" : plan.price,
             @"productId" : plan.productId,
     }];
@@ -86,7 +86,7 @@
     [self POST:[self getURLWithSuffix:@"feedback"]
    withPayload:payload
      onSuccess:^(JSONResponse *json) {
-         [Analytics event:EVFeedback];
+         [ARAnalytics event:EVFeedback];
 
          DDLogInfo(@"Feedback sent: %@", message);
 

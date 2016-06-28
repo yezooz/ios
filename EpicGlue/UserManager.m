@@ -16,11 +16,10 @@
 #import "RefreshProfileResponse.h"
 #import "IAPHelper.h"
 #import "IAPShare.h"
-#import "Analytics.h"
 #import "HUDNotification.h"
 #import "NSDateFormatter+Custom.h"
 #import "RegisterByDeviceIdResponse.h"
-#import "Amplitude.h"
+#import "ARAnalytics.h"
 
 
 @implementation UserManager
@@ -134,12 +133,12 @@
                     break;
                 case SKPaymentTransactionStateFailed:
                     [self failedToPayForPlan:plan];
-                    [Analytics event:EVPurchaseCancel];
+                    [ARAnalytics event:EVPurchaseCancel];
 
                     DDLogInfo(@"FAILED");
                     break;
                 case SKPaymentTransactionStateRestored:
-                    [Analytics event:EVPurchaseRestore];
+                    [ARAnalytics event:EVPurchaseRestore];
 
                     DDLogInfo(@"RESTORED");
                     break;
@@ -196,7 +195,7 @@
                                                           [[CurrentSession instance] setCurrentUser:res.userJSON];
 
                                                           NSString *userId = [NSString stringWithFormat:@"%ld", (long) res.user.userId];
-                                                          [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
+                                                          [ARAnalytics identifyUserWithID:userId andEmailAddress:res.user.email];
                                                       } else {
                                                           DDLogError(@"%@", @"Object is not RefreshProfileSuccess");
                                                       }
@@ -236,14 +235,14 @@
                                                       for (SKPaymentTransaction *transaction in [SKPaymentQueue defaultQueue].transactions) {
                                                           [[SKPaymentQueue defaultQueue] finishTransaction:transaction];
 
-                                                          [Analytics event:EVPurchaseAcknowledged withProperties:@{
+                                                          [ARAnalytics event:EVPurchaseAcknowledged withProperties:@{
                                                                   @"product_id" : transaction.payment.productIdentifier,
                                                                   @"transaction_id" : transaction.transactionIdentifier,
                                                                   @"transaction_date" : [[NSDateFormatter ISO8601] stringFromDate:transaction.transactionDate]
                                                           }];
                                                       }
 
-                                                      [Analytics event:EVPurchasesAcknowledged];
+                                                      [ARAnalytics event:EVPurchasesAcknowledged];
                                                   }];
 }
 

@@ -71,7 +71,6 @@
 		62DD27583F1009B0CB03C1F6 /* User.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22428AFDA4B5F2094370 /* User.m */; };
 		62DD27BCA583BA214082CC96 /* UIColor+Service.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD242C8CCD362040C9B854 /* UIColor+Service.m */; };
 		62DD27FDE1942867A3029AA8 /* Plan.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2826B0898CE6981C6E82 /* Plan.m */; };
-		62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD242FBF5A6415C32AD58D /* Analytics.m */; };
 		62DD288B02B7DB13CB7332F1 /* UserStat.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2CD1E5D3E8286B7CD19B /* UserStat.m */; };
 		62DD28B30D469E30851EECBB /* UserManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2794B8E351FFDE92B0C2 /* UserManager.m */; };
 		62DD28DFFBB11D596D1C699F /* RefreshProfileResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD20BC1ED3B8DED06E3DDC /* RefreshProfileResponse.m */; };
@@ -235,7 +234,6 @@
 		62DD23E86CA420DBA307D800 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = EpicGlue/AppDelegate.m; sourceTree = "<group>"; };
 		62DD242A78229827215A6914 /* TwitterService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TwitterService.h; sourceTree = "<group>"; };
 		62DD242C8CCD362040C9B854 /* UIColor+Service.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+Service.m"; sourceTree = "<group>"; };
-		62DD242FBF5A6415C32AD58D /* Analytics.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Analytics.m; sourceTree = "<group>"; };
 		62DD24CA49D9E2847CD73618 /* NSDateFormatter+Custom.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDateFormatter+Custom.m"; sourceTree = "<group>"; };
 		62DD250201BA86ABA6C936F2 /* Token.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Token.h; sourceTree = "<group>"; };
 		62DD2537435B719D25786EEC /* Counter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Counter.h; sourceTree = "<group>"; };
@@ -257,7 +255,6 @@
 		62DD2663C1A23054229BBF98 /* Plan.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Plan.h; sourceTree = "<group>"; };
 		62DD268A74DBAC7780FE6B06 /* LoginByEmailResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginByEmailResponse.h; sourceTree = "<group>"; };
 		62DD269137479F5DC486E92B /* Item.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Item.m; sourceTree = "<group>"; };
-		62DD26BB4C881F47DD8FBDC8 /* Analytics.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Analytics.h; sourceTree = "<group>"; };
 		62DD27173FDCEA6E3782AC8F /* Location.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Location.m; sourceTree = "<group>"; };
 		62DD271FEAE2D3C669208866 /* TestUserManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestUserManager.m; sourceTree = "<group>"; };
 		62DD2728222B4F114B52E5BE /* DataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DataSource.m; sourceTree = "<group>"; };
@@ -703,8 +700,6 @@
 				62DD2AA5D104A2D5AC32EAB9 /* DateParser.m */,
 				62DD2062F86A7E5A6E382708 /* Settings.h */,
 				62DD29DFFD5D62AE7CDEAD9E /* Settings.m */,
-				62DD242FBF5A6415C32AD58D /* Analytics.m */,
-				62DD26BB4C881F47DD8FBDC8 /* Analytics.h */,
 				62DD2A045511FFC14FC2B838 /* Constants.m */,
 				62DD21C72287A4C5286C4FFA /* Constants.h */,
 				62DD2165778231B42572A560 /* Helpers.m */,
@@ -1684,7 +1679,6 @@
 				EADBA31E1C944F9E00319185 /* CommonHeader.m in Sources */,
 				62DD22DD1F03FA5E5DE3F437 /* Settings.m in Sources */,
 				62DD2FC112979070CB0730A4 /* ServiceCategory.m in Sources */,
-				62DD288102A4BBF7FD07FA09 /* Analytics.m in Sources */,
 				62DD2C1F6E0C8424131EB0A4 /* Constants.m in Sources */,
 				85F10E501C86F043003C6B88 /* PlanCollectionViewCell.m in Sources */,
 				62DD2ED7514B513691B64BDA /* Location.m in Sources */,

@@ -10,8 +10,6 @@
 #import "AppDelegate.h"
 #import <CocoaLumberjack/CocoaLumberjack.h>
 #import "Settings.h"
-#import "Amplitude.h"
-#import "Analytics.h"
 #import "ItemManager.h"
 #import "SubscriptionManager.h"
 #import "UserManager.h"
@@ -23,6 +21,7 @@
 #import "RedditService.h"
 #import "SubscriptionClient.h"
 #import "UIColor+EG.h"
+#import "ARAnalytics.h"
 #import <Fabric/Fabric.h>
 #import <Crashlytics/Crashlytics.h>
 
@@ -76,15 +75,26 @@
         [[SubscriptionManager instance] fetch];
     }
 
-    // Amplitude
+    [ARAnalytics setupWithAnalytics:@{
+#ifdef DEBUG
+            ARGoogleAnalyticsID : @"KEY",
+            ARCrashlyticsAPIKey : @"KEY",
+            ARFabricKits : @"KEY",
+            ARAmplitudeAPIKey : @"ae40177224be872b49cd30a3736f28f5",
+#else
+    ARGoogleAnalyticsID : @"KEY",
+    ARCrashlyticsAPIKey : @"KEY",
+    ARFabricKits : @"KEY",
+    ARAmplitudeAPIKey : @"7edf37d3065bbbc0a7710ec312dbcde0",
+#endif
+    }];
+
     if ([um isLoggedIn]) {
         NSString *userId = [NSString stringWithFormat:@"%ld", (long) um.user.userId];
-        [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude userId:userId];
-    } else {
-        [[Amplitude instance] initializeApiKey:AnalyticsTokenAmplitude];
+        [ARAnalytics identifyUserWithID:userId andEmailAddress:um.user.email];
     }
 
-    [Analytics event:EVAppOpen];
+    [ARAnalytics event:EVAppOpen];
 
     return YES;
 }
@@ -104,7 +114,7 @@
 - (void)applicationWillEnterForeground:(UIApplication *)application
 {
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
-    [Analytics event:EVAppReopen];
+    [ARAnalytics event:EVAppReopen];
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application
@@ -118,7 +128,7 @@
     // Saves changes in the application's managed object context before the application terminates.
     [self saveContext];
 
-    [Analytics event:EVAppClose];
+    [ARAnalytics event:EVAppClose];
 }
 
 #pragma mark - Core Data stack

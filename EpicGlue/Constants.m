@@ -9,12 +9,10 @@
 NSString *const ApiServer = @"http://192.168.1.103:7000";
 //NSString *const ApiServer = @"https://api.epicglue.com";
 NSString *const ApiVersion = @"v1";
-NSString *const AnalyticsTokenAmplitude = @"ae40177224be872b49cd30a3736f28f5";
 NSString *const UserAgent = @"Epic Glue App [DEV]";
 #else
 NSString *const ApiServer = @"https://api.epicglue.com";
 NSString *const ApiVersion = @"v1";
-NSString *const AnalyticsTokenAmplitude = @"7edf37d3065bbbc0a7710ec312dbcde0";
 NSString *const UserAgent = @"EpicGlue App";
 #endif
 
