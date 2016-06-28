@@ -5,19 +5,17 @@ target 'EpicGlue' do
   pod 'FHSTwitterEngine', '~> 2.0'
   pod 'ECSlidingViewController', '~> 2.0.3'
   pod 'MBProgressHUD', '~> 0.9'
-  pod 'SDWebImage', '~> 3.7.2'
+  pod 'SDWebImage', '~> 3.8.1'
   pod 'BlocksKit', '~> 2.2.5'
   pod 'DateTools'
   pod 'NSDate+TimeAgo'
   pod 'TTTAttributedLabel'
   pod 'CocoaLumberjack', '~> 2.2.0'
-  pod 'Amplitude-iOS'
   pod 'WYPopoverController', :git => 'https://github.com/sammcewan/WYPopoverController.git'
   pod 'RMStore', '~> 0.7'
   pod 'UIImage-Color', '~> 1.1.1'
-  pod 'Fabric'
-  pod 'Crashlytics'
   pod 'IAPHelper'
+  pod "ARAnalytics", :subspecs => ['GoogleAnalytics', 'Amplitude', 'Fabric', 'Crashlytics']
 end
 
 target 'EpicGlueTests' do
