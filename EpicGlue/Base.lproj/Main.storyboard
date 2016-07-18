@@ -255,7 +255,7 @@
                                         <rect key="frame" x="0.0" y="77" width="250" height="553"/>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                         <prototypes>
-                                            <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="UpgradeCell" rowHeight="105" id="GOW-ub-93f" customClass="RightMenuViewCell">
+                                            <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="UpgradeCell" rowHeight="105" id="GOW-ub-93f" customClass="UpgradeHeaderCell">
                                                 <rect key="frame" x="0.0" y="22" width="250" height="105"/>
                                                 <autoresizingMask key="autoresizingMask"/>
                                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="GOW-ub-93f" id="kV5-hd-PtA">
@@ -285,6 +285,9 @@
                                                             <state key="normal" title="UPGRADE">
                                                                 <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                             </state>
+                                                            <connections>
+                                                                <action selector="buttonUpgrade:" destination="DTH-qu-Pp3" eventType="touchUpInside" id="h5x-A3-ezK"/>
+                                                            </connections>
                                                         </button>
                                                     </subviews>
                                                     <constraints>
@@ -298,6 +301,10 @@
                                                     </constraints>
                                                 </tableViewCellContentView>
                                                 <color key="backgroundColor" red="1" green="0.88235294117647056" blue="0.42352941176470588" alpha="1" colorSpace="calibratedRGB"/>
+                                                <connections>
+                                                    <outlet property="planName" destination="IZP-sg-de6" id="nLL-Yq-wep"/>
+                                                    <outlet property="upgradeBtn" destination="2hd-Lv-Xyj" id="hvt-rj-gLu"/>
+                                                </connections>
                                             </tableViewCell>
                                             <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="HeaderCell" rowHeight="50" id="iKD-xa-B07" customClass="RightMenuViewCell">
                                                 <rect key="frame" x="0.0" y="127" width="250" height="50"/>
