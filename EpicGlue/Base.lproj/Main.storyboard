@@ -262,8 +262,11 @@
                                                     <rect key="frame" x="0.0" y="0.0" width="250" height="105"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <subviews>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" usesAttributedText="YES" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IZP-sg-de6">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IZP-sg-de6">
                                                             <rect key="frame" x="8" y="8" width="234" height="29"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="29" id="VMM-xI-Wrk"/>
+                                                            </constraints>
                                                             <attributedString key="attributedText">
                                                                 <fragment content="You are on Free plan">
                                                                     <attributes>
@@ -275,14 +278,24 @@
                                                             </attributedString>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2A7-a9-OhJ">
-                                                            <rect key="frame" x="74" y="45" width="102" height="46"/>
-                                                            <color key="backgroundColor" red="0.098039215690000001" green="0.75686274509999996" blue="0.25490196079999999" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2hd-Lv-Xyj">
+                                                            <rect key="frame" x="56" y="45" width="139" height="52"/>
+                                                            <color key="backgroundColor" red="0.019607843140000001" green="0.76470588240000004" blue="0.3294117647" alpha="1" colorSpace="calibratedRGB"/>
+                                                            <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="20"/>
                                                             <state key="normal" title="UPGRADE">
                                                                 <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                             </state>
                                                         </button>
                                                     </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="2hd-Lv-Xyj" firstAttribute="top" secondItem="IZP-sg-de6" secondAttribute="bottom" constant="8" symbolic="YES" id="Acg-n8-kye"/>
+                                                        <constraint firstItem="2hd-Lv-Xyj" firstAttribute="leading" secondItem="kV5-hd-PtA" secondAttribute="leadingMargin" constant="48" id="O9M-Bs-B6X"/>
+                                                        <constraint firstItem="IZP-sg-de6" firstAttribute="top" secondItem="kV5-hd-PtA" secondAttribute="topMargin" id="Qyi-wO-73V"/>
+                                                        <constraint firstItem="IZP-sg-de6" firstAttribute="trailing" secondItem="kV5-hd-PtA" secondAttribute="trailingMargin" id="fem-KO-iHx"/>
+                                                        <constraint firstItem="IZP-sg-de6" firstAttribute="leading" secondItem="kV5-hd-PtA" secondAttribute="leadingMargin" id="pqL-Dc-hZa"/>
+                                                        <constraint firstItem="IZP-sg-de6" firstAttribute="centerX" secondItem="2hd-Lv-Xyj" secondAttribute="centerX" id="voy-VU-BDN"/>
+                                                        <constraint firstItem="2hd-Lv-Xyj" firstAttribute="bottom" secondItem="kV5-hd-PtA" secondAttribute="bottomMargin" id="yrX-Kn-kZz"/>
+                                                    </constraints>
                                                 </tableViewCellContentView>
                                                 <color key="backgroundColor" red="1" green="0.88235294117647056" blue="0.42352941176470588" alpha="1" colorSpace="calibratedRGB"/>
                                             </tableViewCell>
@@ -678,8 +691,8 @@
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gjx-dI-FEC">
                                                             <rect key="frame" x="0.0" y="0.0" width="560" height="60"/>
                                                             <subviews>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="BASE PLAN" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0lS-7f-s4D">
-                                                                    <rect key="frame" x="225" y="16" width="111" height="28"/>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PLAN" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0lS-7f-s4D">
+                                                                    <rect key="frame" x="253" y="16" width="54" height="28"/>
                                                                     <fontDescription key="fontDescription" name="AvenirNext-Bold" family="Avenir Next" pointSize="20"/>
                                                                     <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                                                                     <nil key="highlightedColor"/>
@@ -693,10 +706,10 @@
                                                             </constraints>
                                                         </view>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="scN-6D-ibm">
-                                                            <rect key="frame" x="0.0" y="60" width="560" height="145"/>
+                                                            <rect key="frame" x="0.0" y="60" width="560" height="144.5"/>
                                                             <subviews>
-                                                                <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="D65-qH-HV6">
-                                                                    <rect key="frame" x="30" y="20" width="10" height="9"/>
+                                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="D65-qH-HV6">
+                                                                    <rect key="frame" x="30" y="20" width="10" height="10"/>
                                                                     <color key="backgroundColor" red="0.019607843140000001" green="0.76470588240000004" blue="0.3294117647" alpha="1" colorSpace="calibratedRGB"/>
                                                                     <constraints>
                                                                         <constraint firstAttribute="width" constant="10" id="eYL-xn-XDO"/>
@@ -743,7 +756,7 @@
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tekst opisujacy korzysci" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDN-em-zkq">
-                                                                    <rect key="frame" x="50" y="15" width="176" height="20"/>
+                                                                    <rect key="frame" x="50" y="15.5" width="176" height="20"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                                                     <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                                                                     <nil key="highlightedColor"/>
@@ -773,10 +786,10 @@
                                                             </constraints>
                                                         </view>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vsu-zZ-ZBG">
-                                                            <rect key="frame" x="0.0" y="205" width="560" height="144"/>
+                                                            <rect key="frame" x="0.0" y="204.5" width="560" height="144.5"/>
                                                             <subviews>
                                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1VU-mG-Rcb">
-                                                                    <rect key="frame" x="211" y="6" width="139" height="48"/>
+                                                                    <rect key="frame" x="211" y="6.5" width="139" height="48"/>
                                                                     <subviews>
                                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" / month" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="B5a-sw-W0h">
                                                                             <rect key="frame" x="78" y="23" width="61" height="20"/>
@@ -811,7 +824,7 @@
                                                                     </variation>
                                                                 </view>
                                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uay-u8-bO3">
-                                                                    <rect key="frame" x="50" y="64" width="460" height="60"/>
+                                                                    <rect key="frame" x="50" y="64.5" width="460" height="60"/>
                                                                     <color key="backgroundColor" red="0.019607843140000001" green="0.76470588240000004" blue="0.3294117647" alpha="1" colorSpace="calibratedRGB"/>
                                                                     <constraints>
                                                                         <constraint firstAttribute="height" constant="60" id="df4-C4-ZSn"/>
@@ -921,8 +934,8 @@
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ui2-yn-DLp">
                                         <rect key="frame" x="0.0" y="64" width="580" height="446"/>
                                         <subviews>
-                                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WHs-z7-mVg">
-                                                <rect key="frame" x="10" y="155" width="560" height="136"/>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WHs-z7-mVg">
+                                                <rect key="frame" x="10" y="155.5" width="560" height="135"/>
                                                 <state key="normal" title="PLAN B - $ 2">
                                                     <color key="titleColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
@@ -935,7 +948,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4mg-g7-S5l">
-                                                <rect key="frame" x="10" y="301" width="560" height="135"/>
+                                                <rect key="frame" x="10" y="300.5" width="560" height="135.5"/>
                                                 <state key="normal" title="PLAN C - $ 3">
                                                     <color key="titleColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
@@ -948,7 +961,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Drf-OB-dmX">
-                                                <rect key="frame" x="10" y="10" width="560" height="135"/>
+                                                <rect key="frame" x="10" y="10" width="560" height="135.5"/>
                                                 <state key="normal" title="PLAN A - $1">
                                                     <color key="titleColor" red="0.21568629149999999" green="0.50588238240000005" blue="0.69019609689999994" alpha="1" colorSpace="deviceRGB"/>
                                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
