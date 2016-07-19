@@ -27,6 +27,7 @@
 #import "SelectedService.h"
 #import "ServiceHeader.h"
 #import "CommonHeader.h"
+#import "UpgradeHeader.h"
 #import "SubscriptionClient.h"
 #import "InstagramService.h"
 #import "TwitterService.h"
@@ -37,7 +38,7 @@
 #import "ARAnalytics.h"
 
 
-@interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, UIAlertViewDelegate>
+@interface RightMenuViewController () <HeaderServiceTableViewDelegate, HeaderCommonTableViewDelegate, HeaderUpgradeTableViewDelegate, UIAlertViewDelegate>
 @property(strong, nonatomic) IBOutlet UILabel *labelUsername;
 @property(strong, nonatomic) IBOutlet UILabel *labelCurrentPlan;
 @property(strong, nonatomic) IBOutlet UIButton *buttonUpgrade;
@@ -73,6 +74,8 @@
 - (UITableViewHeaderFooterView *)headerForServiceAtSection:(NSInteger)section;
 
 - (UITableViewHeaderFooterView *)headerForShowEverything;
+
+- (UITableViewHeaderFooterView *)headerForUpgrade;
 
 - (UITableViewHeaderFooterView *)headerForSubscribe;
 
@@ -118,7 +121,7 @@
     [self registerClasses];
     [self setNotifications];
 
-    self.specialHeaders = @[@"headerForSubscribe", @"headerForShowEverything"];
+    self.specialHeaders = @[@"headerForUpgrade", @"headerForSubscribe", @"headerForShowEverything"];
     self.specialFooters = @[@"headerForManage", @"headerForFeedback"];
 }
 
@@ -126,6 +129,7 @@
 {
     [self.tableView registerNib:[UINib nibWithNibName:@"CommonHeader" bundle:nil] forHeaderFooterViewReuseIdentifier:@"CommonHeader"];
     [self.tableView registerNib:[UINib nibWithNibName:@"ServiceHeader" bundle:nil] forHeaderFooterViewReuseIdentifier:@"ServiceHeader"];
+    [self.tableView registerNib:[UINib nibWithNibName:@"UpgradeHeader" bundle:nil] forHeaderFooterViewReuseIdentifier:@"UpgradeHeader"];
 }
 
 - (void)loadDefaultSettings
@@ -221,6 +225,10 @@
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
 {
+    if (self.listMode == SubscriptionListModeUnread && section == 0) {
+        return 100;
+    }
+
     return 50;
 }
 
@@ -277,16 +285,21 @@
 
 - (UIView *)headerInSection:(NSInteger)section
 {
+    // TODO: refactor this shit
+
     if ([self.specialHeaders count] >= 1 && section == 0) {
         return [self performSelector:NSSelectorFromString(self.specialHeaders[0])];
     }
     if ([self.specialHeaders count] >= 2 && section == 1) {
         return [self performSelector:NSSelectorFromString(self.specialHeaders[1])];
     }
-    if ([self.specialFooters count] >= 1 && section == [self.specialFooters count] + [[self currentListOfServicesToDisplay] count]) {
+    if ([self.specialHeaders count] >= 3 && section == 2) {
+        return [self performSelector:NSSelectorFromString(self.specialHeaders[2])];
+    }
+    if ([self.specialFooters count] >= 1 && section == [self.specialHeaders count] + [[self currentListOfServicesToDisplay] count]) {
         return [self performSelector:NSSelectorFromString(self.specialFooters[0])];
     }
-    if ([self.specialFooters count] >= 2 && section == [self.specialFooters count] + [[self currentListOfServicesToDisplay] count] + 1) {
+    if ([self.specialFooters count] >= 2 && section == [self.specialHeaders count] + [[self currentListOfServicesToDisplay] count] + 1) {
         return [self performSelector:NSSelectorFromString(self.specialFooters[1])];
     }
 
@@ -361,6 +374,28 @@
     return headerView;
 }
 
+- (UITableViewHeaderFooterView *)headerForUpgrade
+{
+    UpgradeHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"UpgradeHeader"];
+    headerView.delegate = self;
+    headerView.backgroundView = ({
+        UIView *view = [[UIView alloc] initWithFrame:headerView.bounds];
+        view.backgroundColor = [UIColor yellowHeader];
+        view;
+    });
+    headerView.planName.textColor = [UIColor menuDarkFont];
+
+    NSString *currentPlan = @"Free";
+
+    NSMutableAttributedString *currentPlanString = [[NSMutableAttributedString alloc] initWithString:[NSString stringWithFormat:@"You're on %@ plan", currentPlan]];
+    [currentPlanString addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"AvenirNext-Medium" size:17.0] range:NSMakeRange(10, [currentPlan length])];
+    headerView.planName.attributedText = currentPlanString;
+
+    [headerView.upgradeBtn addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(buttonUpgrade:)]];
+
+    return headerView;
+}
+
 - (UITableViewHeaderFooterView *)headerForSubscribe
 {
     CommonHeader *headerView = [self.tableView dequeueReusableHeaderFooterViewWithIdentifier:@"CommonHeader"];
@@ -400,7 +435,7 @@
     headerView.icon.hidden = NO;
 
     if (self.listMode == SubscriptionListModeManage) {
-        headerView.icon.image = [UIImage imageNamed:@"bin"];
+        headerView.icon.image = [UIImage imageNamed:@"cancel"];
     } else {
         headerView.icon.image = [UIImage imageNamed:@"manage"];
     }

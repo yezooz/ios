@@ -52,4 +52,9 @@
     return [UIColor fromIntegerRed:230 Green:233 Blue:235];
 }
 
++ (UIColor *)yellowHeader
+{
+    return [UIColor fromIntegerRed:255 Green:225 Blue:108];
+}
+
 @end

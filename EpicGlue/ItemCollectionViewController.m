@@ -207,7 +207,6 @@
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([EmptyViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([EmptyViewCell class])];
     [self.collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([PlanCollectionViewCell class]) bundle:nil] forCellWithReuseIdentifier:NSStringFromClass([PlanCollectionViewCell class])];
 
-
     [self setNotifications];
 
     [self onTimer];

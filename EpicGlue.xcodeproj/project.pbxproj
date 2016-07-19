@@ -96,7 +96,7 @@
 		62DD2D4CCB4DB3227FFC7680 /* ItemHashList.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2373DA0233FD4451DAA2 /* ItemHashList.m */; };
 		62DD2D4D8C36AE015E819599 /* HUDNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD259295B27048CC1CAF6A /* HUDNotification.m */; };
 		62DD2D6AC21083DA1050E725 /* RedditService.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD22FD20B65B5CBEFD074B /* RedditService.m */; };
-		62DD2D7FB7E5D2D718586898 /* UpgradeHeaderCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD27170C3B30E8C14174ED /* UpgradeHeaderCell.m */; };
+		62DD2D7FB7E5D2D718586898 /* UpgradeHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD27170C3B30E8C14174ED /* UpgradeHeader.m */; };
 		62DD2D92F3F6F41CD54EE693 /* HUDErrorNotification.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD23A2ADDEC786B8BFA609 /* HUDErrorNotification.m */; };
 		62DD2DDB24A7BF4E9EF655FE /* SubscribeResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD286DB3AB5CE510DE1D3D /* SubscribeResponse.m */; };
 		62DD2E5443EC28C686B69E5E /* UserSocialProfile.m in Sources */ = {isa = PBXBuildFile; fileRef = 62DD2AA7C439FAC75862C447 /* UserSocialProfile.m */; };
@@ -125,6 +125,7 @@
 		EADBA31F1C944F9E00319185 /* CommonHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = EADBA31D1C944F9E00319185 /* CommonHeader.xib */; };
 		EADBA3231C944FBF00319185 /* ServiceHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = EADBA3211C944FBF00319185 /* ServiceHeader.m */; };
 		EADBA3241C944FBF00319185 /* ServiceHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = EADBA3221C944FBF00319185 /* ServiceHeader.xib */; };
+		EAFBA1091D3E7A7200EE2A07 /* UpgradeHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = EAFBA1081D3E7A7200EE2A07 /* UpgradeHeader.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -253,7 +254,7 @@
 		62DD2663C1A23054229BBF98 /* Plan.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Plan.h; sourceTree = "<group>"; };
 		62DD268A74DBAC7780FE6B06 /* LoginByEmailResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoginByEmailResponse.h; sourceTree = "<group>"; };
 		62DD269137479F5DC486E92B /* Item.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Item.m; sourceTree = "<group>"; };
-		62DD27170C3B30E8C14174ED /* UpgradeHeaderCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UpgradeHeaderCell.m; sourceTree = "<group>"; };
+		62DD27170C3B30E8C14174ED /* UpgradeHeader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UpgradeHeader.m; sourceTree = "<group>"; };
 		62DD27173FDCEA6E3782AC8F /* Location.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Location.m; sourceTree = "<group>"; };
 		62DD271FEAE2D3C669208866 /* TestUserManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TestUserManager.m; sourceTree = "<group>"; };
 		62DD2728222B4F114B52E5BE /* DataSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DataSource.m; sourceTree = "<group>"; };
@@ -286,7 +287,7 @@
 		62DD297C4313D4AEFCD258FA /* ProductHuntService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProductHuntService.h; sourceTree = "<group>"; };
 		62DD2988E60465A58B4CB58D /* UserManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserManager.h; sourceTree = "<group>"; };
 		62DD29B67497CCC04D752B3F /* UnsubscribeRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnsubscribeRequest.h; sourceTree = "<group>"; };
-		62DD29CA152E2F4C227A92C1 /* UpgradeHeaderCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UpgradeHeaderCell.h; sourceTree = "<group>"; };
+		62DD29CA152E2F4C227A92C1 /* UpgradeHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UpgradeHeader.h; sourceTree = "<group>"; };
 		62DD29CF6E45D75805A88DC5 /* UIColor+RGB.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+RGB.h"; sourceTree = "<group>"; };
 		62DD29DFFD5D62AE7CDEAD9E /* Settings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Settings.m; sourceTree = "<group>"; };
 		62DD29E8CE1F67F2CE738516 /* Image.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Image.m; sourceTree = "<group>"; };
@@ -367,6 +368,7 @@
 		EADBA3201C944FBF00319185 /* ServiceHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ServiceHeader.h; sourceTree = "<group>"; };
 		EADBA3211C944FBF00319185 /* ServiceHeader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ServiceHeader.m; sourceTree = "<group>"; };
 		EADBA3221C944FBF00319185 /* ServiceHeader.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ServiceHeader.xib; sourceTree = "<group>"; };
+		EAFBA1081D3E7A7200EE2A07 /* UpgradeHeader.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = UpgradeHeader.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -921,8 +923,9 @@
 				EADBA31B1C944F9E00319185 /* CommonHeader.h */,
 				EADBA31C1C944F9E00319185 /* CommonHeader.m */,
 				EADBA31D1C944F9E00319185 /* CommonHeader.xib */,
-				62DD27170C3B30E8C14174ED /* UpgradeHeaderCell.m */,
-				62DD29CA152E2F4C227A92C1 /* UpgradeHeaderCell.h */,
+				62DD27170C3B30E8C14174ED /* UpgradeHeader.m */,
+				62DD29CA152E2F4C227A92C1 /* UpgradeHeader.h */,
+				EAFBA1081D3E7A7200EE2A07 /* UpgradeHeader.xib */,
 			);
 			name = RightMenu;
 			sourceTree = "<group>";
@@ -1063,6 +1066,7 @@
 				1CBA217F1B678694004BB32B /* Done.png in Resources */,
 				1CF4E19C1C82C81E002262B2 /* EmptyViewCell.xib in Resources */,
 				EA320A681AA8CB7C008A3F02 /* LaunchScreen.xib in Resources */,
+				EAFBA1091D3E7A7200EE2A07 /* UpgradeHeader.xib in Resources */,
 				EA320A651AA8CB7C008A3F02 /* Images.xcassets in Resources */,
 				C0E0B8591B4CCD2F00279581 /* CollectionViewCell.xib in Resources */,
 				EADBA31F1C944F9E00319185 /* CommonHeader.xib in Resources */,
@@ -1724,7 +1728,7 @@
 				62DD2F29D6DE86AFCBB0AA84 /* UIColor+RGB.m in Sources */,
 				62DD27BCA583BA214082CC96 /* UIColor+Service.m in Sources */,
 				62DD22D672F1A543A4F77002 /* NSDateFormatter+Custom.m in Sources */,
-				62DD2D7FB7E5D2D718586898 /* UpgradeHeaderCell.m in Sources */,
+				62DD2D7FB7E5D2D718586898 /* UpgradeHeader.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

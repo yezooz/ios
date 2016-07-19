@@ -3,9 +3,9 @@
 // Copyright (c) 2016 Only Epic Apps. All rights reserved.
 //
 
-#import "UpgradeHeaderCell.h"
+#import "UpgradeHeader.h"
 
 
-@implementation UpgradeHeaderCell
+@implementation UpgradeHeader
 
 @end

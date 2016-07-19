@@ -21,7 +21,7 @@
                 </label>
                 <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="0QC-gw-WO6">
                     <rect key="frame" x="369" y="17" width="15" height="15"/>
-                    <color key="tintColor" cocoaTouchSystemColor="darkTextColor"/>
+                    <color key="tintColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="15" id="d81-cN-Db1"/>
                         <constraint firstAttribute="height" constant="15" id="grB-cZ-miI"/>

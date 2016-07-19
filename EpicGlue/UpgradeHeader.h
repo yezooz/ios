@@ -6,10 +6,15 @@
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 
+@protocol HeaderUpgradeTableViewDelegate <NSObject>
 
-@interface UpgradeHeaderCell : UITableViewCell
+@end
+
+@interface UpgradeHeader : UITableViewHeaderFooterView
 
 @property(strong, nonatomic) IBOutlet UILabel *planName;
 @property(strong, nonatomic) IBOutlet UIButton *upgradeBtn;
+
+@property(unsafe_unretained) id <HeaderUpgradeTableViewDelegate> delegate;
 
 @end

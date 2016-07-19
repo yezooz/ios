@@ -12,8 +12,10 @@
 @end
 
 @interface CommonHeader : UITableViewHeaderFooterView
+
 @property(strong, nonatomic) IBOutlet UILabel *labelName;
 @property(strong, nonatomic) IBOutlet UIImageView *icon;
 
 @property(unsafe_unretained) id <HeaderCommonTableViewDelegate> delegate;
+
 @end

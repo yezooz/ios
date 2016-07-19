@@ -22,4 +22,6 @@
 + (UIColor *)oddHeader;
 
 + (UIColor *)evenHeader;
+
++ (UIColor *)yellowHeader;
 @end
