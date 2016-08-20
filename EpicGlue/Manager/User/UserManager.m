@@ -74,33 +74,33 @@
 {
     return @[
             [Plan fromJSON:@{
-                    @"name": NSLocalizedString(@"PRO PLAN", nil),
-                    @"price": @(2.99),
+                    @"name": NSLocalizedString(@"PRO PLAN 1", nil),
+                    @"price_1": @(2.99),
+                    @"price_12": @(29.99),
                     @"product_id": @"com.epicglue.plan.pro.1",
                     @"benefits": @[
                             NSLocalizedString(@"pro benefit 1", nil),
                             NSLocalizedString(@"pro benefit 2", nil),
-                            NSLocalizedString(@"pro benefit 3", nil)
                     ]
             }],
             [Plan fromJSON:@{
-                    @"name": NSLocalizedString(@"UNLIMITED PLAN", nil),
-                    @"price": @(14.99),
+                    @"name": NSLocalizedString(@"UNLIMITED PLAN 1", nil),
+                    @"price_1": @(14.99),
+                    @"price_12": @(149.99),
                     @"product_id": @"com.epicglue.plan.unlimited.1",
                     @"benefits": @[
                             NSLocalizedString(@"pro benefit 1", nil),
                             NSLocalizedString(@"pro benefit 2", nil),
-                            NSLocalizedString(@"pro benefit 3", nil)
                     ]
             }],
             [Plan fromJSON:@{
                     @"name": NSLocalizedString(@"FREE PLAN", nil),
-                    @"price": @(0.0),
+                    @"price_1": @(0.0),
+                    @"price_12": @(0.0),
                     @"product_id": @"",
                     @"benefits": @[
                             NSLocalizedString(@"free benefit 1", nil),
-                            NSLocalizedString(@"free benefit 2", nil),
-                            NSLocalizedString(@"free benefit 3", nil)
+                            NSLocalizedString(@"free benefit 2", nil)
                     ]
             }]
     ];

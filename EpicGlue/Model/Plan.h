@@ -13,7 +13,8 @@
 @property(readonly) NSString *planDescription;
 @property(readonly) NSString *productId;
 @property(readonly) NSArray<NSString *> *benefits;
-@property(readonly) NSNumber *price;
+@property(readonly) NSNumber *pricePerMonth;
+@property(readonly) NSNumber *pricePerYear;
 @property(readonly) NSInteger ttl;
 @property(readonly) NSString *ttlDescription;
 
@@ -21,5 +22,7 @@
 
 - (BOOL)isPurchasable;
 
-- (NSString *)priceString;
+- (NSString *)pricePerMonthString;
+
+- (NSString *)pricePerYearString;
 @end

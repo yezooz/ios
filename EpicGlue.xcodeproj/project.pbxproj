@@ -597,6 +597,7 @@
 		62DD266E29F88E30DD2AD427 /* Cells */ = {
 			isa = PBXGroup;
 			children = (
+				62DD2255F77E396725907C1C /* RightMenu */,
 				62DD2FE633241452A1E03835 /* EmptyViewCell.m */,
 				62DD2EF01C484EC13CF27F8D /* EmptyViewCell.xib */,
 				62DD231E5C3E8B20E1E043FF /* CollectionViewCell.h */,
@@ -606,7 +607,6 @@
 				62DD2A8D556971E98418CF59 /* PlanCollectionViewCell.xib */,
 				62DD29E67ED13AFC41AE38A6 /* CollectionViewCell.m */,
 				62DD227AC6DCDB9385DC4C66 /* PlanCollectionViewCell.h */,
-				62DD2255F77E396725907C1C /* RightMenu */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -769,9 +769,9 @@
 		62DD2F6FFF78A8A30AECBA3C /* ViewControllers */ = {
 			isa = PBXGroup;
 			children = (
+				62DD266E29F88E30DD2AD427 /* Cells */,
 				62DD2358EA3D07B1E6A5E5D4 /* ArrowPopViewController.h */,
 				62DD2CBCE026B5F836DF78F2 /* ArrowPopViewController.m */,
-				62DD266E29F88E30DD2AD427 /* Cells */,
 				62DD2F026334E60CD85EADAA /* FeedbackViewController.h */,
 				62DD27622F4AE4706334A776 /* FeedbackViewController.m */,
 				62DD28D052F5E8D0BA66E8F2 /* HomeViewController.h */,

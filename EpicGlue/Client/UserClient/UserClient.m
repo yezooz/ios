@@ -68,7 +68,7 @@
 
     // Analytics
     [ARAnalytics event:EVPurchase withProperties:@{
-            @"value": plan.price,
+            @"value": plan.pricePerMonth,
             @"productId": plan.productId,
     }];
 

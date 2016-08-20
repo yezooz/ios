@@ -42,15 +42,13 @@
 
     Plan *plan = [[UserManager instance] getPlans][(NSUInteger) indexPath.row];
     cell.labelPlan.text = plan.name;
-    cell.labelTime.text = @"per month";
-    cell.labelPrice.text = [plan priceString];
+    cell.buttonChooseMonth.titleLabel.text = [plan pricePerMonthString];
+    cell.buttonChooseYear.titleLabel.text = [plan pricePerYearString];
 
     if ([plan isPurchasable]) {
-        cell.labelTime.hidden = YES;
-        cell.buttonChoose.hidden = YES;
+        cell.viewPrices.hidden = YES;
     } else {
-        cell.labelTime.hidden = NO;
-        cell.buttonChoose.hidden = NO;
+        cell.viewPrices.hidden = NO;
     }
     cell.tag = indexPath.row;
 
@@ -72,7 +70,9 @@
 
     cell.labelPlanDetail.font = [UIFont fontWithName:@"AvenirNext-Regular" size:16];
     cell.labelPlanDetail.attributedText = attributedString;
-    cell.buttonChoose.tag = indexPath.row;
+    cell.buttonChooseMonth.tag = indexPath.row;
+    cell.buttonChooseYear.tag = indexPath.row;
+
     return cell;
 }
 

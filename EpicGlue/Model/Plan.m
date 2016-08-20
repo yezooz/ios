@@ -16,7 +16,8 @@
     _planDescription = json[@"description"];
     _productId = json[@"product_id"];
     _benefits = json[@"benefits"];
-    _price = json[@"price"];
+    _pricePerMonth = json[@"price_1"];
+    _pricePerYear = json[@"price_12"];
     _ttl = (NSInteger) json[@"ttl"];
     _ttlDescription = json[@"ttl_description"];
 
@@ -25,7 +26,7 @@
 
 - (BOOL)isFree
 {
-    return [_price isEqualToNumber:@(0.0)];
+    return [_pricePerMonth isEqualToNumber:@(0.0)];
 }
 
 - (BOOL)isPurchasable
@@ -33,12 +34,22 @@
     return [_productId isEqualToString:@""];
 }
 
-- (NSString *)priceString
+- (NSString *)pricePerMonthString
 {
-    if (_price == nil) {
+    if (_pricePerMonth == nil) {
         return @"Free";
     }
-    return [NSString stringWithFormat:@"%.2f", [_price floatValue]];
+
+    return [NSString stringWithFormat:@"$%.2f per month", [_pricePerMonth floatValue]];
+}
+
+- (NSString *)pricePerYearString
+{
+    if (_pricePerYear == nil) {
+        return @"Free";
+    }
+
+    return [NSString stringWithFormat:@"$%.2f per year", [_pricePerYear floatValue]];
 }
 
 @end

@@ -17,20 +17,32 @@
 
 - (void)awakeFromNib
 {
-    self.buttonChoose.layer.masksToBounds = YES;
-    self.buttonChoose.layer.cornerRadius = self.buttonChoose.frame.size.height / 2;
+    self.buttonChooseMonth.layer.masksToBounds = YES;
+    self.buttonChooseMonth.layer.cornerRadius = self.buttonChooseMonth.frame.size.height / 2;
+    self.buttonChooseYear.layer.masksToBounds = YES;
+    self.buttonChooseYear.layer.cornerRadius = self.buttonChooseYear.frame.size.height / 2;
 
     self.viewBasePlan.layer.masksToBounds = YES;
     self.viewBasePlan.layer.cornerRadius = 15;
 }
 
-- (IBAction)buttonChooseAction:(id)sender
+- (IBAction)buttonChooseMonthAction:(UIButton *)sender
 {
-    Plan *plan = [[UserManager instance] getPlans][(NSUInteger) self.buttonChoose.tag];
+    Plan *plan = [[UserManager instance] getPlans][(NSUInteger) self.buttonChooseMonth.tag];
 
     [ARAnalytics event:EVPurchaseStart];
     DDLogInfo(@"Pay for plan %@", plan.name);
 
+    [[UserManager instance] payForPlan:plan];
+}
+
+- (IBAction)buttonChooseYearAction:(UIButton *)sender
+{
+    Plan *plan = [[UserManager instance] getPlans][(NSUInteger) self.buttonChooseMonth.tag];
+
+    [ARAnalytics event:EVPurchaseStart];
+    DDLogInfo(@"Pay for plan %@", plan.name);
+    
     [[UserManager instance] payForPlan:plan];
 }
 
