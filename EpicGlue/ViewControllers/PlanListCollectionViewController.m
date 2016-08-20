@@ -11,7 +11,7 @@
 #import "PlanCollectionViewCell.h"
 #import "UserManager.h"
 #import "Plan.h"
-#import "Constants.h"
+
 #import "ARAnalytics.h"
 
 

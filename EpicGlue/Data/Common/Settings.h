@@ -4,8 +4,8 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
-#import "Constants.h"
+
+
 #import "CocoaLumberjack.h"
 
 @class UIColor;

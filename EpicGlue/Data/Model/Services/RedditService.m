@@ -4,7 +4,7 @@
 //
 
 #import "RedditService.h"
-#import "Constants.h"
+
 #import "NSDateFormatter+Custom.h"
 #import "Settings.h"
 #import "AFHTTPRequestOperationManager.h"

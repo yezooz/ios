@@ -6,7 +6,7 @@
 //  Copyright (c) 2014 Giacomo Saccardo. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+
 #import "UIImageView+WebCache.h"
 #import "SDImageCache.h"
 

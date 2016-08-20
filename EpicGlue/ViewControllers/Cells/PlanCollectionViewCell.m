@@ -9,7 +9,7 @@
 #import "PlanCollectionViewCell.h"
 #import "UserManager.h"
 #import "Plan.h"
-#import "Constants.h"
+
 #import "Settings.h"
 #import "ARAnalytics.h"
 

@@ -4,7 +4,7 @@
 //
 
 #import "TwitterService.h"
-#import "Constants.h"
+
 #import "ServiceUserInfo.h"
 #import "Settings.h"
 

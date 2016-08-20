@@ -7,7 +7,7 @@
 
 #import "ArrowPopViewController.h"
 #import "RightMenuViewCell.h"
-#import "Constants.h"
+
 #import "ItemManager.h"
 
 @interface ArrowPopViewController ()

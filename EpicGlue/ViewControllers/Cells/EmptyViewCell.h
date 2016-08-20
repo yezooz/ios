@@ -5,7 +5,7 @@
 //  Copyright © 2016 Only Epic Apps. All rights reserved.
 //
 
-#import <UIKit/UIKit.h>
+
 
 @class EmptyViewCell;
 

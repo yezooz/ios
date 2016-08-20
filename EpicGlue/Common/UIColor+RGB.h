@@ -3,8 +3,8 @@
 // Copyright (c) 2016 Only Epic Apps. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
-#import <UIKit/UIKit.h>
+
+
 
 @interface UIColor (RGB)
 + (instancetype)fromIntegerRed:(NSInteger)red Green:(NSInteger)green Blue:(NSInteger)blue;

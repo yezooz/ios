@@ -359,6 +359,7 @@
 		6A310D7A4739346D4CE4F9BF /* libPods-EpicGlueTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-EpicGlueTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9EFAAFDCD150AD4F07040FF /* Pods-EpicGlue.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlue.debug.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.debug.xcconfig"; sourceTree = "<group>"; };
 		CF4FD39A12E24FC76A65EA6F /* Pods-EpicGlue.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EpicGlue.release.xcconfig"; path = "Pods/Target Support Files/Pods-EpicGlue/Pods-EpicGlue.release.xcconfig"; sourceTree = "<group>"; };
+		EA170D3F1D68146E00BD5B54 /* EpicGlue-Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "EpicGlue-Prefix.pch"; sourceTree = SOURCE_ROOT; };
 		EA320A511AA8CB7C008A3F02 /* EpicGlue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EpicGlue.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EA320A551AA8CB7C008A3F02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EA320A561AA8CB7C008A3F02 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
@@ -479,17 +480,17 @@
 		62DD2255F77E396725907C1C /* RightMenu */ = {
 			isa = PBXGroup;
 			children = (
+				62DD2908AA8F30211199A971 /* CommonHeader.h */,
 				62DD22203744DBAD1AB90A46 /* CommonHeader.m */,
-				62DD28DBEF7F9E1EA5ACD593 /* RightMenuViewCell.m */,
+				62DD2349E83D831354D89279 /* CommonHeader.xib */,
 				62DD29F86FEC9049DBE3D8B4 /* RightMenuViewCell.h */,
+				62DD28DBEF7F9E1EA5ACD593 /* RightMenuViewCell.m */,
+				62DD29E88A89F661E2CA50C5 /* ServiceHeader.h */,
 				62DD232F3FB60BA219251256 /* ServiceHeader.m */,
 				62DD25ED8567BBEE149C0684 /* ServiceHeader.xib */,
-				62DD2908AA8F30211199A971 /* CommonHeader.h */,
 				62DD2B0C66BBCDBD6C290D9E /* UpgradeHeader.h */,
-				62DD24763F633388AA692369 /* UpgradeHeader.xib */,
-				62DD2349E83D831354D89279 /* CommonHeader.xib */,
-				62DD29E88A89F661E2CA50C5 /* ServiceHeader.h */,
 				62DD22DD3F37ABC8C05E9F9D /* UpgradeHeader.m */,
+				62DD24763F633388AA692369 /* UpgradeHeader.xib */,
 			);
 			path = RightMenu;
 			sourceTree = "<group>";
@@ -508,14 +509,14 @@
 		62DD247262C15C27EEFCB2D0 /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				62DD297F1F3C7916FB589555 /* NSDateFormatter+Custom.h */,
+				62DD26B48C74A0FDCFF6966A /* NSDateFormatter+Custom.m */,
+				62DD27CB7AF54B2035053941 /* UIColor+EG.h */,
+				62DD23B823BC9AA4646DF63D /* UIColor+EG.m */,
+				62DD2C60689A36C59154430F /* UIColor+RGB.h */,
+				62DD290A944C7B336F5AC31C /* UIColor+RGB.m */,
 				62DD26828B18EE0CADEF8780 /* UIColor+Service.h */,
 				62DD2A15E0565CFB6FDC65D8 /* UIColor+Service.m */,
-				62DD26B48C74A0FDCFF6966A /* NSDateFormatter+Custom.m */,
-				62DD23B823BC9AA4646DF63D /* UIColor+EG.m */,
-				62DD297F1F3C7916FB589555 /* NSDateFormatter+Custom.h */,
-				62DD2C60689A36C59154430F /* UIColor+RGB.h */,
-				62DD27CB7AF54B2035053941 /* UIColor+EG.h */,
-				62DD290A944C7B336F5AC31C /* UIColor+RGB.m */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -571,17 +572,17 @@
 		62DD274743C15FAFD22AC1AB /* Client */ = {
 			isa = PBXGroup;
 			children = (
-				62DD2A7B5F097DC86FA53441 /* APIError.h */,
-				62DD272B2B277576D71EEE1B /* APIClient.m */,
-				62DD274EF13A62B46E69A04D /* ItemClient.h */,
-				62DD2853272802E8BF298189 /* SyncItemClient.h */,
 				62DD289C384BC4B8039CD2F9 /* APIClient.h */,
+				62DD272B2B277576D71EEE1B /* APIClient.m */,
+				62DD2A7B5F097DC86FA53441 /* APIError.h */,
 				62DD2195BD32BF58BD0412B8 /* APIError.m */,
-				62DD28202FB966893B7D4EC0 /* ItemClient.m */,
-				62DD2E8DBD7E2CB92FD18305 /* SyncItemClient.m */,
 				62DD281F927645E67DB19612 /* Common */,
+				62DD274EF13A62B46E69A04D /* ItemClient.h */,
+				62DD28202FB966893B7D4EC0 /* ItemClient.m */,
 				62DD29ADAAC6A2F1FD1CCB24 /* Notification */,
 				62DD2F1B196FD4895E6D9439 /* SubscriptionClient */,
+				62DD2853272802E8BF298189 /* SyncItemClient.h */,
+				62DD2E8DBD7E2CB92FD18305 /* SyncItemClient.m */,
 				62DD27E49F9C20C534323AF0 /* UserClient */,
 			);
 			path = Client;
@@ -785,37 +786,37 @@
 		62DD2F6FFF78A8A30AECBA3C /* ViewControllers */ = {
 			isa = PBXGroup;
 			children = (
-				62DD266E29F88E30DD2AD427 /* Cells */,
-				62DD28D052F5E8D0BA66E8F2 /* HomeViewController.h */,
-				62DD26B2F28425A2058FE005 /* RegisterViewController.m */,
-				62DD2AEFFE455640C85ACD54 /* RightMenuViewController.m */,
-				62DD22D323707FD27CC0612F /* LoginviaEmailViewController.h */,
-				62DD2E2F4E683F61C3AC929F /* PopViewController.m */,
-				62DD21471551CA3A1B563D53 /* ItemCollectionViewController.m */,
-				62DD2CB76B679700C2FD63CD /* ItemCollectionViewController.h */,
-				62DD2CBCE026B5F836DF78F2 /* ArrowPopViewController.m */,
-				62DD2F026334E60CD85EADAA /* FeedbackViewController.h */,
-				62DD20FBAB6D6B1AD72503C4 /* RegisterViewController.h */,
-				62DD24AB7818259D64DA0048 /* PayViewController.m */,
-				62DD206CAE26F407FF436FA1 /* PayViewController.h */,
-				62DD2C4EC48E04EC008C2626 /* NavigationViewController.h */,
-				62DD2CCC474C516D90EE660B /* RightMenuViewController.h */,
-				62DD2FD914C39F25A7BD9E33 /* WebViewController.m */,
-				62DD2B1CCD01F510752B3AE2 /* HomeViewController.m */,
-				62DD2CF32143B8637A3AF0D6 /* LoginviaEmailViewController.m */,
-				62DD20E1AB696F5F02D1D594 /* SearchViewController.m */,
 				62DD2358EA3D07B1E6A5E5D4 /* ArrowPopViewController.h */,
-				62DD24D9EB7C5275E13DF460 /* NavigationBar.h */,
-				62DD24557C5551BF249C527C /* PlanViewController.h */,
+				62DD2CBCE026B5F836DF78F2 /* ArrowPopViewController.m */,
+				62DD266E29F88E30DD2AD427 /* Cells */,
+				62DD2F026334E60CD85EADAA /* FeedbackViewController.h */,
 				62DD27622F4AE4706334A776 /* FeedbackViewController.m */,
-				62DD2514DEF327B1F52A9264 /* PlanListCollectionViewController.m */,
-				62DD24D63BACD83FDA938491 /* NavigationViewController.m */,
-				62DD22F7E37FE5C8B22A18B2 /* WebViewController.h */,
+				62DD28D052F5E8D0BA66E8F2 /* HomeViewController.h */,
+				62DD2B1CCD01F510752B3AE2 /* HomeViewController.m */,
+				62DD2CB76B679700C2FD63CD /* ItemCollectionViewController.h */,
+				62DD21471551CA3A1B563D53 /* ItemCollectionViewController.m */,
+				62DD22D323707FD27CC0612F /* LoginviaEmailViewController.h */,
+				62DD2CF32143B8637A3AF0D6 /* LoginviaEmailViewController.m */,
+				62DD24D9EB7C5275E13DF460 /* NavigationBar.h */,
 				62DD2CE7AFCC7FE443E8BCC3 /* NavigationBar.m */,
+				62DD2C4EC48E04EC008C2626 /* NavigationViewController.h */,
+				62DD24D63BACD83FDA938491 /* NavigationViewController.m */,
+				62DD206CAE26F407FF436FA1 /* PayViewController.h */,
+				62DD24AB7818259D64DA0048 /* PayViewController.m */,
+				62DD2593438DD94889E7EB17 /* PlanListCollectionViewController.h */,
+				62DD2514DEF327B1F52A9264 /* PlanListCollectionViewController.m */,
+				62DD24557C5551BF249C527C /* PlanViewController.h */,
 				62DD26AAA9FFD41D48E7B6CD /* PlanViewController.m */,
 				62DD2435DDB2884E3C7EAA54 /* PopViewController.h */,
+				62DD2E2F4E683F61C3AC929F /* PopViewController.m */,
+				62DD20FBAB6D6B1AD72503C4 /* RegisterViewController.h */,
+				62DD26B2F28425A2058FE005 /* RegisterViewController.m */,
+				62DD2CCC474C516D90EE660B /* RightMenuViewController.h */,
+				62DD2AEFFE455640C85ACD54 /* RightMenuViewController.m */,
 				62DD257A4B6D3374253B67FD /* SearchViewController.h */,
-				62DD2593438DD94889E7EB17 /* PlanListCollectionViewController.h */,
+				62DD20E1AB696F5F02D1D594 /* SearchViewController.m */,
+				62DD22F7E37FE5C8B22A18B2 /* WebViewController.h */,
+				62DD2FD914C39F25A7BD9E33 /* WebViewController.m */,
 			);
 			path = ViewControllers;
 			sourceTree = "<group>";
@@ -888,18 +889,18 @@
 		EA320A531AA8CB7C008A3F02 /* EpicGlue */ = {
 			isa = PBXGroup;
 			children = (
-				EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */,
-				EA320A641AA8CB7C008A3F02 /* Images.xcassets */,
-				1CB75A771B5799110064A651 /* Main.storyboard */,
-				EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */,
-				EA320A5B1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld */,
-				EA320A541AA8CB7C008A3F02 /* Supporting Files */,
-				62DD2C307B14E701E1AB90EB /* Localizable.strings */,
 				62DD274743C15FAFD22AC1AB /* Client */,
 				62DD247262C15C27EEFCB2D0 /* Common */,
-				62DD2F6FFF78A8A30AECBA3C /* ViewControllers */,
 				62DD267D589BE0F680D2C89B /* Data */,
+				EA320A7D1AA8D59F008A3F02 /* EpicGlue.entitlements */,
+				EA320A5B1AA8CB7C008A3F02 /* EpicGlue.xcdatamodeld */,
+				EA320A641AA8CB7C008A3F02 /* Images.xcassets */,
+				EA320A661AA8CB7C008A3F02 /* LaunchScreen.xib */,
+				62DD2C307B14E701E1AB90EB /* Localizable.strings */,
+				1CB75A771B5799110064A651 /* Main.storyboard */,
 				62DD2BE5C3ECF99509B3DAAD /* Manager */,
+				EA320A541AA8CB7C008A3F02 /* Supporting Files */,
+				62DD2F6FFF78A8A30AECBA3C /* ViewControllers */,
 			);
 			path = EpicGlue;
 			sourceTree = "<group>";
@@ -909,6 +910,7 @@
 			children = (
 				EA320A551AA8CB7C008A3F02 /* Info.plist */,
 				EA320A561AA8CB7C008A3F02 /* main.m */,
+				EA170D3F1D68146E00BD5B54 /* EpicGlue-Prefix.pch */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -1861,6 +1863,8 @@
 				CODE_SIGN_ENTITLEMENTS = EpicGlue/EpicGlue.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "$(SRCROOT)/$(PROJECT_NAME)-Prefix.pch";
 				INFOPLIST_FILE = EpicGlue/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				LD_RUNPATH_SEARCH_PATHS = ObjC;
@@ -1880,6 +1884,8 @@
 				CODE_SIGN_ENTITLEMENTS = EpicGlue/EpicGlue.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "$(SRCROOT)/$(PROJECT_NAME)-Prefix.pch";
 				INFOPLIST_FILE = EpicGlue/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				LD_RUNPATH_SEARCH_PATHS = ObjC;

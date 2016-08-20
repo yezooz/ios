@@ -1,7 +1,7 @@
 #import <StoreKit/StoreKit.h>
 #import <FHSTwitterEngine/FHSTwitterEngine.h>
 #import "UserClient.h"
-#import "Constants.h"
+
 #import "RefreshProfileResponse.h"
 #import "RegisterByDeviceIdResponse.h"
 #import "Payload.h"

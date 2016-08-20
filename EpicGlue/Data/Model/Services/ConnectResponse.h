@@ -3,7 +3,7 @@
 // Copyright (c) 2016 Only Epic Apps. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+
 
 @protocol ConnectResponse <NSObject>
 

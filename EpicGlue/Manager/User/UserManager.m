@@ -8,7 +8,7 @@
 #import "UserManager.h"
 #import "Plan.h"
 #import "User.h"
-#import "Constants.h"
+
 #import "Settings.h"
 #import "CurrentSession.h"
 #import "UserClient.h"
