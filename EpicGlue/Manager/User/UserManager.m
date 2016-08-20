@@ -3,7 +3,6 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <FHSTwitterEngine/FHSTwitterEngine.h>
 #import <StoreKit/StoreKit.h>
 #import "UserManager.h"
 #import "Plan.h"
@@ -75,30 +74,30 @@
 {
     return @[
             [Plan fromJSON:@{
-                    @"name" : NSLocalizedString(@"PRO PLAN", nil),
-                    @"price" : @(2.99),
-                    @"product_id" : @"com.epicglue.plan.pro.1",
-                    @"benefits" : @[
+                    @"name": NSLocalizedString(@"PRO PLAN", nil),
+                    @"price": @(2.99),
+                    @"product_id": @"com.epicglue.plan.pro.1",
+                    @"benefits": @[
                             NSLocalizedString(@"pro benefit 1", nil),
                             NSLocalizedString(@"pro benefit 2", nil),
                             NSLocalizedString(@"pro benefit 3", nil)
                     ]
             }],
             [Plan fromJSON:@{
-                    @"name" : NSLocalizedString(@"UNLIMITED PLAN", nil),
-                    @"price" : @(14.99),
-                    @"product_id" : @"com.epicglue.plan.unlimited.1",
-                    @"benefits" : @[
+                    @"name": NSLocalizedString(@"UNLIMITED PLAN", nil),
+                    @"price": @(14.99),
+                    @"product_id": @"com.epicglue.plan.unlimited.1",
+                    @"benefits": @[
                             NSLocalizedString(@"pro benefit 1", nil),
                             NSLocalizedString(@"pro benefit 2", nil),
                             NSLocalizedString(@"pro benefit 3", nil)
                     ]
             }],
             [Plan fromJSON:@{
-                    @"name" : NSLocalizedString(@"FREE PLAN", nil),
-                    @"price" : @(0.0),
-                    @"product_id" : @"",
-                    @"benefits" : @[
+                    @"name": NSLocalizedString(@"FREE PLAN", nil),
+                    @"price": @(0.0),
+                    @"product_id": @"",
+                    @"benefits": @[
                             NSLocalizedString(@"free benefit 1", nil),
                             NSLocalizedString(@"free benefit 2", nil),
                             NSLocalizedString(@"free benefit 3", nil)
@@ -236,9 +235,9 @@
                                                           [[SKPaymentQueue defaultQueue] finishTransaction:transaction];
 
                                                           [ARAnalytics event:EVPurchaseAcknowledged withProperties:@{
-                                                                  @"product_id" : transaction.payment.productIdentifier,
-                                                                  @"transaction_id" : transaction.transactionIdentifier,
-                                                                  @"transaction_date" : [[NSDateFormatter ISO8601] stringFromDate:transaction.transactionDate]
+                                                                  @"product_id": transaction.payment.productIdentifier,
+                                                                  @"transaction_id": transaction.transactionIdentifier,
+                                                                  @"transaction_date": [[NSDateFormatter ISO8601] stringFromDate:transaction.transactionDate]
                                                           }];
                                                       }
 

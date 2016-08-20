@@ -84,7 +84,7 @@
 {
     [[HUDNotification instance] displayMessage:@"Subscribing"];
 
-    NSMutableDictionary *payloadDict = [@{@"source_id" : @(source)} mutableCopy];
+    NSMutableDictionary *payloadDict = [@{@"source_id": @(source)} mutableCopy];
     if (value != nil) {
         payloadDict[@"value"] = value;
     }
@@ -119,7 +119,7 @@
     [[HUDNotification instance] displayMessage:@"Unsubscribing"];
 
     [self DELETE:[self getURLWithSuffix:@"subscription"]
-     withPayload:[Payload withDictionary:@{@"id" : @(userSubId)}]
+     withPayload:[Payload withDictionary:@{@"id": @(userSubId)}]
        onSuccess:^(JSONResponse *json) {
            [[HUDNotification instance] hide];
 

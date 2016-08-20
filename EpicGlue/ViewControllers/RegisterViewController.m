@@ -102,18 +102,14 @@
     NSString *messageAlert;
     if ([textFieldEmail.text isEqualToString:@""]) {
         messageAlert = @"Email field is required ! ";
-    }
-    else if (![emailPredicate evaluateWithObject:textFieldEmail.text]) {
+    } else if (![emailPredicate evaluateWithObject:textFieldEmail.text]) {
         messageAlert = @"Email not valid !";
-    }
-    else if ([textFieldPassword.text isEqualToString:@""]) {
+    } else if ([textFieldPassword.text isEqualToString:@""]) {
         messageAlert = @"Password field is required !";
-    }
-    else if ([textFieldPassword.text length] < 8) {
+    } else if ([textFieldPassword.text length] < 8) {
         messageAlert = @"Password must be 8 characters";
 
-    }
-    else if (![textFieldPassword.text isEqualToString:textFieldConfirmPass.text]) {
+    } else if (![textFieldPassword.text isEqualToString:textFieldConfirmPass.text]) {
         messageAlert = @"Password not matched !";
     }
 
@@ -202,8 +198,7 @@
                     // portrait
                     _splitController.preferredPrimaryColumnWidthFraction = 0.65;
                     _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
-                }
-                else {
+                } else {
                     // landscape
                     _splitController.preferredPrimaryColumnWidthFraction = 0.74;
                     _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
@@ -212,8 +207,7 @@
                 [self presentViewController:_splitController animated:YES completion:nil];
             }
         }
-    }
-    else {
+    } else {
         // For iphone Only..
         appDelegate.slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
         appDelegate.slidingController.underRightViewController = appDelegate.rightViewController;
@@ -225,8 +219,7 @@
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
             appDelegate.slidingController.anchorLeftRevealAmount = appDelegate.slidingController.view.frame.size.width - (appDelegate.slidingController.view.frame.size.width / 4);
-        }
-        else {
+        } else {
             appDelegate.slidingController.anchorLeftRevealAmount = appDelegate.slidingController.view.frame.size.width - (appDelegate.slidingController.view.frame.size.width / 4);
         }
 

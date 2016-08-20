@@ -8,7 +8,6 @@
 #import "Model.h"
 
 
-
 @interface Video : Model
 
 @property(readonly) MediaSize sizeName;

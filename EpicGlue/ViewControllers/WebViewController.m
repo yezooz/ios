@@ -208,8 +208,7 @@
 
             if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone) {
                 [self presentViewController:activityController animated:YES completion:nil];
-            }
-            else {
+            } else {
                 UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
                 [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 

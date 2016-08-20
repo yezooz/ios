@@ -116,7 +116,7 @@
         for (NSTextCheckingResult *match in matches) {
             NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
             NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
-            NSDictionary *linkAttributes = @{keys : objects};
+            NSDictionary *linkAttributes = @{keys: objects};
             [self.labelTitle addLinkWithTextCheckingResult:match attributes:linkAttributes];
         }
     }
@@ -202,8 +202,7 @@
         }
 
         self.buttonPlayVideo.hidden = YES;
-    }
-    else {
+    } else {
         self.imageView.image = nil;
         self.blurImageView.image = nil;
         [self.viewImageContentView removeConstraint:constraintAspectRatio];
@@ -253,8 +252,7 @@
                                                     failure:^(NSError *error) {
                                                         weakSelf.buttonRetry.hidden = NO;
                                                     }];
-    }
-    else {
+    } else {
         self.buttonRetry.hidden = YES;
     }
 }
@@ -329,8 +327,7 @@
     if (shouldExpand) {
         constraintHeightBottomView.constant = 80;
         [self.buttonArrow setImage:[UIImage imageNamed:@"upArrow"] forState:UIControlStateNormal];
-    }
-    else {
+    } else {
         constraintHeightBottomView.constant = 0;
         [self.buttonArrow setImage:[UIImage imageNamed:@"downArrow"] forState:UIControlStateNormal];
     }
@@ -464,7 +461,7 @@
         NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
         NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
 
-        NSDictionary *linkAttributes = @{keys : objects};
+        NSDictionary *linkAttributes = @{keys: objects};
         [attributedString setAttributes:linkAttributes range:result.range];
     }
 
@@ -528,7 +525,7 @@
         UIFont *font = [self AvenirNextBold_24];
         NSMutableParagraphStyle *paragraphStyle = [self paragraphStyleFormat:font];
 
-        titleAttributedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+        titleAttributedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName: font, NSParagraphStyleAttributeName: paragraphStyle, NSKernAttributeName: @(0)}];
         titleHeight = [self titleHeight:titleAttributedString item:item cellWidth:cellWidth];
 
         if ([item.title length]) {
@@ -541,7 +538,7 @@
 
     NSString *timeString = [self timeString:item];
 
-    CGFloat timeHeight = [timeString boundingRectWithSize:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) options:0 attributes:@{NSFontAttributeName : [self AvenirNext_Regular_12]} context:NULL].size.height;
+    CGFloat timeHeight = [timeString boundingRectWithSize:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) options:0 attributes:@{NSFontAttributeName: [self AvenirNext_Regular_12]} context:NULL].size.height;
 
     /************************************/
     CGFloat descriptionLabelTop = 0;        // descriptionLabelTop Top  Constraint
@@ -554,7 +551,7 @@
         UIFont *font = [self AvenirNext_Regular_16];
         NSMutableParagraphStyle *paragraphStyle = [self paragraphStyleFormat:font];
 
-        descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.itemDescription attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+        descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.itemDescription attributes:@{NSFontAttributeName: font, NSParagraphStyleAttributeName: paragraphStyle, NSKernAttributeName: @(0)}];
         descriptionHeight = [self descriptionHeight:descAttributedString item:item cellWidth:cellWidth];
 
         if ([item.itemDescription length]) {

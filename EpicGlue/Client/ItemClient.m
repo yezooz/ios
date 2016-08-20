@@ -42,12 +42,10 @@
         if ([query rangeOfString:@"before:"].location != NSNotFound) {
             [[NSNotificationCenter defaultCenter] postNotificationName:ENNewerItems object:items];
             [ARAnalytics event:EVGetNewerItems];
-        }
-        else if ([query rangeOfString:@"after:"].location != NSNotFound) {
+        } else if ([query rangeOfString:@"after:"].location != NSNotFound) {
             [[NSNotificationCenter defaultCenter] postNotificationName:ENOlderItems object:items];
             [ARAnalytics event:EVGetOlderItems];
-        }
-        else {
+        } else {
             [[NSNotificationCenter defaultCenter] postNotificationName:ENItems object:items];
             [ARAnalytics event:EVGetItems];
         }

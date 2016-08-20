@@ -27,8 +27,7 @@
             return nil;
         }
         return [[JSONResponse alloc] initWithDict:json];
-    }
-    else if ([json isKindOfClass:[NSArray class]]) {
+    } else if ([json isKindOfClass:[NSArray class]]) {
         if ([(NSArray *) json count] == 0) {
             return nil;
         }
@@ -69,7 +68,7 @@
         if (self.dict[@"error_code"] != nil) {
             code = [self.dict[@"error_code"] integerValue];
         }
-        return [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:code userInfo:@{NSLocalizedDescriptionKey : self.dict[@"error"]}];
+        return [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:code userInfo:@{NSLocalizedDescriptionKey: self.dict[@"error"]}];
     }
 
     return nil;

@@ -30,22 +30,22 @@
 
     self.token = response[@"access_token"];
     self.user = @{
-            @"id" : response[@"user"][@"id"],
-            @"website" : response[@"user"][@"website"],
-            @"profile_picture" : response[@"user"][@"profile_picture"],
-            @"bio" : response[@"user"][@"bio"],
-            @"full_name" : response[@"user"][@"full_name"],
-            @"username" : response[@"user"][@"username"]
+            @"id": response[@"user"][@"id"],
+            @"website": response[@"user"][@"website"],
+            @"profile_picture": response[@"user"][@"profile_picture"],
+            @"bio": response[@"user"][@"bio"],
+            @"full_name": response[@"user"][@"full_name"],
+            @"username": response[@"user"][@"username"]
     };
 }
 
 - (NSDictionary *)toPayload
 {
     return @{
-            @"service" : @"instagram",
-            @"username" : self.user[@"username"],
-            @"user_id" : self.user[@"id"],
-            @"token" : self.token,
+            @"service": @"instagram",
+            @"username": self.user[@"username"],
+            @"user_id": self.user[@"id"],
+            @"token": self.token,
     };
 }
 

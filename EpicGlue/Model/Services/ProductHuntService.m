@@ -54,11 +54,11 @@
     return @{
 //            @"username": self.user[@"username"],
 //            @"service_user_id": self.user[@"id"],
-            @"service" : @"product_hunt",
-            @"token" : self.token,
-            @"token_type" : self.tokenType,
-            @"scope" : self.scope,
-            @"expiry_date" : [[NSDateFormatter ISO8601] stringFromDate:expiryDate]
+            @"service": @"product_hunt",
+            @"token": self.token,
+            @"token_type": self.tokenType,
+            @"scope": self.scope,
+            @"expiry_date": [[NSDateFormatter ISO8601] stringFromDate:expiryDate]
     };
 }
 

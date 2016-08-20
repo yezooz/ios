@@ -62,15 +62,15 @@
     }
 
     NSDictionary *values = @{
-            @"device_id" : [[NSUUID UUID] UUIDString],
-            @"platform" : @"ios",
-            @"os_name" : [_deviceInfo osName],
-            @"os_version" : [_deviceInfo osVersion],
-            @"app_version" : [_deviceInfo appVersion],
-            @"device_model" : [_deviceInfo model],
-            @"device_manufacturer" : [_deviceInfo manufacturer],
-            @"country" : [_deviceInfo country],
-            @"language" : [_deviceInfo language],
+            @"device_id": [[NSUUID UUID] UUIDString],
+            @"platform": @"ios",
+            @"os_name": [_deviceInfo osName],
+            @"os_version": [_deviceInfo osVersion],
+            @"app_version": [_deviceInfo appVersion],
+            @"device_model": [_deviceInfo model],
+            @"device_manufacturer": [_deviceInfo manufacturer],
+            @"country": [_deviceInfo country],
+            @"language": [_deviceInfo language],
     };
 
     NSString *strUrl = @"";
@@ -175,10 +175,9 @@
                }
                failure:^(AFHTTPRequestOperation *operation, NSError *error) {
                    if (failure != nil && operation.responseObject != nil) {
-                       APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
+                       APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey: [operation.responseObject objectForKey:@"error"]}];
                        failure(err);
-                   }
-                   else if (failure != nil) {
+                   } else if (failure != nil) {
                        failure((APIError *) error);
                    }
 
@@ -231,7 +230,7 @@ withPayload:(Payload *)payload
         }
         failure:^(AFHTTPRequestOperation *operation, NSError *error) {
             if (failure != nil && operation.responseObject != nil) {
-                APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey : [operation.responseObject objectForKey:@"error"]}];
+                APIError *err = [APIError errorWithDomain:@"com.onlyepicapps.epicglue.api" code:operation.response.statusCode userInfo:@{NSLocalizedDescriptionKey: [operation.responseObject objectForKey:@"error"]}];
                 failure(err);
             } else if (failure != nil) {
                 failure((APIError *) error);

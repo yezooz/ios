@@ -6,7 +6,6 @@
 //  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <QuartzCore/QuartzCore.h>
 #import "ItemCollectionViewController.h"
 #import "ItemList.h"
 #import "ItemManager.h"
@@ -148,8 +147,7 @@
                 [ItemManager instance].selectedTab = SelectedTabUnread;
 
                 [self refresh];
-            }
-            else {
+            } else {
                 imageViewGlued.hidden = NO;
                 imageViewCrocodileTeeth.hidden = YES;
 
@@ -247,8 +245,7 @@
             // portrait
             self.splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
             self.splitViewController.maximumPrimaryColumnWidth = self.splitViewController.view.frame.size.width;
-        }
-        else {
+        } else {
             //  landscape
             self.splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
             self.splitViewController.maximumPrimaryColumnWidth = self.splitViewController.view.frame.size.width;
@@ -390,8 +387,7 @@
                 cell.blurImageView.clipsToBounds = YES;
             }
         }
-    }
-    else if (isGlue) {
+    } else if (isGlue) {
         cell.unGlueButtonImage.hidden = NO;
         [cell.buttonGlueIt setTitle:NSLocalizedString(@"UNGLUE", nil) forState:UIControlStateNormal];
         [cell.unGlueButtonImage setTintColor:color.buttonNormal];
@@ -470,12 +466,10 @@
 
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         cellWidth = self.view.frame.size.width - 40;
-    }
-    else {
+    } else {
         if (self.view.bounds.size.width > self.view.bounds.size.height) {
             cellWidth = self.view.frame.size.width - 40;
-        }
-        else {
+        } else {
             cellWidth = self.view.frame.size.width - 20;
         }
     }
@@ -533,7 +527,7 @@
                 paragraphStyle.hyphenationFactor = 0;
                 paragraphStyle.defaultTabInterval = 0;
 
-                titleAttributedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+                titleAttributedString = [[NSMutableAttributedString alloc] initWithString:item.title attributes:@{NSFontAttributeName: font, NSParagraphStyleAttributeName: paragraphStyle, NSKernAttributeName: @(0)}];
 
 
                 CGSize requireTitleHeight = [TTTAttributedLabel sizeThatFitsAttributedString:titleAttributedString withConstraints:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
@@ -561,7 +555,7 @@
                 for (NSTextCheckingResult *result in matches) {
                     NSArray *keys = @[(id) kCTForegroundColorAttributeName, (id) kCTUnderlineStyleAttributeName];
                     NSArray *objects = @[[UIColor redColor], @(kCTUnderlineStyleNone)];
-                    NSDictionary *linkAttributes = @{keys : objects};
+                    NSDictionary *linkAttributes = @{keys: objects};
                     [titleAttributedString setAttributes:linkAttributes range:result.range];
                 }
 
@@ -576,7 +570,7 @@
 
             NSString *timeString = [NSString stringWithFormat:@"POSTED %@ BY %@", [item.createdAt dateTimeAgo], [item author]];
 
-            CGFloat timeHeight = [timeString boundingRectWithSize:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) options:0 attributes:@{NSFontAttributeName : [UIFont fontWithName:@"AvenirNext-Regular" size:12]} context:NULL].size.height;
+            CGFloat timeHeight = [timeString boundingRectWithSize:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) options:0 attributes:@{NSFontAttributeName: [UIFont fontWithName:@"AvenirNext-Regular" size:12]} context:NULL].size.height;
             /************************************/
             CGFloat descriptionLabelTop = 0;        // descriptionLabelTop Top  Constraint
 
@@ -604,7 +598,7 @@
                 paragraphStyle.hyphenationFactor = 0;
                 paragraphStyle.defaultTabInterval = 0;
 
-                descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.itemDescription attributes:@{NSFontAttributeName : font, NSParagraphStyleAttributeName : paragraphStyle, NSKernAttributeName : @(0)}];
+                descAttributedString = [[NSMutableAttributedString alloc] initWithString:item.itemDescription attributes:@{NSFontAttributeName: font, NSParagraphStyleAttributeName: paragraphStyle, NSKernAttributeName: @(0)}];
 
                 CGSize requiredDescHeight = [TTTAttributedLabel sizeThatFitsAttributedString:descAttributedString withConstraints:CGSizeMake(cellWidth - 20, CGFLOAT_MAX) limitedToNumberOfLines:0];
                 descriptionHeight = requiredDescHeight.height;
@@ -647,8 +641,7 @@
 
             itemCellSize = CGSizeMake(cellWidth, height);
         }
-    }
-    else {
+    } else {
         itemCellSize = CGSizeMake(cellWidth, 340);
     }
 
@@ -662,8 +655,7 @@
         if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
             self.splitViewController.preferredPrimaryColumnWidthFraction = 0.74;
             self.splitViewController.maximumPrimaryColumnWidth = self.splitViewController.view.frame.size.width;
-        }
-        else {
+        } else {
             self.splitViewController.preferredPrimaryColumnWidthFraction = 0.65;
             self.splitViewController.maximumPrimaryColumnWidth = self.splitViewController.view.frame.size.width;
         }
@@ -680,8 +672,7 @@
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown) {
             // portrait
             rectButtonPopUPIPad = CGRectMake(445, 100, 10, 10);
-        }
-        else {
+        } else {
             // landscape
             rectButtonPopUPIPad = CGRectMake(700, 100, 10, 10);
         }
@@ -830,8 +821,7 @@
 
     if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone) {
         [self presentViewController:activityController animated:YES completion:nil];
-    }
-    else {
+    } else {
         UIPopoverController *popUp = [[UIPopoverController alloc] initWithContentViewController:activityController];
         [popUp presentPopoverFromRect:rectButton inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
     }
@@ -977,8 +967,7 @@
 {
     if (self.slidingViewController.currentTopViewPosition == ECSlidingViewControllerTopViewPositionCentered) {
         [self.slidingViewController anchorTopViewToLeftAnimated:YES];
-    }
-    else {
+    } else {
         [self.slidingViewController resetTopViewAnimated:YES];
     }
 }
@@ -1064,8 +1053,7 @@
 
     if (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad) {
         self.navigationItem.leftBarButtonItem = _buttonMagnifying;
-    }
-    else {
+    } else {
         self.navigationItem.rightBarButtonItem = _buttonMenu;
         self.navigationItem.leftBarButtonItem = _buttonMagnifying;
     }

@@ -37,8 +37,8 @@
     self.tokenSecret = object[@"oauth_token_secret"];
     self.xAuthExpires = object[@"x_auth_expires"];
     self.user = @{
-            @"id" : object[@"user_id"],
-            @"username" : object[@"screen_name"]
+            @"id": object[@"user_id"],
+            @"username": object[@"screen_name"]
     };
 
     DDLogDebug(@"%@", object);
@@ -47,11 +47,11 @@
 - (NSDictionary *)toPayload
 {
     return @{
-            @"service" : @"twitter",
-            @"username" : self.user[@"username"],
-            @"user_id" : self.user[@"id"],
-            @"token" : self.token,
-            @"token_secret" : self.tokenSecret,
+            @"service": @"twitter",
+            @"username": self.user[@"username"],
+            @"user_id": self.user[@"id"],
+            @"token": self.token,
+            @"token_secret": self.tokenSecret,
     };
 }
 

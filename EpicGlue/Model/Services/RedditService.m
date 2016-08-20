@@ -51,13 +51,13 @@
     NSDate *expiryDate = [NSDate dateWithTimeIntervalSinceNow:[self.expiresIn integerValue]];
 
     return @{
-            @"service" : @"reddit",
-            @"username" : self.user[@"username"],
-            @"user_id" : self.user[@"id"],
-            @"token" : self.token,
-            @"token_refresh" : self.refreshToken,
-            @"scope" : self.scope,
-            @"expiry_date" : [[NSDateFormatter ISO8601] stringFromDate:expiryDate]
+            @"service": @"reddit",
+            @"username": self.user[@"username"],
+            @"user_id": self.user[@"id"],
+            @"token": self.token,
+            @"token_refresh": self.refreshToken,
+            @"scope": self.scope,
+            @"expiry_date": [[NSDateFormatter ISO8601] stringFromDate:expiryDate]
     };
 }
 
@@ -102,8 +102,8 @@
         userInfo.userId = responseObject[@"id"];
         userInfo.username = responseObject[@"name"];
         self.user = @{
-                @"id" : userInfo.userId,
-                @"username" : userInfo.username
+                @"id": userInfo.userId,
+                @"username": userInfo.username
         };
 
         success(userInfo);

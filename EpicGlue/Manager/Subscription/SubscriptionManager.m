@@ -137,8 +137,7 @@
 
         if (self.counter.value == 0) {
             self.counter.value = new;
-        }
-        else {
+        } else {
             self.counter.value = self.counter.value + (new - old);
         }
     }

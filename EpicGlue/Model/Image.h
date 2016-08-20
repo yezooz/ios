@@ -8,7 +8,6 @@
 #import "Model.h"
 
 
-
 @interface Image : Model
 
 @property(readonly) MediaSize sizeName;

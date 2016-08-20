@@ -36,7 +36,7 @@ static NSString *const kTextViewKey = @"Write here.";
 {
     [super viewDidLoad];
 
-    self.navigationController.navigationBar.titleTextAttributes = @{NSForegroundColorAttributeName : [UIColor whiteColor]};
+    self.navigationController.navigationBar.titleTextAttributes = @{NSForegroundColorAttributeName: [UIColor whiteColor]};
 
     isTableViewHidden = YES;
     tableViewText.hidden = YES;
@@ -91,8 +91,7 @@ static NSString *const kTextViewKey = @"Write here.";
     // TODO: use helper
     if (indexPath.row % 2 == 0) {
         cell.backgroundColor = [UIColor fromIntegerRed:49 Green:57 Blue:60];
-    }
-    else {
+    } else {
         cell.backgroundColor = [UIColor fromIntegerRed:42 Green:49 Blue:51];
     }
 

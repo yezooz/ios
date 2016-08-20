@@ -38,7 +38,7 @@
 
 - (void)registerDeviceId:(NSString *)deviceId
 {
-    Payload *payload = [Payload withDictionary:@{@"device_id" : [[NSUUID UUID] UUIDString]}];
+    Payload *payload = [Payload withDictionary:@{@"device_id": [[NSUUID UUID] UUIDString]}];
 
     [self POST:[self getURLWithSuffix:@"register/device"]
    withPayload:payload
@@ -55,7 +55,7 @@
     NSData *receiptData = [NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]];
 
     [self POST:[self getURLWithSuffix:@"payment/pay"]
-   withPayload:[Payload withDictionary:@{@"receipt" : receiptData.base64Encode}]
+   withPayload:[Payload withDictionary:@{@"receipt": receiptData.base64Encode}]
      onSuccess:^(JSONResponse *json) {
          // Refresh profile
          [[UserClient instance] me];
@@ -68,8 +68,8 @@
 
     // Analytics
     [ARAnalytics event:EVPurchase withProperties:@{
-            @"value" : plan.price,
-            @"productId" : plan.productId,
+            @"value": plan.price,
+            @"productId": plan.productId,
     }];
 
 //    AMPRevenue *revenue = [[AMPRevenue revenue] setProductIdentifier:plan.productId];
@@ -81,7 +81,7 @@
 
 - (void)submitFeedback:(NSString *)message
 {
-    Payload *payload = [Payload withDictionary:@{@"feedback" : message}];
+    Payload *payload = [Payload withDictionary:@{@"feedback": message}];
 
     [self POST:[self getURLWithSuffix:@"feedback"]
    withPayload:payload

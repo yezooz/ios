@@ -46,20 +46,17 @@
         CurrentSession *session = [CurrentSession instance];
         if (session.selectedTopBarOption == 0) {
             _instance.selectedTab = SelectedTabUnread;
-        }
-        else {
+        } else {
             _instance.selectedTab = SelectedTabGlued;
         }
 
         if (session.selectedSubscriptionId != 0) {
             Subscription *s = [Subscription subscriptionWithSubscriptionId:session.selectedSubscriptionId];
             [_instance setNewDataSourceWithSubscription:s];
-        }
-        else if (session.selectedServiceShortName != nil) {
-            Service *s = [[Service alloc] initWithJSON:@{@"short_name" : session.selectedServiceShortName}];
+        } else if (session.selectedServiceShortName != nil) {
+            Service *s = [[Service alloc] initWithJSON:@{@"short_name": session.selectedServiceShortName}];
             [_instance setNewDataSourceWithService:s];
-        }
-        else {
+        } else {
             [_instance.dataSource setOnlyNotRead:YES];
         }
     });

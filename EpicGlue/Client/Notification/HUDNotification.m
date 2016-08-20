@@ -62,7 +62,7 @@
 
     if (self.inProgress == 0) {
 //        [UIView animateWithDuration:1.0 animations:^{
-            [MBProgressHUD hideHUDForView:self.window animated:YES];
+        [MBProgressHUD hideHUDForView:self.window animated:YES];
 //        }];
     }
 }

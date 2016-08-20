@@ -93,14 +93,11 @@
     NSString *messageAlert;
     if ([textFieldEmail.text isEqualToString:@""]) {
         messageAlert = @"Email field is required ! ";
-    }
-    else if (![emailPredicate evaluateWithObject:textFieldEmail.text]) {
+    } else if (![emailPredicate evaluateWithObject:textFieldEmail.text]) {
         messageAlert = @"Email not valid !";
-    }
-    else if ([textFieldPassword.text isEqualToString:@""]) {
+    } else if ([textFieldPassword.text isEqualToString:@""]) {
         messageAlert = @"Password field is required !";
-    }
-    else if ([textFieldPassword.text length] < 8) {
+    } else if ([textFieldPassword.text length] < 8) {
         messageAlert = @"Password must be 8 characters";
     }
 
@@ -180,8 +177,7 @@
                     _splitController.preferredPrimaryColumnWidthFraction = 0.65;
                     _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
 
-                }
-                else {
+                } else {
                     // landscape
                     _splitController.preferredPrimaryColumnWidthFraction = 0.74;
                     _splitController.maximumPrimaryColumnWidth = _splitController.view.frame.size.width;
@@ -192,8 +188,7 @@
 
         }
 
-    }
-    else {
+    } else {
         // For iphone Only..
         appDelegate.slidingController = [ECSlidingViewController slidingWithTopViewController:rootViewController];
         appDelegate.slidingController.underRightViewController = appDelegate.rightViewController;
@@ -205,8 +200,7 @@
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
             appDelegate.slidingController.anchorLeftRevealAmount = appDelegate.slidingController.view.frame.size.width - (appDelegate.slidingController.view.frame.size.width / 4);
-        }
-        else {
+        } else {
             appDelegate.slidingController.anchorLeftRevealAmount = appDelegate.slidingController.view.frame.size.width - (appDelegate.slidingController.view.frame.size.width / 4);
         }
 

@@ -279,7 +279,7 @@
                               andSubscriptionId:0];
 
     [ARAnalytics event:EVSelectService withProperties:@{
-            @"service" : service.name,
+            @"service": service.name,
     }];
 }
 
@@ -629,9 +629,9 @@
                                   andSubscriptionId:selectedService.subscription.subscriptionId];
 
         [ARAnalytics event:EVSelectSubscription withProperties:@{
-                @"service" : selectedService.service.name,
-                @"source" : selectedService.source.name,
-                @"subscription" : @(selectedService.subscription.subscriptionId)
+                @"service": selectedService.service.name,
+                @"source": selectedService.source.name,
+                @"subscription": @(selectedService.subscription.subscriptionId)
         }];
     }
 }
@@ -788,17 +788,14 @@
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIDeviceOrientationPortraitUpsideDown) {
             self.view.frame = CGRectMake((CGFloat) (screenWidth * .65), 0, (CGFloat) (screenWidth * .35), self.view.frame.size.height);
-        }
-        else {
+        } else {
             self.view.frame = CGRectMake((CGFloat) (screenWidth * .74), 0, (CGFloat) (screenWidth * .26), self.view.frame.size.height);
         }
-    }
-    else {
+    } else {
         UIInterfaceOrientation orientation = [[UIApplication sharedApplication] statusBarOrientation];
         if (orientation == UIInterfaceOrientationPortrait || orientation == UIInterfaceOrientationPortraitUpsideDown) {
             self.view.frame = CGRectMake(widthValue / 4, 0, widthValue - (widthValue / 4), self.view.frame.size.height);
-        }
-        else {
+        } else {
             self.view.frame = CGRectMake(widthValue / 4, 0, widthValue - (widthValue / 4), self.view.frame.size.height);
         }
 
@@ -965,9 +962,9 @@
     }
 
     [connectToService setUser:@{
-            @"service" : service.shortName,
-            @"id" : service.userId,
-            @"username" : service.username
+            @"service": service.shortName,
+            @"id": service.userId,
+            @"username": service.username
     }];
     [[SubscriptionClient instance] disconnect:connectToService];
 }
@@ -1020,7 +1017,7 @@
 - (void)storeAccessToken:(NSString *)accessToken
 {
     TwitterService *service = [[TwitterService alloc] init];
-    [service processResponse:@{@"access_token" : accessToken}];
+    [service processResponse:@{@"access_token": accessToken}];
     [[SubscriptionClient instance] connect:service];
 }
 
