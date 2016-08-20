@@ -5,7 +5,7 @@
 //  Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import "LoginViaEmailViewController.h"
+#import "LoginviaEmailViewController.h"
 #import "RegisterViewController.h"
 #import "RightMenuViewController.h"
 #import "ECSlidingViewController.h"

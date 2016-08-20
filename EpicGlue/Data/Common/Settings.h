@@ -6,7 +6,7 @@
 
 #import <Foundation/Foundation.h>
 #import "Constants.h"
-#import <CocoaLumberjack/CocoaLumberjack.h>
+#import "CocoaLumberjack.h"
 
 @class UIColor;
 @class ItemColors;

@@ -3,7 +3,7 @@
 // Copyright (c) 2015-16 OnlyEpicApps. All rights reserved.
 //
 
-#import <Kiwi/KWValue.h>
+#import "KWValue.h"
 #import "SubscribeRequest.h"
 
 
